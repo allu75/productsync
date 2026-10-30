@@ -1,0 +1,7 @@
+**/*.md
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+package-lock.json

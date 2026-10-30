@@ -1,0 +1,194 @@
+# Beslutningslog
+
+Loggen fastholder projektets vigtigste valg og deres begrundelser. Nye beslutninger tilføjes nederst; eksisterende poster ændres kun, hvis status eller konsekvenser skal præciseres.
+
+Status kan være `Accepteret`, `Foreslået`, `Erstattet` eller `Afvist`.
+
+## D-001 — Projektet er en selvstændig webbaseret integrationsløsning
+
+- **Dato:** Aftalt før 29. oktober 2026
+- **Status:** Accepteret
+- **Beslutning:** ProductSync udvikles som et selvstændigt webbaseret system og ikke som en funktion, der bygges direkte ind i PrestaShop.
+- **Begrundelse:** Det understøtter en generisk integrationsmotor, en tydelig brugerrejse og mulighed for at holde platformspecifik kode isoleret.
+- **Konsekvens:** Kommunikation med PrestaShop placeres bag en adapter.
+
+## D-002 — PrestaShop er første destinationsplatform
+
+- **Dato:** Aftalt før 29. oktober 2026
+- **Status:** Accepteret
+- **Beslutning:** Den konkrete bachelorversion integrerer med PrestaShop.
+- **Begrundelse:** Projektet skal demonstrere et realistisk, komplet integrationsforløb, samtidig med at den generiske kerne kan diskuteres og evalueres.
+- **Konsekvens:** Andre platforme ligger uden for første versions scope.
+
+## D-003 — CSV og XML understøttes som leverandørformater
+
+- **Dato:** Aftalt før 29. oktober 2026
+- **Status:** Accepteret
+- **Beslutning:** Systemet skal kunne importere produktdata fra CSV og XML.
+- **Begrundelse:** Formaterne repræsenterer almindelige, men strukturelt forskellige leverandørfeeds og er egnede til at afprøve den generiske importarkitektur.
+- **Konsekvens:** Parserne skal levere data til samme normaliserede model og ikke kobles direkte til PrestaShop.
+
+## D-004 — Eksisterende produktdata beskyttes som et centralt designmål
+
+- **Dato:** Aftalt før 29. oktober 2026
+- **Status:** Accepteret
+- **Beslutning:** ProductSync må ikke behandle synkronisering som ukritisk overskrivning. Forskelle skal vises, regler skal være tydelige, og risikable ændringer skal kunne kræve brugerens godkendelse.
+- **Begrundelse:** Databeskyttelse er en del af den godkendte problemformulering og afgørende for en pålidelig integration.
+- **Konsekvens:** Preview, feltregler, konfliktklassifikation, validering og logning bliver centrale funktioner.
+
+## D-005 — Produktmatch og konfliktbehandling er selvstændige ansvar
+
+- **Dato:** Aftalt før 29. oktober 2026
+- **Status:** Accepteret
+- **Beslutning:** Det skal være tydeligt adskilt, om systemet har fundet det rigtige produkt, og om værdierne på det matchede produkt er i konflikt.
+- **Begrundelse:** Et usikkert match og en uenighed mellem to kendte produkter er forskellige problemer og kræver forskellige brugerbeslutninger.
+- **Konsekvens:** Matchresultater skal kunne udtrykke sikkerhed eller årsag, før data sammenlignes og ændringer foreslås.
+
+## D-006 — UI/UX er en bærende del af løsningen
+
+- **Dato:** Aftalt før 29. oktober 2026
+- **Status:** Accepteret
+- **Beslutning:** Brugergrænsefladen skal aktivt støtte opsætning, overblik, review og konfliktløsning.
+- **Begrundelse:** Brugeren skal kunne forstå datakonflikter og konsekvenserne af sine valg; det kan ikke løses alene med en teknisk integrationsmotor.
+- **Konsekvens:** Brugerflows, prototyper og evaluering planlægges på lige fod med backend-arbejdet.
+
+## D-007 — Brugeren skriver selv applikationen
+
+- **Dato:** Aftalt før 29. oktober 2026
+- **Status:** Accepteret
+- **Beslutning:** Codex og ChatGPT anvendes til sparring, afgrænsede forslag, review, fejlsøgning, tests og dokumentation, men skal ikke generere hele applikationen.
+- **Begrundelse:** Bachelorprojektet skal dokumentere brugerens egen læring, forståelse og faglige ansvar.
+- **Konsekvens:** Væsentlig AI-assistance registreres i `AI-LOG.md`, og kode accepteres først, når brugeren forstår og har vurderet den.
+
+## D-008 — Den godkendte problemformulering fastholdes
+
+- **Dato:** Bekræftet før 29. oktober 2026
+- **Status:** Accepteret
+- **Beslutning:** Projektet arbejder ud fra problemformuleringen i `PROJECT.md`.
+- **Begrundelse:** Den samler projektets tre centrale hensyn: pålidelig synkronisering, beskyttelse af eksisterende data samt brugerens identifikation og håndtering af konflikter.
+
+## D-009 — TypeScript, Node.js/Express samt Vue med Vite vælges som teknisk grundlag
+
+- **Dato:** 2026-10-29
+- **Status:** Accepteret
+- **Beslutning:** Backend udvikles med Node.js og Express, frontend udvikles med Vue.js og Vite, og TypeScript anvendes på tværs af frontend og backend. Koden versionsstyres med Git og placeres på GitHub.
+- **Begrundelse:** Teknologierne er kendt fra uddannelsen, så projektets tid kan bruges på integrations-, data- og UX-problemer frem for på at lære en helt ny grundstak. Vite er Vue-projektets officielle anbefaling til nye projekter og leverer udviklingsserver og produktionsbuild. TypeScript giver desuden eksplicitte datakontrakter, hvilket er nyttigt ved import, normalisering og kommunikation med PrestaShop.
+- **Alternativer:** JavaScript uden TypeScript samt andre backend- og frontend-frameworks. De giver ikke en tydelig fordel, der opvejer brugerens eksisterende erfaring og projektets begrænsede tid.
+- **Konsekvens:** Delte datatyper kan overvejes, men frontend og backend må ikke blive unødigt tæt koblede. Database, dataadgang, tests, deployment og repository-struktur kræver stadig særskilte beslutninger.
+
+## D-010 — MySQL vælges som database
+
+- **Dato:** 2026-10-29
+- **Status:** Accepteret
+- **Beslutning:** ProductSync anvender MySQL som relationel database.
+- **Begrundelse:** Projektets centrale data har klare relationer mellem blandt andet leverandører, importkørsler, produkter, match, konflikter, ændringsforslag og synkroniseringsresultater. MySQL understøtter disse behov, transaktioner og nødvendige integritetsregler. Brugeren har samtidig mest erfaring med MySQL, hvilket mindsker implementeringsrisikoen uden at gå på kompromis med de identificerede krav.
+- **Alternativer:** PostgreSQL blev overvejet og ville også være velegnet, blandt andet ved mere avanceret brug af JSON og databasespecifikke funktioner. Der er endnu ikke identificeret et krav i bachelorprojektets scope, som gør disse fordele nødvendige. En dokumentdatabase blev fravalgt som primær database, fordi kerneinformationen er relationel og kræver tydelig konsistens og sporbarhed.
+- **Konsekvens:** Datamodellen skal bruge relationer, constraints og transaktioner aktivt. Fleksible rå importdata kan gemmes separat fra den validerede, normaliserede domænemodel. Valg af dataadgangsteknologi træffes særskilt.
+
+## D-011 — Kysely vælges til dataadgang
+
+- **Dato:** 2026-10-29
+- **Status:** Accepteret
+- **Beslutning:** Backend anvender Kysely som typesikker SQL query builder og `mysql2` som driver til MySQL.
+- **Begrundelse:** Kysely passer direkte til TypeScript og MySQL, understøtter transaktioner og migrations og bevarer en tæt forbindelse til almindelige SQL-begreber. Det giver compile-time kontrol uden at skjule databasens relationer og forespørgsler bag et tungt ORM-lag. Det passer til bachelorprojektets læringsmål og behovet for at kunne forklare dataintegritet og transaktioner.
+- **Alternativer:** Prisma blev fravalgt, fordi den aktuelle hovedversion ikke understøtter MySQL. Drizzle blev fravalgt på nuværende tidspunkt, fordi den officielle MySQL-opsætning anvender release-candidate-pakker. Sequelize blev fravalgt, fordi den officielle dokumentation beskriver TypeScript-understøttelsen som delvist igangværende og kræver mere manuel typedeklaration. Direkte brug af `mysql2` ville give fuld kontrol, men mindre typesikkerhed i forespørgslerne.
+- **Konsekvens:** Brugeren skal stadig forstå SQL, relationer, constraints og transaktioner. Databasetyper og migrations skal være versionsstyrede. Kysely-typer må ikke forveksles med domænemodeller eller API-kontrakter.
+
+## D-012 — ProductSync bygges som en modulær monolit i ét repository
+
+- **Dato:** 2026-10-29
+- **Status:** Accepteret
+- **Beslutning:** Vue-frontend og Express-backend placeres i samme repository som separate applikationer. Backenden bygges som én deploybar applikation, men opdeles i forretningsmoduler såsom leverandører, import, produkter, matching, konflikter og synkronisering. Frontend og backend kommunikerer via et REST-API.
+- **Begrundelse:** Arkitekturen giver klare faglige grænser og mulighed for isoleret test uden drifts- og integrationskompleksiteten fra microservices. Ét repository gør projektet overskueligt for én udvikler og ligner den kendte full-stack-arbejdsform fra Modulex, men gør backendens modulgrænser mere eksplicitte.
+- **Alternativer:** En traditionel lagdelt monolit ville være enklere i starten, men kan sprede én funktion over mange globale mapper. Microservices og flere repositories blev fravalgt, fordi de øger deployment, netværk, fejlhåndtering og koordinering uden et dokumenteret behov i projektets scope.
+- **Konsekvens:** Modulerne skal have tydelige ansvar og må ikke omgå hinandens offentlige grænser. PrestaShop placeres bag en adapter. Kysely og databaseobjekter forbliver i backend, mens en lille `contracts`-pakke kun må dele relevante API-typer og validering. En jobkø eller separat worker tilføjes kun, hvis målinger eller realistiske kørsler viser et behov.
+
+## D-013 — Databaseskemaet ændres gennem versionsstyrede migrationer
+
+- **Dato:** 2026-10-29
+- **Status:** Accepteret
+- **Beslutning:** Alle ændringer af MySQL-skemaet udføres gennem nummererede Kysely-migrationer i repositoryet. Migrationerne køres i rækkefølge mod udviklings-, test- og senere produktionsmiljøer. Kyselys `Database`-interface genereres ved introspektion af en database, hvor alle migrationer er anvendt.
+- **Begrundelse:** Migrationerne giver en læsbar og reproducerbar historik over skemaet. Generering fra det faktiske skema reducerer risikoen for forskelle mellem MySQL og TypeScript-typerne. Kyselys officielle dokumentation anbefaler automatisk generering af `Database`-interfacet til produktionsapplikationer.
+- **Alternativer:** Manuelt vedligeholdte TypeScript-tabeller blev fravalgt som hovedstrategi, fordi de kan komme ud af takt med databasen. Automatisk schema-push uden migrationshistorik blev fravalgt, fordi ændringerne bliver sværere at gennemgå, forklare og gentage sikkert.
+- **Konsekvens:** Direkte manuelle skemaændringer i MySQL må ikke være en normal arbejdsgang. En skemaændring består af migration, anvendelse på lokal database, regenerering af databasetyper og relevante tests. Genererede databasetyper er infrastrukturtyper og må ikke bruges direkte som API-kontrakter eller domænemodeller. Det konkrete codegen-værktøj og politikken for at committe output bekræftes under projektopsætningen.
+
+## D-014 — Vitest og Playwright anvendes som testværktøjer
+
+- **Dato:** 2026-10-29
+- **Status:** Accepteret
+- **Beslutning:** Vitest anvendes til enheds-, komponent- og integrationstests. Playwright anvendes til et begrænset antal kritiske end-to-end-tests i en rigtig browser.
+- **Begrundelse:** Vitest passer direkte til TypeScript, Vue og Vite og giver hurtig feedback på import, normalisering, matching, konfliktregler, services og UI-komponenter. Playwright kan kontrollere, at de vigtigste brugerflows fungerer gennem frontend, API og database og kan dokumentere fejl med traces og screenshots.
+- **Alternativer:** Kun manuelle tests blev fravalgt, fordi de er svære at gentage og ikke beskytter mod regressioner. Kun end-to-end-tests blev fravalgt, fordi de er langsommere og gør det vanskeligere at lokalisere fejl. Andre test runners ville kunne løse opgaven, men giver ingen tydelig fordel i den valgte Vue/Vite-stack.
+- **Konsekvens:** Størstedelen af testsuiten skal være hurtige Vitest-tests omkring risikofyldt forretningslogik. Playwright reserveres til få centrale flows såsom import, konfliktbehandling, godkendelse og synkronisering. PrestaShop-fejl skal kunne simuleres kontrolleret. Testdækning bruges som indikator og ikke som erstatning for relevante testscenarier.
+
+## D-015 — Repositoryet organiseres med npm workspaces
+
+- **Dato:** 2026-10-30
+- **Status:** Accepteret
+- **Beslutning:** ProductSync placeres i ét GitHub-repository med npm som package manager. `apps/web`, `apps/api` og `packages/contracts` oprettes som npm workspaces. Repositoryet bruger én `package-lock.json`.
+- **Begrundelse:** Brugeren har erfaring med npm, og npm workspaces kan installere, forbinde og køre scripts på tværs af projektets få pakker uden et ekstra monorepo-værktøj. Hvert workspace kan bevare egne runtime-afhængigheder, mens roden tilbyder enkle fælles kommandoer.
+- **Alternativer:** Separate repositories blev fravalgt, fordi frontend, backend og kontrakter udvikles samlet af én person. pnpm eller Yarn workspaces kunne løse samme opgave, men giver ikke en nødvendig fordel i dette projekt. Nx og Turborepo blev fravalgt foreløbigt, fordi avanceret build-orkestrering og remote caching ikke er dokumenterede behov.
+- **Konsekvens:** Afhængigheder skal installeres i det workspace, der ejer dem. Rodens `package.json` markeres privat og indeholder workspace-definitioner og få fælles scripts. Et ekstra monorepo-værktøj indføres kun, hvis opbygning eller CI senere viser et konkret problem.
+
+## D-016 — TypeScript og Zod anvendes til API-kontrakter
+
+- **Dato:** 2026-10-30
+- **Status:** Accepteret
+- **Beslutning:** TypeScript anvendes på både frontend og backend. Zod 4 anvendes til runtime-validering af delte request-, response- og fejlkontrakter i `packages/contracts`. TypeScript-typer udledes fra Zod-schemaerne, hvor det er relevant.
+- **Begrundelse:** TypeScript opdager fejl i projektets egen kode under udvikling, men kan ikke validere data ved runtime. Zod kontrollerer data fra eksempelvis browseren ved API-grænsen og kan samtidig levere de statiske typer, så schema og type ikke vedligeholdes separat.
+- **Alternativer:** JavaScript uden statiske typer blev fravalgt, fordi ProductSync flytter komplekse data gennem mange trin og har høj risiko ved forkerte antagelser. Manuelt duplikerede TypeScript-typer og valideringsfunktioner blev fravalgt, fordi de kan komme ud af takt. Validering kun i Vue blev fravalgt, fordi API'et også kan kaldes uden om frontenden.
+- **Konsekvens:** Express validerer alle indgående API-data. Vue kan genbruge relevante schemaer til hurtig formularfeedback. Zod-schemaer må ikke overtage database-constraints eller forretningsregler, der kræver domæneviden eller databaseopslag. Database-, leverandør- og PrestaShop-schemaer forbliver private i backenden.
+
+## D-017 — Udviklingsrækkefølgen prioriterer tidlige risici
+
+- **Dato:** 2026-10-30
+- **Status:** Accepteret
+- **Beslutning:** ProductSync udvikles i ni overordnede trin: projektfundament; risikoprototyper; login- og auditfundament; import og validering; variantmatch; konflikter; ændringsplan og synkronisering; resultat og genforsøg; samlet UX-evaluering og Should-funktioner.
+- **Begrundelse:** PrestaShop-integrationen, adgangskontrol og audit påvirker arkitekturen og indebærer væsentlig projektrisiko. De skal derfor afprøves eller grundlægges før det fulde brugerflow bygges.
+- **Alternativer:** En ren lag-for-lag-udvikling med hele brugergrænsefladen eller hele importmotoren først blev fravalgt, fordi kritiske integrationsbegrænsninger da opdages sent. Login og audit til sidst blev fravalgt, fordi brugeridentitet ellers skal eftermonteres i væsentlige handlinger.
+- **Konsekvens:** Den komplette brugeradministration behøver ikke være færdig tidligt, men backend-beskyttelse, brugeridentitet og auditstruktur etableres før væsentlige handlinger. Hvert udviklingstrin forbereder samtidig de relevante tests i test- og evalueringsmatrixen.
+
+## D-018 — Node 24 LTS og lokal MySQL anvendes i udviklingsmiljøet
+
+- **Dato:** 2026-10-30
+- **Status:** Accepteret
+- **Beslutning:** Repositoryet understøtter Node.js 24 LTS. Udviklingsdatabasen afvikles som en lokal MySQL-installation på Windows frem for i Docker.
+- **Begrundelse:** Node 24 er en moden LTS-linje, som allerede er installeret, og reducerer risikoen ved et unødvendigt hovedversionsskift. Brugeren har erfaring med MySQL, mens Docker ikke er installeret; lokal MySQL giver derfor færre nye driftsdele i den første udviklingsfase.
+- **Alternativer:** Node 26 LTS blev ikke valgt nu, fordi projektet ikke har et krav, der nødvendiggør den nyere hovedversion. Containerbaseret MySQL blev fravalgt til lokal udvikling, fordi Docker ellers kun ville blive indført for databasen. Docker kan stadig vurderes separat til et isoleret PrestaShop-testmiljø.
+- **Konsekvens:** Den lokale Node-installation opdateres til nyeste sikkerhedsopdaterede 24.x LTS. MySQL installeres lokalt og konfigureres med en særskilt ProductSync-database og udviklingsbruger. Credentials gemmes kun lokalt gennem miljøvariabler og må ikke committes.
+
+## D-019 — Kysely-databasetyper genereres med kysely-codegen
+
+- **Dato:** 2026-10-31
+- **Status:** Accepteret
+- **Beslutning:** `kysely-codegen` anvendes til at generere `apps/api/src/db/generated.ts` fra det migrerede MySQL-skema.
+- **Begrundelse:** Værktøjet understøtter MySQL og Kysely direkte og passer til den godkendte migration-first-strategi. Migrationerne forbliver skemaets autoritative kilde, mens typerne afspejler den database, der faktisk er migreret.
+- **Alternativer:** Manuelt vedligeholdte databaseinterfaces blev fravalgt, fordi de kan komme ud af takt med migrationerne. En ORM, der genererer både schema og klient, blev fravalgt, fordi Kysely og migration-first allerede er valgt.
+- **Konsekvens:** Efter en skemaændring køres migrationerne først og derefter codegen. Den genererede fil committes, så typeændringer kan gennemgås. `DATABASE_URL` opbevares kun i den ignorerede lokale `.env`-fil.
+
+## Beslutninger der mangler
+
+Opret en ny nummereret post, når hvert punkt er afklaret:
+
+- Konkret codegen-værktøj og første implementeringsplan.
+- Databasetype og den første datamodel.
+- PrestaShop API og testmiljø.
+- Matchstrategi og regler for tvetydige match.
+- Feltpolitik: automatiske, manuelt godkendte og beskyttede felter.
+- Konflikttyper og prioritering i UI'et.
+- Minimumskrav til audit-log, fejlhåndtering og eventuel rollback.
+- Metode for brugerundersøgelse og UX-evaluering.
+- Endelig MVP-afgrænsning og succeskriterier.
+
+## Skabelon til næste beslutning
+
+```markdown
+## D-020 — Kort titel
+
+- **Dato:** ÅÅÅÅ-MM-DD
+- **Status:** Foreslået | Accepteret | Erstattet | Afvist
+- **Beslutning:** Hvad er valgt?
+- **Begrundelse:** Hvorfor passer valget til problemformuleringen og projektets rammer?
+- **Alternativer:** Hvilke realistiske muligheder blev overvejet?
+- **Konsekvens:** Hvad betyder valget for kode, UI, test og rapport?
+```

@@ -1,0 +1,508 @@
+# AI-log
+
+## Formål
+
+Loggen gør brugen af Codex, ChatGPT og andre AI-værktøjer gennemsigtig. Den skal gøre det muligt at forklare, hvad AI bidrog med, og hvad brugeren selv vurderede, ændrede og implementerede.
+
+Loggen erstatter ikke commits, kildehenvisninger eller almindelig dokumentation. Studieordningens og institutionens regler for AI-brug har altid forrang.
+
+## Hvad registreres?
+
+Registrér AI-brug, når den har væsentlig indflydelse på eksempelvis:
+
+- afgrænsning eller problemforståelse,
+- arkitektur- og teknologivalg,
+- kode, tests eller fejlsøgning,
+- UX-design og evaluering,
+- analyse, argumentation eller tekst til rapporten.
+
+Små sproglige rettelser og almindelig autocomplete kan samles i en kort periodepost, hvis institutionens regler tillader det.
+
+## Poster
+
+### 2026-10-29 — Fælles projektstruktur
+
+- **Værktøj:** Codex, med kontekst fra tidligere ChatGPT-samtale.
+- **Formål:** Samle den aftalte retning i en overskuelig mappe- og dokumentstruktur.
+- **Input:** Godkendt problemformulering samt aftaler om selvstændig webapplikation, generisk motor, CSV/XML, PrestaShop-adapter, produktmatch, datakonflikter, UI/UX og AI som sparringspartner.
+- **AI-bidrag:** Første udkast til `PROJECT.md`, `DECISIONS.md`, `TASKS.md`, `AI-LOG.md` og en teknologineutral mappestruktur.
+- **Brugerens ansvar:** Kontrollere at beslutninger og scope er korrekt gengivet; indsætte officielle deadlines; vælge stack; godkende eller tilpasse strukturen; skrive applikationen.
+- **Resultat:** Projektgrundlag oprettet. Konkrete deadlines og teknologivalg står fortsat åbne.
+
+### 2026-10-29 — Teknisk grundlag
+
+- **Værktøj:** Codex, med brugerens oplysninger om tidligere erfaring og drøftelser.
+- **Formål:** Fastholde projektets grundlæggende teknologistak.
+- **Input:** Frit teknologivalg samt erfaring med Node.js/Express, Vue.js, JavaScript/TypeScript og GitHub fra uddannelsen.
+- **AI-bidrag:** Anbefalede TypeScript på tværs af frontend og backend og formulerede begrundelse, alternativer og konsekvenser i beslutningsloggen.
+- **Brugerens ansvar:** Bekræfte at valget fortsat passer til egne kompetencer og implementere løsningen.
+- **Resultat:** TypeScript, Node.js/Express, Vue.js samt Git/GitHub registreret; database og øvrige værktøjer er fortsat åbne valg.
+
+### 2026-10-29 — Valg af database
+
+- **Værktøj:** Codex.
+- **Formål:** Vurdere MySQL i forhold til ProductSync frem for alene at vælge ud fra vane.
+- **Input:** Brugeren har mest erfaring med MySQL, men prioriterer den database, der passer bedst til applikationen.
+- **AI-bidrag:** Sammenholdt projektets relationelle data- og transaktionsbehov med MySQL, PostgreSQL og en dokumentdatabase og formulerede beslutningens begrundelse og konsekvenser.
+- **Brugerens ansvar:** Udforme, forstå og validere den konkrete datamodel og dens integritetsregler.
+- **Resultat:** MySQL valgt; dataadgangsteknologien er fortsat et åbent valg.
+
+### 2026-10-29 — Valg af dataadgang
+
+- **Værktøj:** Codex med opslag i officiel dokumentation for Kysely, Prisma, Drizzle og Sequelize.
+- **Formål:** Vælge dataadgang til TypeScript og MySQL uden tidligere brugerpræference.
+- **Input:** Den valgte stack og brugerens oplysning om ikke at have erfaring med de nævnte dataadgangsværktøjer.
+- **AI-bidrag:** Sammenlignede MySQL-understøttelse, TypeScript-understøttelse, transaktioner, migrations, modenhed og læringsværdi.
+- **Brugerens ansvar:** Lære og forstå de anvendte SQL-forespørgsler, migrations og transaktionsgrænser samt kontrollere valget gennem en lille prototype.
+- **Resultat:** Kysely med `mysql2` valgt. Strategi for migrations og databasetyper skal afprøves og dokumenteres.
+
+### 2026-10-29 — Overordnet applikationsarkitektur
+
+- **Værktøj:** Codex.
+- **Formål:** Vælge en overskuelig arkitektur for ProductSync og sammenholde den med den kendte struktur fra Modulex-projektet.
+- **Input:** Ønske om Vue-frontend og Express-backend i samme repository samt behov for klare grænser mellem import, matching, konflikter, synkronisering og PrestaShop.
+- **AI-bidrag:** Foreslog en modulær monolit og forklarede forskellen mellem repository-struktur, traditionel lagdelt monolit og modulær monolit.
+- **Brugerens ansvar:** Fastholde modulgrænserne under implementeringen og vurdere, om strukturen fortsat understøtter de konkrete brugerflows.
+- **Resultat:** Modulær monolit i ét repository valgt; microservices, separat worker og jobkø tilføjes ikke uden et dokumenteret behov.
+
+### 2026-10-29 — Migrationer og databasetyper
+
+- **Værktøj:** Codex med opslag i Kyselys officielle dokumentation.
+- **Formål:** Fastlægge én reproducerbar arbejdsgang for MySQL-skema og TypeScript-databasetyper.
+- **Input:** MySQL, Kysely og krav om sporbarhed og dataintegritet.
+- **AI-bidrag:** Foreslog versionsstyrede migrationer som skemahistorik og generering af `Database`-interfacet fra den migrerede database.
+- **Brugerens ansvar:** Skrive og gennemgå migrationerne, forstå deres konsekvenser og kontrollere de genererede typer.
+- **Resultat:** Migration-first-strategi valgt; konkret codegen-værktøj afprøves under opsætningen.
+
+### 2026-10-29 — Testværktøjer
+
+- **Værktøj:** Codex med opslag i den officielle dokumentation for Vitest og Playwright.
+- **Formål:** Vælge værktøjer til hurtige automatiske tests og komplette browserforløb.
+- **Input:** Vue/Vite-frontend, Express-backend og ProductSyncs risikofyldte import-, match-, konflikt- og synkroniseringsregler.
+- **AI-bidrag:** Forklarede forskellen mellem testniveauerne og anbefalede mange Vitest-tests samt få målrettede Playwright-tests.
+- **Brugerens ansvar:** Udforme relevante testscenarier, forstå assertions og mocks og vurdere resultaterne kritisk.
+- **Resultat:** Vitest og Playwright accepteret som projektets testværktøjer.
+
+### 2026-10-30 — Repository og package manager
+
+- **Værktøj:** Codex med opslag i npm's officielle dokumentation.
+- **Formål:** Vælge en enkel struktur til frontend, backend og delte kontrakter i samme repository.
+- **Input:** Erfaring med npm fra Modulex og beslutningen om en modulær monolit i ét repository.
+- **AI-bidrag:** Sammenlignede npm workspaces med separate repositories og ekstra monorepo-værktøjer.
+- **Brugerens ansvar:** Forstå placeringen af afhængigheder og vedligeholde scripts og låsefil under implementeringen.
+- **Resultat:** npm workspaces valgt; Nx/Turborepo tilføjes ikke uden et senere dokumenteret behov.
+
+### 2026-10-30 — TypeScript og API-validering
+
+- **Værktøj:** Codex med opslag i Zods officielle dokumentation.
+- **Formål:** Vælge en forståelig strategi for statiske typer og validering af data ved runtime.
+- **Input:** ProductSyncs TypeScript-stack og behov for at dele REST-API-kontrakter mellem Vue og Express.
+- **AI-bidrag:** Forklarede forskellen mellem TypeScript, Zod, domæneregler og database-constraints og anbefalede Zod 4 til API-kontrakter.
+- **Brugerens ansvar:** Forstå schemaerne, udforme relevante fejlbeskeder og undgå at placere al forretningslogik i valideringslaget.
+- **Resultat:** TypeScript og Zod 4 accepteret; grænsen mellem transport-, domæne- og databaseregler er dokumenteret.
+
+### 2026-10-30 — Struktur for kravspecifikation
+
+- **Værktøj:** Codex.
+- **Formål:** Etablere en trinvis og sporbar kravproces før implementeringen.
+- **Input:** Problemformuleringen, den aftalte afgrænsning og de hidtidige tekniske beslutninger.
+- **AI-bidrag:** Oprettede første udkast til problemkontekst, interessenter, systemgrænse, brugerflow, kravkategorier og afklaringsspørgsmål.
+- **Brugerens ansvar:** Korrigere antagelser, bidrage med den faktiske arbejdsgang og validere krav og prioriteringer.
+- **Resultat:** `REQUIREMENTS.md` oprettet som arbejdsdokument; konkrete krav afventer første afklaringsrunde.
+
+### 2026-10-30 — Nuværende arbejdsgang i referencecase
+
+- **Værktøj:** Codex.
+- **Formål:** Omsætte brugerens praktikerfaring til et tydeligt udgangspunkt for kravanalysen.
+- **Input:** Ejer/medarbejder finder produktdata på leverandørens side og overfører dem manuelt til PrestaShop.
+- **AI-bidrag:** Formulerede den observerede arbejdsgang og adskilte den fra foreløbige antagelser om tidsforbrug, fejl og datarisiko.
+- **Brugerens ansvar:** Korrigere beskrivelsen og levere konkrete eksempler på problemer og relevante produktfelter.
+- **Resultat:** Primær aktør og referenceproces præciseret; problemkonsekvenser mangler validering.
+
+### 2026-10-30 — Produktdata i referencecasen
+
+- **Værktøj:** Codex med visuel gennemgang af brugerens skærmbilleder.
+- **Formål:** Identificere bredden og kompleksiteten af de data, der blev overført manuelt i praktikken.
+- **Input:** Oplysning om at alle tilgængelige data inklusive billeder typisk blev hentet samt fire skærmbilleder af varianter, beskrivelse, specifikationer og størrelsesdata.
+- **AI-bidrag:** Samlede de observerede felter i datakategorier og fremhævede kravmæssige konsekvenser ved varianter, billeder, priser, lager og fleksible attributter.
+- **Brugerens ansvar:** Bekræfte feltfortolkningerne og prioritere, hvilke datakategorier bachelorversionen skal håndtere.
+- **Resultat:** Referencecasens feltlandskab dokumenteret; MVP-feltlisten er fortsat åben.
+
+### 2026-10-30 — Beskyttede produktfelter
+
+- **Værktøj:** Codex.
+- **Formål:** Omsætte praktikerfaring til en testbar regel for beskyttelse af eksisterende produktdata.
+- **Input:** Leverandørdata måtte ikke overskrive salgspris, EAN, kategorier eller billeder.
+- **AI-bidrag:** Formulerede BR-001 med begrundelse, Must-prioritet og acceptkriterier og identificerede åbne tilfælde for tomme felter og nye produkter.
+- **Brugerens ansvar:** Bekræfte reglerne for tomme felter og oprettelse af nye produkter.
+- **Resultat:** Første validerede forretningsregel og acceptkriterier tilføjet til kravspecifikationen.
+
+### 2026-10-30 — Manglende beskyttede felter
+
+- **Værktøj:** Codex.
+- **Formål:** Afklare forskellen mellem at overskrive en eksisterende værdi og udfylde et tomt felt.
+- **Input:** Brugeren vurderede, at manglende EAN og billeder kunne udfyldes, eventuelt efter medarbejderens bekræftelse.
+- **AI-bidrag:** Foreslog manuel godkendelse efter sikkert match og adskilte EAN/billeder fra lokalt bestemte salgspriser/kategorier.
+- **Brugerens ansvar:** Godkendte reglen og skal senere medvirke til at definere kriterierne for sikkert match.
+- **Resultat:** BR-002 valideret med acceptkriterier.
+
+### 2026-10-30 — Opdaterbare felter og lagerafgrænsning
+
+- **Værktøj:** Codex.
+- **Formål:** Klassificere hvilke leverandørfelter ProductSync må foreslå, hvilke der kræver særskilt godkendelse, og hvilke der ikke må skrives i MVP'en.
+- **Input:** Beskrivelse, tekniske specifikationer, mål og vægt som relevante opdateringer samt usikkerhed om indkøbspris og lagerstatus.
+- **AI-bidrag:** Foreslog feltbaseret risikoklassifikation og afgrænsede lagerstatus til informativ visning i MVP'en.
+- **Brugerens ansvar:** Godkendte klassifikationen og skal senere afklare prisgrundlag og konkrete specifikationsfelter.
+- **Resultat:** BR-003–BR-006 valideret med acceptkriterier.
+
+### 2026-10-30 — Produktmatch
+
+- **Værktøj:** Codex.
+- **Formål:** Omsætte den praktiske identifikation af produkter til en sikker og testbar matchstrategi.
+- **Input:** Match blev primært foretaget med EAN, derefter varenummer/SKU og til sidst manuel vurdering.
+- **AI-bidrag:** Formulerede prioritering, entydighedskrav, tvetydige tilfælde, matchstatusser og acceptkriterier.
+- **Brugerens ansvar:** Bekræfte om matching skal foregå på produkt- eller variantniveau og senere validere normaliseringsreglerne.
+- **Resultat:** BR-007 valideret.
+
+### 2026-10-30 — Variantmatch og hovedreference
+
+- **Værktøj:** Codex.
+- **Formål:** Skelne mellem match af varianter og gruppering under et hovedprodukt.
+- **Input:** Varianter skal matches enkeltvis; referencecasen oprettede en intern hovedreference ved at ændre en variantreference, eksempelvis `259600120` til `259600000`.
+- **AI-bidrag:** Formulerede variantkrav, krav om gruppering uden leveret hovedreference og markerede nulstillingsreglen som lokal frem for generisk.
+- **Brugerens ansvar:** Bekræfte MVP'ens flow for manuel eller foreslået intern hovedreference.
+- **Resultat:** BR-008 valideret; BR-009 delvist valideret.
+
+### 2026-10-30 — MVP-flow for intern hovedreference
+
+- **Værktøj:** Codex.
+- **Formål:** Afgrænse en sikker, generisk løsning på manglende leverandør-hovedreference.
+- **Input:** Brugeren godkendte manuel gruppering og manuel hovedreference i MVP'en.
+- **AI-bidrag:** Tilføjede unikhedskontrol, separat internt ID og placerede automatiske leverandørregler uden for MVP'en.
+- **Brugerens ansvar:** Indtaste og kontrollere hovedreferencen i det senere brugerflow.
+- **Resultat:** BR-009 færdigvalideret.
+
+### 2026-10-30 — Oprettelse af nye produkter
+
+- **Værktøj:** Codex.
+- **Formål:** Afklare om bachelorversionen kun opdaterer eksisterende produkter eller også opretter nye.
+- **Input:** Brugeren fastslog, at ProductSync skal kunne oprette helt nye produkter.
+- **AI-bidrag:** Formulerede FR-001 for hovedprodukt, varianter, oprettelsesplan og resultatsporing og identificerede åbne publicerings- og feltregler.
+- **Brugerens ansvar:** Fastlægge kladde-/publiceringsflow og de lokale felter, der kræves før oprettelse.
+- **Resultat:** Oprettelse af nye produkter og varianter klassificeret som Must.
+
+### 2026-10-30 — Inaktiv oprettelse
+
+- **Værktøj:** Codex.
+- **Formål:** Beskytte webshoppen mod automatisk publicering af ufuldstændige nye produkter.
+- **Input:** Brugeren godkendte, at nye produkter oprettes inaktive i MVP'en.
+- **AI-bidrag:** Formulerede BR-010 og acceptkriterier for status og tydelig efterfølgende medarbejderhandling.
+- **Brugerens ansvar:** Kontrollere og aktivere produktet gennem det senere aftalte flow.
+- **Resultat:** Inaktiv oprettelse fastlagt som Must-regel.
+
+### 2026-10-30 — Aktivering i PrestaShop
+
+- **Værktøj:** Codex.
+- **Formål:** Placere ansvaret for den endelige publicering af nye produkter.
+- **Input:** Brugeren godkendte, at medarbejderen aktiverer produktet direkte i PrestaShop.
+- **AI-bidrag:** Præciserede systemgrænsen og resultatvisningens nødvendige besked.
+- **Brugerens ansvar:** Foretage den endelige kontrol og aktivering i PrestaShop.
+- **Resultat:** ProductSync opretter, men publicerer ikke, nye produkter i MVP'en.
+
+### 2026-10-30 — Prioritering af importkilder
+
+- **Værktøj:** Codex.
+- **Formål:** Afgrænse ønsket om manuel og automatisk import fra filer, URL, FTP og API.
+- **Input:** Brugeren ønskede, at ProductSync også kunne hente filer automatisk fra URL, FTP eller API.
+- **AI-bidrag:** Opdelte kilderne efter kompleksitet og foreslog MoSCoW-prioritering samt en fælles `ImportSource`-grænse.
+- **Brugerens ansvar:** Godkendte prioriteringen og skal senere levere realistiske CSV/XML-eksempler.
+- **Resultat:** Manuel upload er Must, brugerstartet HTTPS er Should, planlagt URL/SFTP er Could, og FTP/leverandør-API er Won't i MVP'en.
+
+### 2026-10-30 — Feltmapping
+
+- **Værktøj:** Codex.
+- **Formål:** Forklare og afgrænse oversættelsen fra leverandørfelter til ProductSyncs fælles produktmodel.
+- **Input:** Behovet for en generisk motor på tværs af CSV/XML og forskellige leverandørformater.
+- **AI-bidrag:** Forklarede mapping, normalisering, transformationer, leverandørprofiler og forskellen mellem CSV- og XML-kompleksitet og foreslog MoSCoW-afgrænsning.
+- **Brugerens ansvar:** Godkendte retningen og skal senere bidrage med realistiske filer og kontrollere mappingens betydning.
+- **Resultat:** FR-005 og FR-006 valideret; universel XML-/transformationsdesigner er uden for MVP'en.
+
+### 2026-10-30 — Administrativ adgang
+
+- **Værktøj:** Codex.
+- **Formål:** Afgrænse brugere, roller og adgangsstyring i MVP'en.
+- **Input:** Ét fælles administrativt login er tilstrækkeligt.
+- **AI-bidrag:** Formulerede adgangskrav og tydeliggjorde konsekvensen for audit-sporbarhed og senere produktionsbrug.
+- **Brugerens ansvar:** Godkendte afgrænsningen og skal senere vælge loginoplysninger og opbevaring efter den valgte sikkerhedsmekanisme.
+- **Resultat:** FR-007 blev først valideret med ét fælles login; beslutningen blev senere erstattet samme dag.
+
+### 2026-10-30 — Personlige konti og roller
+
+- **Værktøj:** Codex.
+- **Formål:** Revurdere adgangsmodellen ud fra behovet for ansvarlighed og opfølgning på fejl.
+- **Input:** Brugeren fremhævede, at personlige logins gør det muligt at spore, hvilken medarbejder der udførte en handling.
+- **AI-bidrag:** Foreslog rollerne administrator og medarbejder, en minimal brugeradministration og identitet i audit-loggen uden et avanceret rettighedssystem.
+- **Brugerens ansvar:** Samtykkede til at erstatte den tidligere beslutning om fælles login.
+- **Resultat:** FR-007 revideret og FR-008 valideret; fælles login er ikke længere gældende.
+
+### 2026-10-30 — Historik og rollback
+
+- **Værktøj:** Codex.
+- **Formål:** Afgrænse nødvendig sporbarhed og ønskelig genopretning efter synkroniseringsfejl.
+- **Input:** Brugeren bad om fordele og ulemper ved rollback og godkendte niveau 1 som Must og niveau 2 som Should.
+- **AI-bidrag:** Skelnede mellem audit-log, kontrolleret rollback-plan og fuldautomatisk kompensation af eksterne API-kald.
+- **Brugerens ansvar:** Godkendte prioriteringen og skal senere evaluere, om Should-funktionen kan nås efter kerneflowet.
+- **Resultat:** FR-009 og FR-010 valideret; automatisk rollback og automatisk produktsletning er uden for MVP'en.
+
+### 2026-10-30 — Delvise fejl og genforsøg
+
+- **Værktøj:** Codex.
+- **Formål:** Definere pålidelig adfærd, når enkelte produkter eller hele integrationen fejler under en kørsel.
+- **Input:** Brugeren ønskede fortsat behandling af øvrige produkter og præcis efterfølgende status.
+- **AI-bidrag:** Foreslog isolering pr. hovedprodukt, fatale stopbetingelser, afhængighed mellem hovedprodukt og varianter samt kontrolleret genforsøg.
+- **Brugerens ansvar:** Godkendte den præciserede strategi.
+- **Resultat:** NFR-001 og FR-011 valideret som Must.
+
+### 2026-10-30 — Analyse af Centrano XML-katalog
+
+- **Værktøj:** Codex med lokal, skrivebeskyttet XML-analyse.
+- **Formål:** Erstatte antagelser om feedstruktur og datamængde med en realistisk referencefil.
+- **Input:** `catalog (1).xml`, cirka 3,1 MB, downloadet af brugeren fra Centrano.
+- **AI-bidrag:** Optalte poster og grupper, analyserede felter, identifikatorer, priser, lager, dimensioner og datakvalitetsafvigelser og udledte kravmæssige konsekvenser.
+- **Brugerens ansvar:** Kontrollere leverandørens dokumentation og rettigheder samt bekræfte betydning, enheder og prisgrundlag.
+- **Resultat:** Analyse gemt i `docs/research/centrano-catalog-analysis.md`; NFR-002 fastsat til mindst 7.500 poster. Originalkataloget blev ikke kopieret til repositoryet.
+
+### 2026-10-30 — Afgrænsning af generiskhed
+
+- **Værktøj:** Codex.
+- **Formål:** Forhindre at én leverandørs referencefil bliver behandlet som universelt format.
+- **Input:** Brugeren fremhævede, at andre leverandørers XML/CSV sandsynligvis ser anderledes ud.
+- **AI-bidrag:** Præciserede forskellen mellem en generisk, konfigurerbar mappingmotor og automatisk forståelse af vilkårlige filer.
+- **Brugerens ansvar:** Bidrage med eller godkende en strukturelt anderledes CSV-referencecase.
+- **Resultat:** Kildespecifikke felter er eksplicit isoleret til leverandørprofiler, og generiskhed skal demonstreres på tværs af CSV og XML.
+
+### 2026-10-30 — Første normaliserede produktmodel
+
+- **Værktøj:** Codex.
+- **Formål:** Samle de validerede krav i en leverandørneutral model, som kan bruges til mapping og senere wireframes.
+- **Input:** Feltpolitikken, variantmatch, Centrano-analysen, generiskhedskravet og MVP-prioriteringen.
+- **AI-bidrag:** Oprettede første modeludkast for produktgruppe, variant, specifikationer, penge, lager, billeder, proveniens og feltstatus.
+- **Brugerens ansvar:** Gennemgå begreber og prioritering og bidrage til de åbne feltafgrænsninger.
+- **Resultat:** `docs/architecture/normalized-product-model.md` oprettet; modellen er designudkast og ikke implementeringskode.
+
+### 2026-10-30 — Minimumsfelter for nyt produkt
+
+- **Værktøj:** Codex.
+- **Formål:** Fastlægge hvornår ProductSync fagligt må oprette et nyt inaktivt produkt.
+- **Input:** Brugeren godkendte forslaget om navn, hovedreference og mindst én variant med SKU samt valgfri EAN.
+- **AI-bidrag:** Adskilte faglige minimumskrav fra eventuelle ekstra tekniske API-krav i PrestaShop.
+- **Brugerens ansvar:** Godkendte feltminimum og skal senere medvirke til API-verifikation i testmiljøet.
+- **Resultat:** FR-001 præciseret og feltminimum lukket som kravspørgsmål.
+
+## Skabelon
+
+```markdown
+### ÅÅÅÅ-MM-DD — Kort titel
+
+- **Værktøj/model:**
+- **Formål:**
+- **Input/prompt i korte træk:**
+- **AI-bidrag:**
+- **Brugerens kontrol og ændringer:**
+- **Resultat:**
+- **Berørte filer/afsnit:**
+```
+
+## Principper for AI-samarbejdet
+
+- Bed om forklaringer, alternativer og kritik frem for automatisk at acceptere første forslag.
+- Brug AI til afgrænsede opgaver, så løsningen kan forstås og verificeres.
+- Indsæt ikke kode i projektet, før dens funktion, risici og testbehov er forstået.
+- Kontrollér tekniske påstande i primær dokumentation, især om PrestaShop, sikkerhed og biblioteker.
+- Del ikke adgangskoder, API-nøgler, persondata eller fortrolige leverandørdata med AI.
+- Bevar prompts eller relevante uddrag, hvis uddannelsens regler kræver dokumentation.
+# 2026-10-30 — Low-fidelity-flow og brugerhistorier
+
+- Det overordnede wireframe-flow blev accepteret af brugeren.
+- UI-betegnelser blev markeret som foreløbige; især "feltmapping" bør erstattes af en mere forståelig brugerrettet tekst, eksempelvis "Tilpas leverandørdata".
+- Det validerede flow blev omsat til 15 prioriterede brugerhistorier i `docs/ux/user-stories.md` med acceptkriterier for MVP'ens hovedforløb.
+- Der er ikke genereret applikationskode; materialet er et planlægnings- og valideringsgrundlag.
+
+## Valideringspolitik godkendt
+
+- Brugeren godkendte tre niveauer af importvalidering.
+- Filfejl og ufortolkelig grundstruktur stopper hele importen.
+- Postfejl isolerer det berørte produkt eller den berørte variant, mens uafhængige poster kan fortsætte.
+- Advarsler tillader fortsat behandling, men skal vises tydeligt.
+- Beslutningen er registreret som FR-012 og BR-011 i kravspecifikationen.
+
+## Datakvalitetsvisning godkendt
+
+- Brugeren godkendte en oversigt med antal gyldige poster, postfejl og advarsler.
+- Valideringsfund skal kunne filtreres og vise post/variant, felt, problem, kildeværdi og om muligt en løsning.
+- CSV-eksport af fejlrapporten blev prioriteret som Should.
+- Beslutningen er registreret som FR-013 og FR-014.
+
+## Leverandørmapping og rettigheder godkendt
+
+- ProductSync må foreslå feltforbindelser, men brugeren skal aktivt bekræfte dem.
+- Kildefelt, eksempelværdi, målfelt og normaliseret forhåndsvisning skal understøtte beslutningen.
+- En gemt opsætning genbruges, men ændringer i den forventede filstruktur skal udløse en advarsel.
+- Både administratorer og medarbejdere må oprette og ændre mappingen.
+- Mappingændringer registreres med bruger og tidspunkt.
+
+## Transformationer i MVP'en godkendt
+
+- MVP'en understøtter trimning, tom tekst som manglende værdi, decimalpunkt/-komma, kg/g, cm/mm og konfigureret oversættelse af ja/nej- og lagerstatusværdier.
+- EAN og SKU behandles som tekst, så indledende nuller bevares.
+- Oprindelig og omdannet værdi skal vises i forhåndsvisningen.
+- Vilkårlige scripts, valutakonvertering og avancerede brugerformler er fravalgt.
+
+## CSV- og XML-afgrænsning godkendt
+
+- CSV understøttes med kolonnenavne, komma/semikolon, citerede værdier og UTF-8; hver række er som udgangspunkt én variant.
+- XML understøttes gennem et valgt gentaget postelement og enkle stier til underliggende elementer eller attributter.
+- XML namespaces, mixed content og vilkårligt komplekse eller rekursive strukturer er fravalgt i MVP'en.
+- Begge formater leverer til samme mapping-, normaliserings-, validerings-, match- og konfliktforløb.
+
+## Matchoversigt og arbejdsgang godkendt
+
+- Match vises som sikkert EAN-match, sikkert SKU-match, tvetydigt, ikke matchet eller manuelt bekræftet.
+- Sikre match kan fortsætte til konfliktsammenligning og kan kontrolleres af brugeren.
+- Tvetydige og ikke-matchede varianter kræver individuel behandling eller kan ignoreres.
+- Ikke-matchede varianter kan knyttes til et eksisterende produkt eller markeres til oprettelse som nyt.
+- Massehandlinger tillades kun for sikre match, og manuelle beslutninger auditeres.
+
+## Feltbaseret konfliktbehandling godkendt
+
+- Ændringer grupperes efter produkt og variant og viser eksisterende værdi, leverandørværdi og valgt handling.
+- Hvis brugeren ikke træffer et valg, bevares den eksisterende værdi.
+- Beskyttede felter er låste, mens udfyldning af manglende EAN eller billeder kræver særskilt godkendelse.
+- Beskrivelse og indkøbspris behandles i separate godkendelsesgrupper.
+- Specifikationer, mål og vægt kan godkendes samlet inden for deres feltgruppe.
+- Massehandlinger må kun gælde én tydelig feltgruppe ad gangen.
+
+## Ændringsplan og kontrol mod nyere data godkendt
+
+- Ændringsplanen viser samlede antal og giver adgang til alle planlagte handlinger.
+- Nye produkter markeres tydeligt som inaktive, og blokerende konflikter forhindrer gennemførelse.
+- Synkronisering kræver en eksplicit bekræftelse, og planen gemmes med bruger og tidspunkt.
+- ProductSync kontrollerer den aktuelle PrestaShop-værdi igen umiddelbart før opdatering.
+- Hvis værdien er ændret siden planlægningen, springes ændringen over og rapporteres som en ny konflikt i stedet for at overskrive nyere arbejde.
+
+## Resultatvisning og genforsøg godkendt
+
+- Under synkronisering vises behandlede, gennemførte, fejlede og resterende elementer.
+- En afsluttet kørsel klassificeres som gennemført, delvist gennemført eller fejlet.
+- Resultater kan filtreres efter gennemført, sprunget over, ny konflikt og fejl.
+- Fejl viser berørt produkt/variant, handling, årsag og om muligt næste skridt.
+- Genforsøg oprettes som en ny kørsel knyttet til den oprindelige og gentager ikke allerede gennemførte ændringer.
+- CSV-eksport af kørselsresultatet er prioriteret som Should.
+- Hele hovedforløbet fra datakilde til kørselsresultat er nu gennemgået på kravniveau.
+
+## Succeskriterier godkendt
+
+- Problemformuleringens begreber "pålidelig", "beskyttet" og "understøttet" er operationaliseret i kravspecifikationen.
+- Pålidelighed vurderes gennem overensstemmelse med ændringsplanen, tydelige slutstatusser, fejlisolering, sikre genforsøg og behandling af mindst 7.500 repræsentative poster.
+- Databeskyttelse vurderes blandt andet gennem nul utilsigtede ændringer af beskyttede felter i de definerede tests, sikker standardadfærd, kontrol mod nyere data og auditspor.
+- Brugerunderstøttelse vurderes gennem realistiske opgaver om identifikation, forståelse, beslutning og efterfølgende kontrol af konflikter.
+- Ved få brugertestdeltagere rapporteres resultater deskriptivt og kvalitativt frem for som statistisk generaliserbare.
+
+## Første test- og evalueringsmatrix
+
+- En første matrix er oprettet i `docs/testing/test-evaluation-matrix.md`.
+- Matrixen indeholder 22 tekniske scenarier for import, normalisering, match, feltbeskyttelse, ændringsplan, PrestaShop-adapter, fejl, genforsøg, kapacitet, adgang og audit.
+- Seks opgavebaserede UX-scenarier dækker datakvalitet, leverandørmapping, variantmatch, konflikter, ændringsplan og delvist gennemført kørsel.
+- For hvert scenarie er forventet resultat, kravreference, evidens og status angivet.
+- Der er defineret foreløbig beståelseslogik uden at opfinde statistiske grænser før deltagerantal og testdesign er kendt.
+
+## Testprioritering
+
+- Testscenarierne er prioriteret som P0, P1 og P2.
+- P0 omfatter databeskyttelse, godkendelsesplan, kontrol mod nyere værdier, fejlisolering, genforsøg, adgangskontrol og audit.
+- P1 dokumenterer kerneflowet og kapacitetskravet.
+- P2 omfatter CSV-eksporterne, der er prioriteret som Should.
+- Matrixen kobler testforberedelse til syv foreslåede udviklingstrin, så testene designes sammen med funktionerne.
+
+## Udviklingsrækkefølge revideret og godkendt
+
+- Udviklingsforløbet er opdelt i ni trin.
+- En PrestaShop-risikoprototype gennemføres tidligt, før adapteren anvendes i det fulde flow.
+- Login- og auditfundament placeres før import-, match- og konfliktfunktionerne, fordi brugeridentitet og backend-beskyttelse påvirker arkitekturen.
+- Projektfundamentet er nedbrudt i små opsætningsopgaver; der er ikke genereret applikationskode.
+
+## Kontrol af udviklingsmiljø
+
+- Der blev udført en skrivebeskyttet kontrol af de lokale udviklingsværktøjer.
+- Node.js 24.17.0, npm 11.17.0, Git 2.47.1 og VS Code 1.142.0 blev fundet.
+- Git-identitet er konfigureret; de konkrete identitetsoplysninger blev ikke skrevet i dokumentationen.
+- MySQL, Docker og Docker Compose blev ikke fundet.
+- Den officielle Node.js-oversigt viste Node 24.22.2 som LTS på kontroldatoen. Det anbefales foreløbigt at beholde Node 24-linjen, men opdatere den installerede 24.x-version før projektopsætningen.
+- Resultatet er dokumenteret i `docs/setup/environment-check.md`; der er ikke installeret eller ændret software.
+
+## Node- og databaseafvikling godkendt
+
+- Brugeren godkendte Node 24 LTS som projektets understøttede hovedversion.
+- Den lokale Node 24-installation skal opdateres til nyeste sikkerhedsopdaterede 24.x LTS.
+- Lokal MySQL på Windows blev valgt frem for containerbaseret MySQL.
+- Docker kan fortsat vurderes særskilt til PrestaShop-testmiljøet.
+- Beslutningen er registreret som D-018; der er endnu ikke installeret eller opdateret software.
+
+## Node 24 opdateret
+
+- Brugeren installerede Node.js 24.22.2 LTS gennem det officielle Windows-installationsprogram.
+- Codex verificerede efterfølgende `node v24.22.2` og `npm 11.17.0`.
+- Den aktive Node-installation ligger under Windows' almindelige Program Files-installation.
+
+## Lokal MySQL installeret
+
+- Brugeren installerede og konfigurerede MySQL Community Server 8.4.13 LTS gennem det officielle MSI-program.
+- Codex verificerede, at Windows-tjenesten `MySQL84` kører og starter automatisk.
+- Serveren lytter på TCP-port 3306 og X Protocol-port 33060.
+- MySQL-klienten findes i standardinstallationen, men `bin`-mappen er endnu ikke føjet til brugerens `PATH`.
+- Der er endnu ikke oprettet ProductSync-database eller en begrænset udviklingsbruger.
+
+## MySQL-klient føjet til brugerens PATH
+
+- Brugeren føjede `C:\Program Files\MySQL\MySQL Server 8.4\bin` til sin bruger-PATH.
+- Codex verificerede den permanente miljøvariabel. Den allerede kørende Codex-proces havde endnu ikke genindlæst værdien.
+
+## ProductSync-database og udviklingsbruger verificeret
+
+- Brugeren oprettede databasen `productsync_dev` og den lokale bruger `productsync_app` med databaseafgrænsede rettigheder.
+- Brugeren loggede ind som `productsync_app` direkte på databasen og verificerede med `SELECT DATABASE();`, som returnerede `productsync_dev`.
+- Ingen databasepasswords blev delt med Codex eller skrevet i projektdokumenterne.
+
+## Første repositoryfundament oprettet
+
+- Git og npm workspaces er initialiseret med `apps/web`, `apps/api` og `packages/contracts`.
+- Der er oprettet et minimalt Vue/Vite-fundament, et minimalt Express-API med `/health` og en tom kontraktpakke med Zod tilgængelig.
+- TypeScript 6.0.3 blev valgt frem for TypeScript 7, fordi den aktuelle `typescript-eslint`-version angiver understøttelse til under TypeScript 6.1.
+- Brugeren installerede afhængighederne og godkendte `esbuild`-installationsscriptet. npm rapporterede nul kendte sårbarheder.
+- Typekontrol, ESLint, tre Vitest-smoke-tests og produktions-build blev gennemført med succes.
+- `README.md` og en første GitHub Actions-konfiguration er oprettet. Playwright-smoke-testen er konfigureret, men browserinstallationen og lokal kørsel mangler stadig.
+- Der er ikke implementeret ProductSync-domænefunktionalitet.
+
+## Playwright-smoke-test verificeret
+
+- Brugeren installerede Playwrights Chromium-testbrowser.
+- Den første kørsel viste en npm-advarsel om videresendelse af `--host`; webserverkommandoen blev rettet til at kalde web-workspacet direkte.
+- Browser-smoke-testen bestod med én test.
+- Markdown-dokumenterne er undtaget fra automatisk Prettier-formatering for at undgå store mekaniske ændringer i projektets eksisterende arbejdsdokumenter.
+
+## Databasefundament og codegen-valg
+
+- Den forældede tomme `src/`-rodstruktur blev fjernet; kode placeres nu entydigt under workspaces.
+- API-workspacet har fået validering af `DATABASE_URL`, Kysely/MySQL-forbindelsesfabrik, forbindelseskontrol og en filbaseret migrationsrunner.
+- Der er ikke oprettet domænetabeller eller migrationer endnu.
+- `kysely-codegen` 0.20.0 blev valgt og registreret som D-019. Migrationer er autoritative, og den genererede TypeScript-fil committes efter migration.
+- Databasecredentials forbliver i en ignoreret lokal `.env`-fil og må ikke deles med Codex.
+
+## Databaseforbindelse og migrationsrunner verificeret
+
+- Brugeren oprettede en lokal `apps/api/.env` uden at dele indholdet med Codex.
+- `db:check` bekræftede forbindelsen gennem `productsync_app` til `productsync_dev`.
+- Git blev kontrolleret og ignorerer `.env`-filen gennem repositoryets `.gitignore`.
+- Den tomme migrationsrunner blev gennemført med resultatet "Databasemigrationerne er ajour".
+- `kysely-codegen` køres først efter den første egentlige skemamigration, så den midlertidige tomme DB-type ikke overskrives unødigt.
+

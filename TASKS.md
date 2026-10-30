@@ -1,0 +1,207 @@
+# Opgaver og milepæle
+
+## Sådan bruges filen
+
+- Flyt kun en opgave til `I gang`, når der reelt arbejdes på den.
+- Hold højst 1–3 større opgaver i gang samtidigt.
+- Tilføj en ansvarlig og en dato, når projektets officielle kalender er kendt.
+- En opgave er først færdig, når resultatet er dokumenteret eller testet.
+- Registrér begrundede arkitekturvalg i `DECISIONS.md`.
+
+## Næste handlinger
+
+- [ ] Indsæt datoer for vejledning, intern demo og eventuelt forsvar, når de er kendt.
+- [x] Vælg teknisk grundlag: TypeScript, Node.js/Express, Vue.js med Vite samt Git/GitHub.
+- [x] Vælg MySQL som relationel database.
+- [x] Vælg Kysely og `mysql2` til dataadgang.
+- [x] Vælg modulær monolit med Vue-frontend og Express-backend i samme repository.
+- [x] Fastlæg migration-first-strategi og generér Kyselys databasetyper fra det migrerede MySQL-skema.
+- [x] Vælg Vitest og Playwright som testværktøjer.
+- [x] Vælg npm workspaces og én `package-lock.json` til repositoryet.
+- [x] Vælg TypeScript og Zod 4 til delte API-kontrakter og runtime-validering.
+- [ ] Vælg konkret codegen-værktøj og politik for genereret output under projektopsætningen.
+- [ ] Etablér eller få adgang til en isoleret PrestaShop-testinstallation.
+- [ ] Indsaml 1–2 realistiske og anonymiserede leverandørfiler i CSV/XML.
+- [ ] Validér og færdigafgræns MVP'ens produktfelter ud fra `docs/architecture/normalized-product-model.md`.
+- [ ] Prioritér varianter, billeder, priser, lagerdata og fleksible tekniske attributter særskilt i MVP'en.
+- [ ] Afklar regler for beskyttede felter ved oprettelse af helt nye produkter.
+- [x] Fastlæg faglige minimumsfelter for nye inaktive produkter.
+- [ ] Verificér PrestaShops tekniske minimumsfelter for inaktiv oprettelse i testmiljøet.
+- [ ] Definér sikkerhed og begrænsninger for HTTPS-filimport.
+- [ ] Definér obligatoriske normaliserede felter for match, opdatering og oprettelse.
+- [x] Fastlæg MVP'ens konkrete CSV- og XML-afgrænsning.
+- [x] Vælg MVP'ens konkrete transformationstyper.
+- [x] Fastlæg rettigheder, bekræftelse, forhåndsvisning og audit for leverandørmapping.
+- [x] Fastlæg grundlæggende valideringspolitik for filfejl, postfejl og advarsler.
+- [ ] Fremskaf eller konstruér en strukturelt anderledes CSV-referencecase til demonstration af generisk mapping.
+- [ ] Vælg sikker sessions- og autentifikationsmekanisme til personlige konti.
+- [ ] Design minimal brugeradministration for administrator og medarbejder.
+- [ ] Definér audit-hændelser og nødvendig opbevaring af gamle/nye værdier.
+- [ ] Design synkroniseringshistorik med status pr. produkt, variant og felt.
+- [ ] Design kontrolleret rollback-plan efter kerneflowet, hvis Should-scope kan nås.
+- [ ] Klassificér produktspecifikke og fatale fejl og design statusovergange for kørsler.
+- [ ] Design idempotent, kontrolleret genforsøg af fejlede og ikke-udførte elementer.
+- [x] Fastlæg resultatstatus, fremdriftsvisning, filtre og sammenkædning af genforsøg.
+- [ ] Afklar valuta, moms og rabatgrundlag for leverandørens indkøbspris.
+- [ ] Afgræns hvilke tekniske specifikationer MVP'en modellerer struktureret.
+- [x] Fastlæg variantniveau som matchniveau.
+- [x] Beslut manuelt MVP-flow for intern hovedreference, når leverandøren ikke leverer en.
+- [ ] Definér sikker normalisering og validering af EAN og SKU.
+- [x] Beskriv et første komplet brugerflow fra import til synkroniseringsresultat.
+- [x] Definér foreløbige succeskriterier for pålidelig synkronisering, databeskyttelse og brugerunderstøttelse.
+
+## I gang
+
+- [ ] Gennemfør kravanalysens første afklaringsrunde: aktør, nuværende arbejdsgang og konkrete problemer.
+
+### Trin 1 — Projektfundament
+
+- [x] Kontrollér installerede versioner af Node.js, npm, Git, MySQL og relevante udviklingsværktøjer.
+- [x] Opdatér og verificér Node 24.22.2 LTS.
+- [x] Installér og verificér lokal MySQL 8.4.13 som Windows-tjeneste.
+- [x] Tilføj og verificér MySQLs `bin`-mappe i brugerens permanente `PATH`.
+- [x] Opret og verificér `productsync_dev` samt den databaseafgrænsede bruger `productsync_app`.
+- [x] Beslut Node 24 LTS som understøttet hovedversion; registrering i repositoryet udføres ved initialisering.
+- [x] Opret Git-repository og npm-workspace-struktur uden domænefunktionalitet.
+- [x] Fjern den forældede tomme `src/`-rodstruktur efter overgangen til `apps/` og `packages/`.
+- [x] Initialisér et minimalt Vue 3-fundament med Vite og TypeScript.
+- [x] Initialisér et minimalt Express-fundament med TypeScript, `tsx` og health endpoint.
+- [x] Opret en delt TypeScript-pakke til Zod-kontrakter uden at definere hele domænemodellen på forhånd.
+- [x] Tilføj fælles TypeScript-, lint- og formatteringskonfiguration.
+- [x] Installér databaseværktøjerne og verificér MySQL-forbindelse samt migrationsrunner gennem API-workspacet.
+- [x] Etablér Kysely-forbindelse, miljøvalidering og migration-first-struktur uden domænetabeller.
+- [x] Vælg og dokumentér `kysely-codegen` til genererede databasetyper.
+- [x] Tilføj miljøskabelon uden credentials og dokumentér lokal opsætning.
+- [x] Konfigurér Vitest og verificér én smoke-test i hvert workspace.
+- [x] Installér Playwright Chromium og verificér browser-smoke-testen lokalt.
+- [x] Tilføj scripts til udvikling, build, typekontrol og test fra repositoryets rod.
+- [x] Opret en enkel CI-kørsel til installation, typekontrol, lint, test, build og browser-smoke-test.
+- [x] Dokumentér installation, lokal opstart og kvalitetskommandoer i `README.md`.
+
+## Backlog
+
+### Analyse og metode
+
+- [ ] Validér den foreløbige aktør- og problembeskrivelse i `REQUIREMENTS.md`.
+- [x] Validér det primære end-to-end-brugerflow på low-fidelity-niveau.
+- [ ] Formulér og prioriter funktionelle krav, ikke-funktionelle krav, forretningsregler og datakrav.
+- [ ] Tilføj testbare acceptkriterier til alle Must-krav.
+- [x] Operationalisér problemformuleringens begreber: pålidelig, beskyttet og understøttet.
+- [x] Omsæt succeskriterierne til en første test- og evalueringsmatrix.
+- [x] Prioritér scenarierne i `docs/testing/test-evaluation-matrix.md` som P0/P1/P2.
+- [x] Gennemgå og godkend koblingen mellem testscenarier og udviklingsrækkefølge.
+- [ ] Opret fixtures og konkrete testprocedurer til matrixens tekniske scenarier.
+- [ ] Bekræft Centrano-feedets lagerbetydning, enheder, prisgrundlag og stabilitet for `group_id`.
+- [ ] Identificér relevante interessenter og primære brugere.
+- [ ] Planlæg dataindsamling og UX-evaluering.
+- [ ] Udarbejd realistiske brugertestopgaver for match, konflikter, ændringsplan og fejlresultat.
+- [x] Formulér første udkast til opgavebaserede UX-scenarier i test- og evalueringsmatrixen.
+- [ ] Undersøg PrestaShop Webservice/API og relevante begrænsninger.
+- [ ] Dokumentér sikkerheds-, privatlivs- og datakvalitetsrisici.
+- [ ] Udarbejd rapportdisposition og kobling mellem produkt og undersøgelse.
+
+### Domæne og arkitektur
+
+- [ ] Tegn et systemkontekstdiagram.
+- [ ] Definér det normaliserede produktformat.
+- [ ] Definér grænser mellem kerne, import, adapter og web-UI.
+- [ ] Modellér importkørsel, produktpost, match, ændringsforslag, konflikt og synkroniseringsresultat.
+- [ ] Beslut lagring af konfiguration, logs og kørselshistorik.
+- [ ] Lav en lille teknisk prototype af den mest risikable integration.
+
+### Import og normalisering
+
+- [ ] Definér en fælles kontrakt for importkilder.
+- [ ] Implementér og test CSV-import på et afgrænset eksempel.
+- [ ] Implementér og test XML-import på et afgrænset eksempel.
+- [ ] Implementér HTTPS-filimport efter det manuelle kerneflow, hvis Should-scope kan nås.
+- [ ] Design feltmapping og nødvendige transformationer.
+- [x] Afgræns understøttede CSV- og XML-strukturer for MVP'en.
+- [ ] Design leverandørprofil, mappingvalidering og forhåndsvisning.
+- [ ] Vis forståelige valideringsfejl med række/element og felt.
+
+### PrestaShop-adapter
+
+- [ ] Afklar autentifikation, endpoints og nødvendige produktoperationer.
+- [ ] Implementér læsning af et afgrænset produktudsnit.
+- [ ] Implementér opdatering af udvalgte felter i testmiljøet.
+- [ ] Håndtér timeouts, API-fejl og delvise fejl kontrolleret.
+- [ ] Skriv integrationstests eller en reproducerbar testprocedure.
+
+### Match og konflikter
+
+- [ ] Definér og begrund matchnøgler og deres prioritet.
+- [ ] Definér resultaterne: sikkert match, tvetydigt match og intet match.
+- [x] Fastlæg matchoversigt, filtre, manuelle handlinger og begrænsning af massehandlinger.
+- [ ] Definér feltvise sammenlignings- og normaliseringsregler.
+- [ ] Klassificér konflikter efter risiko og nødvendig brugerhandling.
+- [x] Fastlæg feltbaseret konfliktvisning, sikker standard og massehandlinger pr. feltgruppe.
+- [ ] Definér beskyttede felter og standardpolitik for opdatering.
+- [ ] Test med dubletter, manglende værdier og ændrede identifikatorer.
+
+### UI/UX
+
+- [x] Beskriv det primære brugerflow.
+- [x] Lav low-fidelity-wireframes for upload/kildevalg, mapping, importresultat, match, konfliktbehandling, ændringsplan og kørselsresultat.
+- [ ] Gennemgå og validér brugerhistorierne i `docs/ux/user-stories.md`.
+- [ ] Gennemgå brugerrettede betegnelser og erstat unødigt tekniske ord som "feltmapping".
+- [ ] Design importstatus, valideringsfejl og tomme tilstande.
+- [x] Afgræns hovedflowets resultatvisning og prioriter CSV-eksport som Should.
+- [ ] Definér konkrete valideringskoder og brugerrettede fejltekster for MVP-felterne.
+- [x] Fastlæg informationsindholdet i datakvalitetsvisningen og prioriter CSV-fejlrapport som Should.
+- [ ] Design en sammenligningsvisning for gammel og ny værdi.
+- [ ] Design behandling af mange konflikter uden at miste overblik.
+- [ ] Gennemfør en tidlig brugertest og registrér fund.
+- [ ] Iterér og evaluer den sammenhængende løsning.
+
+### Synkronisering, sikkerhed og sporbarhed
+
+- [ ] Generér en ændringsplan før eksterne data ændres.
+- [ ] Kræv godkendelse efter projektets felt- og konfliktpolitik.
+- [x] Fastlæg ændringsplanens informationsindhold og eksplicitte godkendelse.
+- [ ] Undersøg og implementér teknisk kontrol mod nyere PrestaShop-værdier før opdatering.
+- [ ] Sørg for, at genforsøg ikke skaber ukontrollerede dobbeltændringer.
+- [ ] Log hvem/hvad/hvornår/resultat for hver kørsel.
+- [ ] Undersøg og beslut behovet for rollback.
+- [ ] Beskyt credentials og undgå følsomme data i logs og repository.
+
+### Test og aflevering
+
+- [ ] Definér teststrategi og prioriter de risikofyldte regler.
+- [ ] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
+- [ ] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.
+- [ ] Mål parsing og normalisering med mindst 7.500 repræsentative poster.
+- [ ] Test et komplet happy path-forløb.
+- [ ] Test ugyldige filer, netværksfejl, konflikter og delvist mislykkede kørsler.
+- [ ] Evaluér løsningen op imod problemformuleringen og succeskriterierne.
+- [ ] Klargør demo, rapportbilag og reproducerbar installationsvejledning.
+
+## Færdig
+
+- [x] Godkend problemformuleringen.
+- [x] Fastlæg hovedretningen: webbaseret integrationssystem, generisk motor, CSV/XML, PrestaShop, produktmatch, konflikter og stærk UI/UX.
+- [x] Aftal, at brugeren selv koder med Codex og ChatGPT som sparringspartnere.
+
+## Milepæle og deadlines
+
+Den officielle afleveringsfrist er **11. december 2026 kl. 12.00 via WISEflow**. Datoer for vejledning, intern demo og eventuelt forsvar er endnu ikke registreret. Interne milepæle skal planlægges baglæns fra afleveringsfristen og markeres tydeligt som projektets egne arbejdsfrister.
+
+| Milepæl | Resultat | Dato | Status |
+|---|---|---:|---|
+| M0 — Projektgrundlag | Scope, beslutningslog, backlog og arbejdsform | 29.10.2026 | I gang |
+| M1 — Afgrænsning | MVP, stack, succeskriterier og testmiljø besluttet | Uafklaret | Ikke startet |
+| M2 — Risikoprototype | Filimport og PrestaShop-kommunikation afprøvet | Uafklaret | Ikke startet |
+| M3 — Første vertikale flow | Import → match → preview → testopdatering | Uafklaret | Ikke startet |
+| M4 — Konflikt-UX | Konfliktflow implementeret og tidligt evalueret | Uafklaret | Ikke startet |
+| M5 — Samlet evaluering | Tests, brugerevaluering og analyse gennemført | Uafklaret | Ikke startet |
+| M6 — Afleveringsklar | Kode, rapport, bilag og demo kvalitetssikret | Uafklaret | Ikke startet |
+| Officiel aflevering | Endelig aflevering via WISEflow | 11.12.2026 kl. 12.00 | Bekræftet |
+
+## Definition of Done for en funktion
+
+- Krav og forventet brugeradfærd er forståelige.
+- Koden er skrevet eller aktivt gennemgået og forstået af brugeren.
+- Relevant happy path og mindst én vigtig fejltilstand er testet.
+- Fejl vises eller logges på en måde, der kan handles på.
+- Nye større valg er registreret i beslutningsloggen.
+- Bruger- eller rapportdokumentation er opdateret, hvor det er relevant.
