@@ -168,7 +168,7 @@
 
 ### Synkronisering, sikkerhed og sporbarhed
 
-- [ ] Generér en ændringsplan før eksterne data ændres.
+- [x] Generér en read-only ændringsplan før eksterne data ændres.
 - [ ] Kræv godkendelse efter projektets felt- og konfliktpolitik.
 - [x] Fastlæg ændringsplanens informationsindhold og eksplicitte godkendelse.
 - [ ] Undersøg og implementér teknisk kontrol mod nyere PrestaShop-værdier før opdatering.

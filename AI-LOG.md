@@ -700,3 +700,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den valgte værdi og et uafhængigt øjebliksbillede af gammel værdi, leverandørværdi, klassifikation og tilladte handlinger bevares til senere audit og ændringsplan.
 - Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 27 testfiler og alle 148 tests bestod.
 
+## Read-only ændringsplan implementeret
+
+- Godkendte konfliktbeslutninger og planlagte produktoprettelser samles nu i én skrivebeskyttet plan før PrestaShop kan ændres.
+- Kun `use-supplier` bliver til en feltændring. `keep-existing`, beskyttede, informative og uændrede felter skaber ingen skriveoperation.
+- Manglende beslutninger, uafklarede match, dublerede beslutninger, forældreløse beslutninger og ændrede sammenligningsgrundlag blokerer planen.
+- Hver planlagt opdatering bevarer den forventede eksisterende værdi til en senere kontrol umiddelbart før skrivning.
+- Nye produkter markeres som inaktive, skjulte og ikke-bestilbare kladder. Opsummeringen tæller ændringer, produkter, varianter, bevarede værdier og blokeringer.
+- TypeScript-build bestod. Brugeren kørte hele API-testsuiten lokalt: 28 testfiler og alle 156 tests bestod.
+

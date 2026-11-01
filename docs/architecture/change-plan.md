@@ -1,0 +1,32 @@
+# Samlet ændringsplan
+
+## Formål
+
+Ændringsplanen samler godkendte feltændringer og planlagte produktoprettelser i en read-only kontrakt, før noget kan skrives til PrestaShop. Implementationen ligger i `apps/api/src/planning/change-plan.ts`.
+
+Planen har to mulige tilstande:
+
+- `ready-for-approval`: alle nødvendige beslutninger findes, men planen er endnu ikke godkendt eller udført.
+- `blocked`: mindst ét uafklaret forhold forhindrer godkendelse og synkronisering.
+
+## Sikkerhedsregler
+
+- Kun en eksplicit konfliktbeslutning med `use-supplier` bliver til en feltændring.
+- `keep-existing` registreres i opsummeringen, men skaber ingen skriveoperation.
+- Beskyttede, informative og uændrede felter bliver aldrig til skriveoperationer.
+- Et uafklaret match eller en manglende beslutning blokerer planen.
+- Beslutningens gemte sammenligningsøjebliksbillede skal være identisk med den aktuelle sammenligning. Dermed kan en gammel godkendelse ikke genbruges efter ændrede data.
+- Dublerede og forældreløse beslutninger blokerer planen.
+- Hver feltændring bevarer den forventede eksisterende værdi. Den skal senere genkontrolleres mod PrestaShop umiddelbart før skrivning.
+
+## Nye produkter
+
+Planlagte produktoprettelser markeres eksplicit som inaktive, skjulte og ikke-bestilbare kladder. Planen opretter ikke selv produktet og aktiverer det aldrig.
+
+## Opsummering
+
+Opsummeringen indeholder antal nye og opdaterede produkter, berørte varianter, feltændringer, bevarede værdier, beskyttede felter, informative felter, uændrede felter, ignorerede varianter og uafklarede blokeringer.
+
+## Afgrænsning
+
+Dette trin danner kun planen. Persistens, brugerens endelige plangodkendelse, kontrol mod nyere PrestaShop-værdier, udførelse, delresultater og genforsøg implementeres i senere trin.
