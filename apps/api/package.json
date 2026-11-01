@@ -12,6 +12,7 @@
     "prestashop:products": "tsx --env-file=.env src/adapters/prestashop/products-check.ts",
     "prestashop:product-schema": "tsx --env-file=.env src/adapters/prestashop/product-schema-check.ts",
     "prestashop:product-defaults": "tsx --env-file=.env src/adapters/prestashop/product-defaults-check.ts",
+    "prestashop:create-spike": "tsx --env-file=.env src/adapters/prestashop/product-create-spike-check.ts",
     "prestashop:variants": "tsx --env-file=.env src/adapters/prestashop/variants-check.ts",
     "prestashop:images": "tsx --env-file=.env src/adapters/prestashop/images-check.ts",
     "prestashop:catalog": "tsx --env-file=.env src/adapters/prestashop/catalog-context-check.ts",

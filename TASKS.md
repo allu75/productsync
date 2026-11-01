@@ -28,7 +28,7 @@
 - [ ] Prioritér varianter, billeder, priser, lagerdata og fleksible tekniske attributter særskilt i MVP'en.
 - [ ] Afklar regler for beskyttede felter ved oprettelse af helt nye produkter.
 - [x] Fastlæg faglige minimumsfelter for nye inaktive produkter.
-- [ ] Verificér PrestaShops tekniske minimumsfelter for inaktiv oprettelse i testmiljøet.
+- [x] Verificér PrestaShops tekniske minimumsfelter for inaktiv oprettelse i testmiljøet.
 - [ ] Definér sikkerhed og begrænsninger for HTTPS-filimport.
 - [ ] Definér obligatoriske normaliserede felter for match, opdatering og oprettelse.
 - [x] Fastlæg MVP'ens konkrete CSV- og XML-afgrænsning.

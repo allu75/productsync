@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { readWriteSpikeProductDefaults } from './product-defaults.js';
+import {
+  readProductDefaultsByReference,
+  readWriteSpikeProductDefaults,
+} from './product-defaults.js';
 
 const connection = {
   baseUrl: 'http://localhost:8080',
@@ -82,5 +85,18 @@ describe('PrestaShop product defaults', () => {
     expect(error).toBeInstanceOf(Error);
     expect((error as Error).message).toContain('products.0.active');
     expect((error as Error).message).not.toContain('unexpected-secret-value');
+  });
+
+  it('rejects unsafe filter syntax in a generic reference', async () => {
+    const fetchImplementation = vi.fn<typeof fetch>();
+
+    await expect(
+      readProductDefaultsByReference(
+        connection,
+        '[ONE|TWO]',
+        fetchImplementation,
+      ),
+    ).rejects.toThrow('referencen var ugyldig');
+    expect(fetchImplementation).not.toHaveBeenCalled();
   });
 });

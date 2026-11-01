@@ -119,12 +119,24 @@ export async function listProductsPage(
     { headers: { Accept: 'application/json' } },
     fetchImplementation,
   );
+  const responseBody: unknown = await response.json();
+  const normalizedResponseBody =
+    Array.isArray(responseBody) && responseBody.length === 0
+      ? { products: [] }
+      : responseBody;
   const parsedResponse = productListResponseSchema.safeParse(
-    await response.json(),
+    normalizedResponseBody,
   );
 
   if (!parsedResponse.success) {
-    throw new Error('PrestaShop-produktlisten havde et ukendt dataformat.');
+    const structure = Array.isArray(responseBody)
+      ? `topniveau-array med ${responseBody.length} elementer`
+      : responseBody !== null && typeof responseBody === 'object'
+        ? `objekt med nøglerne ${Object.keys(responseBody).sort().join(', ') || '(ingen)'}`
+        : typeof responseBody;
+    throw new Error(
+      `PrestaShop-produktlisten havde et ukendt dataformat (${structure}).`,
+    );
   }
 
   const items = parsedResponse.data.products.map((product) => ({

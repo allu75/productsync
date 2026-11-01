@@ -120,6 +120,20 @@ describe('listProducts', () => {
     expect(page).toEqual({ items: [], offset: 10, limit: 5, hasMore: false });
   });
 
+  it('accepts PrestaShop 9.2.1 empty-filter response as an empty page', async () => {
+    const fetchImplementation = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(Response.json([]));
+
+    await expect(
+      listProductsPage(
+        connection,
+        { reference: 'MISSING-SKU' },
+        fetchImplementation,
+      ),
+    ).resolves.toEqual({ items: [], offset: 0, limit: 25, hasMore: false });
+  });
+
   it('rejects filter syntax characters before making a request', async () => {
     const fetchImplementation = vi.fn<typeof fetch>();
 
@@ -140,6 +154,16 @@ describe('listProducts', () => {
 
     await expect(
       listProducts(connection, 1, fetchImplementation),
-    ).rejects.toThrow('ukendt dataformat');
+    ).rejects.toThrow('objekt med nøglerne products');
+  });
+
+  it('does not treat a non-empty top-level array as an empty result', async () => {
+    const fetchImplementation = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(Response.json([{ id: 1 }]));
+
+    await expect(
+      listProducts(connection, 1, fetchImplementation),
+    ).rejects.toThrow('topniveau-array med 1 elementer');
   });
 });

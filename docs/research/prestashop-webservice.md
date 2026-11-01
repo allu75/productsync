@@ -200,6 +200,14 @@ At Back Office anvender `visibility=both`, `available_for_order=true` og `show_p
 
 Den godkendte ProductSync-planbygger anvender derfor `active=0`, `visibility=none`, `available_for_order=0`, `show_price=0` og `price=0`. Den kræver eksplicitte lokale id'er for kategori, butik og afgiftsregelgruppe samt godkendt reference, navn, URL-navn og produkttype. EAN, billeder og leverandørfelter er ikke en del af den første oprettelses-payload. Planbyggeren er en ren funktion og sender ikke selv data til PrestaShop.
 
+### Kontrolleret live-oprettelse
+
+Det første live-spike brugte en fast reference `PRODUCTSYNC-CREATE-TEST`. Før `POST` kontrollerede adapteren version 9.2.1 og søgte eksakt efter referencen. PrestaShop returnerede i dette tilfælde et tomt topniveau-array `[]` frem for `{ "products": [] }`. Adapteren normaliserer nu specifikt det tomme array til en tom side, men afviser ikke-tomme ukendte topniveau-arrays.
+
+Skrivenøglen fik midlertidigt `POST` til `products`; `PUT`, `DELETE` og øvrige ressourcer var fortsat afvist. Der blev sendt præcis én anmodning uden automatisk genforsøg. PrestaShop oprettede produkt 21, hvorefter adapteren læste det tilbage via den faste reference og verificerede hele den restriktive kladdepolitik.
+
+Efter forsøget blev `POST`-rettigheden fjernet igen. Produkt 21 forbliver inaktivt testdata og kan senere slettes manuelt i Back Office. Spiket dokumenterer, at den valgte minimale payload virker mod PrestaShop 9.2.1; det dokumenterer ikke et færdigt produktionsflow med audit, brugerens godkendelse, varianter eller delvis fejlhåndtering.
+
 ## Sikkerhed og afgrænsning
 
 - API-nøglen behandles som et password og må ikke indsættes i URL'er, logs, dokumentation eller commits.

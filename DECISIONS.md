@@ -233,10 +233,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** PrestaShops observerede Back Office-standarder blev fravalgt, fordi de gør produktet synligt og bestillingsklart straks ved aktivering. En fast standardkategori og afgiftsregelgruppe blev fravalgt, fordi de er lokale forretningsvalg. Automatisk aktivering blev allerede fravalgt i BR-010.
 - **Konsekvens:** Oprettelsesplanen og UI'et skal kræve lokale valg, hvor de ikke kan udledes sikkert. Adapteren skal danne eksplicit XML ud fra den godkendte plan og må ikke kopiere leverandørens salgspris eller kategori. Medarbejderen færdiggør og aktiverer fortsat produktet i PrestaShop.
 
+## D-026 — Første produktoprettelse bruger en engangs-POST med fast testreference
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** Det første oprettelsesspike bruger en midlertidig `POST`-rettighed til `products`, en fast reference `PRODUCTSYNC-CREATE-TEST`, verificeret version, eksakt dubletkontrol og én enkelt anmodning uden automatisk genforsøg. Produktet læses tilbage og kontrolleres mod D-025. Efter den vellykkede kørsel fjernes `POST`-rettigheden igen.
+- **Begrundelse:** En fast reference og kontrol før skrivning begrænser risikoen for dubletter. Manglende automatisk genforsøg er vigtigt, fordi et netværkssvar kan gå tabt efter, at PrestaShop har oprettet produktet. Midlertidig mindst mulig rettighed begrænser testnøglens varige skriveadgang.
+- **Alternativer:** Automatisk rollback med `DELETE` blev fravalgt, fordi det ville kræve en yderligere destruktiv rettighed. En tilfældig reference ved hver kørsel blev fravalgt, fordi gentagelser så kunne skabe skjulte dubletter. Permanent `POST`-rettighed blev fravalgt efter spiket.
+- **Konsekvens:** Testprodukt 21 forbliver inaktivt som dokumenteret testdata, indtil det eventuelt slettes manuelt. Spiket dokumenterer teknisk oprettelse i 9.2.1, men er ikke i sig selv den generelle ProductSync-synkroniseringsfunktion. Produktionsflowet skal senere bruge gemte oprettelsesplaner, audit, brugerens godkendelse og kontrolleret fejlhåndtering.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-026 — Kort titel
+## D-027 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

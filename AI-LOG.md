@@ -581,4 +581,8 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Brugeren godkendte en restriktiv kladdepolitik for API-oprettede produkter: inaktiv, skjult, ikke bestillingsklar og uden vist placeholder-pris. Lokale kategori-, afgifts- og butiksvalg må ikke gættes fra leverandørdata eller hardcodes globalt.
 - En valideret XML-planbygger fastlåser kladdepolitikken og udelader EAN, billeder og leverandørfelter. Den foretager ingen netværkskald og kræver eksplicitte lokale id'er samt godkendt reference, navn, URL-navn og produkttype.
 - Den samlede API-testsuite bestod med 12 testfiler og alle 42 tests efter skema-, standardværdi- og oprettelsesplanarbejdet.
+- Brugeren godkendte et kontrolleret oprettelsesspike og udvidede midlertidigt den separate skrivenøgle med `POST` til `products`; `PUT`, `DELETE` og øvrige ressourcer forblev afvist.
+- PrestaShop 9.2.1 returnerede et tomt topniveau-array ved et eksakt produktfilter uden resultater. Adapteren accepterer nu kun det tomme array som en tom side og afviser fortsat ikke-tomme ukendte topniveau-arrays. Testsuiten bestod derefter med 13 testfiler og alle 48 tests.
+- Live-spiket oprettede produkt 21 med referencen `PRODUCTSYNC-CREATE-TEST` og verificerede det som inaktiv, skjult, ikke bestillingsklart og uden vist placeholder-pris. Der blev sendt én `POST` uden automatisk genforsøg.
+- Efter den vellykkede kørsel fjernede brugeren `POST`-rettigheden igen. Den lokale skrivenøgle har dermed igen kun `GET` og `PATCH` til `products`.
 

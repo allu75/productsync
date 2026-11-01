@@ -13,7 +13,7 @@ const productDefaultsResponseSchema = z.object({
   products: z.array(
     z.object({
       id: z.number().int().positive(),
-      reference: z.literal(WRITE_SPIKE_REFERENCE),
+      reference: z.string().min(1).max(64),
       active: booleanStringSchema,
       price: z.string(),
       id_category_default: z.number().int().positive(),
@@ -47,16 +47,24 @@ export interface PrestaShopProductDefaults {
   linkRewrite: string;
 }
 
-export async function readWriteSpikeProductDefaults(
+export async function readProductDefaultsByReference(
   connection: PrestaShopConnection,
+  reference: string,
   fetchImplementation: typeof fetch = fetch,
 ): Promise<PrestaShopProductDefaults> {
+  if (
+    !reference ||
+    ['[', ']', '|', ',', '%'].some((value) => reference.includes(value))
+  ) {
+    throw new Error('Produktreferencen var ugyldig.');
+  }
+
   const url = new URL('/api/products/', connection.baseUrl);
   url.searchParams.set(
     'display',
     '[id,reference,active,price,id_category_default,id_shop_default,id_tax_rules_group,state,product_type,visibility,available_for_order,show_price,name,link_rewrite]',
   );
-  url.searchParams.set('filter[reference]', `[${WRITE_SPIKE_REFERENCE}]`);
+  url.searchParams.set('filter[reference]', `[${reference}]`);
   url.searchParams.set('language', String(connection.languageId));
   url.searchParams.set('output_format', 'JSON');
 
@@ -85,7 +93,7 @@ export async function readWriteSpikeProductDefaults(
 
   const product = parsed.data.products[0];
 
-  if (!product) {
+  if (!product || product.reference !== reference) {
     throw new Error(
       'PrestaShop returnerede ikke præcis ét gyldigt ProductSync-testprodukt.',
     );
@@ -107,4 +115,15 @@ export async function readWriteSpikeProductDefaults(
     name: product.name,
     linkRewrite: product.link_rewrite,
   };
+}
+
+export async function readWriteSpikeProductDefaults(
+  connection: PrestaShopConnection,
+  fetchImplementation: typeof fetch = fetch,
+): Promise<PrestaShopProductDefaults> {
+  return readProductDefaultsByReference(
+    connection,
+    WRITE_SPIKE_REFERENCE,
+    fetchImplementation,
+  );
 }
