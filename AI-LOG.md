@@ -544,4 +544,8 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Demo-produktets to billeder og kombinationernes billedrelationer blev kortlagt. Varianterne refererer til produktbilleder frem for at eje separate kopier.
 - En read-only billedfunktion validerer MIME-type og en grænse på 10 MB og returnerer bytes i hukommelsen uden automatisk lagring.
 - Brugeren kørte den udvidede API-testsuite lokalt: fire testfiler og alle 11 tests bestod.
+- Webservice-nøglen blev udvidet med read-only-adgang til `categories`, `manufacturers` og `suppliers`.
+- Demo-produktets kategorihierarki, standardkategori, producent og leverandør blev verificeret mod PrestaShop 9.2.1.
+- En katalogkontekstfunktion bevarer kategori-parentrelationer og håndterer manglende producent eller leverandør som `null` uden at skabe falske værdier.
+- Brugeren kørte den udvidede API-testsuite lokalt: fem testfiler og alle 13 tests bestod.
 

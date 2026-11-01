@@ -110,3 +110,9 @@ Demo-produktets første billede kan hentes og valideres i hukommelsen med:
 ```powershell
 npm.cmd run prestashop:images -w @productsync/api
 ```
+
+Kategorier, producent og leverandør for demo-produkt 1 kan kontrolleres read-only med:
+
+```powershell
+npm.cmd run prestashop:catalog -w @productsync/api
+```

@@ -84,6 +84,20 @@ Den tekniske billedfunktion:
 
 Dette ændrer ikke den godkendte feltpolitik: eksisterende PrestaShop-billeder er beskyttede og må ikke automatisk overskrives af leverandørdata.
 
+## Kategorier, producent og leverandør
+
+Demo-produkt 1 havde standardkategori 4 og kategorirelationerne 2, 3 og 4. Ressourceopslag viste hierarkiet:
+
+1. Home (id 2, parent 1)
+2. Clothes (id 3, parent 2)
+3. Men (id 4, parent 3 og produktets standardkategori)
+
+Produktets `id_manufacturer=1` pegede på `Studio Design`, og `id_supplier=1` pegede på `Fashion supplier`. Alle returnerede poster var aktive.
+
+Adapterfunktionen bevarer kategoriens `parentId` og markeringen af standardkategorien. Producent og leverandør returneres som nullable relationer: PrestaShop-værdien `0` eller et tomt opslag bliver `null` og må ikke erstattes af opdigtede standarddata.
+
+Kategorier læses som beskyttet PrestaShop-kontekst. Denne afprøvning giver ikke leverandørdata ret til automatisk at ændre produktets kategorier.
+
 ## Sikkerhed og afgrænsning
 
 - API-nøglen behandles som et password og må ikke indsættes i URL'er, logs, dokumentation eller commits.
@@ -97,8 +111,7 @@ PrestaShops statusside rapporterer, at `http://localhost:8080/api` ikke kan nås
 
 ## Næste undersøgelser
 
-1. Kortlæg nødvendige read-only-ressourcer for kategorier, producenter og leverandører.
-2. Dokumentér pagination, filtrering og fejlsvar.
-3. Undersøg lokaliserede felter med konkrete demo-data.
-4. Opret senere en særskilt testnøgle til kontrollerede skriveoperationer i testmiljøet.
-5. Sammenlign kun med PrestaShop 1.7.8.11, hvis den supplerende kompatibilitetstest prioriteres.
+1. Dokumentér pagination, filtrering og fejlsvar.
+2. Undersøg lokaliserede felter med konkrete demo-data.
+3. Opret senere en særskilt testnøgle til kontrollerede skriveoperationer i testmiljøet.
+4. Sammenlign kun med PrestaShop 1.7.8.11, hvis den supplerende kompatibilitetstest prioriteres.
