@@ -14,6 +14,7 @@
     "prestashop:images": "tsx --env-file=.env src/adapters/prestashop/images-check.ts",
     "prestashop:catalog": "tsx --env-file=.env src/adapters/prestashop/catalog-context-check.ts",
     "prestashop:languages": "tsx --env-file=.env src/adapters/prestashop/languages-check.ts",
+    "prestashop:write-spike": "tsx --env-file=.env src/adapters/prestashop/write-spike-check.ts",
     "db:check": "tsx --env-file=.env src/db/check.ts",
     "db:migrate": "tsx --env-file=.env src/db/migrate.ts",
     "db:codegen": "kysely-codegen --config-file src/db/codegen.config.ts"

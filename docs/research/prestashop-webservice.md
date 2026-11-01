@@ -138,6 +138,25 @@ Produktnavne, beskrivelser, kategorinavne og variantegenskabernes gruppe-/værdi
 
 Flere oversættelser af samme produkt er en mulig senere udvidelse. Det vil kræve sprogbevidst mapping, feltvise konflikter pr. sprog og ændringer i UI og datamodel og er derfor ikke et MVP-krav.
 
+## Kontrolleret skrive-spike
+
+Den første skriveoperation blev afprøvet mod PrestaShop 9.2.1 med en separat lokal nøgle, som kun havde `GET` og `PATCH` til `products`. Den eksisterende read-only-nøgle blev ikke udvidet.
+
+Spiket anvendte et dedikeret, inaktivt standardprodukt med referencen `PRODUCTSYNC-WRITE-TEST`. Forløbet:
+
+1. fandt præcis ét produkt med den faste testreference,
+2. afviste produktet, hvis det var aktivt,
+3. læste den oprindelige `description_short`,
+4. læste produktet igen og stoppede, hvis værdien var ændret,
+5. sendte en minimal XML-`PATCH` med kun produkt-id og det valgte sprogs `description_short`,
+6. læste og verificerede den midlertidige værdi,
+7. gendannede den oprindelige værdi med en ny `PATCH`,
+8. læste og verificerede gendannelsen.
+
+Live-kørslen lykkedes for testprodukt 20. Salgspris, EAN, kategorier, billeder og øvrige produktfelter indgik ikke i XML-anmodningen.
+
+PrestaShop 8/9 dokumenterer delvise opdateringer med `PATCH`. PrestaShop 1.7-dokumentationen beskriver derimod fuld opdatering med `PUT`; skrive-spiket dokumenterer derfor kun skriveadfærd for den testede 9.2.1-installation. Read-only-kompatibilitet og skrivekompatibilitet skal rapporteres separat.
+
 ## Sikkerhed og afgrænsning
 
 - API-nøglen behandles som et password og må ikke indsættes i URL'er, logs, dokumentation eller commits.
@@ -151,5 +170,5 @@ PrestaShops statusside rapporterer, at `http://localhost:8080/api` ikke kan nås
 
 ## Næste undersøgelser
 
-1. Opret senere en særskilt testnøgle til kontrollerede skriveoperationer i testmiljøet.
+1. Udvid ikke skrive-spiket til generel synkronisering, før ændringsplan, brugerens godkendelse, audit og delvis fejlhåndtering er implementeret.
 2. Sammenlign kun med PrestaShop 1.7.8.11, hvis den supplerende kompatibilitetstest prioriteres.

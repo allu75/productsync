@@ -562,3 +562,14 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Produktnavne, kategorinavne og variantegenskaber hentes nu med det eksplicit valgte sprog-id. Live-checks bevarede de forventede engelske værdier.
 - Brugeren kørte den udvidede API-testsuite lokalt: syv testfiler og alle 23 tests bestod.
 
+## Første kontrollerede PrestaShop-skriveoperation afgrænset
+
+- Brugeren godkendte et skrive-spike mod PrestaShop 9.2 med en separat Webservice-nøgle, som kun får `GET` og `PATCH` til `products`.
+- Spiket anvender et dedikeret, inaktivt testprodukt og må kun ændre et ufarligt lokaliseret beskrivelsesfelt.
+- Den aktuelle værdi skal kontrolleres umiddelbart før skrivning. Resultatet skal læses tilbage, og den oprindelige værdi skal gendannes og verificeres.
+- Salgspris, EAN, kategorier, billeder og andre ikke-godkendte felter må ikke indgå i anmodningen.
+- Skrivekompatibilitet med PrestaShop 1.7.8.11 er ikke en del af spiket, fordi den dokumenterede Webservice-opdatering dér kræver fuld `PUT` frem for delvis `PATCH`.
+- Den lokale testsuite bestod med otte testfiler og alle 27 tests, herunder fire tests af minimal XML, reversibel ændring, krav om inaktivt produkt og stop ved ændret før-værdi. Der blev ikke sendt en rigtig skriveanmodning under testen.
+- Brugeren oprettede et inaktivt standardprodukt med referencen `PRODUCTSYNC-WRITE-TEST` og en separat lokal nøgle med kun `GET` og `PATCH` til `products`.
+- Live-spiket fandt testprodukt 20, verificerede en midlertidig ændring af `description_short` og verificerede derefter, at den oprindelige værdi var gendannet.
+

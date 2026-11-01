@@ -215,10 +215,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - Metode for brugerundersøgelse og UX-evaluering.
 - Endelig MVP-afgrænsning og succeskriterier.
 
+## D-024 — Første skriveoperation afprøves som en begrænset og reversibel PATCH
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** Det første skrive-spike anvender en separat lokal Webservice-nøgle med kun `GET` og `PATCH` til `products`. Spiket må kun ændre et ufarligt lokaliseret beskrivelsesfelt på et dedikeret, inaktivt testprodukt i PrestaShop 9.2. Den aktuelle værdi læses og kontrolleres umiddelbart før skrivning, resultatet læses tilbage, og den oprindelige værdi gendannes og verificeres bagefter.
+- **Begrundelse:** En delvis `PATCH` begrænser ændringen til de eksplicit sendte felter og reducerer risikoen for at overskrive pris, EAN, kategorier, billeder eller andre eksisterende data. En særskilt nøgle og et særskilt testprodukt begrænser konsekvensen af fejl og gør forsøget reproducerbart.
+- **Alternativer:** At udvide den eksisterende read-only-nøgle blev fravalgt for at bevare en tydelig rettighedsgrænse. Et fuldt `PUT` blev fravalgt i første skrive-spike, fordi hele produktrepræsentationen da skal håndteres korrekt. Skrivning mod PrestaShop 1.7.8.11 udsættes, da den dokumenterede Webservice-opdatering dér anvender fuld `PUT` frem for delvis `PATCH`.
+- **Konsekvens:** Skrive-spiket understøtter kun den primære testversion PrestaShop 9.2. Koden skal kræve en separat skrivecredential, kontrollere forventet før-værdi, sende minimal XML, verificere efter-værdien og forsøge en kontrolleret gendannelse. Spiket må ikke bruges som generel synkroniseringsfunktion eller som dokumentation for skrivekompatibilitet med PrestaShop 1.7.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-024 — Kort titel
+## D-025 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

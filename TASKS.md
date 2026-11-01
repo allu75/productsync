@@ -131,6 +131,9 @@
 - [x] Afprøv read-only-sammenkobling af kombinationer, variantegenskaber og lager.
 - [x] Afprøv read-only-produkt- og variantbilleder med type- og størrelseskontrol.
 - [x] Afprøv read-only-kategorier, producent og leverandør med nullable relationer.
+- [x] Opret en separat lokal Webservice-nøgle med kun `GET` og `PATCH` til `products`.
+- [x] Opret et dedikeret, inaktivt produkt til reversible skrivetests.
+- [x] Afprøv en minimal `PATCH` af et beskrivelsesfelt med før-kontrol, efterkontrol og gendannelse.
 - [ ] Implementér opdatering af udvalgte felter i testmiljøet.
 - [ ] Håndtér timeouts, API-fejl og delvise fejl kontrolleret på tværs af alle adapteroperationer.
 - [x] Afprøv pagination, eksakt referencefilter og klassificering af timeout/HTTP-fejl på produktlisten.
