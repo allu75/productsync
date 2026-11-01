@@ -55,7 +55,7 @@ function parseRows(input: ParseCsvSourceInput): CsvRowWithInfo[] {
       max_record_size: MAX_RECORD_SIZE,
       relax_column_count: false,
       skip_empty_lines: true,
-      trim: true,
+      trim: false,
     }) as unknown as CsvRowWithInfo[];
   } catch (error) {
     throw new CsvSourceError(

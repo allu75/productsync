@@ -73,3 +73,17 @@ Før en profil kan bruges, kontrolleres den mod det konkrete parserresultat:
 - konfigurerede lagertekster skal være entydige med den valgte forskel på store og små bogstaver.
 
 Automatiske forslag kan senere vises som forslag, men de må ikke gemmes eller anvendes uden medarbejderens aktive bekræftelse.
+
+## Read-only forhåndsvisning
+
+`apps/api/src/importing/mapping-preview.ts` forbinder et parserresultat med en valideret profil og transformationsmotoren. Funktionen foretager ingen lagring og ingen kald til PrestaShop.
+
+Resultatet viser:
+
+- kildepostens indeks og CSV-række eller XML-forekomst,
+- den rå grupperingsværdi, hvis profilen har valgt et grupperingsfelt,
+- hvert kildefelt og det valgte ProductSync-målfelt,
+- rå værdi, transformeret værdi og alle transformationstrin,
+- poststatus samt samlet antal poster og feltfejl.
+
+Profilfejl stopper hele forhåndsvisningen, fordi fortolkningen ikke er sikker. En transformationsfejl er derimod lokal for feltet og posten; øvrige uafhængige poster vises fortsat. UI'et og de endelige brugerrettede fejltekster implementeres senere oven på denne backendmodel.

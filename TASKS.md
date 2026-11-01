@@ -119,7 +119,7 @@
 - [ ] Implementér HTTPS-filimport efter det manuelle kerneflow, hvis Should-scope kan nås.
 - [x] Design feltmapping og nødvendige transformationer.
 - [x] Afgræns understøttede CSV- og XML-strukturer for MVP'en.
-- [ ] Design leverandørprofil, mappingvalidering og forhåndsvisning.
+- [x] Design leverandørprofil, mappingvalidering og forhåndsvisning.
 - [ ] Vis forståelige valideringsfejl med række/element og felt.
 
 ### PrestaShop-adapter

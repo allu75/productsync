@@ -63,6 +63,20 @@ describe('parseCsvSource', () => {
     });
   });
 
+  it('preserves surrounding whitespace in values for explicit transformations', () => {
+    const document = parseCsvSource({
+      sourceName: 'whitespace.csv',
+      delimiter: 'semicolon',
+      content: ' sku ; title \n ITEM-1 ; Product name ',
+    });
+
+    expect(document.discoveredFields).toEqual(['sku', 'title']);
+    expect(document.records[0]?.values).toEqual({
+      sku: ' ITEM-1 ',
+      title: ' Product name ',
+    });
+  });
+
   it.each<InvalidCsvCase>([
     {
       content: '',

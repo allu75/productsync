@@ -638,3 +638,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Lagertekster fortolkes kun gennem profilens synlige regler. Ukendte værdier giver fejl frem for et skjult standardgæt.
 - Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 19 testfiler og alle 89 tests bestod, herunder ni tests af transformationsmotoren.
 
+## Første read-only mappingforhåndsvisning implementeret
+
+- Parserresultat, leverandørprofil og transformationsmotor er forbundet i et read-only-flow uden database- eller PrestaShop-kald.
+- Forhåndsvisningen viser pr. kildepost dens CSV-række eller XML-forekomst, rå grupperingsværdi samt hvert kilde-/målfelt med rå værdi, transformationsspor og resultat.
+- En ugyldig profil stopper forhåndsvisningen med profilproblemer. En lokal feltfejl markerer kun den berørte post, mens uafhængige poster fortsat forhåndsvises.
+- CSV-parseren blev præciseret til at bevare ydre mellemrum i feltværdier. Kolonnenavne trimmes fortsat, mens værdier kun trimmes gennem en eksplicit, sporbar transformation.
+- Samme forhåndsvisningsfunktion blev testet med både CSV og XML og demonstrerer dermed, at det efterfølgende flow ikke afhænger af kildeformatet.
+- Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 20 testfiler og alle 94 tests bestod.
+
