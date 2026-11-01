@@ -674,3 +674,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Kontrakten tillader også manuel korrektion af et automatisk sikkert match. Markering til oprettelse er kun et flowvalg og opretter ikke i sig selv noget i PrestaShop.
 - Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 24 testfiler og alle 120 tests bestod.
 
+## PrestaShop-destinationsindeks til variantmatch implementeret
+
+- Produktpagination og kombinationslæsning blev samlet i et read-only indeks, som leverer den neutrale destinationskontrakt til matchmotoren.
+- Standardprodukter bliver én destination med `variantId=null`. For produkter med kombinationer medtages kun kombinationerne, så hovedproduktets reference eller EAN ikke skaber en kunstig variant eller dublet.
+- Produktnavn, læsbar variantlabel og aktiv-status bevares til den senere matchoversigt. En eksplicit produktgrænse og kontrol mod fastlåst pagination beskytter katalogindlæsningen.
+- PrestaShops tomme topniveau-array ved manglende kombinationer normaliseres til en tom liste; andre ukendte formater afvises fortsat.
+- Brugeren kørte hele API-testsuiten lokalt: 25 testfiler og alle 126 tests bestod.
+- En read-only live-kontrol mod den lokale PrestaShop 9.2.1-installation læste 21 produkter og dannede 49 destinationer: 10 standardprodukter og 39 kombinationer.
+

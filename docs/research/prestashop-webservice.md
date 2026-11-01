@@ -208,6 +208,17 @@ Skrivenøglen fik midlertidigt `POST` til `products`; `PUT`, `DELETE` og øvrige
 
 Efter forsøget blev `POST`-rettigheden fjernet igen. Produkt 21 forbliver inaktivt testdata og kan senere slettes manuelt i Back Office. Spiket dokumenterer, at den valgte minimale payload virker mod PrestaShop 9.2.1; det dokumenterer ikke et færdigt produktionsflow med audit, brugerens godkendelse, varianter eller delvis fejlhåndtering.
 
+## Read-only matchdestinationsindeks
+
+Det sideinddelte produktkatalog og kombinationsadapteren blev samlet i et read-only destinationsindeks til den generiske matchmotor. Standardprodukter repræsenteres med produkt-id og `variantId=null`. For produkter med kombinationer anvendes kun kombinationernes egne EAN- og referenceværdier som variantdestinationer.
+
+Den lokale kontrol mod PrestaShop 9.2.1 læste 21 produkter og dannede 49 destinationer:
+
+- 10 standardprodukter,
+- 39 kombinationer.
+
+Kontrollen foretog ingen skriveoperationer. Den bekræftede samtidig, at PrestaShop kan returnere et tomt topniveau-array, når et produkt ikke har kombinationer. Adapteren accepterer kun det tomme array som en tom liste og afviser fortsat andre ukendte svarformer.
+
 ## Sikkerhed og afgrænsning
 
 - API-nøglen behandles som et password og må ikke indsættes i URL'er, logs, dokumentation eller commits.

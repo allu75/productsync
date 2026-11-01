@@ -6,6 +6,17 @@ Matchmotoren forbinder hver normaliseret leverandørvariant med højst én eksis
 
 Implementationen ligger i `apps/api/src/matching`. Den modtager et neutralt destinationsindeks med produkt-id, eventuelt variant-id, EAN og SKU. Dermed afhænger matchreglerne ikke af PrestaShops transportformat.
 
+## PrestaShop-destinationsindeks
+
+`apps/api/src/adapters/prestashop/match-target-index.ts` oversætter det sideinddelte PrestaShop-katalog til den neutrale destinationskontrakt:
+
+- Et standardprodukt uden kombinationer bliver én destination med `variantId=null`.
+- Et produkt med kombinationer giver én destination pr. kombination.
+- Hovedproduktets EAN og reference medtages ikke som en ekstra variantdestination, når kombinationer findes.
+- Produktnavn, læsbar variantlabel og aktiv-status bevares som visningskontekst.
+
+Indlæsningen er read-only og har en eksplicit sikkerhedsgrænse for antal produkter. En side, som påstår at have flere resultater uden at returnere produkter, afvises for at forhindre et fastlåst paginationsforløb. PrestaShops tomme topniveau-array ved manglende kombinationer normaliseres specifikt til en tom liste; andre ukendte formater afvises fortsat.
+
 ## Sikker identifikatorbehandling
 
 - EAN behandles som tekst og trimmes kun for ydre mellemrum.

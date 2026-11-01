@@ -124,7 +124,13 @@ export async function listProductVariants(
     fetchJson(stockUrl, connection, fetchImplementation),
   ]);
 
-  const combinations = combinationResponseSchema.safeParse(combinationResult);
+  const normalizedCombinationResult =
+    Array.isArray(combinationResult) && combinationResult.length === 0
+      ? { combinations: [] }
+      : combinationResult;
+  const combinations = combinationResponseSchema.safeParse(
+    normalizedCombinationResult,
+  );
   const stocks = stockResponseSchema.safeParse(stockResult);
 
   if (!combinations.success || !stocks.success) {

@@ -269,10 +269,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At overskrive det automatiske matchresultat blev fravalgt, fordi matchgrundlaget da går tabt. At acceptere bruger-id og tidspunkt direkte fra klienten blev fravalgt af hensyn til auditintegritet. Kun at tillade manuelle valg ved tvetydige resultater blev fravalgt, fordi en medarbejder også skal kunne korrigere et tilsyneladende sikkert, men faktisk forkert match.
 - **Konsekvens:** Den senere API-service skal hente brugeridentiteten fra sessionen og tidspunktet fra serveren. Beslutningen skal gemmes transaktionelt og indgå i audit-loggen. `create-new` er kun en beslutning om næste trin og opretter ikke i sig selv et produkt.
 
+## D-030 — PrestaShop-kombinationer er selvstændige matchdestinationer
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** Et PrestaShop-standardprodukt uden kombinationer repræsenteres som én matchdestination. Har produktet kombinationer, repræsenteres hver kombination som en selvstændig destination, og hovedproduktets EAN/reference medtages ikke som en ekstra variantdestination.
+- **Begrundelse:** ProductSync matcher på variantniveau. Hvis hovedproduktets identifikator samtidig blev behandlet som en variant, kunne leverandørdata blive knyttet til det forkerte niveau eller skabe kunstige dubletter.
+- **Alternativer:** Altid at matche mod hovedproduktet blev fravalgt, fordi kombinationernes egne EAN- og SKU-værdier da ignoreres. At indeksere både hovedprodukt og kombinationer blev fravalgt, fordi det kan give tvetydighed, som alene skyldes datamodellen.
+- **Konsekvens:** Adapteren skal først afgøre, om et produkt har kombinationer. Matchdestinationen bevarer produkt-id og eventuelt kombinations-id samt visningskontekst. Den lokale PrestaShop 9.2.1-kontrol gav 49 destinationer fra 21 produkter: 10 standardprodukter og 39 kombinationer.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-030 — Kort titel
+## D-031 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

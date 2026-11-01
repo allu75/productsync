@@ -105,4 +105,24 @@ describe('listProductVariants', () => {
     ).rejects.toThrow('positivt heltal');
     expect(fetchImplementation).not.toHaveBeenCalled();
   });
+
+  it('treats an empty top-level combination array as no variants', async () => {
+    const fetchImplementation = vi.fn<typeof fetch>(async (input) => {
+      const url = new URL(input.toString());
+      if (url.pathname === '/api/combinations/') {
+        return Response.json([]);
+      }
+      if (url.pathname === '/api/stock_availables/') {
+        return Response.json({
+          stock_availables: [{ id_product_attribute: 0, quantity: 12 }],
+        });
+      }
+      return new Response('', { status: 404 });
+    });
+
+    await expect(
+      listProductVariants(connection, 20, fetchImplementation),
+    ).resolves.toEqual([]);
+    expect(fetchImplementation).toHaveBeenCalledTimes(2);
+  });
 });
