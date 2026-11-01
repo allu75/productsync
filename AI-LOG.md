@@ -692,3 +692,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Resultatet indeholder gammel og ny værdi, klassifikation, årsag, godkendelsesgruppe, sikker standard og tilladte handlinger til den senere UI- og ændringsplan.
 - Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 26 testfiler og alle 138 tests bestod.
 
+## Auditérbare konfliktbeslutninger implementeret
+
+- Et særskilt beslutningslag registrerer `keep-existing` eller `use-supplier` oven på den klassificerede feltsammenligning uden endnu at skrive til database eller PrestaShop.
+- Handlingen kontrolleres mod feltets `allowedActions`. Forsøg på at anvende leverandørværdi på beskyttede, informative, blokerede eller ellers låste felter afvises server-side med en klassificeret fejl.
+- Beslutningen knyttes til importkørsel, kandidat, kildevariant og PrestaShop-destination. Bruger-id og tidspunkt leveres gennem en separat backendkontekst og kan ikke indsendes som en del af brugerkommandoen.
+- Den valgte værdi og et uafhængigt øjebliksbillede af gammel værdi, leverandørværdi, klassifikation og tilladte handlinger bevares til senere audit og ændringsplan.
+- Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 27 testfiler og alle 148 tests bestod.
+

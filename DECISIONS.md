@@ -287,10 +287,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Automatisk anvendelse af alle leverandørforskelle blev fravalgt som usikkert. En enkelt generel godkendelsesgruppe blev fravalgt, fordi den skjuler forskellen mellem objektive produktegenskaber og lokale forretningsdata. At rydde felter ved manglende leverandørværdi blev fravalgt for at undgå utilsigtet datatab.
 - **Konsekvens:** Sammenligningsresultatet skal altid indeholde gammel og ny værdi, klassifikation, årsag, standardhandling og tilladte handlinger. UI og senere ændringsplan må ikke åbne låste eller informative felter gennem generelle massehandlinger. Værdier normaliseres før sammenligning; skjult semantisk normalisering er ikke tilladt.
 
+## D-032 — Konfliktbeslutninger kan ikke omgå feltpolitikken
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** Et feltvalg er enten `keep-existing` eller `use-supplier` og valideres mod den allerede klassificerede sammenlignings tilladte handlinger. Backenden tilføjer beslutnings-id, importkørsel, kandidat, kildevariant, destination, bruger-id og tidspunkt. Den valgte værdi og et uafhængigt øjebliksbillede af sammenligningen bevares.
+- **Begrundelse:** UI-begrænsninger er ikke tilstrækkelig beskyttelse. Serverlogikken skal afvise en manipuleret anmodning, der forsøger at anvende leverandørdata på et beskyttet, informativt eller blokeret felt. Øjebliksbilledet gør beslutningen forklarlig og auditérbar.
+- **Alternativer:** At stole på de knapper, som frontend viser, blev fravalgt som en utilstrækkelig sikkerhedsgrænse. Kun at gemme den valgte slutværdi blev fravalgt, fordi gammel værdi, leverandørværdi og klassifikation da går tabt. Klientejet bruger-id og tidspunkt blev fravalgt af hensyn til auditintegritet.
+- **Konsekvens:** Den senere API-service skal genbruge beslutningsfunktionen og hente identitet fra sessionen og tid fra serveren. Beslutninger skal gemmes transaktionelt. Feltpolitikkens `allowedActions` er autoritativ og må ikke udvides af generelle massehandlinger.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-032 — Kort titel
+## D-033 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist
