@@ -48,7 +48,7 @@
 - [ ] Afgræns hvilke tekniske specifikationer MVP'en modellerer struktureret.
 - [x] Fastlæg variantniveau som matchniveau.
 - [x] Beslut manuelt MVP-flow for intern hovedreference, når leverandøren ikke leverer en.
-- [ ] Definér sikker normalisering og validering af EAN og SKU.
+- [x] Definér sikker normalisering og validering af EAN og SKU.
 - [x] Beskriv et første komplet brugerflow fra import til synkroniseringsresultat.
 - [x] Definér foreløbige succeskriterier for pålidelig synkronisering, databeskyttelse og brugerunderstøttelse.
 
@@ -142,8 +142,8 @@
 
 ### Match og konflikter
 
-- [ ] Definér og begrund matchnøgler og deres prioritet.
-- [ ] Definér resultaterne: sikkert match, tvetydigt match og intet match.
+- [x] Definér og begrund matchnøgler og deres prioritet.
+- [x] Definér resultaterne: sikkert match, tvetydigt match og intet match.
 - [x] Fastlæg matchoversigt, filtre, manuelle handlinger og begrænsning af massehandlinger.
 - [ ] Definér feltvise sammenlignings- og normaliseringsregler.
 - [ ] Klassificér konflikter efter risiko og nødvendig brugerhandling.

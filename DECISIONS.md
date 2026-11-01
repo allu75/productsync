@@ -251,10 +251,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Gruppering direkte på den rå værdi blev fravalgt, fordi eksempelvis trimning da ikke ville påvirke nøglen. Automatisk dannede hovedreferencer blev fravalgt, fordi de kan skjule usikre relationer. Første eller sidste værdi vinder ved konflikt blev fravalgt, fordi datatab da ikke bliver synligt.
 - **Konsekvens:** Leverandørprofiler med automatisk gruppering skal indeholde den eksplicitte mapping. UI'et skal senere vise kandidater, der kræver manuel gruppering, og gruppeniveaukonflikter. Kandidatbyggeren bevarer feltfejl og proveniens uden at skrive til database eller PrestaShop.
 
+## D-028 — Variantmatch prioriterer valideret EAN og eksakt SKU
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** Matching udføres selvstændigt pr. variant. Et gyldigt, entydigt EAN-8/EAN-13 prioriteres, hvorefter en eksakt, case-sensitiv SKU kan bruges som fallback. Ydre mellemrum fjernes, mens indledende nuller og øvrige tegn bevares. Dubletter og EAN/SKU, der peger på forskellige destinationer, klassificeres som tvetydige. Manglende match sendes til manuel behandling.
+- **Begrundelse:** EAN er den stærkeste identifikator i referencecasen, men mangler på nogle leverandørposter. Kontrolciffer og eksakt sammenligning begrænser falske positive match. En konservativ SKU-regel undgår skjulte antagelser om leverandørernes formater.
+- **Alternativer:** Match på navn eller attributter blev fravalgt som automatisk grundlag, fordi værdierne ikke er stabile eller nødvendigvis entydige. Case-insensitiv SKU og fjernelse af tegn blev fravalgt som global standard, fordi forskellige SKU'er kan blive slået sammen. Første fund ved dubletter blev fravalgt, fordi resultatet ikke er sikkert.
+- **Konsekvens:** Matchresultatet registrerer status, årsag, normaliserede identifikatorer, kandidater og eventuel destination. Ugyldige EAN-værdier kan ikke skabe EAN-match, men deres valideringsårsag bevares. Manuel behandling og audit implementeres separat.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-028 — Kort titel
+## D-029 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

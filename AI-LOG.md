@@ -656,3 +656,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Kandidatbyggeren er read-only og foretager hverken database-, matching- eller PrestaShop-operationer.
 - Brugeren kørte hele API-testsuiten lokalt: 21 testfiler og alle 100 tests bestod.
 
+## Prioriteret variantmatch implementeret
+
+- Matchmotoren arbejder på den neutrale normaliserede model og et neutralt destinationsindeks uden database- eller PrestaShop-skrivning.
+- EAN-8 og EAN-13 valideres som tekst med kontrolciffer. SKU trimmes kun for ydre mellemrum og sammenlignes eksakt og case-sensitivt; indledende nuller bevares.
+- Et entydigt EAN prioriteres. Et entydigt SKU anvendes som fallback, når EAN mangler, er ugyldigt eller ikke findes. Ugyldige EAN-værdier bevarer deres valideringsårsag i resultatet.
+- Dubletter og EAN/SKU, der peger på forskellige destinationer, bliver tvetydige. Hver leverandørvariant klassificeres selvstændigt som sikkert EAN-match, sikkert SKU-match, tvetydigt eller ikke matchet.
+- Den første testkørsel afslørede et ugyldigt kontrolciffer i test-fixturen `5701234567892`. Produktionsvalideringen blev bevaret, og testdata blev rettet til det gyldige `5701234567899`.
+- Brugeren kørte derefter hele API-testsuiten lokalt: 23 testfiler og alle 113 tests bestod.
+
