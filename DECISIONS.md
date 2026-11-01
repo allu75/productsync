@@ -260,10 +260,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Match på navn eller attributter blev fravalgt som automatisk grundlag, fordi værdierne ikke er stabile eller nødvendigvis entydige. Case-insensitiv SKU og fjernelse af tegn blev fravalgt som global standard, fordi forskellige SKU'er kan blive slået sammen. Første fund ved dubletter blev fravalgt, fordi resultatet ikke er sikkert.
 - **Konsekvens:** Matchresultatet registrerer status, årsag, normaliserede identifikatorer, kandidater og eventuel destination. Ugyldige EAN-værdier kan ikke skabe EAN-match, men deres valideringsårsag bevares. Manuel behandling og audit implementeres separat.
 
+## D-029 — Manuelle matchvalg bevarer det automatiske matchgrundlag
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** En medarbejder kan vælge en eksisterende destination, markere varianten til oprettelse eller ignorere den i importkørslen. Kommandoen indeholder kun handling, destination og valgfri note. Backenden tilføjer bruger-id, tidspunkt, beslutnings-id og importkørsel og bevarer et uafhængigt øjebliksbillede af det automatiske matchresultat.
+- **Begrundelse:** Den endelige beslutning skal kunne forklares og spores tilbage til både systemets forslag og den ansvarlige medarbejder. Serverejet auditkontekst forhindrer klienten i selv at angive en falsk bruger eller et falsk tidspunkt.
+- **Alternativer:** At overskrive det automatiske matchresultat blev fravalgt, fordi matchgrundlaget da går tabt. At acceptere bruger-id og tidspunkt direkte fra klienten blev fravalgt af hensyn til auditintegritet. Kun at tillade manuelle valg ved tvetydige resultater blev fravalgt, fordi en medarbejder også skal kunne korrigere et tilsyneladende sikkert, men faktisk forkert match.
+- **Konsekvens:** Den senere API-service skal hente brugeridentiteten fra sessionen og tidspunktet fra serveren. Beslutningen skal gemmes transaktionelt og indgå i audit-loggen. `create-new` er kun en beslutning om næste trin og opretter ikke i sig selv et produkt.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-029 — Kort titel
+## D-030 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

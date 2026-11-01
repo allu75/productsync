@@ -27,6 +27,18 @@ Match gennemføres selvstændigt for hver leverandørvariant:
 
 Et sikkert resultat indeholder den valgte destination. Et tvetydigt resultat indeholder alle fundne kandidater, men ingen valgt destination. En usikker variant arver aldrig en anden variants match.
 
+## Manuel matchbeslutning
+
+`apps/api/src/matching/manual-match-decision.ts` repræsenterer medarbejderens efterfølgende valg. Der findes tre handlinger:
+
+- `select-existing`: vælg et eksisterende produkt og eventuelt en bestemt variant,
+- `create-new`: send leverandørvarianten videre mod et kontrolleret oprettelsesflow,
+- `ignore`: udelad varianten fra den aktuelle importkørsel.
+
+Brugerkommandoen indeholder kun handling, destination og en valgfri note. Beslutnings-id, importkørsel, bruger-id og tidspunkt tilføjes og valideres separat af backenden. Klienten må dermed ikke selv angive, hvem der traf beslutningen, eller hvornår den blev truffet.
+
+Beslutningen bevarer kandidatnøgle, kildevariant, kildepost og et uafhængigt øjebliksbillede af det automatiske matchresultat. Det gør det senere muligt at forklare både maskinens forslag og medarbejderens valg. Kontrakten kan også bruges til at tilsidesætte et tilsyneladende sikkert automatisk match efter manuel kontrol.
+
 ## Senere trin
 
-Manuelle valg, ignorering og markering til produktoprettelse implementeres som et særskilt lag med bruger-id, tidspunkt og audit. Matchresultatet skal derefter være input til konfliktsammenligning; match og datakonflikt forbliver to forskellige beslutninger.
+Beslutningerne skal senere gemmes transaktionelt og indgå i den fælles audit-log. Det effektive matchresultat skal derefter være input til konfliktsammenligning; match og datakonflikt forbliver to forskellige beslutninger.

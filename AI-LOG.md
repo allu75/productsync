@@ -665,3 +665,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den første testkørsel afslørede et ugyldigt kontrolciffer i test-fixturen `5701234567892`. Produktionsvalideringen blev bevaret, og testdata blev rettet til det gyldige `5701234567899`.
 - Brugeren kørte derefter hele API-testsuiten lokalt: 23 testfiler og alle 113 tests bestod.
 
+## Manuel matchbeslutningskontrakt implementeret
+
+- Der blev etableret et særskilt beslutningslag oven på det automatiske variantmatch uden database- eller PrestaShop-skrivning.
+- Medarbejderen kan vælge en eksisterende destination, markere varianten til oprettelse eller ignorere den i den aktuelle import. En valgfri begrundende note kan gemmes.
+- Brugerkommandoen kan ikke indeholde auditidentitet. Beslutnings-id, importkørsel, bruger-id og tidspunkt leveres gennem en separat, valideret backendkontekst.
+- Kandidatnøgle, kildevariant, kildepost og et uafhængigt øjebliksbillede af det automatiske matchgrundlag bevares, så en senere tilsidesættelse kan forklares.
+- Kontrakten tillader også manuel korrektion af et automatisk sikkert match. Markering til oprettelse er kun et flowvalg og opretter ikke i sig selv noget i PrestaShop.
+- Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 24 testfiler og alle 120 tests bestod.
+
