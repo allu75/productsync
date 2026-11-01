@@ -55,3 +55,9 @@ Filerne er testdata og dokumenterer ikke fuld leverandørkompatibilitet. Først 
 MVP-parseren bruger `csv-parse` og kræver, at kaldet vælger komma eller semikolon som separator. Automatisk gæt af separatoren er fravalgt, så importens fortolkning er synlig og reproducerbar.
 
 Første ikke-tomme række er kolonneoverskriften. Kolonnenavne skal være udfyldte og unikke, og alle datarækker skal have samme antal felter. Parseren understøtter citerede værdier, UTF-8 BOM og tomme linjer. Den konverterer kun den tomme streng til `null`; typer, enheder og forretningsbetydning hører fortsat til mapping- og normaliseringslaget.
+
+## XML-parser
+
+MVP-parseren bruger `fast-xml-parser` og kræver en eksplicit, punktsepareret poststi som `data.product`. Det sidste element kan gentages og bliver til én rå post pr. forekomst. Simple attributter skrives med `@`, eksempelvis `@id`, mens simple underfelter flades til stier som `dimensions.weight`.
+
+Rå XML-værdier forbliver tekst, og tomme eller manglende felter bliver `null`. Feltstier må højst have to segmenter inden for en post. Namespaces, `DOCTYPE`, brugerdefinerede entities, mixed content, gentagne felter i samme post og dybere strukturer afvises. Grænserne gør parsing reproducerbar og undgår, at MVP'en lover vilkårlig XML-understøttelse.

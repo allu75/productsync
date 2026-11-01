@@ -602,3 +602,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Tomme og dublerede kolonnenavne samt ujævnt kolonneantal afvises med klassificerede fejl. Poster bevarer deres fysiske CSV-række til senere fejlvisning og audit.
 - Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 15 testfiler og alle 57 tests bestod, herunder seks CSV-tests.
 
+## Afgrænset XML-parser implementeret
+
+- Brugeren godkendte `fast-xml-parser` og en eksplicit, punktsepareret poststi som XML-indgang til den fælles importkontrakt.
+- Gentagne elementer på poststien bliver rå poster. Simple attributter markeres med `@`, og underfelter flades til stier som `dimensions.weight` med højst to feltsegmenter.
+- Tomme og manglende felter bliver `null`; tal, booleske værdier og enheder bevares som tekst uden produktfortolkning.
+- Ugyldig XML, manglende eller tvetydig poststi, namespaces, `DOCTYPE`/brugerdefinerede entities, mixed content, gentagne felter i samme post og dybere strukturer afvises med klassificerede fejl.
+- Attributter ordnes eksplicit før underelementer, så feltvisningen er stabil og ikke afhænger af parserbibliotekets interne objektrækkefølge.
+- Den rensede Centrano-lignende referencefil gav to poster og 13 rå felter via `data.product`. Typekontrol, lint og build bestod, og brugeren kørte hele API-testsuiten lokalt: 16 testfiler og alle 66 tests bestod.
+
