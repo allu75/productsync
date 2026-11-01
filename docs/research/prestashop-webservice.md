@@ -234,3 +234,11 @@ PrestaShops statusside rapporterer, at `http://localhost:8080/api` ikke kan nås
 
 1. Udvid ikke skrive-spiket til generel synkronisering, før ændringsplan, brugerens godkendelse, audit og delvis fejlhåndtering er implementeret.
 2. Sammenlign kun med PrestaShop 1.7.8.11, hvis den supplerende kompatibilitetstest prioriteres.
+
+## Read-only friskhedskontrol
+
+Den første adapterkobling genlæser `description` fra `/api/products/` med eksakt `filter[id]`, eksplicit sprog og JSON-format. Værdien sendes til ændringsplanens generiske friskhedskontrol, som sammenligner med den godkendte før-værdi.
+
+Koblingen er foreløbig begrænset til standardproduktets beskrivelse. Felter med enheder, associationer eller kombinationssemantik understøttes ikke, før deres mapping er dokumenteret. Den lokale kommando `npm.cmd run prestashop:freshness -w @productsync/api` udfører to læsninger af det dedikerede testprodukt og ingen skrivning.
+
+Den første live-kørsel viste, at enkeltprodukt-endpointets JSON-format afveg fra listeformatet. Læsningen blev derfor flyttet til `/api/products/` med et eksakt `filter[id]`, samme validerede `products`-struktur som adapterens øvrige produktlæsninger og kontrol af præcis ét forventet produkt. Den efterfølgende live-kørsel genlæste produkt 20 og gav status `ready` uden skrivning.

@@ -19,6 +19,7 @@
     "prestashop:catalog": "tsx --env-file=.env src/adapters/prestashop/catalog-context-check.ts",
     "prestashop:languages": "tsx --env-file=.env src/adapters/prestashop/languages-check.ts",
     "prestashop:version": "tsx --env-file=.env src/adapters/prestashop/version-check.ts",
+    "prestashop:freshness": "tsx --env-file=.env src/adapters/prestashop/freshness-check.ts",
     "prestashop:write-spike": "tsx --env-file=.env src/adapters/prestashop/write-spike-check.ts",
     "db:check": "tsx --env-file=.env src/db/check.ts",
     "db:migrate": "tsx --env-file=.env src/db/migrate.ts",

@@ -51,3 +51,9 @@ Hver feltændring klassificeres derefter selvstændigt:
 - `DESTINATION_VALUE_CHANGED`, når nogen har ændret værdien efter planlægningen.
 
 Resultatet kan være `ready`, `partially-blocked` eller `blocked`. Dermed bevares præcis status for alle ændringer, mens en forældet ændring ikke får lov at overskrive nyere data. Dette lag modtager de genlæste værdier; adapterfunktionen, som henter dem umiddelbart før skrivning, implementeres separat.
+
+### Første PrestaShop-kobling
+
+`apps/api/src/adapters/prestashop/freshness.ts` genlæser beskrivelsen for et standardprodukt i forbindelsens valgte sprog og sender værdien direkte til den generiske friskhedskontrol. En lokal diagnose kan køres uden skrivning med scriptet `prestashop:freshness`.
+
+Første kobling understøtter bevidst kun feltet `description` på et hovedprodukt. Kombinationer og øvrige felter afvises eksplicit, indtil den præcise PrestaShop-repræsentation, enhedskonvertering og variantsemantik er dokumenteret og testet.

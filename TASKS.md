@@ -173,6 +173,7 @@
 - [ ] Persistér godkendelsen og håndhæv den ved oprettelse af en synkroniseringskørsel.
 - [x] Fastlæg ændringsplanens informationsindhold og eksplicitte godkendelse.
 - [x] Definér og test feltvis friskhedskontrol mod nyere destinationsværdier før opdatering.
+- [x] Kobl standardproduktets beskrivelse til read-only genlæsning og friskhedskontrol i PrestaShop-adapteren.
 - [ ] Kobl friskhedskontrollen til genlæsning fra PrestaShop umiddelbart før hver skriveoperation.
 - [ ] Sørg for, at genforsøg ikke skaber ukontrollerede dobbeltændringer.
 - [ ] Log hvem/hvad/hvornår/resultat for hver kørsel.

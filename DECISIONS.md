@@ -314,10 +314,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At stole på den tidligere læsning blev fravalgt, fordi det kan give tabte opdateringer. At stoppe alle uafhængige ændringer ved én nyere feltværdi blev fravalgt, fordi kørslen skal kunne fortsætte kontrolleret. At overskrive og blot logge forskellen bagefter blev fravalgt som utilstrækkelig databeskyttelse.
 - **Konsekvens:** PrestaShop-adapteren skal senere genlæse værdien så tæt på skriveoperationen som muligt. Det blokerede felt skal vises som en ny konflikt, mens klare felter kan behandles og rapporteres separat. Kontrollen er ikke en database-transaktion på tværs af ProductSync og PrestaShop, men reducerer tidsvinduet for tabte opdateringer.
 
+## D-035 — Friskhedsadapteren udvides felt for felt med eksplicit semantik
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** Den første direkte PrestaShop-friskhedskontrol understøtter kun beskrivelsen på et standardprodukt i det valgte sprog. Kombinationer og andre felter afvises eksplicit, indtil deres præcise repræsentation og eventuelle enhedskonvertering er fastlagt og testet.
+- **Begrundelse:** PrestaShop fordeler data mellem produkt, kombination, associationer og konfigurerbare enheder. En generisk antagelse kan sammenligne forskellige betydninger, eksempelvis produktvægt og kombinationens vægtpåvirkning, og dermed give falsk sikkerhed.
+- **Alternativer:** At hente `full` og mappe alle felter direkte blev fravalgt, fordi formatlighed ikke dokumenterer semantisk lighed. At behandle ikke-understøttede felter som manglende blev fravalgt, fordi en konfigurationsmangel da kan ligne en midlertidig læsefejl.
+- **Konsekvens:** Ikke-understøttede planfelter stopper adapterkontrollen med en klassificeret fejl. Hvert nyt felt skal have dokumenteret mapping, normalisering og tests for både uændret og nyere destinationsværdi. Beskrivelsespiloten kan afprøves lokalt uden at skrive til PrestaShop.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-035 — Kort titel
+## D-036 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

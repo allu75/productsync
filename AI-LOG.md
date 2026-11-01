@@ -725,3 +725,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Hvis planen eller godkendelsesøjebliksbilledet er ændret efter godkendelsen, afvises hele kontrolgrundlaget.
 - Kontrollen er read-only og modtager de aktuelle værdier som input. Direkte genlæsning gennem PrestaShop-adapteren implementeres separat. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 30 testfiler og alle 168 tests bestod.
 
+## PrestaShop-beskrivelse koblet til friskhedskontrol
+
+- Adapteren kan nu genlæse `description` for et standardprodukt i det valgte sprog og sende værdien direkte til den godkendte plans friskhedskontrol.
+- Produkt-id og svarformat valideres, gentagne beskrivelsesændringer for samme produkt medfører kun én læsning, og nyere PrestaShop-indhold blokerer den planlagte ændring.
+- Kombinationer og øvrige felter afvises med en eksplicit fejl. Denne konservative afgrænsning undgår skjulte antagelser om blandt andet vægtenheder, kombinationspåvirkninger og associationer.
+- En lokal `prestashop:freshness`-diagnose bygger en midlertidig godkendt plan omkring det dedikerede testprodukt og genlæser beskrivelsen uden at skrive noget.
+- TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 31 testfiler og alle 175 tests bestod. Den read-only lokale diagnose genlæste derefter beskrivelsen for PrestaShop-produkt 20 og gav status `ready` uden skrivning.
+
