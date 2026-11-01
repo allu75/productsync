@@ -1,0 +1,91 @@
+import { describe, expect, it, vi } from 'vitest';
+import { listProductVariants } from './variants.js';
+
+const connection = {
+  baseUrl: 'http://localhost:8080',
+  apiKey: 'A'.repeat(32),
+};
+
+describe('listProductVariants', () => {
+  it('joins combinations, stock and option names', async () => {
+    const fetchImplementation = vi.fn<typeof fetch>(async (input) => {
+      const url = new URL(input.toString());
+
+      if (url.pathname === '/api/combinations/') {
+        return Response.json({
+          combinations: [
+            {
+              id: 1,
+              id_product: 1,
+              reference: 'demo_1',
+              ean13: '',
+              price: '0.000000',
+              weight: '0.000000',
+              associations: {
+                product_option_values: [{ id: 1 }, { id: 8 }],
+              },
+            },
+          ],
+        });
+      }
+
+      if (url.pathname === '/api/stock_availables/') {
+        return Response.json({
+          stock_availables: [{ id_product_attribute: 1, quantity: 300 }],
+        });
+      }
+
+      if (url.pathname === '/api/product_option_values/') {
+        return Response.json({
+          product_option_values: [
+            { id: 1, id_attribute_group: 1, name: 'S' },
+            { id: 8, id_attribute_group: 2, name: 'White' },
+          ],
+        });
+      }
+
+      if (url.pathname === '/api/product_options/') {
+        return Response.json({
+          product_options: [
+            { id: 1, name: 'Size' },
+            { id: 2, name: 'Color' },
+          ],
+        });
+      }
+
+      return new Response('', { status: 404 });
+    });
+
+    await expect(
+      listProductVariants(connection, 1, fetchImplementation),
+    ).resolves.toEqual([
+      {
+        id: 1,
+        productId: 1,
+        reference: 'demo_1',
+        ean13: null,
+        priceImpact: '0.000000',
+        weightImpact: '0.000000',
+        quantity: 300,
+        options: [
+          { groupId: 1, groupName: 'Size', valueId: 1, valueName: 'S' },
+          {
+            groupId: 2,
+            groupName: 'Color',
+            valueId: 8,
+            valueName: 'White',
+          },
+        ],
+      },
+    ]);
+  });
+
+  it('rejects invalid product ids before making requests', async () => {
+    const fetchImplementation = vi.fn<typeof fetch>();
+
+    await expect(
+      listProductVariants(connection, 0, fetchImplementation),
+    ).rejects.toThrow('positivt heltal');
+    expect(fetchImplementation).not.toHaveBeenCalled();
+  });
+});

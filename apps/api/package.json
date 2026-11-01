@@ -10,6 +10,7 @@
     "test": "vitest run",
     "prestashop:check": "tsx --env-file=.env src/adapters/prestashop/check.ts",
     "prestashop:products": "tsx --env-file=.env src/adapters/prestashop/products-check.ts",
+    "prestashop:variants": "tsx --env-file=.env src/adapters/prestashop/variants-check.ts",
     "db:check": "tsx --env-file=.env src/db/check.ts",
     "db:migrate": "tsx --env-file=.env src/db/migrate.ts",
     "db:codegen": "kysely-codegen --config-file src/db/codegen.config.ts"

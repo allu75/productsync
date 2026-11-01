@@ -21,7 +21,7 @@ API-roden returnerede XML og bekræftede følgende rettigheder for `products`:
 - `PATCH=false`
 - `DELETE=false`
 
-Det verificerer forbindelse, autentifikation og read-only-adgang til produktressourcen. Det verificerer endnu ikke hentning af konkrete produktdata, oprettelse, opdatering, varianter, lager eller billeder.
+Det verificerer forbindelse, autentifikation og read-only-adgang til produktressourcen. Det verificerer på dette trin endnu ikke oprettelse, opdatering eller billeder.
 
 ProductSyncs første tekniske forbindelseskontrol blev efterfølgende kørt mod miljøet og bekræftede samme read-only-adgang. Kontrollen validerer lokal konfiguration med Zod, sender nøglen via `Authorization`-headeren og viser ikke nøglen i succes- eller fejlbeskeder.
 
@@ -44,6 +44,26 @@ PrestaShop 9.2.1 returnerede HTTP 200 og ét demo-produkt. Følgende formater bl
 
 Adapterfunktionen validerer svaret med Zod, omsætter tom reference/EAN til `null` og aktiv-status til boolean. Prisen bevares som decimaltekst for ikke at indføre binære afrundingsfejl.
 
+## Varianter og lager
+
+Demo-produkt 1 havde otte `combinations`, seks `product_option_values` og ni `stock_availables`. Relationerne blev verificeret gennem ressourcerne:
+
+- `combinations`
+- `product_option_values`
+- `product_options`
+- `stock_availables`
+
+Hver kombination havde to egenskabsværdier: én størrelse og én farve. Kombinationerne dækkede størrelserne S, M, L og XL samt farverne White og Black, i alt otte varianter.
+
+Lagerrelationen bruger `stock_available.id_product_attribute`:
+
+- værdien `0` repræsenterede hovedproduktets samlede lagerpost,
+- værdierne `1`–`8` pegede på kombinationerne med samme id.
+
+Hver af de otte demo-varianter havde lagerantal 300. Adapterens read-only-funktion sammenkobler kombination, egenskabsgruppe, egenskabsværdi og lagerpost og validerer alle fire svar med Zod.
+
+Kombinationens `price` og `weight` blev observeret som tillæg til hovedproduktets værdier. De navngives derfor `priceImpact` og `weightImpact` i adapterresultatet og må ikke behandles som variantens endelige pris eller vægt.
+
 ## Sikkerhed og afgrænsning
 
 - API-nøglen behandles som et password og må ikke indsættes i URL'er, logs, dokumentation eller commits.
@@ -57,8 +77,8 @@ PrestaShops statusside rapporterer, at `http://localhost:8080/api` ikke kan nås
 
 ## Næste undersøgelser
 
-1. Kortlæg nødvendige read-only-ressourcer for produkter, varianter, lager, kategorier, producenter, leverandører og billeder.
+1. Kortlæg nødvendige read-only-ressourcer for kategorier, producenter, leverandører og billeder.
 2. Dokumentér pagination, filtrering og fejlsvar.
-3. Undersøg lokaliserede felter og variantrelationer med konkrete demo-data.
+3. Undersøg lokaliserede felter og billedrelationer med konkrete demo-data.
 4. Opret senere en særskilt testnøgle til kontrollerede skriveoperationer i testmiljøet.
 5. Sammenlign kun med PrestaShop 1.7.8.11, hvis den supplerende kompatibilitetstest prioriteres.

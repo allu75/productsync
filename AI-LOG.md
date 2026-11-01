@@ -536,4 +536,8 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den første afgrænsede produktforespørgsel hentede ét PrestaShop 9.2.1-demo-produkt med eksplicitte felter og `limit=1`.
 - En lille adapterfunktion validerer JSON-svaret med Zod og normaliserer tom reference/EAN samt aktiv-status uden at omdanne pris til et flydende tal.
 - Brugeren kørte den udvidede API-testsuite lokalt: to testfiler og alle seks tests bestod.
+- PrestaShop-nøglen blev udvidet med read-only-adgang til `combinations`, `product_options`, `product_option_values` og `stock_availables`.
+- Demo-produkt 1 bekræftede otte kombinationer, størrelse/farve-relationer og én lagerpost pr. kombination samt en separat hovedproduktpost.
+- En read-only variantfunktion sammenkobler de fire ressourcer og returnerer otte validerede varianter med egenskaber og lager. Pris og vægt fra kombinationen navngives som påvirkninger frem for endelige værdier.
+- Brugeren kørte den udvidede API-testsuite lokalt: tre testfiler og alle otte tests bestod.
 

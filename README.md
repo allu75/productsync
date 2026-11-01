@@ -98,3 +98,9 @@ Et enkelt, afgrænset produktudsnit kan hentes read-only med:
 ```powershell
 npm.cmd run prestashop:products -w @productsync/api
 ```
+
+Varianter, egenskaber og lager for demo-produkt 1 kan kontrolleres read-only med:
+
+```powershell
+npm.cmd run prestashop:variants -w @productsync/api
+```
