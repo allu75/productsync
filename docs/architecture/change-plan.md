@@ -30,3 +30,11 @@ Opsummeringen indeholder antal nye og opdaterede produkter, berørte varianter, 
 ## Afgrænsning
 
 Dette trin danner kun planen. Persistens, brugerens endelige plangodkendelse, kontrol mod nyere PrestaShop-værdier, udførelse, delresultater og genforsøg implementeres i senere trin.
+
+## Eksplicit godkendelse
+
+`apps/api/src/planning/change-plan-approval.ts` registrerer en eksplicit bekræftelse af en plan med backend-styret bruger-id og tidspunkt. En blokeret plan kan ikke godkendes.
+
+Godkendelsen indeholder et uafhængigt øjebliksbillede af planen og et deterministisk SHA-256-fingeraftryk. Før senere udførelse skal både den aktuelle plan og det gemte øjebliksbillede fortsat passe til fingeraftrykket. En ændret plan kræver derfor en ny godkendelse.
+
+Godkendelsen udfører ikke selv planen og er endnu ikke persisteret. Databasepersistens og transaktionel sammenkobling med en synkroniseringskørsel følger senere.

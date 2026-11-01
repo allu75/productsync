@@ -169,7 +169,8 @@
 ### Synkronisering, sikkerhed og sporbarhed
 
 - [x] Generér en read-only ændringsplan før eksterne data ændres.
-- [ ] Kræv godkendelse efter projektets felt- og konfliktpolitik.
+- [x] Definér og test auditérbar godkendelse efter projektets felt- og konfliktpolitik.
+- [ ] Persistér godkendelsen og håndhæv den ved oprettelse af en synkroniseringskørsel.
 - [x] Fastlæg ændringsplanens informationsindhold og eksplicitte godkendelse.
 - [ ] Undersøg og implementér teknisk kontrol mod nyere PrestaShop-værdier før opdatering.
 - [ ] Sørg for, at genforsøg ikke skaber ukontrollerede dobbeltændringer.

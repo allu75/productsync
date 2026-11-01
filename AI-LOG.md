@@ -709,3 +709,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Nye produkter markeres som inaktive, skjulte og ikke-bestilbare kladder. Opsummeringen tæller ændringer, produkter, varianter, bevarede værdier og blokeringer.
 - TypeScript-build bestod. Brugeren kørte hele API-testsuiten lokalt: 28 testfiler og alle 156 tests bestod.
 
+## Auditérbar godkendelse af ændringsplan implementeret
+
+- Kun en eksplicit bekræftet plan i tilstanden `ready-for-approval` uden blokeringer kan godkendes.
+- Godkendelseskommandoen kan ikke angive bruger-id eller tidspunkt; disse værdier leveres gennem en separat, valideret backendkontekst.
+- Godkendelsen bevarer et uafhængigt planøjebliksbillede og et deterministisk SHA-256-fingeraftryk. Både den aktuelle plan og det gemte øjebliksbillede kan derfor kontrolleres før senere udførelse.
+- En ændret plan eller et ændret godkendelsesøjebliksbillede passer ikke længere til godkendelsen. Planen skal da godkendes på ny.
+- Laget udfører ingen PrestaShop-skrivning og persisterer endnu ikke godkendelsen. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 29 testfiler og alle 162 tests bestod.
+

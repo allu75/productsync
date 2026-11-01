@@ -296,10 +296,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At stole på de knapper, som frontend viser, blev fravalgt som en utilstrækkelig sikkerhedsgrænse. Kun at gemme den valgte slutværdi blev fravalgt, fordi gammel værdi, leverandørværdi og klassifikation da går tabt. Klientejet bruger-id og tidspunkt blev fravalgt af hensyn til auditintegritet.
 - **Konsekvens:** Den senere API-service skal genbruge beslutningsfunktionen og hente identitet fra sessionen og tid fra serveren. Beslutninger skal gemmes transaktionelt. Feltpolitikkens `allowedActions` er autoritativ og må ikke udvides af generelle massehandlinger.
 
+## D-033 — En godkendelse låser den konkrete ændringsplan
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** Kun en plan i tilstanden `ready-for-approval` uden blokeringer kan godkendes. Godkendelsen kræver eksplicit bekræftelse, får bruger-id og tidspunkt fra backenden og bevarer både et øjebliksbillede og et deterministisk SHA-256-fingeraftryk af planen. En ændret plan passer ikke længere til godkendelsen og skal godkendes på ny.
+- **Begrundelse:** En generel eller genanvendelig godkendelse ville kunne dække andre værdier end dem, medarbejderen faktisk gennemgik. Øjebliksbillede og fingeraftryk gør koblingen mellem brugerens valg og det efterfølgende skrivegrundlag entydig og auditérbar.
+- **Alternativer:** Kun at gemme plan-id blev fravalgt, fordi planens indhold da kunne ændres under samme identitet. At lade klienten levere bruger-id eller tidspunkt blev fravalgt af hensyn til auditintegritet. At udføre planen direkte ved godkendelse blev fravalgt, så persistens, friskhedskontrol og kontrolleret udførelse kan udgøre separate sikkerhedstrin.
+- **Konsekvens:** Godkendelsen skal senere gemmes transaktionelt. Før udførelse skal systemet kontrollere fingeraftrykket og derefter genlæse de aktuelle PrestaShop-værdier. En ændring af planen kræver en ny godkendelse.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-033 — Kort titel
+## D-034 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist
