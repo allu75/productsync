@@ -23,6 +23,7 @@ describe('listProductVariants', () => {
               weight: '0.000000',
               associations: {
                 product_option_values: [{ id: 1 }, { id: 8 }],
+                images: [{ id: 2 }],
               },
             },
           ],
@@ -67,6 +68,7 @@ describe('listProductVariants', () => {
         priceImpact: '0.000000',
         weightImpact: '0.000000',
         quantity: 300,
+        imageIds: [2],
         options: [
           { groupId: 1, groupName: 'Size', valueId: 1, valueName: 'S' },
           {

@@ -104,3 +104,9 @@ Varianter, egenskaber og lager for demo-produkt 1 kan kontrolleres read-only med
 ```powershell
 npm.cmd run prestashop:variants -w @productsync/api
 ```
+
+Demo-produktets første billede kan hentes og valideres i hukommelsen med:
+
+```powershell
+npm.cmd run prestashop:images -w @productsync/api
+```

@@ -64,6 +64,26 @@ Hver af de otte demo-varianter havde lagerantal 300. Adapterens read-only-funkti
 
 Kombinationens `price` og `weight` blev observeret som tillæg til hovedproduktets værdier. De navngives derfor `priceImpact` og `weightImpact` i adapterresultatet og må ikke behandles som variantens endelige pris eller vægt.
 
+## Produkt- og variantbilleder
+
+Demo-produkt 1 havde billed-id 1 og 2, og `id_default_image` var 1. Kombinationernes `associations.images` viste følgende mønster:
+
+- kombination 1, 3, 5 og 7 brugte billede 2,
+- kombination 2, 4, 6 og 8 brugte billede 1.
+
+Det bekræfter, at billeder tilhører produktet, mens kombinationer refererer til relevante produktbilleder. ProductSync skal derfor bevare både produktets billedliste, standardbilledet og variantrelationerne; et billede må ikke modelleres som en uafhængig kopi pr. variant.
+
+Selve billedet blev hentet read-only fra `/api/images/products/1/1` efter særskilt `GET`-rettighed til `images`. Svaret var HTTP 200, `image/jpeg` og 63.862 bytes.
+
+Den tekniske billedfunktion:
+
+- sender nøglen i `Authorization`-headeren,
+- accepterer kun GIF, JPEG og PNG,
+- afviser tomme billeder og billeder over 10 MB,
+- returnerer bytes i hukommelsen og skriver ikke automatisk til disk.
+
+Dette ændrer ikke den godkendte feltpolitik: eksisterende PrestaShop-billeder er beskyttede og må ikke automatisk overskrives af leverandørdata.
+
 ## Sikkerhed og afgrænsning
 
 - API-nøglen behandles som et password og må ikke indsættes i URL'er, logs, dokumentation eller commits.
@@ -77,8 +97,8 @@ PrestaShops statusside rapporterer, at `http://localhost:8080/api` ikke kan nås
 
 ## Næste undersøgelser
 
-1. Kortlæg nødvendige read-only-ressourcer for kategorier, producenter, leverandører og billeder.
+1. Kortlæg nødvendige read-only-ressourcer for kategorier, producenter og leverandører.
 2. Dokumentér pagination, filtrering og fejlsvar.
-3. Undersøg lokaliserede felter og billedrelationer med konkrete demo-data.
+3. Undersøg lokaliserede felter med konkrete demo-data.
 4. Opret senere en særskilt testnøgle til kontrollerede skriveoperationer i testmiljøet.
 5. Sammenlign kun med PrestaShop 1.7.8.11, hvis den supplerende kompatibilitetstest prioriteres.

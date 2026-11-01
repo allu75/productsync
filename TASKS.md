@@ -128,6 +128,7 @@
 - [ ] Dokumentér præcist hvilke PrestaShop-versioner adapteroperationerne er testet mod.
 - [x] Implementér læsning af et afgrænset produktudsnit.
 - [x] Afprøv read-only-sammenkobling af kombinationer, variantegenskaber og lager.
+- [x] Afprøv read-only-produkt- og variantbilleder med type- og størrelseskontrol.
 - [ ] Implementér opdatering af udvalgte felter i testmiljøet.
 - [ ] Håndtér timeouts, API-fejl og delvise fejl kontrolleret.
 - [ ] Skriv integrationstests eller en reproducerbar testprocedure.

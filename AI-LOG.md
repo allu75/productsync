@@ -540,4 +540,8 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Demo-produkt 1 bekræftede otte kombinationer, størrelse/farve-relationer og én lagerpost pr. kombination samt en separat hovedproduktpost.
 - En read-only variantfunktion sammenkobler de fire ressourcer og returnerer otte validerede varianter med egenskaber og lager. Pris og vægt fra kombinationen navngives som påvirkninger frem for endelige værdier.
 - Brugeren kørte den udvidede API-testsuite lokalt: tre testfiler og alle otte tests bestod.
+- Webservice-nøglen blev udvidet med `GET` til `images`; en kontrol før ændringen gav HTTP 401, og samme billedkald gav derefter HTTP 200.
+- Demo-produktets to billeder og kombinationernes billedrelationer blev kortlagt. Varianterne refererer til produktbilleder frem for at eje separate kopier.
+- En read-only billedfunktion validerer MIME-type og en grænse på 10 MB og returnerer bytes i hukommelsen uden automatisk lagring.
+- Brugeren kørte den udvidede API-testsuite lokalt: fire testfiler og alle 11 tests bestod.
 

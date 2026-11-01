@@ -16,6 +16,7 @@ const combinationResponseSchema = z.object({
         product_option_values: z.array(
           z.object({ id: z.number().int().positive() }),
         ),
+        images: z.array(z.object({ id: z.number().int().positive() })),
       }),
     }),
   ),
@@ -64,6 +65,7 @@ export interface PrestaShopVariantSummary {
   priceImpact: string;
   weightImpact: string;
   quantity: number | null;
+  imageIds: number[];
   options: PrestaShopVariantOption[];
 }
 
@@ -210,6 +212,7 @@ export async function listProductVariants(
     priceImpact: combination.price,
     weightImpact: combination.weight,
     quantity: stockByCombination.get(combination.id) ?? null,
+    imageIds: combination.associations.images.map((image) => image.id),
     options: combination.associations.product_option_values.map(({ id }) => {
       const value = valueById.get(id);
       const group = value ? groupById.get(value.id_attribute_group) : undefined;

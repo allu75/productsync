@@ -17,6 +17,6 @@ for (const variant of variants) {
     .map((option) => `${option.groupName}: ${option.valueName}`)
     .join(', ');
   console.log(
-    `Variant ${variant.id}: ${options}; lager ${variant.quantity ?? 'ukendt'}.`,
+    `Variant ${variant.id}: ${options}; lager ${variant.quantity ?? 'ukendt'}; billeder ${variant.imageIds.join(', ') || 'ingen'}.`,
   );
 }
