@@ -164,15 +164,41 @@ Status kan være `Accepteret`, `Foreslået`, `Erstattet` eller `Afvist`.
 - **Beslutning:** `kysely-codegen` anvendes til at generere `apps/api/src/db/generated.ts` fra det migrerede MySQL-skema.
 - **Begrundelse:** Værktøjet understøtter MySQL og Kysely direkte og passer til den godkendte migration-first-strategi. Migrationerne forbliver skemaets autoritative kilde, mens typerne afspejler den database, der faktisk er migreret.
 - **Alternativer:** Manuelt vedligeholdte databaseinterfaces blev fravalgt, fordi de kan komme ud af takt med migrationerne. En ORM, der genererer både schema og klient, blev fravalgt, fordi Kysely og migration-first allerede er valgt.
-- **Konsekvens:** Efter en skemaændring køres migrationerne først og derefter codegen. Den genererede fil committes, så typeændringer kan gennemgås. `DATABASE_URL` opbevares kun i den ignorerede lokale `.env`-fil.
+- **Konsekvens:** Efter en skemaændring køres migrationerne først og derefter codegen. Den genererede fil committes, så typeændringer kan gennemgås. Databasefelterne opbevares kun i den ignorerede lokale `.env`-fil, og codegen bygger forbindelses-URL'en i hukommelsen.
+
+## D-020 — PrestaShop 9.2 er primært testmål, mens 1.7.8.11 er referencecase
+
+- **Dato:** 2026-10-31
+- **Status:** Accepteret
+- **Beslutning:** ProductSyncs generiske motor er versionsuafhængig. PrestaShop-adapteren er versionsbevidst og testes primært mod PrestaShop 9.2. Praktikstedets PrestaShop 1.7.8.11 anvendes som reference for arbejdsgang og kan indgå som en supplerende kompatibilitetstest, hvis tiden tillader det.
+- **Begrundelse:** Et nyt selvstændigt produkt bør ikke bindes teknisk til en forældet version alene, men integration kan heller ikke kaldes universel uden konkrete tests. Skellet gør det muligt at genbruge motoren og samtidig være præcis om dokumenteret adapterkompatibilitet.
+- **Alternativer:** Kun 1.7.8.11 blev fravalgt som primært teknisk mål, fordi løsningen ellers bygges omkring en ældre referenceinstallation. En påstand om støtte til alle PrestaShop-versioner blev fravalgt, fordi den ikke kan dokumenteres inden for projektets scope.
+- **Konsekvens:** Testmiljøet bruger en fast PrestaShop 9.2-version. Forbindelsen registrerer den observerede PrestaShop-version, og ukendte eller ikke-testede versioner håndteres tydeligt. Rapporten skelner mellem arkitektonisk udvidelighed og faktisk verificeret kompatibilitet.
+
+## D-021 — PrestaShop-testmiljøet afvikles isoleret med Docker Compose
+
+- **Dato:** 2026-10-31
+- **Status:** Accepteret
+- **Beslutning:** PrestaShop 9.2 og dens separate MySQL 8.0-testdatabase afvikles lokalt med Docker Desktop, WSL 2 og Docker Compose. ProductSyncs egen udviklingsdatabase forbliver den lokale MySQL 8.4-installation på Windows.
+- **Begrundelse:** Et reproducerbart og isoleret miljø gør risikofyldte API- og synkroniseringstests mulige uden at påvirke ProductSyncs data eller en rigtig webshop. Adskillelsen gør det også tydeligt, hvilken database der tilhører henholdsvis systemet og integrationsmålet.
+- **Alternativer:** En ekstern delt PrestaShop-installation blev fravalgt på nuværende tidspunkt, fordi den giver mindre kontrol over version, data og nulstilling. En manuel Windows-installation blev fravalgt, fordi PrestaShops officielle container-image giver en mere reproducerbar opsætning.
+- **Konsekvens:** Compose-konfigurationen committes, mens credentials gemmes i en ignoreret lokal `.env`-fil. Kun PrestaShops webport publiceres på `127.0.0.1:8080`; testdatabasens porte publiceres ikke. Testmiljøets Docker-volumener kan nulstilles uafhængigt af `productsync_dev`.
+
+## D-022 — Adapterens første snit bruger PrestaShop Webservice API
+
+- **Dato:** 2026-10-31
+- **Status:** Accepteret
+- **Beslutning:** MVP-adapterens første snit bruger PrestaShops klassiske Webservice API med HTTP Basic Authentication. Hver forbindelse bruger en særskilt nøgle med mindst mulige rettigheder; den første lokale nøgle har kun `GET` til `products`.
+- **Begrundelse:** Webservice API'et findes i både PrestaShop 9.2 og referenceversionen 1.7.8.11 og giver derfor et realistisk fælles integrationspunkt. Den nye Admin API i PrestaShop 9 er teknisk mere moderne, men ville gøre første adapterversion 9.x-specifik.
+- **Alternativer:** PrestaShop 9 Admin API med OAuth2 blev vurderet, men udsættes som mulig senere adaptervariant. Direkte databaseadgang blev fravalgt, fordi den omgår platformens integrationsgrænse og kobler ProductSync til interne tabeller.
+- **Konsekvens:** Nøgler opbevares kun som secrets uden for Git, sendes i `Authorization`-headeren og må ikke indgå i URL eller logs. Rettigheder udvides trinvist pr. dokumenteret operation. Lokal HTTP er kun tilladt i det isolerede testmiljø; eksterne miljøer kræver HTTPS.
 
 ## Beslutninger der mangler
 
 Opret en ny nummereret post, når hvert punkt er afklaret:
 
-- Konkret codegen-værktøj og første implementeringsplan.
 - Databasetype og den første datamodel.
-- PrestaShop API og testmiljø.
+- Nødvendige PrestaShop Webservice-ressourcer, skriveoperationer og begrænsninger.
 - Matchstrategi og regler for tvetydige match.
 - Feltpolitik: automatiske, manuelt godkendte og beskyttede felter.
 - Konflikttyper og prioritering i UI'et.
@@ -183,7 +209,7 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-020 — Kort titel
+## D-023 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

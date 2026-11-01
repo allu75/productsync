@@ -8,6 +8,8 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
+    "prestashop:check": "tsx --env-file=.env src/adapters/prestashop/check.ts",
+    "prestashop:products": "tsx --env-file=.env src/adapters/prestashop/products-check.ts",
     "db:check": "tsx --env-file=.env src/db/check.ts",
     "db:migrate": "tsx --env-file=.env src/db/migrate.ts",
     "db:codegen": "kysely-codegen --config-file src/db/codegen.config.ts"

@@ -109,6 +109,8 @@ ProductSyncs generiske motor må derfor ikke have forretningslogik, der direkte 
 
 "Generisk" betyder i bachelorversionen, at flere dokumenterede CSV/XML-strukturer kan forbindes med samme normaliserede model gennem konfiguration og mapping. Det betyder ikke, at ProductSync uden opsætning kan forstå enhver vilkårlig XML- eller CSV-fil.
 
+Generiskhed betyder heller ikke udokumenteret kompatibilitet med alle PrestaShop-versioner. Den generiske motor skal være uafhængig af PrestaShop, mens adapteren må håndtere platforms- og versionsspecifikke forskelle. PrestaShop 9.2 er det primære tekniske testmål. PrestaShop 1.7.8.11 dokumenterer referencecasens kontekst og kan anvendes som supplerende kompatibilitetstest.
+
 Første udkast til den fælles model og MVP-feltliste findes i `docs/architecture/normalized-product-model.md`. Modellen skal valideres gennem kravarbejde, mappingeksempler og wireframes, før den omsættes til kode eller database.
 
 ### Kravmæssige observationer
@@ -841,6 +843,7 @@ Navn og øvrige produktdata kan vises som støtte ved manuel vurdering, men må 
 - Leverandørpris skal holdes adskilt fra PrestaShops salgspris.
 - Det skal afklares, hvilke værdier der anvendes til salgspris, EAN, kategorier og billeder ved oprettelse af helt nye produkter.
 - Det skal verificeres, om PrestaShop API'et teknisk kræver yderligere felter ved inaktiv oprettelse; eventuelle tekniske standardværdier må ikke forveksles med godkendte forretningsværdier.
+- Adapteren skal registrere eller kontrollere den observerede PrestaShop-version og må ikke påstå verificeret kompatibilitet med ikke-testede versioner.
 - Det skal defineres, hvordan EAN og SKU normaliseres uden at ændre identifikatorernes betydning.
 - Det skal afklares, hvordan leverandørens indkøbspris angiver valuta, moms og eventuelle rabatbetingelser.
 - Det skal afklares, hvilke tekniske specifikationer der modelleres struktureret i MVP'en, og hvilke der håndteres som fleksible attributter.
@@ -980,3 +983,4 @@ Når kravene er valideret, kobles de til:
 | 2026-10-30 | FR-020 og BR-012 valideret: samlet godkendt ændringsplan og ny kontrol af PrestaShop-værdien umiddelbart før opdatering. |
 | 2026-10-30 | FR-021–FR-022 valideret: fremdrift, filtrerbart kørselsresultat og sammenkædede genforsøg er Must; CSV-eksport af resultatet er Should. |
 | 2026-10-30 | Foreløbige målbare og evaluerbare succeskriterier fastlagt for pålidelig synkronisering, databeskyttelse og understøttelse af konflikthåndtering. |
+| 2026-10-31 | Generiskhed præciseret på platformsniveau: motoren er PrestaShop-uafhængig, adapteren er versionsbevidst, 9.2 er primært testmål, og 1.7.8.11 er reference/valgfri kompatibilitetstest. |

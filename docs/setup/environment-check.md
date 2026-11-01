@@ -15,14 +15,16 @@
 | Git | 2.47.1.windows.1 | Fundet | Globalt Git-navn og e-mail er konfigureret |
 | VS Code | 1.142.0 | Fundet | Kommandolinjeværktøjet `code` er tilgængeligt |
 | MySQL | 8.4.13 | Installeret | Tjenesten `MySQL84` kører automatisk; serveren lytter på 3306 og X Protocol på 33060 |
-| Docker | — | Ikke fundet | Hverken Docker eller Docker Compose blev fundet |
+| WSL | 2 | Installeret | Ubuntu kører med WSL 2 |
+| Docker | 29.9.2 | Installeret | Docker Desktop med WSL 2 blev verificeret med `hello-world` 2026-10-31 |
+| Docker Compose | 5.6.1 | Installeret | Compose bruges til det isolerede PrestaShop-testmiljø |
 
 ## Foreløbig anbefaling
 
 - Behold Node 24 som projektets hovedversion for at anvende en moden LTS-linje og minimere unødvendige versionsskift.
 - Node 24.22.2 er installeret og kan anvendes ved initialisering af repositoryet.
 - MySQL 8.4.13 LTS er installeret lokalt og verificeret som kørende Windows-tjeneste.
-- Docker er ikke et krav for den valgte arkitektur og bør kun installeres, hvis det giver en konkret fordel for database- eller PrestaShop-testmiljøet.
+- Docker bruges kun til det isolerede PrestaShop-testmiljø; ProductSyncs egen udviklingsdatabase forbliver den lokale MySQL-installation.
 
 Den officielle Node.js-oversigt viste ved kontrollen Node 24.22.2 som LTS. Versionsnummeret er tidsafhængigt og skal kontrolleres igen på installationstidspunktet.
 
@@ -32,6 +34,7 @@ Den officielle Node.js-oversigt viste ved kontrollen Node 24.22.2 som LTS. Versi
 - Node-installationen er opdateret til 24.22.2 LTS og verificeret fra en ny proces.
 - MySQL installeres lokalt på Windows og anvendes uden Docker i den første udviklingsfase.
 - MySQL 8.4.13 er installeret som tjenesten `MySQL84` med automatisk opstart.
+- WSL 2 og Docker Desktop er installeret til et reproducerbart PrestaShop-testmiljø.
 
 ## Praktisk bemærkning
 
@@ -46,6 +49,10 @@ MySQLs `bin`-mappe er føjet til brugerens Windows `PATH`. Den eksisterende Code
 - API-workspacets forbindelseskontrol er gennemført med succes via den ignorerede lokale `.env`-fil.
 - Den tomme Kysely-migrationsrunner er gennemført og rapporterer, at migrationerne er ajour.
 
-## Fortsat åben beslutning
+## PrestaShop-testmiljø
 
-- Separat beslutning om, hvordan en isoleret PrestaShop-testinstallation skal afvikles.
+- PrestaShop 9.2 kører i Docker sammen med en separat MySQL 8.0-container.
+- Butikken er kun publiceret lokalt på `http://localhost:8080`; testdatabasens porte publiceres ikke mod Windows.
+- PrestaShop bruger både et lokalt webnetværk og et internt databasenetværk. Databasen er kun tilsluttet det interne netværk.
+- Installation, butiksadgang, den genererede administrationsadresse og administratorlogin er verificeret.
+- Lokale credentials ligger i `infra/prestashop/.env`, som ignoreres af Git.

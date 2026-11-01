@@ -506,3 +506,34 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den tomme migrationsrunner blev gennemført med resultatet "Databasemigrationerne er ajour".
 - `kysely-codegen` køres først efter den første egentlige skemamigration, så den midlertidige tomme DB-type ikke overskrives unødigt.
 
+## PrestaShop-version og generiskhed præciseret
+
+- Praktikstedets skærmbillede identificerede PrestaShop 1.7.8.11 som referenceversion.
+- Brugeren påpegede korrekt, at et generisk produkt ikke bør bindes til praktikstedets version.
+- Beslutningen blev revideret: den generiske motor er PrestaShop-uafhængig, mens adapteren er versionsbevidst.
+- PrestaShop 9.2 er primært teknisk testmål. Version 1.7.8.11 bruges som kontekst og eventuel supplerende kompatibilitetstest.
+- ProductSync må kun påstå kompatibilitet med versioner, som de relevante adapteroperationer faktisk er testet imod.
+
+## Lokalt PrestaShop-testmiljø etableret
+
+- WSL 2, Docker Desktop og Docker Compose blev installeret og verificeret med Dockers `hello-world`-container.
+- Der blev tilføjet en isoleret Compose-opsætning til PrestaShop 9.2 med en separat MySQL-container og persistente Docker-volumener.
+- PrestaShop er kun tilgængelig lokalt på port 8080, og testdatabasens port eksponeres ikke mod Windows.
+- Lokale database- og administratorpasswords placeres i en Git-ignoreret `.env`-fil og må ikke deles med Codex eller committes.
+- Den første installation blev ufuldstændig, fordi begge containere kun var tilsluttet et helt internt Docker-netværk. PrestaShop fik derfor et separat webnetværk, mens databasen forblev på det interne netværk.
+- Det fejlbehæftede, endnu tomme testmiljø blev nulstillet, hvorefter den automatiske installation gennemførte med engelsk standardsprog.
+- Butiksporten `http://localhost:8080`, den genererede administrationsadresse og administratorlogin blev verificeret. Den tilfældigt genererede administrationssti aflæses lokalt fra installationsloggen og gemmes ikke i projektdokumentationen.
+
+## Første PrestaShop Webservice-adgang verificeret
+
+- Webservice-funktionen blev aktiveret i PrestaShop 9.2.1.
+- Brugeren oprettede en separat lokal udviklingsnøgle med kun `GET`-rettighed til `products` og delte ikke nøglen med Codex.
+- API-roden på `/api/` returnerede XML og bekræftede, at læsning var tilladt, mens `POST`, `PUT`, `PATCH` og `DELETE` var afvist.
+- API-nøglen skal opbevares i den ignorerede `apps/api/.env`; eksempelkonfigurationen indeholder kun en pladsholder.
+- API-workspacet fik en lille read-only forbindelseskontrol, separat Zod-validering af PrestaShop-konfigurationen og enhedstests med falske HTTP-svar.
+- Den rigtige lokale kontrol gennemførte og bekræftede adgang til `products` uden at logge nøglen.
+- Brugeren kørte API-workspacets Vitest-suite lokalt: to testfiler og alle fire tests bestod.
+- Den første afgrænsede produktforespørgsel hentede ét PrestaShop 9.2.1-demo-produkt med eksplicitte felter og `limit=1`.
+- En lille adapterfunktion validerer JSON-svaret med Zod og normaliserer tom reference/EAN samt aktiv-status uden at omdanne pris til et flydende tal.
+- Brugeren kørte den udvidede API-testsuite lokalt: to testfiler og alle seks tests bestod.
+

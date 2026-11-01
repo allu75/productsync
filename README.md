@@ -10,6 +10,7 @@ Projektets problemformulering, afgrænsning og beslutninger findes i `PROJECT.md
 - npm 11 eller nyere
 - MySQL 8.4 LTS
 - Git
+- Docker Desktop med WSL 2 til det isolerede PrestaShop-testmiljø
 
 ## Struktur
 
@@ -21,6 +22,8 @@ packages/
   contracts/  Delte Zod-kontrakter og afledte TypeScript-typer
 tests/
   e2e/        Playwright-scenarier
+infra/
+  prestashop/ Isoleret PrestaShop 9.2-testmiljø
 ```
 
 ## Installation
@@ -79,3 +82,19 @@ npm.cmd run db:codegen
 ```
 
 Migrationer er den autoritative beskrivelse af skemaet. `db:codegen` køres efter en skemaændring og overskriver `apps/api/src/db/generated.ts` med Kyselys TypeScript-databasetyper.
+
+## PrestaShop-testmiljø
+
+PrestaShop og dens testdatabase kører isoleret i Docker og deler ikke database med ProductSync. Se `infra/prestashop/README.md` for første opstart, stop og kontrolleret nulstilling.
+
+API'ets lokale `apps/api/.env` skal indeholde `PRESTASHOP_BASE_URL` og `PRESTASHOP_API_KEY`. Nøglen må ikke deles eller committes. Den aktuelle read-only-forbindelse kan kontrolleres fra repositoryets rod med:
+
+```powershell
+npm.cmd run prestashop:check -w @productsync/api
+```
+
+Et enkelt, afgrænset produktudsnit kan hentes read-only med:
+
+```powershell
+npm.cmd run prestashop:products -w @productsync/api
+```

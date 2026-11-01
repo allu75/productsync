@@ -19,8 +19,9 @@
 - [x] Vælg Vitest og Playwright som testværktøjer.
 - [x] Vælg npm workspaces og én `package-lock.json` til repositoryet.
 - [x] Vælg TypeScript og Zod 4 til delte API-kontrakter og runtime-validering.
-- [ ] Vælg konkret codegen-værktøj og politik for genereret output under projektopsætningen.
-- [ ] Etablér eller få adgang til en isoleret PrestaShop-testinstallation.
+- [x] Vælg konkret codegen-værktøj og politik for genereret output under projektopsætningen.
+- [x] Etablér eller få adgang til en isoleret PrestaShop-testinstallation.
+- [x] Vælg PrestaShop 9.2 som primært testmål og 1.7.8.11 som reference/valgfri kompatibilitetstest.
 - [ ] Indsaml 1–2 realistiske og anonymiserede leverandørfiler i CSV/XML.
 - [ ] Validér og færdigafgræns MVP'ens produktfelter ud fra `docs/architecture/normalized-product-model.md`.
 - [ ] Prioritér varianter, billeder, priser, lagerdata og fleksible tekniske attributter særskilt i MVP'en.
@@ -123,7 +124,9 @@
 ### PrestaShop-adapter
 
 - [ ] Afklar autentifikation, endpoints og nødvendige produktoperationer.
-- [ ] Implementér læsning af et afgrænset produktudsnit.
+- [ ] Registrér og håndtér observeret PrestaShop-version i adapterforbindelsen.
+- [ ] Dokumentér præcist hvilke PrestaShop-versioner adapteroperationerne er testet mod.
+- [x] Implementér læsning af et afgrænset produktudsnit.
 - [ ] Implementér opdatering af udvalgte felter i testmiljøet.
 - [ ] Håndtér timeouts, API-fejl og delvise fejl kontrolleret.
 - [ ] Skriv integrationstests eller en reproducerbar testprocedure.
