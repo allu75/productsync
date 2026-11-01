@@ -46,7 +46,21 @@ Kontrakten kan beskrive:
 - gram eller kilogram til gram,
 - konfigurerede lagertekster til `available`, `limited`, `unavailable` eller `unknown`.
 
-Transformationernes rækkefølge gemmes. Udførelse, feltkompatibilitet og forhåndsvisning implementeres i et efterfølgende trin. Vilkårlige scripts, regulære udtryk indtastet af brugeren og automatisk valutakonvertering er fortsat fravalgt.
+Transformationernes rækkefølge gemmes og udføres af `apps/api/src/importing/transformation-engine.ts`. Hvert trin registrerer input og output, så det senere kan vises i en forhåndsvisning. Vilkårlige scripts, regulære udtryk indtastet af brugeren og automatisk valutakonvertering er fortsat fravalgt.
+
+## Transformationsresultat og fejl
+
+En vellykket felttransformation returnerer den endelige værdi og en ordnet sporingskæde med transformationstype, input og output. Tomme værdier kan fortsætte som `null`, mens nul bevares som en værdi.
+
+En fejl indeholder:
+
+- klassificeret fejlkode og forståelig teknisk besked,
+- kildepostens indeks og kildefelt,
+- den oprindelige rå værdi,
+- indekset og typen på det fejlede transformationstrin,
+- alle trin, der lykkedes før fejlen.
+
+Motoren gætter ikke. En ukendt lagertekst, et ugyldigt decimaltal eller en uforenelig transformationsrækkefølge giver en sporbar feltfejl, som den senere importvisning skal oversætte til en brugerrettet forklaring.
 
 ## Validering mod en kilde
 

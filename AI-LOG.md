@@ -629,3 +629,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Valideringen afviser forkert kildeformat, ukendt grupperingsfelt, ukendte aktive kildefelter og flere aktive mappings til samme målfelt. Automatisk mapping accepteres ikke.
 - Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 18 testfiler og alle 80 tests bestod, herunder syv tests af mappingprofilen.
 
+## Sporbar transformationsmotor implementeret
+
+- Mappingprofilens transformationer udføres nu af en ren backendfunktion uden database- eller netværkskald.
+- Hvert transformationstrin registrerer indeks, type, input og output. Et vellykket resultat bevarer dermed en komplet forhåndsvisningsklar sporingskæde.
+- Fejl klassificeres som typekonflikt, ugyldigt decimaltal, ugyldig måleværdi eller ukendt lagertekst og knyttes til kildepost, kildefelt, rå værdi og præcist transformationstrin.
+- Decimaler med konfigureret komma eller punktum normaliseres til decimaltekst. Centimeter/millimeter og kilogram/gram konverteres til modellens eksplicitte enheder.
+- Lagertekster fortolkes kun gennem profilens synlige regler. Ukendte værdier giver fejl frem for et skjult standardgæt.
+- Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 19 testfiler og alle 89 tests bestod, herunder ni tests af transformationsmotoren.
+
