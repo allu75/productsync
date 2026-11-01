@@ -611,3 +611,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Attributter ordnes eksplicit før underelementer, så feltvisningen er stabil og ikke afhænger af parserbibliotekets interne objektrækkefølge.
 - Den rensede Centrano-lignende referencefil gav to poster og 13 rå felter via `data.product`. Typekontrol, lint og build bestod, og brugeren kørte hele API-testsuiten lokalt: 16 testfiler og alle 66 tests bestod.
 
+## Normaliseret produktmodel fastlagt
+
+- Brugeren godkendte millimeter, gram og kubikcentimeter som interne måleenheder samt decimaltekst, ISO-valuta og eksplicit momsgrundlag for penge.
+- Den backend-interne Zod-kontrakt repræsenterer ufuldstændige leverandørdata uden at kræve database-ID'er. Nul bevares som værdi og adskilles fra `null`.
+- Produktværdier holdes enkle, mens feltsti, kildepost, kildefelt, rå værdi og transformation gemmes separat som proveniens.
+- Identifikatorer som EAN og SKU bevares som tekst. Fleksible specifikationer og variantattributter bruger navn, værdi og valgfri enhed.
+- Matching og opdatering kan arbejde videre med ufuldstændige kandidater. Kun oprettelsesvalideringen kræver produktnavn, hovedreference og en unik SKU for hver variant.
+- Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 17 testfiler og alle 73 tests bestod, herunder syv tests af modellen og dens kontekstafhængige validering.
+

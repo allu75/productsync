@@ -30,7 +30,7 @@
 - [x] Fastlæg faglige minimumsfelter for nye inaktive produkter.
 - [x] Verificér PrestaShops tekniske minimumsfelter for inaktiv oprettelse i testmiljøet.
 - [ ] Definér sikkerhed og begrænsninger for HTTPS-filimport.
-- [ ] Definér obligatoriske normaliserede felter for match, opdatering og oprettelse.
+- [x] Definér obligatoriske normaliserede felter for match, opdatering og oprettelse.
 - [x] Fastlæg MVP'ens konkrete CSV- og XML-afgrænsning.
 - [x] Vælg MVP'ens konkrete transformationstyper.
 - [x] Fastlæg rettigheder, bekræftelse, forhåndsvisning og audit for leverandørmapping.
@@ -105,7 +105,7 @@
 ### Domæne og arkitektur
 
 - [ ] Tegn et systemkontekstdiagram.
-- [ ] Definér det normaliserede produktformat.
+- [x] Definér det normaliserede produktformat.
 - [ ] Definér grænser mellem kerne, import, adapter og web-UI.
 - [ ] Modellér importkørsel, produktpost, match, ændringsforslag, konflikt og synkroniseringsresultat.
 - [ ] Beslut lagring af konfiguration, logs og kørselshistorik.

@@ -1,4 +1,4 @@
-# Normaliseret produktmodel — første udkast
+# Normaliseret produktmodel — MVP-kontrakt
 
 ## Formål
 
@@ -6,7 +6,7 @@ Den normaliserede produktmodel er ProductSyncs fælles sprog mellem leverandørm
 
 Leverandørfelter som Centranos `group_id`, `model` og `in_stock` må kun eksistere i kilde- og mappinglaget. Efter normalisering arbejder resten af systemet med neutrale begreber.
 
-Modellen er et krav- og designudkast, ikke en færdig TypeScript-, database- eller API-model.
+Modellen er implementeret som en backend-intern Zod-kontrakt i `apps/api/src/importing/normalized-product.ts`. Den er hverken en database- eller frontendkontrakt.
 
 ## Dataflow
 
@@ -43,11 +43,11 @@ En produktgruppe repræsenterer et hovedprodukt, som kan have én eller flere va
 
 | Felt | Type/betydning | MVP | Bemærkning |
 |---|---|---|---|
-| `internalId` | ProductSync-ID | Must | Stabil teknisk identitet; ikke leverandørens reference |
-| `supplierId` | Leverandørprofil | Must | Angiver datakilden |
-| `externalGroupReference` | Leverandørens gruppe-/hovedreference | Must, nullable | Fx mappet fra `group_id` |
-| `internalMainReference` | Medarbejderens hovedreference | Must ved ny gruppe | Manuel i MVP, hvis leverandøren mangler en |
-| `name` | Fælles produktnavn | Must | Variantdetaljer bør så vidt muligt holdes separat |
+| `supplierProfileId` | Leverandørprofil | Must | Angiver den godkendte mappingkontekst |
+| `importRunId` | Importkørsel | Must | Binder kandidaten til den konkrete kørsel |
+| `externalGroupReference` | Leverandørens gruppe-/hovedreference | Nullable | Fx mappet fra `group_id` |
+| `mainReference` | Medarbejderens hovedreference | Nullable; Must ved oprettelse | Manuel i MVP, hvis leverandøren mangler en |
+| `name` | Fælles produktnavn | Nullable; Must ved oprettelse | Variantdetaljer bør så vidt muligt holdes separat |
 | `brand` | Mærke/producent | Should | Kan mangle i feedet |
 | `description` | Leverandørens beskrivelse | Must, nullable | Eksisterende tekst kræver særskilt godkendelse |
 | `specifications` | Fleksible tekniske attributter | Must | Navn/værdi med eventuel enhed |
@@ -58,17 +58,17 @@ En produktgruppe repræsenterer et hovedprodukt, som kan have én eller flere va
 
 | Felt | Type/betydning | MVP | Bemærkning |
 |---|---|---|---|
-| `internalId` | ProductSync-ID | Must | Stabil teknisk identitet |
-| `supplierSku` | Leverandørens varenummer/SKU | Must | Primær fallback efter EAN |
-| `ean` | Valideret GTIN/EAN | Must, nullable | Matchnøgle; 188 poster mangler i referencefeedet |
-| `name` | Variantnavn | Must | Må ikke være eneste automatiske matchgrundlag |
+| `sourceRecordIndex` | Rå kildepost | Must | Knytter varianten til parserresultatet |
+| `supplierSku` | Leverandørens varenummer/SKU | Nullable; Must ved oprettelse | Primær fallback efter EAN |
+| `ean` | Normaliseret EAN-kandidat som tekst | Must, nullable | Checksumvalidering afgrænses særskilt; 188 poster mangler i referencefeedet |
+| `name` | Variantnavn | Nullable | Må ikke være eneste automatiske matchgrundlag |
 | `attributes` | Fx farve, størrelse, diameter | Must | Liste af normaliserede navn/værdi-par |
 | `description` | Variantbeskrivelse | Could | Kun hvis kilden skelner mellem gruppe og varianttekst |
-| `dimensions.depth` | Dybde | Must, nullable | Normaliseret enhed skal være kendt |
-| `dimensions.width` | Bredde | Must, nullable | Nul er ikke automatisk en gyldig opdatering |
-| `dimensions.height` | Højde | Must, nullable | Nul er ikke automatisk en gyldig opdatering |
-| `dimensions.weight` | Vægt | Must, nullable | Foreslået intern enhed: gram |
-| `dimensions.volume` | Volumen | Should, nullable | Kan beregnes eller leveres; oprindelse skal kendes |
+| `dimensions.depthMillimeters` | Dybde i millimeter | Must, nullable | Nul bevares, men er ikke automatisk en gyldig opdatering |
+| `dimensions.widthMillimeters` | Bredde i millimeter | Must, nullable | Enheden fremgår af feltnavnet |
+| `dimensions.heightMillimeters` | Højde i millimeter | Must, nullable | Enheden fremgår af feltnavnet |
+| `dimensions.weightGrams` | Vægt i gram | Must, nullable | Enheden fremgår af feltnavnet |
+| `dimensions.volumeCubicCentimeters` | Volumen i cm³ | Should, nullable | Kan beregnes eller leveres; oprindelse skal kendes |
 | `purchasePrice` | Leverandør-/indkøbspris | Should, nullable | Beløb, valuta og momsgrundlag skal være eksplicit |
 | `suggestedRetailPrice` | Vejledende pris | Could, nullable | Må ikke overskrive webshoppens salgspris |
 | `suggestedOfferPrice` | Leverandørens kampagneforslag | Could, nullable | Betydning skal dokumenteres |
@@ -96,10 +96,10 @@ MVP'en skal ikke forsøge at skabe en global datatype eller databasekolonne for 
 
 ## Penge
 
-Et pengebeløb må ikke repræsenteres som en formateret tekststreng efter normalisering. Det skal mindst bestå af:
+Et pengebeløb må ikke repræsenteres som et JavaScript-decimaltal eller en leverandørformateret tekststreng efter normalisering. Det består af:
 
 ```text
-Beløb: 649.50
+Decimaltekst: "649.50"
 Valuta: DKK
 Momsgrundlag: ukendt | eksklusive_moms | inklusive_moms
 ```
@@ -133,31 +133,28 @@ Originale URL'er må ikke antages at være permanente. Download, rettigheder, fo
 
 ## Kildeproveniens
 
-ProductSync skal kunne forklare en normaliseret værdi. For et felt skal systemet efter behov kunne vise:
+ProductSync skal kunne forklare en normaliseret værdi. Proveniens gemmes separat fra produktværdierne og indeholder:
 
 ```text
-Leverandørprofil
-Importkørsel
-Kildepost/række eller XML-sti
+Normaliseret feltsti
+Kildepostens indeks
 Kilde-feltnavn
 Rå værdi
 Valgt transformation
-Normaliseret værdi
-Valideringsresultat
 ```
 
 Det understøtter fejlfinding, mappingforhåndsvisning og audit.
 
 ## Feltstatus efter normalisering
 
-Et felt bør kunne klassificeres som:
+Efter normalisering kan valideringslaget klassificere et felt som:
 
 - `valid` — kan anvendes videre,
 - `missing` — kilden leverede ikke værdien,
 - `invalid` — værdien kan ikke valideres,
-- `warning` — værdien kan anvendes, men er mistænkelig,
-- `protected` — må ikke indgå som ændring på eksisterende produkt,
-- `requires_approval` — må kun indgå efter aktiv godkendelse.
+- `warning` — værdien kan anvendes, men er mistænkelig.
+
+`protected` og `requires_approval` hører til den senere sammenlignings- og ændringsplansmodel, ikke til den normaliserede kildeværdi.
 
 Manglende kildeelement og værdien nul er ikke det samme.
 
@@ -167,9 +164,8 @@ Manglende kildeelement og værdien nul er ikke det samme.
 
 - Leverandør og importkørsel
 - Produktgruppe/reference
-- Internt hovedprodukt-ID
-- Produktnavn
-- Variant-SKU
+- Produktnavn, når kilden leverer det; obligatorisk ved oprettelse
+- Hovedreference og variant-SKU; obligatoriske ved oprettelse
 - EAN, hvis tilgængeligt
 - Variantattributter
 - Beskrivelse, hvis tilgængelig
@@ -198,10 +194,14 @@ Manglende kildeelement og værdien nul er ikke det samme.
 - Leverandørlager som automatisk PrestaShop-beholdning
 - En global fast kolonne for enhver teknisk specifikation
 
+## Kontekstafhængige minimumskrav
+
+- **Matching:** Ufuldstændige kandidater må fortsætte til klassificering og eventuel manuel vurdering. EAN og SKU er tekst og valideres særskilt.
+- **Opdatering:** Kun de foreslåede felter behøver være til stede og gyldige; et sikkert eller manuelt bekræftet variantmatch kræves senere.
+- **Oprettelse:** Produktnavn, unik hovedreference og mindst én variant med unik SKU er obligatoriske. PrestaShop-adapterens restriktive kladdepolitik gælder derudover.
+
 ## Åbne designspørgsmål
 
-- PrestaShops tekniske API-minimum ved inaktiv oprettelse skal verificeres; ProductSyncs faglige minimum er navn, unik hovedreference og mindst én variant med unik SKU.
-- Hvilke standardenheder anvendes internt for længde og volumen?
 - Hvordan navngives og normaliseres variantattributter på tværs af leverandører?
 - Skal billeder være Should eller flyttes til en senere version, hvis tiden bliver knap?
 - Hvor længe opbevares rå importdata og feltproveniens?
