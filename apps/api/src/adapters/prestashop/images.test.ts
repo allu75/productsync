@@ -47,6 +47,10 @@ describe('fetchProductImage', () => {
 
     await expect(
       fetchProductImage(connection, 1, 2, fetchImplementation),
-    ).rejects.toThrow('HTTP-status 401');
+    ).rejects.toMatchObject({
+      kind: 'authentication',
+      status: 401,
+      retryable: false,
+    });
   });
 });

@@ -1,4 +1,5 @@
 import type { PrestaShopConnection } from './client.js';
+import { requestPrestaShop } from './request.js';
 
 const allowedImageTypes = new Set(['image/gif', 'image/jpeg', 'image/png']);
 const maximumImageBytes = 10 * 1024 * 1024;
@@ -27,16 +28,12 @@ export async function fetchProductImage(
     `/api/images/products/${productId}/${imageId}`,
     connection.baseUrl,
   );
-  const authorization = Buffer.from(`${connection.apiKey}:`).toString('base64');
-  const response = await fetchImplementation(url, {
-    headers: { Authorization: `Basic ${authorization}` },
-  });
-
-  if (!response.ok) {
-    throw new Error(
-      `PrestaShop-billedet svarede med HTTP-status ${response.status}.`,
-    );
-  }
+  const response = await requestPrestaShop(
+    connection,
+    url,
+    {},
+    fetchImplementation,
+  );
 
   const contentType = response.headers.get('content-type')?.split(';')[0];
 

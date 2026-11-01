@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { PrestaShopConnection } from './client.js';
+import { requestPrestaShop } from './request.js';
 
 const decimalTextSchema = z.string().regex(/^-?\d+(?:\.\d+)?$/);
 
@@ -69,27 +70,17 @@ export interface PrestaShopVariantSummary {
   options: PrestaShopVariantOption[];
 }
 
-function authorizationHeader(apiKey: string): string {
-  return `Basic ${Buffer.from(`${apiKey}:`).toString('base64')}`;
-}
-
 async function fetchJson(
   url: URL,
   connection: PrestaShopConnection,
   fetchImplementation: typeof fetch,
 ): Promise<unknown> {
-  const response = await fetchImplementation(url, {
-    headers: {
-      Accept: 'application/json',
-      Authorization: authorizationHeader(connection.apiKey),
-    },
-  });
-
-  if (!response.ok) {
-    throw new Error(
-      `PrestaShop Webservice svarede med HTTP-status ${response.status}.`,
-    );
-  }
+  const response = await requestPrestaShop(
+    connection,
+    url,
+    { headers: { Accept: 'application/json' } },
+    fetchImplementation,
+  );
 
   return response.json();
 }

@@ -119,7 +119,9 @@ Et fælles request-lag anvender som udgangspunkt 10 sekunders timeout og klassif
 | Timeout | `timeout` | Ja |
 | Netværksfejl | `network` | Ja |
 
-`retryable=true` udløser ikke automatisk et genforsøg. Det er metadata til den senere job- og genforsøgspolitik, hvor idempotens, maksimalt antal forsøg og ventetid skal fastlægges. Request-laget er først taget i brug af forbindelseskontrollen og produktlisten; de øvrige read-only-spikes skal migreres til laget, før opgaven om ensartet fejlhåndtering kan afsluttes.
+`retryable=true` udløser ikke automatisk et genforsøg. Det er metadata til den senere job- og genforsøgspolitik, hvor idempotens, maksimalt antal forsøg og ventetid skal fastlægges.
+
+Alle nuværende read-only-kald bruger request-laget: forbindelse, produktliste, varianter, lager, egenskaber, billeder, kategorier, producenter og leverandører. De eksisterende live-checks returnerede samme resultater efter migreringen. Opgaven om samlet fejlhåndtering forbliver åben, indtil skriveoperationer og delvise kørselsfejl også er designet og testet.
 
 ## Sikkerhed og afgrænsning
 
@@ -134,7 +136,6 @@ PrestaShops statusside rapporterer, at `http://localhost:8080/api` ikke kan nås
 
 ## Næste undersøgelser
 
-1. Migrér de øvrige read-only-kald til det fælles request-lag.
-2. Undersøg lokaliserede felter med konkrete demo-data.
-3. Opret senere en særskilt testnøgle til kontrollerede skriveoperationer i testmiljøet.
-4. Sammenlign kun med PrestaShop 1.7.8.11, hvis den supplerende kompatibilitetstest prioriteres.
+1. Undersøg lokaliserede felter med konkrete demo-data.
+2. Opret senere en særskilt testnøgle til kontrollerede skriveoperationer i testmiljøet.
+3. Sammenlign kun med PrestaShop 1.7.8.11, hvis den supplerende kompatibilitetstest prioriteres.

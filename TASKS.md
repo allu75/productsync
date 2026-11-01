@@ -133,6 +133,7 @@
 - [ ] Implementér opdatering af udvalgte felter i testmiljøet.
 - [ ] Håndtér timeouts, API-fejl og delvise fejl kontrolleret på tværs af alle adapteroperationer.
 - [x] Afprøv pagination, eksakt referencefilter og klassificering af timeout/HTTP-fejl på produktlisten.
+- [x] Anvend fælles timeout og fejlklassificering på alle nuværende read-only PrestaShop-kald.
 - [ ] Skriv integrationstests eller en reproducerbar testprocedure.
 
 ### Match og konflikter

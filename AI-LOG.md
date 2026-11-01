@@ -552,4 +552,7 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - En rigtig PrestaShop-kontrol returnerede to produkter på første side og ét produkt for referencefilteret `demo_1`.
 - Et fælles request-lag klassificerer autentifikation, ikke fundet, rate limit, serverfejl, timeout og netværksfejl uden at eksponere API-nøglen. Retryable-markeringen udfører endnu ikke automatisk genforsøg.
 - Brugeren kørte den udvidede API-testsuite lokalt: seks testfiler og alle 21 tests bestod.
+- Variant-, lager-, egenskabs-, billed- og katalogkald blev migreret til det fælles request-lag med samme timeout og fejlklassificering som produktlisten.
+- Typekontrol, lint, formattering, build og de tre live-checks for varianter, billeder og katalogkontekst bestod efter migreringen.
+- Brugeren kørte regressionstesten efter migreringen: seks testfiler og alle 21 tests bestod uden ændret adfærd.
 
