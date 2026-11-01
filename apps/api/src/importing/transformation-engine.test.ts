@@ -75,6 +75,26 @@ describe('applyTransformations', () => {
     expect(weight).toMatchObject({ success: true, value: 780 });
   });
 
+  it('parses reported stock as a safe integer', () => {
+    expect(
+      applyTransformations({
+        rawValue: '20',
+        sourceRecordIndex: 0,
+        sourceField: 'stock',
+        transformations: [{ kind: 'parse-integer' }],
+      }),
+    ).toMatchObject({ success: true, value: 20 });
+
+    expect(
+      applyTransformations({
+        rawValue: '20.5',
+        sourceRecordIndex: 0,
+        sourceField: 'stock',
+        transformations: [{ kind: 'parse-integer' }],
+      }),
+    ).toMatchObject({ success: false, error: { code: 'INTEGER_INVALID' } });
+  });
+
   it('maps configured stock text without changing the source profile implicitly', () => {
     const result = applyTransformations({
       rawValue: 'AVAILABLE',

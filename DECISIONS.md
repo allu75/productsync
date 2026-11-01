@@ -242,10 +242,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Automatisk rollback med `DELETE` blev fravalgt, fordi det ville kræve en yderligere destruktiv rettighed. En tilfældig reference ved hver kørsel blev fravalgt, fordi gentagelser så kunne skabe skjulte dubletter. Permanent `POST`-rettighed blev fravalgt efter spiket.
 - **Konsekvens:** Testprodukt 21 forbliver inaktivt som dokumenteret testdata, indtil det eventuelt slettes manuelt. Spiket dokumenterer teknisk oprettelse i 9.2.1, men er ikke i sig selv den generelle ProductSync-synkroniseringsfunktion. Produktionsflowet skal senere bruge gemte oprettelsesplaner, audit, brugerens godkendelse og kontrolleret fejlhåndtering.
 
+## D-027 — Gruppering kræver en eksplicit transformeret hovedreference
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** Et valgt grupperingsfelt skal også være mappet til `group.externalGroupReference`. Den transformerede værdi bruges som grupperingsnøgle, og hver kildepost bliver én variant. Manglende eller ugyldige grupperingsværdier holdes som separate kandidater til manuel gruppering. Modstridende gruppeværdier registreres som problemer og overskrives ikke automatisk.
+- **Begrundelse:** Reglen gør samlingen af varianter deterministisk og sporbar uden at gætte en hovedreference. Den beskytter samtidig mod, at produkter fejlagtigt blandes sammen, eller at leverandørdata skjult vinder ved en konflikt.
+- **Alternativer:** Gruppering direkte på den rå værdi blev fravalgt, fordi eksempelvis trimning da ikke ville påvirke nøglen. Automatisk dannede hovedreferencer blev fravalgt, fordi de kan skjule usikre relationer. Første eller sidste værdi vinder ved konflikt blev fravalgt, fordi datatab da ikke bliver synligt.
+- **Konsekvens:** Leverandørprofiler med automatisk gruppering skal indeholde den eksplicitte mapping. UI'et skal senere vise kandidater, der kræver manuel gruppering, og gruppeniveaukonflikter. Kandidatbyggeren bevarer feltfejl og proveniens uden at skrive til database eller PrestaShop.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-027 — Kort titel
+## D-028 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

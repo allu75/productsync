@@ -647,3 +647,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Samme forhåndsvisningsfunktion blev testet med både CSV og XML og demonstrerer dermed, at det efterfølgende flow ikke afhænger af kildeformatet.
 - Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 20 testfiler og alle 94 tests bestod.
 
+## Grupperede normaliserede produktkandidater implementeret
+
+- Brugeren godkendte, at den transformerede eksterne gruppereference er den eneste automatiske grupperingsnøgle. Et valgt grupperingsfelt skal derfor være mappet eksplicit til produktgruppens eksterne reference.
+- Transformationen `parse-integer` blev tilføjet til ikke-negative, sikre heltal, eksempelvis leverandørens rapporterede lagerantal.
+- Én kildepost bliver én variant. Poster med samme transformerede gruppereference samles i én kandidat, mens manglende eller ugyldige gruppereferencer holdes separat og markeres til manuel gruppering.
+- Modstridende værdier på gruppeniveau registreres uden automatisk overskrivning. En lokal mappingfejl udelukker kun det berørte felt, så øvrige brugbare data og deres proveniens bevares.
+- Kandidatbyggeren er read-only og foretager hverken database-, matching- eller PrestaShop-operationer.
+- Brugeren kørte hele API-testsuiten lokalt: 21 testfiler og alle 100 tests bestod.
+

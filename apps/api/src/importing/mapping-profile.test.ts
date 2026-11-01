@@ -126,13 +126,32 @@ describe('validateMappingProfileAgainstSource', () => {
       issues: [
         expect.objectContaining({ code: 'SOURCE_FORMAT_MISMATCH' }),
         expect.objectContaining({ code: 'GROUPING_SOURCE_FIELD_UNKNOWN' }),
+        expect.objectContaining({ code: 'GROUPING_MAPPING_REQUIRED' }),
         expect.objectContaining({ code: 'MAPPING_SOURCE_FIELD_UNKNOWN' }),
       ],
     });
   });
 
+  it('requires the grouping field to map to the external group reference', () => {
+    const profile = createCsvProfile({
+      mappings: [
+        {
+          sourceField: 'item_code',
+          target: { kind: 'field', field: 'variant.supplierSku' },
+          transformations: [],
+        },
+      ],
+    });
+
+    expect(validateMappingProfileAgainstSource(profile, csvSource)).toEqual({
+      valid: false,
+      issues: [expect.objectContaining({ code: 'GROUPING_MAPPING_REQUIRED' })],
+    });
+  });
+
   it('rejects two mappings to the same simple target', () => {
     const profile = createCsvProfile({
+      groupingSourceField: null,
       mappings: [
         {
           sourceField: 'item_code',

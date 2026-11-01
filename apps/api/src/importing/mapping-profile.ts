@@ -68,6 +68,7 @@ export const mappingTransformationSchema = z.discriminatedUnion('kind', [
     kind: z.literal('parse-decimal'),
     decimalSeparator: z.enum(['comma', 'dot']),
   }),
+  z.object({ kind: z.literal('parse-integer') }),
   z.object({
     kind: z.literal('length-to-millimeters'),
     sourceUnit: z.enum(['millimeter', 'centimeter']),
@@ -117,6 +118,7 @@ export const mappingProfileIssueSchema = z.object({
   code: z.enum([
     'SOURCE_FORMAT_MISMATCH',
     'GROUPING_SOURCE_FIELD_UNKNOWN',
+    'GROUPING_MAPPING_REQUIRED',
     'MAPPING_SOURCE_FIELD_UNKNOWN',
     'MAPPING_TARGET_DUPLICATE',
   ]),
@@ -174,6 +176,23 @@ export function validateMappingProfileAgainstSource(
       code: 'GROUPING_SOURCE_FIELD_UNKNOWN',
       path: 'groupingSourceField',
       message: `Grupperingsfeltet "${profile.groupingSourceField}" findes ikke i kilden.`,
+    });
+  }
+
+  if (
+    profile.groupingSourceField !== null &&
+    !profile.mappings.some(
+      (mapping) =>
+        mapping.sourceField === profile.groupingSourceField &&
+        mapping.target.kind === 'field' &&
+        mapping.target.field === 'group.externalGroupReference',
+    )
+  ) {
+    issues.push({
+      code: 'GROUPING_MAPPING_REQUIRED',
+      path: 'groupingSourceField',
+      message:
+        'Grupperingsfeltet skal også være mappet til produktgruppens eksterne reference.',
     });
   }
 

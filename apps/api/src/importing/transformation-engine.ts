@@ -12,6 +12,7 @@ export type TransformationTraceStep = {
 export type TransformationErrorCode =
   | 'TRANSFORMATION_TYPE_MISMATCH'
   | 'DECIMAL_INVALID'
+  | 'INTEGER_INVALID'
   | 'MEASUREMENT_INVALID'
   | 'STOCK_VALUE_UNMAPPED';
 
@@ -138,6 +139,26 @@ function applyTransformation(
     }
     case 'parse-decimal':
       return parseDecimalText(value, transformation.decimalSeparator);
+    case 'parse-integer': {
+      const text = requireText(value, 'Heltalsfortolkning');
+      if (text === null) {
+        return null;
+      }
+      if (!/^(?:0|[1-9]\d*)$/.test(text)) {
+        throw new TransformationStepError(
+          'INTEGER_INVALID',
+          `Værdien "${text}" er ikke et gyldigt positivt heltal.`,
+        );
+      }
+      const integer = Number(text);
+      if (!Number.isSafeInteger(integer)) {
+        throw new TransformationStepError(
+          'INTEGER_INVALID',
+          `Værdien "${text}" er større end det understøttede heltalsinterval.`,
+        );
+      }
+      return integer;
+    }
     case 'length-to-millimeters':
       return decimalTextToMeasurement(
         value,

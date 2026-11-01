@@ -15,6 +15,8 @@ Profilen vælger ét kildeformat:
 
 Et valgfrit `groupingSourceField` angiver, hvilket kildefelt der samler varianter under samme produktgruppe. Hvis en leverandør ikke har en hovedreference, må profilen ikke opfinde en. Kandidaten skal senere gå til manuel gruppering og hovedreference.
 
+Når et grupperingsfelt er valgt, skal det samme kildefelt være mappet til produktgruppens eksterne reference. Det er feltets transformerede værdi, ikke den rå leverandørtekst, der bruges som grupperingsnøgle.
+
 ## Feltmapping
 
 Hver mapping har:
@@ -42,6 +44,7 @@ Kontrakten kan beskrive:
 - trimning af ydre mellemrum,
 - tom tekst til `null`,
 - decimaltekst med komma eller punktum,
+- ikke-negative heltal, eksempelvis et rapporteret lagerantal,
 - millimeter eller centimeter til millimeter,
 - gram eller kilogram til gram,
 - konfigurerede lagertekster til `available`, `limited`, `unavailable` eller `unknown`.
@@ -68,6 +71,7 @@ Før en profil kan bruges, kontrolleres den mod det konkrete parserresultat:
 
 - profilens format skal svare til kildens format,
 - grupperingsfeltet skal findes, hvis det er valgt,
+- grupperingsfeltet skal være mappet til produktgruppens eksterne reference,
 - alle aktive kildefelter skal findes,
 - målfelter må ikke være dubleret,
 - konfigurerede lagertekster skal være entydige med den valgte forskel på store og små bogstaver.
@@ -87,3 +91,11 @@ Resultatet viser:
 - poststatus samt samlet antal poster og feltfejl.
 
 Profilfejl stopper hele forhåndsvisningen, fordi fortolkningen ikke er sikker. En transformationsfejl er derimod lokal for feltet og posten; øvrige uafhængige poster vises fortsat. UI'et og de endelige brugerrettede fejltekster implementeres senere oven på denne backendmodel.
+
+## Normaliserede produktkandidater
+
+`apps/api/src/importing/normalized-candidate-builder.ts` omsætter en godkendt forhåndsvisning til ufuldstændige, normaliserede produktkandidater. Én kildepost bliver til én variant. Poster med samme transformerede eksterne gruppereference samles under samme produktgruppe.
+
+Hvis grupperingsfeltet mangler, er tomt eller fejler under transformation, holdes posten i sin egen kandidat og markeres til manuel gruppering. ProductSync opfinder ikke en hovedreference. Modstridende værdier på gruppeniveau registreres som problemer; den senere værdi overskriver ikke lydløst den første. En lokal mappingfejl bevares på den berørte post, mens øvrige brugbare felter fortsat indgår.
+
+Hver accepteret værdi får proveniens med kildepost, kildefelt, rå værdi og anvendte transformationer. Byggeren foretager ingen lagring, matching eller kald til PrestaShop.

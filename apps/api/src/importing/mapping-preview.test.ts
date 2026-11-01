@@ -19,6 +19,11 @@ describe('createMappingPreview', () => {
       groupingSourceField: 'parent_code',
       mappings: [
         {
+          sourceField: 'parent_code',
+          target: { kind: 'field', field: 'group.externalGroupReference' },
+          transformations: [{ kind: 'trim' }, { kind: 'empty-to-null' }],
+        },
+        {
           sourceField: 'item_code',
           target: { kind: 'field', field: 'variant.supplierSku' },
           transformations: [{ kind: 'trim' }, { kind: 'empty-to-null' }],
@@ -53,6 +58,11 @@ describe('createMappingPreview', () => {
           status: 'ready',
           fields: [
             {
+              sourceField: 'parent_code',
+              rawValue: 'FAMILY-10',
+              result: { success: true, value: 'FAMILY-10' },
+            },
+            {
               sourceField: 'item_code',
               rawValue: ' ITEM-1 ',
               result: { success: true, value: 'ITEM-1' },
@@ -82,6 +92,11 @@ describe('createMappingPreview', () => {
       groupingSourceField: 'group',
       mappings: [
         {
+          sourceField: 'group',
+          target: { kind: 'field', field: 'group.externalGroupReference' },
+          transformations: [{ kind: 'trim' }, { kind: 'empty-to-null' }],
+        },
+        {
           sourceField: 'weight',
           target: {
             kind: 'field',
@@ -108,6 +123,10 @@ describe('createMappingPreview', () => {
           },
           groupingRawValue: 'FAMILY-10',
           fields: [
+            {
+              rawValue: 'FAMILY-10',
+              result: { success: true, value: 'FAMILY-10' },
+            },
             {
               rawValue: '0.78',
               result: { success: true, value: 780 },
@@ -200,6 +219,7 @@ describe('createMappingPreview', () => {
       profileIssues: [
         expect.objectContaining({ code: 'SOURCE_FORMAT_MISMATCH' }),
         expect.objectContaining({ code: 'GROUPING_SOURCE_FIELD_UNKNOWN' }),
+        expect.objectContaining({ code: 'GROUPING_MAPPING_REQUIRED' }),
         expect.objectContaining({ code: 'MAPPING_SOURCE_FIELD_UNKNOWN' }),
       ],
     });
