@@ -278,10 +278,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Altid at matche mod hovedproduktet blev fravalgt, fordi kombinationernes egne EAN- og SKU-værdier da ignoreres. At indeksere både hovedprodukt og kombinationer blev fravalgt, fordi det kan give tvetydighed, som alene skyldes datamodellen.
 - **Konsekvens:** Adapteren skal først afgøre, om et produkt har kombinationer. Matchdestinationen bevarer produkt-id og eventuelt kombinations-id samt visningskontekst. Den lokale PrestaShop 9.2.1-kontrol gav 49 destinationer fra 21 produkter: 10 standardprodukter og 39 kombinationer.
 
+## D-031 — Feltkonflikter er sikre som standard og følger eksplicitte feltregler
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** Alle feltforskelle bevarer som standard den eksisterende værdi. Tekniske data kan gennemgås samlet; beskrivelse og indkøbspris kræver særskilt godkendelse; salgspris og kategorier er låste; eksisterende EAN og billeder er låste; manglende EAN og billeder kan kun foreslås efter afklaret match og aktiv godkendelse; leverandørlager er informativt. Uafklarede match blokerer feltbehandling.
+- **Begrundelse:** Felterne har forskellig forretningsmæssig risiko. En ensartet handling eller automatisk leverandørprioritet ville kunne overskrive lokale beslutninger og modarbejde problemformuleringens krav om databeskyttelse og brugerunderstøttelse.
+- **Alternativer:** Automatisk anvendelse af alle leverandørforskelle blev fravalgt som usikkert. En enkelt generel godkendelsesgruppe blev fravalgt, fordi den skjuler forskellen mellem objektive produktegenskaber og lokale forretningsdata. At rydde felter ved manglende leverandørværdi blev fravalgt for at undgå utilsigtet datatab.
+- **Konsekvens:** Sammenligningsresultatet skal altid indeholde gammel og ny værdi, klassifikation, årsag, standardhandling og tilladte handlinger. UI og senere ændringsplan må ikke åbne låste eller informative felter gennem generelle massehandlinger. Værdier normaliseres før sammenligning; skjult semantisk normalisering er ikke tilladt.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-031 — Kort titel
+## D-032 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

@@ -683,3 +683,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Brugeren kørte hele API-testsuiten lokalt: 25 testfiler og alle 126 tests bestod.
 - En read-only live-kontrol mod den lokale PrestaShop 9.2.1-installation læste 21 produkter og dannede 49 destinationer: 10 standardprodukter og 39 kombinationer.
 
+## Første feltvise konfliktpolitik implementeret
+
+- Konfliktmotoren sammenligner normaliserede eksisterende værdier og leverandørværdier uden database- eller PrestaShop-skrivning. Eksisterende værdi er altid standardhandlingen.
+- Uafklarede match blokerer feltbehandling. Manglende leverandørværdier medfører ikke forslag om at rydde eksisterende data.
+- Salgspris, kategorier samt eksisterende EAN og billeder er låste. Manglende EAN og billeder kan foreslås efter afklaret match, men kræver aktiv godkendelse.
+- Beskrivelse og indkøbspris har separate godkendelsesgrupper. Specifikationer, mål og vægt samles som tekniske data, mens leverandørlager forbliver informativt og ikke kan anvendes som lagerændring.
+- Resultatet indeholder gammel og ny værdi, klassifikation, årsag, godkendelsesgruppe, sikker standard og tilladte handlinger til den senere UI- og ændringsplan.
+- Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 26 testfiler og alle 138 tests bestod.
+

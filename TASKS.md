@@ -145,11 +145,11 @@
 - [x] Definér og begrund matchnøgler og deres prioritet.
 - [x] Definér resultaterne: sikkert match, tvetydigt match og intet match.
 - [x] Fastlæg matchoversigt, filtre, manuelle handlinger og begrænsning af massehandlinger.
-- [ ] Definér feltvise sammenlignings- og normaliseringsregler.
-- [ ] Klassificér konflikter efter risiko og nødvendig brugerhandling.
+- [x] Definér feltvise sammenlignings- og normaliseringsregler.
+- [x] Klassificér konflikter efter risiko og nødvendig brugerhandling.
 - [x] Fastlæg feltbaseret konfliktvisning, sikker standard og massehandlinger pr. feltgruppe.
-- [ ] Definér beskyttede felter og standardpolitik for opdatering.
-- [ ] Test med dubletter, manglende værdier og ændrede identifikatorer.
+- [x] Definér beskyttede felter og standardpolitik for opdatering.
+- [x] Test med dubletter, manglende værdier og ændrede identifikatorer.
 
 ### UI/UX
 
