@@ -224,10 +224,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At udvide den eksisterende read-only-nøgle blev fravalgt for at bevare en tydelig rettighedsgrænse. Et fuldt `PUT` blev fravalgt i første skrive-spike, fordi hele produktrepræsentationen da skal håndteres korrekt. Skrivning mod PrestaShop 1.7.8.11 udsættes, da den dokumenterede Webservice-opdatering dér anvender fuld `PUT` frem for delvis `PATCH`.
 - **Konsekvens:** Skrive-spiket understøtter kun den primære testversion PrestaShop 9.2. Koden skal kræve en separat skrivecredential, kontrollere forventet før-værdi, sende minimal XML, verificere efter-værdien og forsøge en kontrolleret gendannelse. Spiket må ikke bruges som generel synkroniseringsfunktion eller som dokumentation for skrivekompatibilitet med PrestaShop 1.7.
 
+## D-025 — API-oprettede produkter behandles som utilgængelige kladder
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** Nye produkter oprettes med `active=false`, `visibility=none`, `available_for_order=false`, `show_price=false` og en teknisk prisplaceholder på 0. `state=1` anvendes som verificeret PrestaShop-standard. Produkttypen vælges ud fra den godkendte produktstruktur. Navn, URL-navn, hovedreference, kategori og afgiftsregelgruppe skal fremgå af den godkendte oprettelsesplan. Butiks-id hentes fra forbindelseskonteksten. EAN og billeder medtages kun efter eksplicit godkendelse.
+- **Begrundelse:** Back Office oprettede ganske vist testproduktet inaktivt, men beholdt synlighed, bestillingsmulighed og prisvisning. ProductSyncs mere konservative kladdepolitik reducerer konsekvensen, hvis et ufærdigt produkt senere aktiveres uden fuld kontrol. Pris 0 er en teknisk placeholder og må ikke forveksles med leverandørens eller webshoppens salgspris.
+- **Alternativer:** PrestaShops observerede Back Office-standarder blev fravalgt, fordi de gør produktet synligt og bestillingsklart straks ved aktivering. En fast standardkategori og afgiftsregelgruppe blev fravalgt, fordi de er lokale forretningsvalg. Automatisk aktivering blev allerede fravalgt i BR-010.
+- **Konsekvens:** Oprettelsesplanen og UI'et skal kræve lokale valg, hvor de ikke kan udledes sikkert. Adapteren skal danne eksplicit XML ud fra den godkendte plan og må ikke kopiere leverandørens salgspris eller kategori. Medarbejderen færdiggør og aktiverer fortsat produktet i PrestaShop.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-025 — Kort titel
+## D-026 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

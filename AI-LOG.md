@@ -575,4 +575,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Adapteren læser nu den autentificerede `PSWS-Version`-header. Kun den konkret verificerede version 9.2.1 tillades til skrivning; manglende, ugyldige og øvrige versioner blokeres før produktdata læses eller ændres.
 - Den udvidede lokale testsuite bestod med ni testfiler og alle 32 tests. En read-only live-kontrol observerede PrestaShop 9.2.1 som verificeret til både læsning og skrivning.
 - Det reversible live-spike blev gentaget med versionsgrænsen aktiv. Produkt 20 blev ændret og gendannet som forventet.
+- PrestaShop 9.2.1 returnerede 69 topniveau-felter i produktets blank-skema. Synopsis markerede kun `price` som påkrævet og `new`, `manufacturer_name` samt `quantity` som read-only.
+- Det manuelt oprettede, inaktive testprodukt 20 blev læst som reference for Back Office-standarder: pris 0, standardkategori 2, butik 1, afgiftsregelgruppe 0, produkttype `standard`, synlighed `both`, bestilling tilladt og pris vist.
+- Live-svaret returnerede `state` numerisk, mens de øvrige undersøgte booleske produktfelter blev returneret som tekst. Adapterkontrakten blev præciseret efter den observerede 9.2.1-adfærd uden at gøre alle felter løst typede.
+- Brugeren godkendte en restriktiv kladdepolitik for API-oprettede produkter: inaktiv, skjult, ikke bestillingsklar og uden vist placeholder-pris. Lokale kategori-, afgifts- og butiksvalg må ikke gættes fra leverandørdata eller hardcodes globalt.
+- En valideret XML-planbygger fastlåser kladdepolitikken og udelader EAN, billeder og leverandørfelter. Den foretager ingen netværkskald og kræver eksplicitte lokale id'er samt godkendt reference, navn, URL-navn og produkttype.
+- Den samlede API-testsuite bestod med 12 testfiler og alle 42 tests efter skema-, standardværdi- og oprettelsesplanarbejdet.
 

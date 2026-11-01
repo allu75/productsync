@@ -662,6 +662,20 @@ Disse muligheder er fravalgt for at holde transformationerne forståelige, testb
   - Resultatvisningen skal tydeligt oplyse, at produktet kræver kontrol og aktivering direkte i PrestaShop.
 - **Status:** Valideret
 
+### BR-013 — Nye produkter oprettes med en restriktiv kladdepolitik
+
+- **Regel:** Et nyt produkt, som ProductSync opretter, skal ud over at være inaktivt have `visibility=none`, `available_for_order=false` og `show_price=false`. Den teknisk påkrævede pris sættes til 0 som placeholder og må ikke komme fra leverandørens salgspris. Navn, URL-navn, hovedreference, kategori, afgiftsregelgruppe og produkttype skal fremgå af den godkendte oprettelsesplan. Butiks-id hentes fra forbindelsen. EAN og billeder medtages kun efter eksplicit godkendelse.
+- **Begrundelse:** En restriktiv kladde begrænser konsekvensen af manglende lokale forretningsdata og utilsigtet aktivering. Den adskiller tekniske standardværdier fra de værdier, en medarbejder skal fastlægge.
+- **Prioritet:** Must
+- **Kilde:** Godkendt af brugeren 2026-11-01 efter analyse af PrestaShop 9.2.1-skema og Back Office-standarder.
+- **Acceptkriterier:**
+  - Givet en godkendt oprettelsesplan for et nyt produkt,
+  - når ProductSync danner og sender oprettelsen,
+  - så skal produktet være inaktivt, skjult, ikke kunne bestilles og ikke vise placeholder-prisen,
+  - og kategorien, afgiftsregelgruppen og butikken skal komme fra godkendte lokale forbindelses- eller planværdier frem for leverandørens data eller hardcodede globale id'er.
+  - EAN eller billeder må kun indgå, hvis medarbejderen har godkendt dem eksplicit.
+- **Status:** Valideret; teknisk POST-spike er endnu ikke gennemført.
+
 ### BR-011 — Tre niveauer af importvalidering
 
 - **Regel:** Valideringsfund klassificeres som `filfejl`, `postfejl` eller `advarsel`.

@@ -169,6 +169,37 @@ Live-kørslen lykkedes for testprodukt 20. Salgspris, EAN, kategorier, billeder 
 
 PrestaShop 8/9 dokumenterer delvise opdateringer med `PATCH`. PrestaShop 1.7-dokumentationen beskriver derimod fuld opdatering med `PUT`; skrive-spiket dokumenterer derfor kun skriveadfærd for den testede 9.2.1-installation. Read-only-kompatibilitet og skrivekompatibilitet skal rapporteres separat.
 
+## Produktskema og observerede oprettelsesstandarder
+
+PrestaShop 9.2.1 returnerede 69 direkte produktfelter i `/api/products?schema=blank`. Det tilsvarende `schema=synopsis` markerede:
+
+- `price` som det eneste påkrævede topniveau-felt,
+- `new`, `manufacturer_name` og `quantity` som read-only.
+
+Dette er Webservice-skemaets tekniske minimum og er ikke i sig selv en tilstrækkelig ProductSync-oprettelsesplan. Den [officielle PrestaShop 9-produktguide](https://devdocs.prestashop-project.org/9/webservice/tutorials/create-product-az/) sender flere identitets-, type-, butiks-, kategori- og lokaliserede felter ved oprettelse.
+
+Det manuelt oprettede, inaktive standardprodukt med referencen `PRODUCTSYNC-WRITE-TEST` havde følgende observerede værdier:
+
+| Felt | Værdi |
+|---|---|
+| Produkt-id | 20 |
+| Pris | `0.000000` |
+| Aktiv | `false` |
+| Standardkategori | 2 (`Home` i testmiljøet) |
+| Standardbutik | 1 |
+| Afgiftsregelgruppe | 0 |
+| Produkttype | `standard` |
+| Tilstand/state | `true` |
+| Synlighed | `both` |
+| Kan bestilles | `true` |
+| Vis pris | `true` |
+
+`state` blev returneret som et tal i JSON, mens de øvrige undersøgte booleske produktfelter blev returneret som tekstværdierne `0` eller `1`. Adapterens validering afspejler denne observerede forskel eksplicit.
+
+At Back Office anvender `visibility=both`, `available_for_order=true` og `show_price=true` er ikke automatisk ProductSyncs ønskede kladdepolitik. Produktet er beskyttet af `active=false`, men en senere oprettelsesplan bør tage eksplicit stilling til mere konservative værdier, den lokale kategori, afgiftsregler og salgspris frem for blindt at kopiere standarderne.
+
+Den godkendte ProductSync-planbygger anvender derfor `active=0`, `visibility=none`, `available_for_order=0`, `show_price=0` og `price=0`. Den kræver eksplicitte lokale id'er for kategori, butik og afgiftsregelgruppe samt godkendt reference, navn, URL-navn og produkttype. EAN, billeder og leverandørfelter er ikke en del af den første oprettelses-payload. Planbyggeren er en ren funktion og sender ikke selv data til PrestaShop.
+
 ## Sikkerhed og afgrænsning
 
 - API-nøglen behandles som et password og må ikke indsættes i URL'er, logs, dokumentation eller commits.
