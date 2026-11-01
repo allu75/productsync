@@ -172,7 +172,8 @@
 - [x] Definér og test auditérbar godkendelse efter projektets felt- og konfliktpolitik.
 - [ ] Persistér godkendelsen og håndhæv den ved oprettelse af en synkroniseringskørsel.
 - [x] Fastlæg ændringsplanens informationsindhold og eksplicitte godkendelse.
-- [ ] Undersøg og implementér teknisk kontrol mod nyere PrestaShop-værdier før opdatering.
+- [x] Definér og test feltvis friskhedskontrol mod nyere destinationsværdier før opdatering.
+- [ ] Kobl friskhedskontrollen til genlæsning fra PrestaShop umiddelbart før hver skriveoperation.
 - [ ] Sørg for, at genforsøg ikke skaber ukontrollerede dobbeltændringer.
 - [ ] Log hvem/hvad/hvornår/resultat for hver kørsel.
 - [ ] Undersøg og beslut behovet for rollback.

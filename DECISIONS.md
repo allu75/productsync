@@ -305,10 +305,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Kun at gemme plan-id blev fravalgt, fordi planens indhold da kunne ændres under samme identitet. At lade klienten levere bruger-id eller tidspunkt blev fravalgt af hensyn til auditintegritet. At udføre planen direkte ved godkendelse blev fravalgt, så persistens, friskhedskontrol og kontrolleret udførelse kan udgøre separate sikkerhedstrin.
 - **Konsekvens:** Godkendelsen skal senere gemmes transaktionelt. Før udførelse skal systemet kontrollere fingeraftrykket og derefter genlæse de aktuelle PrestaShop-værdier. En ændring af planen kræver en ny godkendelse.
 
+## D-034 — Nyere destinationsværdier blokerer kun de berørte feltændringer
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** Umiddelbart før skrivning skal den aktuelle destinationsværdi sammenlignes med planens `expectedExistingValue`. En manglende, tvetydig eller ændret værdi blokerer den berørte feltændring og registreres med en konkret årsag. Uafhængige feltændringer kan fortsat klassificeres som klare, mens en ændret eller beskadiget godkendelsesplan afviser hele kontrolgrundlaget.
+- **Begrundelse:** En medarbejder eller et andet system kan have forbedret produktdata efter planlægningen. Feltvis kontrol beskytter den nyere værdi uden at skjule status for resten af kørslen og understøtter projektets beslutning om kontrolleret fortsættelse ved delvise fejl.
+- **Alternativer:** At stole på den tidligere læsning blev fravalgt, fordi det kan give tabte opdateringer. At stoppe alle uafhængige ændringer ved én nyere feltværdi blev fravalgt, fordi kørslen skal kunne fortsætte kontrolleret. At overskrive og blot logge forskellen bagefter blev fravalgt som utilstrækkelig databeskyttelse.
+- **Konsekvens:** PrestaShop-adapteren skal senere genlæse værdien så tæt på skriveoperationen som muligt. Det blokerede felt skal vises som en ny konflikt, mens klare felter kan behandles og rapporteres separat. Kontrollen er ikke en database-transaktion på tværs af ProductSync og PrestaShop, men reducerer tidsvinduet for tabte opdateringer.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-034 — Kort titel
+## D-035 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

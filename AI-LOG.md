@@ -717,3 +717,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - En ændret plan eller et ændret godkendelsesøjebliksbillede passer ikke længere til godkendelsen. Planen skal da godkendes på ny.
 - Laget udfører ingen PrestaShop-skrivning og persisterer endnu ikke godkendelsen. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 29 testfiler og alle 162 tests bestod.
 
+## Feltvis friskhedskontrol før skrivning implementeret
+
+- En godkendt plans forventede eksisterende værdier kan nu sammenholdes med nyindlæste destinationsværdier før skrivning.
+- En ændret, manglende eller tvetydigt genlæst værdi blokerer kun den berørte feltændring. Uafhængige ændringer bevares som klare, og resultatet klassificeres som `ready`, `partially-blocked` eller `blocked`.
+- Ændrede værdier registreres med både planens handling og den aktuelle destinationsværdi, så de kan vises som nye konflikter og forklares i kørselsresultatet.
+- Hvis planen eller godkendelsesøjebliksbilledet er ændret efter godkendelsen, afvises hele kontrolgrundlaget.
+- Kontrollen er read-only og modtager de aktuelle værdier som input. Direkte genlæsning gennem PrestaShop-adapteren implementeres separat. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 30 testfiler og alle 168 tests bestod.
+

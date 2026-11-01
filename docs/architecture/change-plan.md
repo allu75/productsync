@@ -38,3 +38,16 @@ Dette trin danner kun planen. Persistens, brugerens endelige plangodkendelse, ko
 Godkendelsen indeholder et uafhængigt øjebliksbillede af planen og et deterministisk SHA-256-fingeraftryk. Før senere udførelse skal både den aktuelle plan og det gemte øjebliksbillede fortsat passe til fingeraftrykket. En ændret plan kræver derfor en ny godkendelse.
 
 Godkendelsen udfører ikke selv planen og er endnu ikke persisteret. Databasepersistens og transaktionel sammenkobling med en synkroniseringskørsel følger senere.
+
+## Friskhedskontrol før skrivning
+
+`apps/api/src/planning/pre-write-check.ts` sammenholder hver godkendt feltændrings `expectedExistingValue` med en ny værdi fra destinationen. Kontrollen afviser først hele grundlaget, hvis godkendelsen ikke længere matcher planen.
+
+Hver feltændring klassificeres derefter selvstændigt:
+
+- `ready`, når den aktuelle værdi stadig svarer til planens forventede eksisterende værdi,
+- `CURRENT_VALUE_MISSING`, når værdien ikke kunne genlæses,
+- `CURRENT_VALUE_DUPLICATE`, når kontrollen gav et tvetydigt resultat,
+- `DESTINATION_VALUE_CHANGED`, når nogen har ændret værdien efter planlægningen.
+
+Resultatet kan være `ready`, `partially-blocked` eller `blocked`. Dermed bevares præcis status for alle ændringer, mens en forældet ændring ikke får lov at overskrive nyere data. Dette lag modtager de genlæste værdier; adapterfunktionen, som henter dem umiddelbart før skrivning, implementeres separat.
