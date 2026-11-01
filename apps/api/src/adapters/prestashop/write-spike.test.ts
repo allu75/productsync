@@ -23,6 +23,12 @@ function productResponse(descriptionShort: string, active = '0'): Response {
   });
 }
 
+function versionResponse(version = '9.2.1'): Response {
+  return new Response('<prestashop />', {
+    headers: { 'PSWS-Version': version },
+  });
+}
+
 describe('reversible PrestaShop write spike', () => {
   it('uses minimal localized XML and protects CDATA', () => {
     expect(buildDescriptionPatchXml(20, 1, 'Test ]]> value')).toContain(
@@ -32,7 +38,14 @@ describe('reversible PrestaShop write spike', () => {
 
   it('verifies a temporary value and restores the original value', async () => {
     let currentValue = 'Original';
-    const fetchImplementation = vi.fn<typeof fetch>(async (_url, init) => {
+    const fetchImplementation = vi.fn<typeof fetch>(async (url, init) => {
+      const requestedUrl =
+        url instanceof Request ? new URL(url.url) : new URL(url);
+
+      if (requestedUrl.pathname === '/api/') {
+        return versionResponse();
+      }
+
       if (init?.method === 'PATCH') {
         const body = String(init.body);
         currentValue = body.includes('Temporary') ? 'Temporary' : 'Original';
@@ -64,6 +77,7 @@ describe('reversible PrestaShop write spike', () => {
   it('refuses to modify an active product', async () => {
     const fetchImplementation = vi
       .fn<typeof fetch>()
+      .mockResolvedValueOnce(versionResponse())
       .mockResolvedValue(productResponse('Original', '1'));
 
     await expect(
@@ -73,12 +87,13 @@ describe('reversible PrestaShop write spike', () => {
         fetchImplementation,
       ),
     ).rejects.toThrow('inaktivt produkt');
-    expect(fetchImplementation).toHaveBeenCalledOnce();
+    expect(fetchImplementation).toHaveBeenCalledTimes(2);
   });
 
   it('stops if the product changes between the two reads', async () => {
     const fetchImplementation = vi
       .fn<typeof fetch>()
+      .mockResolvedValueOnce(versionResponse())
       .mockResolvedValueOnce(productResponse('Original'))
       .mockResolvedValueOnce(productResponse('Changed elsewhere'));
 
@@ -89,6 +104,21 @@ describe('reversible PrestaShop write spike', () => {
         fetchImplementation,
       ),
     ).rejects.toThrow('ændret efter første læsning');
-    expect(fetchImplementation).toHaveBeenCalledTimes(2);
+    expect(fetchImplementation).toHaveBeenCalledTimes(3);
+  });
+
+  it('does not read or patch a product on an unverified version', async () => {
+    const fetchImplementation = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(versionResponse('9.2.2'));
+
+    await expect(
+      runReversibleDescriptionWriteSpike(
+        connection,
+        'Temporary',
+        fetchImplementation,
+      ),
+    ).rejects.toThrow('Skrivning er blokeret');
+    expect(fetchImplementation).toHaveBeenCalledOnce();
   });
 });

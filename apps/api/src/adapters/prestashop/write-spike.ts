@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { PrestaShopConnection } from './client.js';
 import { requestPrestaShop } from './request.js';
+import { requireVerifiedPrestaShopWriteVersion } from './version.js';
 
 export const WRITE_SPIKE_REFERENCE = 'PRODUCTSYNC-WRITE-TEST';
 
@@ -114,6 +115,8 @@ export async function runReversibleDescriptionWriteSpike(
   if (!temporaryValue.trim()) {
     throw new Error('Den midlertidige testbeskrivelse må ikke være tom.');
   }
+
+  await requireVerifiedPrestaShopWriteVersion(connection, fetchImplementation);
 
   const original = await readWriteSpikeProduct(connection, fetchImplementation);
 

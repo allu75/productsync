@@ -572,4 +572,7 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den lokale testsuite bestod med otte testfiler og alle 27 tests, herunder fire tests af minimal XML, reversibel ændring, krav om inaktivt produkt og stop ved ændret før-værdi. Der blev ikke sendt en rigtig skriveanmodning under testen.
 - Brugeren oprettede et inaktivt standardprodukt med referencen `PRODUCTSYNC-WRITE-TEST` og en separat lokal nøgle med kun `GET` og `PATCH` til `products`.
 - Live-spiket fandt testprodukt 20, verificerede en midlertidig ændring af `description_short` og verificerede derefter, at den oprindelige værdi var gendannet.
+- Adapteren læser nu den autentificerede `PSWS-Version`-header. Kun den konkret verificerede version 9.2.1 tillades til skrivning; manglende, ugyldige og øvrige versioner blokeres før produktdata læses eller ændres.
+- Den udvidede lokale testsuite bestod med ni testfiler og alle 32 tests. En read-only live-kontrol observerede PrestaShop 9.2.1 som verificeret til både læsning og skrivning.
+- Det reversible live-spike blev gentaget med versionsgrænsen aktiv. Produkt 20 blev ændret og gendannet som forventet.
 

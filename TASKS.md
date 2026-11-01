@@ -125,8 +125,8 @@
 ### PrestaShop-adapter
 
 - [ ] Afklar autentifikation, endpoints og nødvendige produktoperationer.
-- [ ] Registrér og håndtér observeret PrestaShop-version i adapterforbindelsen.
-- [ ] Dokumentér præcist hvilke PrestaShop-versioner adapteroperationerne er testet mod.
+- [x] Registrér og håndtér observeret PrestaShop-version i adapterforbindelsen.
+- [x] Dokumentér præcist hvilke PrestaShop-versioner adapteroperationerne er testet mod.
 - [x] Implementér læsning af et afgrænset produktudsnit.
 - [x] Afprøv read-only-sammenkobling af kombinationer, variantegenskaber og lager.
 - [x] Afprøv read-only-produkt- og variantbilleder med type- og størrelseskontrol.

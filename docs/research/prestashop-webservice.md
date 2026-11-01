@@ -138,20 +138,32 @@ Produktnavne, beskrivelser, kategorinavne og variantegenskabernes gruppe-/værdi
 
 Flere oversættelser af samme produkt er en mulig senere udvidelse. Det vil kræve sprogbevidst mapping, feltvise konflikter pr. sprog og ændringer i UI og datamodel og er derfor ikke et MVP-krav.
 
+## Versionsregistrering og kompatibilitetsgrænse
+
+En autentificeret Webservice-respons indeholder HTTP-headeren `PSWS-Version`. PrestaShops kernekode sætter headeren til den installerede `_PS_VERSION_`, og den officielle Webservice-klient anvender samme header til versionskontrol:
+
+- [PrestaShop `WebserviceRequest`](https://github.com/PrestaShop/PrestaShop/blob/develop/classes/webservice/WebserviceRequest.php)
+- [PrestaShop Webservice library](https://github.com/PrestaShop/PrestaShop-webservice-lib/blob/master/PSWebServiceLibrary.php)
+
+Adapteren læser og validerer headeren uden yderligere Webservice-rettigheder. Den lokale live-kontrol observerede version 9.2.1.
+
+Kompatibilitet registreres pr. operationstype. Kun den konkret testede version 9.2.1 er i dette spike verificeret til både læsning og skrivning. Manglende eller ugyldig version afvises. Andre syntaktisk gyldige versioner registreres som ikke-verificerede, og skriveoperationer blokeres, før produktdata læses eller ændres. Det gælder også referenceversionen 1.7.8.11 og fremtidige versioner, indtil relevante operationer er testet særskilt.
+
 ## Kontrolleret skrive-spike
 
 Den første skriveoperation blev afprøvet mod PrestaShop 9.2.1 med en separat lokal nøgle, som kun havde `GET` og `PATCH` til `products`. Den eksisterende read-only-nøgle blev ikke udvidet.
 
 Spiket anvendte et dedikeret, inaktivt standardprodukt med referencen `PRODUCTSYNC-WRITE-TEST`. Forløbet:
 
-1. fandt præcis ét produkt med den faste testreference,
-2. afviste produktet, hvis det var aktivt,
-3. læste den oprindelige `description_short`,
-4. læste produktet igen og stoppede, hvis værdien var ændret,
-5. sendte en minimal XML-`PATCH` med kun produkt-id og det valgte sprogs `description_short`,
-6. læste og verificerede den midlertidige værdi,
-7. gendannede den oprindelige værdi med en ny `PATCH`,
-8. læste og verificerede gendannelsen.
+1. verificerede installationsversionen før produktopslag,
+2. fandt præcis ét produkt med den faste testreference,
+3. afviste produktet, hvis det var aktivt,
+4. læste den oprindelige `description_short`,
+5. læste produktet igen og stoppede, hvis værdien var ændret,
+6. sendte en minimal XML-`PATCH` med kun produkt-id og det valgte sprogs `description_short`,
+7. læste og verificerede den midlertidige værdi,
+8. gendannede den oprindelige værdi med en ny `PATCH`,
+9. læste og verificerede gendannelsen.
 
 Live-kørslen lykkedes for testprodukt 20. Salgspris, EAN, kategorier, billeder og øvrige produktfelter indgik ikke i XML-anmodningen.
 
