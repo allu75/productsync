@@ -620,3 +620,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Matching og opdatering kan arbejde videre med ufuldstændige kandidater. Kun oprettelsesvalideringen kræver produktnavn, hovedreference og en unik SKU for hver variant.
 - Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 17 testfiler og alle 73 tests bestod, herunder syv tests af modellen og dens kontekstafhængige validering.
 
+## Leverandørprofilens mappingkontrakt fastlagt
+
+- Brugeren godkendte, at mappingprofilens struktur og validering implementeres før selve transformationsmotoren og UI'et.
+- Profilen beskriver CSV- eller XML-parserindstilling, valgfrit grupperingsfelt og eksplicitte forbindelser mellem kildefelter og et afgrænset sæt ProductSync-målfelter.
+- Målfelterne dækker gruppe-/variantidentitet, navn, dimensioner, vægt, indkøbspris, informativ lagerstatus samt navngivne variantattributter og tekniske specifikationer.
+- Transformationerne kan beskrive trimning, tom tekst til `null`, decimalfortolkning, centimeter/millimeter, kilogram/gram og konfigurerede lagertekster. De udføres endnu ikke i dette trin.
+- Valideringen afviser forkert kildeformat, ukendt grupperingsfelt, ukendte aktive kildefelter og flere aktive mappings til samme målfelt. Automatisk mapping accepteres ikke.
+- Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 18 testfiler og alle 80 tests bestod, herunder syv tests af mappingprofilen.
+
