@@ -1,0 +1,3 @@
+parent_code;item_code;barcode;title;colour;size;cost_dkk;stock_status;weight_grams
+FAMILY-10;ITEM-10-BLUE;5701234567898;"Protective gear, blue";Blue;M;249,95;available;780
+FAMILY-10;ITEM-10-RED;;"Protective gear, red";Red;L;249,95;limited;0

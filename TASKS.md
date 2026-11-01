@@ -23,7 +23,7 @@
 - [x] Etablér eller få adgang til en isoleret PrestaShop-testinstallation.
 - [x] Vælg PrestaShop 9.2 som primært testmål og 1.7.8.11 som reference/valgfri kompatibilitetstest.
 - [x] Afgræns MVP'en til ét valgt aktivt målsprog pr. PrestaShop-forbindelse.
-- [ ] Indsaml 1–2 realistiske og anonymiserede leverandørfiler i CSV/XML.
+- [x] Indsaml eller konstruér 1–2 realistiske og anonymiserede leverandørfiler i CSV/XML.
 - [ ] Validér og færdigafgræns MVP'ens produktfelter ud fra `docs/architecture/normalized-product-model.md`.
 - [ ] Prioritér varianter, billeder, priser, lagerdata og fleksible tekniske attributter særskilt i MVP'en.
 - [ ] Afklar regler for beskyttede felter ved oprettelse af helt nye produkter.
@@ -35,7 +35,7 @@
 - [x] Vælg MVP'ens konkrete transformationstyper.
 - [x] Fastlæg rettigheder, bekræftelse, forhåndsvisning og audit for leverandørmapping.
 - [x] Fastlæg grundlæggende valideringspolitik for filfejl, postfejl og advarsler.
-- [ ] Fremskaf eller konstruér en strukturelt anderledes CSV-referencecase til demonstration af generisk mapping.
+- [x] Fremskaf eller konstruér en strukturelt anderledes CSV-referencecase til demonstration af generisk mapping.
 - [ ] Vælg sikker sessions- og autentifikationsmekanisme til personlige konti.
 - [ ] Design minimal brugeradministration for administrator og medarbejder.
 - [ ] Definér audit-hændelser og nødvendig opbevaring af gamle/nye værdier.
@@ -113,7 +113,7 @@
 
 ### Import og normalisering
 
-- [ ] Definér en fælles kontrakt for importkilder.
+- [x] Definér en fælles kontrakt for importkilder.
 - [ ] Implementér og test CSV-import på et afgrænset eksempel.
 - [ ] Implementér og test XML-import på et afgrænset eksempel.
 - [ ] Implementér HTTPS-filimport efter det manuelle kerneflow, hvis Should-scope kan nås.
@@ -181,7 +181,7 @@
 
 - [ ] Definér teststrategi og prioriter de risikofyldte regler.
 - [ ] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
-- [ ] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.
+- [x] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.
 - [ ] Mål parsing og normalisering med mindst 7.500 repræsentative poster.
 - [ ] Test et komplet happy path-forløb.
 - [ ] Test ugyldige filer, netværksfejl, konflikter og delvist mislykkede kørsler.

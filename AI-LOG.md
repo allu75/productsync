@@ -586,3 +586,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Live-spiket oprettede produkt 21 med referencen `PRODUCTSYNC-CREATE-TEST` og verificerede det som inaktiv, skjult, ikke bestillingsklart og uden vist placeholder-pris. Der blev sendt én `POST` uden automatisk genforsøg.
 - Efter den vellykkede kørsel fjernede brugeren `POST`-rettigheden igen. Den lokale skrivenøgle har dermed igen kun `GET` og `PATCH` til `products`.
 
+## Fælles rå importkontrakt etableret
+
+- Efter den afsluttede PrestaShop-risikoprototype godkendte brugeren, at arbejdet fortsætter med den generiske importmotor.
+- En backend-intern `ParsedSourceDocument`-kontrakt adskiller formatspecifik parsing fra leverandørmapping og normalisering. Poster bevarer rå tekstværdier, rækkefølge og en CSV-række eller XML-elementplacering.
+- Leverandørfelter er dynamiske nøgler og er ikke hardkodet som fælles domæneegenskaber. Simple XML-underfelter repræsenteres som relative stier som `dimensions.weight`.
+- Der blev tilføjet et lille renset Centrano-lignende XML-eksempel og en strukturelt anderledes, semikolonsepareret CSV-reference med separate variantkolonner.
+- API-testsuiten bestod med 14 testfiler og alle 51 tests efter kontrakten og referencefilerne.
+

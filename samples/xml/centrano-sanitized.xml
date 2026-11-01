@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data>
+  <product>
+    <group_id>259600000</group_id>
+    <model>259600120</model>
+    <product_name>CORE Hollowcore V2 Wheel (Black|100 mm)</product_name>
+    <in_stock>20</in_stock>
+    <price>139,50 kr</price>
+    <srp>279,00 kr</srp>
+    <ean>5061106651881</ean>
+    <suggested_offer></suggested_offer>
+    <dimensions>
+      <depth>140</depth>
+      <width>115</width>
+      <height>30</height>
+      <volume>483</volume>
+      <weight>241</weight>
+    </dimensions>
+  </product>
+  <product>
+    <group_id>259600000</group_id>
+    <model>259600121</model>
+    <product_name>CORE Hollowcore V2 Wheel (Mint Blue|100 mm)</product_name>
+    <in_stock>0</in_stock>
+    <price>139,50 kr</price>
+    <srp></srp>
+    <ean></ean>
+    <suggested_offer>129,50 kr</suggested_offer>
+    <dimensions>
+      <depth>0</depth>
+      <width>0</width>
+      <height>0</height>
+      <volume>0</volume>
+      <weight>0</weight>
+    </dimensions>
+  </product>
+</data>

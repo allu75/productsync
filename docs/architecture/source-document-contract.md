@@ -1,0 +1,51 @@
+# Fælles kontrakt for parsede importkilder
+
+## Formål
+
+CSV- og XML-parserne skal levere samme neutrale kontrakt til mappinglaget. Kontrakten repræsenterer rå, tekstlige kildeværdier med deres placering og er bevidst adskilt fra både den normaliserede produktmodel og PrestaShop-adapteren.
+
+```text
+CSV/XML bytes
+    ↓ formatspecifik parser
+ParsedSourceDocument
+    ↓ leverandørprofil og mapping
+Normaliseret produktmodel
+```
+
+## Dokument
+
+Et `ParsedSourceDocument` indeholder:
+
+- `format`: `csv` eller `xml`,
+- `sourceName`: filens brugerrettede navn,
+- `discoveredFields`: unikke kolonnenavne eller simple XML-stier,
+- `records`: rå poster i samme rækkefølge som kilden.
+
+Kontrakten indeholder ikke leverandørnavne som `group_id` eller `parent_code` som faste egenskaber. De forekommer kun som dynamiske nøgler i `values` og får først fælles betydning gennem en godkendt mappingprofil.
+
+## Rå post og placering
+
+Hver post har:
+
+- et nulbaseret `recordIndex` til intern rækkefølge,
+- en formatspecifik placering,
+- `values` som tekst eller `null`.
+
+CSV-poster bruger den fysiske række (`rowNumber`, hvor 1 er overskriftsrækken). XML-poster bruger den valgte elementsti og et menneskeligt læsbart forekomstnummer. Placeringen skal senere bruges i forhåndsvisning, fejlrapport og audit.
+
+XML-underfelter flades til simple relative stier, eksempelvis `dimensions.weight`. Dette er ikke XPath og understøtter ikke den vilkårlige XML-kompleksitet, som er fravalgt i MVP'en.
+
+## Bevidste grænser
+
+- Parseren fortolker ikke EAN, beløb, lager eller enheder.
+- Ydre mellemrum og tomme værdier behandles først efter dokumenterede parser-/mappingregler.
+- Rå tekst bevares, så transformationer og fejl kan forklares.
+- Kontrakten importerer ikke typer fra PrestaShop-adapteren.
+- Kontrakten er foreløbig backend-intern; frontenden får senere en afgrænset visningskontrakt.
+
+## Referencefiler
+
+- `samples/xml/centrano-sanitized.xml` er et lille, manuelt renset strukturelt udsnit baseret på den analyserede Centrano-kilde. Det indeholder bl.a. manglende EAN, tom vejledende pris og nulværdier.
+- `samples/csv/alternate-supplier.csv` er en konstrueret, strukturelt anderledes semikolonsepareret kilde med separate farve- og størrelseskolonner samt en citeret værdi med komma.
+
+Filerne er testdata og dokumenterer ikke fuld leverandørkompatibilitet. Først når begge parsere og mappingprofiler fører filerne til den samme normaliserede model, er den tilsigtede generiske arkitektur demonstreret.
