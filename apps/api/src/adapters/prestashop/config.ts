@@ -5,9 +5,7 @@ const prestaShopEnvironmentSchema = z.object({
   PRESTASHOP_API_KEY: z.string().length(32),
 });
 
-export type PrestaShopEnvironment = z.infer<
-  typeof prestaShopEnvironmentSchema
->;
+export type PrestaShopEnvironment = z.infer<typeof prestaShopEnvironmentSchema>;
 
 export function loadPrestaShopEnvironment(
   source: NodeJS.ProcessEnv = process.env,

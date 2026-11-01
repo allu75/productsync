@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import { listProducts, verifyPrestaShopConnection } from './client.js';
+import {
+  listProducts,
+  listProductsPage,
+  verifyPrestaShopConnection,
+} from './client.js';
 
 const connection = {
   baseUrl: 'http://localhost:8080',
@@ -8,12 +12,14 @@ const connection = {
 
 describe('verifyPrestaShopConnection', () => {
   it('accepts an API root that exposes products', async () => {
-    const fetchImplementation = vi.fn<typeof fetch>().mockResolvedValue(
-      new Response(
-        '<prestashop><api><products get="true" /></api></prestashop>',
-        { status: 200 },
-      ),
-    );
+    const fetchImplementation = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(
+        new Response(
+          '<prestashop><api><products get="true" /></api></prestashop>',
+          { status: 200 },
+        ),
+      );
 
     await expect(
       verifyPrestaShopConnection(connection, fetchImplementation),
@@ -42,7 +48,11 @@ describe('verifyPrestaShopConnection', () => {
 
     await expect(
       verifyPrestaShopConnection(connection, fetchImplementation),
-    ).rejects.toThrow('HTTP-status 401');
+    ).rejects.toMatchObject({
+      kind: 'authentication',
+      status: 401,
+      retryable: false,
+    });
 
     await expect(
       verifyPrestaShopConnection(connection, fetchImplementation),
@@ -83,8 +93,42 @@ describe('listProducts', () => {
     const requestedUrl = new URL(
       fetchImplementation.mock.calls[0]?.[0].toString() ?? '',
     );
-    expect(requestedUrl.searchParams.get('limit')).toBe('1');
+    expect(requestedUrl.searchParams.get('limit')).toBe('0,1');
     expect(requestedUrl.searchParams.get('output_format')).toBe('JSON');
+  });
+
+  it('builds a paginated exact reference filter', async () => {
+    const fetchImplementation = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(Response.json({ products: [] }));
+
+    const page = await listProductsPage(
+      connection,
+      { offset: 10, limit: 5, reference: 'SKU-100' },
+      fetchImplementation,
+    );
+    const requestedUrl = new URL(
+      fetchImplementation.mock.calls[0]?.[0].toString() ?? '',
+    );
+
+    expect(requestedUrl.searchParams.get('limit')).toBe('10,5');
+    expect(requestedUrl.searchParams.get('filter[reference]')).toBe(
+      '[SKU-100]',
+    );
+    expect(page).toEqual({ items: [], offset: 10, limit: 5, hasMore: false });
+  });
+
+  it('rejects filter syntax characters before making a request', async () => {
+    const fetchImplementation = vi.fn<typeof fetch>();
+
+    await expect(
+      listProductsPage(
+        connection,
+        { reference: '[SKU-1|SKU-2]' },
+        fetchImplementation,
+      ),
+    ).rejects.toThrow('ugyldige');
+    expect(fetchImplementation).not.toHaveBeenCalled();
   });
 
   it('rejects an unknown product response format', async () => {

@@ -131,7 +131,8 @@
 - [x] Afprøv read-only-produkt- og variantbilleder med type- og størrelseskontrol.
 - [x] Afprøv read-only-kategorier, producent og leverandør med nullable relationer.
 - [ ] Implementér opdatering af udvalgte felter i testmiljøet.
-- [ ] Håndtér timeouts, API-fejl og delvise fejl kontrolleret.
+- [ ] Håndtér timeouts, API-fejl og delvise fejl kontrolleret på tværs af alle adapteroperationer.
+- [x] Afprøv pagination, eksakt referencefilter og klassificering af timeout/HTTP-fejl på produktlisten.
 - [ ] Skriv integrationstests eller en reproducerbar testprocedure.
 
 ### Match og konflikter

@@ -41,13 +41,17 @@ export async function fetchProductImage(
   const contentType = response.headers.get('content-type')?.split(';')[0];
 
   if (!contentType || !allowedImageTypes.has(contentType)) {
-    throw new Error('PrestaShop-billedet havde en ikke-understøttet MIME-type.');
+    throw new Error(
+      'PrestaShop-billedet havde en ikke-understøttet MIME-type.',
+    );
   }
 
   const declaredLength = Number(response.headers.get('content-length'));
 
   if (Number.isFinite(declaredLength) && declaredLength > maximumImageBytes) {
-    throw new Error('PrestaShop-billedet overskred størrelsesgrænsen på 10 MB.');
+    throw new Error(
+      'PrestaShop-billedet overskred størrelsesgrænsen på 10 MB.',
+    );
   }
 
   const bytes = new Uint8Array(await response.arrayBuffer());

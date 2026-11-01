@@ -10,7 +10,9 @@ const products = await listProducts({
 const product = products[0];
 
 if (!product) {
-  console.log('Forbindelsen virker, men PrestaShop returnerede ingen produkter.');
+  console.log(
+    'Forbindelsen virker, men PrestaShop returnerede ingen produkter.',
+  );
 } else {
   console.log(
     `Hentede produkt ${product.id}: ${product.name} (${product.reference ?? 'uden reference'}).`,

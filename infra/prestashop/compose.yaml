@@ -14,8 +14,8 @@ services:
     healthcheck:
       test:
         [
-          "CMD-SHELL",
-          "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent",
+          'CMD-SHELL',
+          'mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent',
         ]
       interval: 5s
       timeout: 5s
@@ -35,14 +35,14 @@ services:
       DB_NAME: ${PRESTASHOP_DB_NAME}
       DB_USER: ${PRESTASHOP_DB_USER}
       DB_PASSWD: ${PRESTASHOP_DB_PASSWORD}
-      PS_INSTALL_AUTO: "1"
+      PS_INSTALL_AUTO: '1'
       PS_DOMAIN: localhost:8080
       PS_LANGUAGE: en
       PS_COUNTRY: DK
       ADMIN_MAIL: ${PRESTASHOP_ADMIN_EMAIL}
       ADMIN_PASSWD: ${PRESTASHOP_ADMIN_PASSWORD}
     ports:
-      - "127.0.0.1:8080:80"
+      - '127.0.0.1:8080:80'
     volumes:
       - prestashop_files:/var/www/html
     networks:

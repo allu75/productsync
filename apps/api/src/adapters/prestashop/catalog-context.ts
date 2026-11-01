@@ -127,12 +127,9 @@ export async function getProductCatalogContext(
     product.id_manufacturer === 0
       ? Promise.resolve(null)
       : fetchJson(
-          listUrl(
-            connection,
-            'manufacturers',
-            '[id,active,name]',
-            [product.id_manufacturer],
-          ),
+          listUrl(connection, 'manufacturers', '[id,active,name]', [
+            product.id_manufacturer,
+          ]),
           connection,
           fetchImplementation,
         );
@@ -140,12 +137,9 @@ export async function getProductCatalogContext(
     product.id_supplier === 0
       ? Promise.resolve(null)
       : fetchJson(
-          listUrl(
-            connection,
-            'suppliers',
-            '[id,active,name]',
-            [product.id_supplier],
-          ),
+          listUrl(connection, 'suppliers', '[id,active,name]', [
+            product.id_supplier,
+          ]),
           connection,
           fetchImplementation,
         );

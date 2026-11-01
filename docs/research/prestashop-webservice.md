@@ -98,6 +98,29 @@ Adapterfunktionen bevarer kategoriens `parentId` og markeringen af standardkateg
 
 Kategorier læses som beskyttet PrestaShop-kontekst. Denne afprøvning giver ikke leverandørdata ret til automatisk at ændre produktets kategorier.
 
+## Pagination, filtrering og fejlklassificering
+
+Produktlisten understøtter nu kontrollerede sider med:
+
+- et nulbaseret `offset`,
+- en `limit` mellem 1 og 100,
+- et valgfrit eksakt referencefilter.
+
+Den verificerede forespørgsel med offset 0 og limit 2 returnerede de to første demo-produkter og `hasMore=true`. Et eksakt filter på `demo_1` returnerede ét produkt. Tegn, der ændrer PrestaShops filtersyntaks (`[`, `]`, `|`, `,` og `%`), afvises i denne eksakte filterfunktion før netværkskaldet.
+
+Et fælles request-lag anvender som udgangspunkt 10 sekunders timeout og klassificerer fejl uden at inkludere API-nøgle eller response body:
+
+| Situation | Kategori | Må genforsøges senere |
+|---|---|---:|
+| HTTP 401/403 | `authentication` | Nej |
+| HTTP 404 | `not_found` | Nej |
+| HTTP 429 | `rate_limited` | Ja |
+| HTTP 5xx | `server` | Ja |
+| Timeout | `timeout` | Ja |
+| Netværksfejl | `network` | Ja |
+
+`retryable=true` udløser ikke automatisk et genforsøg. Det er metadata til den senere job- og genforsøgspolitik, hvor idempotens, maksimalt antal forsøg og ventetid skal fastlægges. Request-laget er først taget i brug af forbindelseskontrollen og produktlisten; de øvrige read-only-spikes skal migreres til laget, før opgaven om ensartet fejlhåndtering kan afsluttes.
+
 ## Sikkerhed og afgrænsning
 
 - API-nøglen behandles som et password og må ikke indsættes i URL'er, logs, dokumentation eller commits.
@@ -111,7 +134,7 @@ PrestaShops statusside rapporterer, at `http://localhost:8080/api` ikke kan nås
 
 ## Næste undersøgelser
 
-1. Dokumentér pagination, filtrering og fejlsvar.
+1. Migrér de øvrige read-only-kald til det fælles request-lag.
 2. Undersøg lokaliserede felter med konkrete demo-data.
 3. Opret senere en særskilt testnøgle til kontrollerede skriveoperationer i testmiljøet.
 4. Sammenlign kun med PrestaShop 1.7.8.11, hvis den supplerende kompatibilitetstest prioriteres.

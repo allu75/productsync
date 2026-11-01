@@ -56,9 +56,9 @@ describe('getProductCatalogContext', () => {
     );
 
     expect(context.categories).toHaveLength(3);
-    expect(context.categories.find((category) => category.isDefault)?.name).toBe(
-      'Men',
-    );
+    expect(
+      context.categories.find((category) => category.isDefault)?.name,
+    ).toBe('Men');
     expect(context.manufacturer?.name).toBe('Studio Design');
     expect(context.supplier?.name).toBe('Fashion supplier');
   });

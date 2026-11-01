@@ -548,4 +548,8 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Demo-produktets kategorihierarki, standardkategori, producent og leverandør blev verificeret mod PrestaShop 9.2.1.
 - En katalogkontekstfunktion bevarer kategori-parentrelationer og håndterer manglende producent eller leverandør som `null` uden at skabe falske værdier.
 - Brugeren kørte den udvidede API-testsuite lokalt: fem testfiler og alle 13 tests bestod.
+- Produktlisten fik sidevis hentning med offset/limit, eksakt valideret referencefilter og `hasMore`.
+- En rigtig PrestaShop-kontrol returnerede to produkter på første side og ét produkt for referencefilteret `demo_1`.
+- Et fælles request-lag klassificerer autentifikation, ikke fundet, rate limit, serverfejl, timeout og netværksfejl uden at eksponere API-nøglen. Retryable-markeringen udfører endnu ikke automatisk genforsøg.
+- Brugeren kørte den udvidede API-testsuite lokalt: seks testfiler og alle 21 tests bestod.
 

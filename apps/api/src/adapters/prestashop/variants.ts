@@ -118,11 +118,7 @@ export async function listProductVariants(
     throw new Error('Produkt-id skal være et positivt heltal.');
   }
 
-  const combinationsUrl = createListUrl(
-    connection,
-    'combinations',
-    'full',
-  );
+  const combinationsUrl = createListUrl(connection, 'combinations', 'full');
   combinationsUrl.searchParams.set('filter[id_product]', `[${productId}]`);
 
   const stockUrl = createListUrl(
@@ -141,7 +137,9 @@ export async function listProductVariants(
   const stocks = stockResponseSchema.safeParse(stockResult);
 
   if (!combinations.success || !stocks.success) {
-    throw new Error('PrestaShop returnerede et ukendt variant- eller lagerformat.');
+    throw new Error(
+      'PrestaShop returnerede et ukendt variant- eller lagerformat.',
+    );
   }
 
   const valueIds = [
@@ -173,14 +171,12 @@ export async function listProductVariants(
 
   const groupIds = [
     ...new Set(
-      values.data.product_option_values.map((value) => value.id_attribute_group),
+      values.data.product_option_values.map(
+        (value) => value.id_attribute_group,
+      ),
     ),
   ];
-  const groupsUrl = createListUrl(
-    connection,
-    'product_options',
-    '[id,name]',
-  );
+  const groupsUrl = createListUrl(connection, 'product_options', '[id,name]');
   groupsUrl.searchParams.set('filter[id]', idFilter(groupIds));
 
   const groups = optionGroupResponseSchema.safeParse(
