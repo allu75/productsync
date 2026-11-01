@@ -8,6 +8,7 @@ import {
 const connection = {
   baseUrl: 'http://localhost:8080',
   apiKey: 'A'.repeat(32),
+  languageId: 1,
 };
 
 describe('verifyPrestaShopConnection', () => {
@@ -95,6 +96,7 @@ describe('listProducts', () => {
     );
     expect(requestedUrl.searchParams.get('limit')).toBe('0,1');
     expect(requestedUrl.searchParams.get('output_format')).toBe('JSON');
+    expect(requestedUrl.searchParams.get('language')).toBe('1');
   });
 
   it('builds a paginated exact reference filter', async () => {

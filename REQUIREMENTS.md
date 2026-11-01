@@ -111,6 +111,8 @@ ProductSyncs generiske motor må derfor ikke have forretningslogik, der direkte 
 
 Generiskhed betyder heller ikke udokumenteret kompatibilitet med alle PrestaShop-versioner. Den generiske motor skal være uafhængig af PrestaShop, mens adapteren må håndtere platforms- og versionsspecifikke forskelle. PrestaShop 9.2 er det primære tekniske testmål. PrestaShop 1.7.8.11 dokumenterer referencecasens kontekst og kan anvendes som supplerende kompatibilitetstest.
 
+MVP'en synkroniserer lokaliserede felter til ét aktivt målsprog, som vælges pr. PrestaShop-forbindelse. Flere oversættelser af samme produkt kan tilføjes senere, hvis tiden tillader det, men er ikke et krav til MVP'en.
+
 Første udkast til den fælles model og MVP-feltliste findes i `docs/architecture/normalized-product-model.md`. Modellen skal valideres gennem kravarbejde, mappingeksempler og wireframes, før den omsættes til kode eller database.
 
 ### Kravmæssige observationer

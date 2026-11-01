@@ -4,6 +4,7 @@ import { fetchProductImage } from './images.js';
 const connection = {
   baseUrl: 'http://localhost:8080',
   apiKey: 'A'.repeat(32),
+  languageId: 1,
 };
 
 describe('fetchProductImage', () => {

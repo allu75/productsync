@@ -116,3 +116,9 @@ Kategorier, producent og leverandør for demo-produkt 1 kan kontrolleres read-on
 ```powershell
 npm.cmd run prestashop:catalog -w @productsync/api
 ```
+
+Forbindelsens aktive sprog og valgte målsprog kan kontrolleres med:
+
+```powershell
+npm.cmd run prestashop:languages -w @productsync/api
+```

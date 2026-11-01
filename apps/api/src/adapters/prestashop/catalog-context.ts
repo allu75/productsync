@@ -113,6 +113,7 @@ export async function getProductCatalogContext(
     '[id,id_parent,active,name]',
     categoryIds,
   );
+  categoriesUrl.searchParams.set('language', String(connection.languageId));
 
   const manufacturerRequest =
     product.id_manufacturer === 0

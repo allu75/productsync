@@ -4,6 +4,7 @@ import { getProductCatalogContext } from './catalog-context.js';
 const connection = {
   baseUrl: 'http://localhost:8080',
   apiKey: 'A'.repeat(32),
+  languageId: 1,
 };
 
 describe('getProductCatalogContext', () => {
@@ -61,6 +62,10 @@ describe('getProductCatalogContext', () => {
     ).toBe('Men');
     expect(context.manufacturer?.name).toBe('Studio Design');
     expect(context.supplier?.name).toBe('Fashion supplier');
+    const categoryRequest = fetchImplementation.mock.calls
+      .map(([input]) => new URL(input.toString()))
+      .find((url) => url.pathname === '/api/categories/');
+    expect(categoryRequest?.searchParams.get('language')).toBe('1');
   });
 
   it('preserves missing manufacturer and supplier as null', async () => {

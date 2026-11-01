@@ -123,6 +123,21 @@ Et fælles request-lag anvender som udgangspunkt 10 sekunders timeout og klassif
 
 Alle nuværende read-only-kald bruger request-laget: forbindelse, produktliste, varianter, lager, egenskaber, billeder, kategorier, producenter og leverandører. De eksisterende live-checks returnerede samme resultater efter migreringen. Opgaven om samlet fejlhåndtering forbliver åben, indtil skriveoperationer og delvise kørselsfejl også er designet og testet.
 
+## Sprog og lokaliserede felter
+
+Testmiljøet havde ét aktivt sprog: `English (English)` med ISO-kode `en` og id 1. Produktets `name` og `description_short` blev returneret som almindelig tekst både uden sprogparameter og med `language=1`, fordi installationen kun har ét sprog.
+
+MVP'en bruger ét eksplicit valgt aktivt målsprog pr. PrestaShop-forbindelse. Forbindelsesopsætningen skal:
+
+1. hente sproglisten med credentials,
+2. vise aktive sprog,
+3. kræve valg af ét målsprog,
+4. gemme det valgte id på forbindelsen.
+
+Produktnavne, beskrivelser, kategorinavne og variantegenskabernes gruppe-/værdinavne hentes med `language={valgtId}`. Dermed afhænger adapteren ikke skjult af PrestaShops standardsprog. Det lokale miljø bruger id 1, men id'et må ikke hardcodes for andre forbindelser.
+
+Flere oversættelser af samme produkt er en mulig senere udvidelse. Det vil kræve sprogbevidst mapping, feltvise konflikter pr. sprog og ændringer i UI og datamodel og er derfor ikke et MVP-krav.
+
 ## Sikkerhed og afgrænsning
 
 - API-nøglen behandles som et password og må ikke indsættes i URL'er, logs, dokumentation eller commits.
@@ -136,6 +151,5 @@ PrestaShops statusside rapporterer, at `http://localhost:8080/api` ikke kan nås
 
 ## Næste undersøgelser
 
-1. Undersøg lokaliserede felter med konkrete demo-data.
-2. Opret senere en særskilt testnøgle til kontrollerede skriveoperationer i testmiljøet.
-3. Sammenlign kun med PrestaShop 1.7.8.11, hvis den supplerende kompatibilitetstest prioriteres.
+1. Opret senere en særskilt testnøgle til kontrollerede skriveoperationer i testmiljøet.
+2. Sammenlign kun med PrestaShop 1.7.8.11, hvis den supplerende kompatibilitetstest prioriteres.

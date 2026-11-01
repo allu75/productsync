@@ -22,6 +22,7 @@
 - [x] Vælg konkret codegen-værktøj og politik for genereret output under projektopsætningen.
 - [x] Etablér eller få adgang til en isoleret PrestaShop-testinstallation.
 - [x] Vælg PrestaShop 9.2 som primært testmål og 1.7.8.11 som reference/valgfri kompatibilitetstest.
+- [x] Afgræns MVP'en til ét valgt aktivt målsprog pr. PrestaShop-forbindelse.
 - [ ] Indsaml 1–2 realistiske og anonymiserede leverandørfiler i CSV/XML.
 - [ ] Validér og færdigafgræns MVP'ens produktfelter ud fra `docs/architecture/normalized-product-model.md`.
 - [ ] Prioritér varianter, billeder, priser, lagerdata og fleksible tekniske attributter særskilt i MVP'en.

@@ -193,6 +193,15 @@ Status kan være `Accepteret`, `Foreslået`, `Erstattet` eller `Afvist`.
 - **Alternativer:** PrestaShop 9 Admin API med OAuth2 blev vurderet, men udsættes som mulig senere adaptervariant. Direkte databaseadgang blev fravalgt, fordi den omgår platformens integrationsgrænse og kobler ProductSync til interne tabeller.
 - **Konsekvens:** Nøgler opbevares kun som secrets uden for Git, sendes i `Authorization`-headeren og må ikke indgå i URL eller logs. Rettigheder udvides trinvist pr. dokumenteret operation. Lokal HTTP er kun tilladt i det isolerede testmiljø; eksterne miljøer kræver HTTPS.
 
+## D-023 — MVP'en synkroniserer ét valgt målsprog pr. PrestaShop-forbindelse
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** Hver PrestaShop-forbindelse vælger ét aktivt målsprog. Alle lokaliserede produktkald bruger dette sprogs id eksplicit. Synkronisering af flere oversættelser for samme produkt er ikke en del af MVP'en, men kan prioriteres som en senere udvidelse, hvis tiden tillader det.
+- **Begrundelse:** Ét eksplicit målsprog gør mapping, konfliktvisning og adapteradfærd deterministisk uden at gøre alle felter og brugerflows flerdimensionelle. Det reducerer projektrisikoen, samtidig med at datamodellen kan udvides senere.
+- **Alternativer:** At stole på PrestaShops standardsprog blev fravalgt, fordi standardsprog og id varierer mellem installationer. Fuld flersproget synkronisering i MVP'en blev fravalgt på grund af den ekstra kompleksitet i mapping, validering, konflikter og UI.
+- **Konsekvens:** Forbindelsesopsætningen skal hente aktive sprog og kræve et valg. Sprog-id må aldrig hardcodes globalt. Det lokale testmiljø bruger engelsk med id 1, mens andre forbindelser kan vælge eksempelvis dansk med et andet id.
+
 ## Beslutninger der mangler
 
 Opret en ny nummereret post, når hvert punkt er afklaret:
@@ -209,7 +218,7 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-023 — Kort titel
+## D-024 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

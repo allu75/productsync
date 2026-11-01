@@ -1,4 +1,4 @@
-import type { PrestaShopConnection } from './client.js';
+import type { PrestaShopCredentials } from './client.js';
 
 export type PrestaShopErrorKind =
   | 'authentication'
@@ -74,7 +74,7 @@ function errorForStatus(status: number): PrestaShopRequestError {
 }
 
 export async function requestPrestaShop(
-  connection: PrestaShopConnection,
+  connection: PrestaShopCredentials,
   url: URL,
   init: RequestInit = {},
   fetchImplementation: typeof fetch = fetch,

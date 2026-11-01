@@ -555,4 +555,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Variant-, lager-, egenskabs-, billed- og katalogkald blev migreret til det fælles request-lag med samme timeout og fejlklassificering som produktlisten.
 - Typekontrol, lint, formattering, build og de tre live-checks for varianter, billeder og katalogkontekst bestod efter migreringen.
 - Brugeren kørte regressionstesten efter migreringen: seks testfiler og alle 21 tests bestod uden ændret adfærd.
+- PrestaShop 9.2.1-testmiljøet havde ét aktivt sprog: engelsk med id 1. Produktets lokaliserede felter blev returneret som tekst både med og uden `language=1`.
+- Brugeren godkendte ét valgt aktivt målsprog pr. forbindelse som MVP-afgrænsning. Flersproget synkronisering kan prioriteres senere, hvis tiden tillader det.
+- API-konfigurationen fik et obligatorisk `PRESTASHOP_LANGUAGE_ID`; det lokale miljø bruger id 1.
+- Sproglisten valideres gennem Webservice API'et, og forbindelsen afviser et valgt sprog, hvis det mangler eller er inaktivt.
+- Produktnavne, kategorinavne og variantegenskaber hentes nu med det eksplicit valgte sprog-id. Live-checks bevarede de forventede engelske værdier.
+- Brugeren kørte den udvidede API-testsuite lokalt: syv testfiler og alle 23 tests bestod.
 

@@ -5,6 +5,7 @@ const environment = loadPrestaShopEnvironment();
 const products = await listProducts({
   baseUrl: environment.PRESTASHOP_BASE_URL,
   apiKey: environment.PRESTASHOP_API_KEY,
+  languageId: environment.PRESTASHOP_LANGUAGE_ID,
 });
 
 const product = products[0];

@@ -151,6 +151,7 @@ export async function listProductVariants(
     '[id,id_attribute_group,name]',
   );
   valuesUrl.searchParams.set('filter[id]', idFilter(valueIds));
+  valuesUrl.searchParams.set('language', String(connection.languageId));
 
   const values = optionValueResponseSchema.safeParse(
     await fetchJson(valuesUrl, connection, fetchImplementation),
@@ -169,6 +170,7 @@ export async function listProductVariants(
   ];
   const groupsUrl = createListUrl(connection, 'product_options', '[id,name]');
   groupsUrl.searchParams.set('filter[id]', idFilter(groupIds));
+  groupsUrl.searchParams.set('language', String(connection.languageId));
 
   const groups = optionGroupResponseSchema.safeParse(
     await fetchJson(groupsUrl, connection, fetchImplementation),

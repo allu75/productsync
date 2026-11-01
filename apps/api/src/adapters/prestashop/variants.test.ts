@@ -4,6 +4,7 @@ import { listProductVariants } from './variants.js';
 const connection = {
   baseUrl: 'http://localhost:8080',
   apiKey: 'A'.repeat(32),
+  languageId: 1,
 };
 
 describe('listProductVariants', () => {
@@ -80,6 +81,20 @@ describe('listProductVariants', () => {
         ],
       },
     ]);
+
+    const localizedRequests = fetchImplementation.mock.calls
+      .map(([input]) => new URL(input.toString()))
+      .filter((url) =>
+        ['/api/product_option_values/', '/api/product_options/'].includes(
+          url.pathname,
+        ),
+      );
+    expect(localizedRequests).toHaveLength(2);
+    expect(
+      localizedRequests.every(
+        (url) => url.searchParams.get('language') === '1',
+      ),
+    ).toBe(true);
   });
 
   it('rejects invalid product ids before making requests', async () => {

@@ -1,9 +1,13 @@
 import { z } from 'zod';
 import { requestPrestaShop } from './request.js';
 
-export interface PrestaShopConnection {
+export interface PrestaShopCredentials {
   baseUrl: string;
   apiKey: string;
+}
+
+export interface PrestaShopConnection extends PrestaShopCredentials {
+  languageId: number;
 }
 
 const productListResponseSchema = z.object({
@@ -103,6 +107,7 @@ export async function listProductsPage(
   apiUrl.searchParams.set('display', '[id,reference,name,ean13,price,active]');
   apiUrl.searchParams.set('limit', `${offset},${limit}`);
   apiUrl.searchParams.set('output_format', 'JSON');
+  apiUrl.searchParams.set('language', String(connection.languageId));
 
   if (reference) {
     apiUrl.searchParams.set('filter[reference]', `[${reference}]`);
