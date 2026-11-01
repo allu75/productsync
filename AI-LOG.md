@@ -594,3 +594,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Der blev tilføjet et lille renset Centrano-lignende XML-eksempel og en strukturelt anderledes, semikolonsepareret CSV-reference med separate variantkolonner.
 - API-testsuiten bestod med 14 testfiler og alle 51 tests efter kontrakten og referencefilerne.
 
+## Afgrænset CSV-parser implementeret
+
+- Brugeren godkendte `csv-parse` som formatspecifik parser frem for hjemmelavet opdeling af CSV-tekst.
+- Parseren kræver et eksplicit valg mellem komma og semikolon, bruger første ikke-tomme række som kolonnenavne og leverer poster gennem den fælles `ParsedSourceDocument`-kontrakt.
+- Citerede værdier, UTF-8 BOM og tomme linjer understøttes. Tomme feltværdier bliver `null`, mens rå tekst som decimalkomma og nul bevares uden produktfortolkning.
+- Tomme og dublerede kolonnenavne samt ujævnt kolonneantal afvises med klassificerede fejl. Poster bevarer deres fysiske CSV-række til senere fejlvisning og audit.
+- Typekontrol og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 15 testfiler og alle 57 tests bestod, herunder seks CSV-tests.
+

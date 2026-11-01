@@ -25,6 +25,7 @@
   },
   "dependencies": {
     "@productsync/contracts": "*",
+    "csv-parse": "^7.0.3",
     "express": "5.3.0",
     "kysely": "0.29.7",
     "mysql2": "3.24.6",

@@ -49,3 +49,9 @@ XML-underfelter flades til simple relative stier, eksempelvis `dimensions.weight
 - `samples/csv/alternate-supplier.csv` er en konstrueret, strukturelt anderledes semikolonsepareret kilde med separate farve- og størrelseskolonner samt en citeret værdi med komma.
 
 Filerne er testdata og dokumenterer ikke fuld leverandørkompatibilitet. Først når begge parsere og mappingprofiler fører filerne til den samme normaliserede model, er den tilsigtede generiske arkitektur demonstreret.
+
+## CSV-parser
+
+MVP-parseren bruger `csv-parse` og kræver, at kaldet vælger komma eller semikolon som separator. Automatisk gæt af separatoren er fravalgt, så importens fortolkning er synlig og reproducerbar.
+
+Første ikke-tomme række er kolonneoverskriften. Kolonnenavne skal være udfyldte og unikke, og alle datarækker skal have samme antal felter. Parseren understøtter citerede værdier, UTF-8 BOM og tomme linjer. Den konverterer kun den tomme streng til `null`; typer, enheder og forretningsbetydning hører fortsat til mapping- og normaliseringslaget.

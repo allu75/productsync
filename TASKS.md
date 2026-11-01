@@ -114,7 +114,7 @@
 ### Import og normalisering
 
 - [x] Definér en fælles kontrakt for importkilder.
-- [ ] Implementér og test CSV-import på et afgrænset eksempel.
+- [x] Implementér og test CSV-import på et afgrænset eksempel.
 - [ ] Implementér og test XML-import på et afgrænset eksempel.
 - [ ] Implementér HTTPS-filimport efter det manuelle kerneflow, hvis Should-scope kan nås.
 - [ ] Design feltmapping og nødvendige transformationer.
