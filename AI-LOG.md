@@ -744,3 +744,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Migration `001_change_plans` blev derefter gennemført mod den lokale MySQL-database. Codegen-konfigurationen blev gjort selvstændig for at fungere gennem værktøjets midlertidige CommonJS-indlæsning, og outputstien blev rettet relativt til konfigurationsfilen.
 - Kysely-codegen introspekterede de to tabeller og opdaterede `src/db/generated.ts`. TypeScript-build og lint bestod efter den lokale migration og typegenerering. Brugeren kørte derefter hele API-testsuiten lokalt: 31 testfiler og alle 175 tests bestod.
 
+## Repository til ændringsplan og godkendelse implementeret
+
+- Plan- og godkendelsesdokumenter har nu Zod-runtimevalidering, som anvendes både før skrivning og efter genindlæsning fra databasen.
+- Repositoryet beregner planfingeraftryk på serveren og krydstjekker dokumentet mod id, importkørsel, status og fingeraftryk.
+- Identisk gentagelse er idempotent, mens genbrug af plan-id med ændret indhold og en anden godkendelse af samme plan afvises.
+- Plan og godkendelse gemmes i én Kysely-transaktion. Godkendelsen skal passe til både den indsendte plan og den allerede gemte planversion.
+- En lokal integrationskontrol opretter entydige diagnoseposter og rydder kun disse poster op igen. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 32 testfiler og alle 181 tests bestod. MySQL-kontrollen gemte og genindlæste derefter plan og godkendelse, verificerede idempotens samt konfliktbeskyttelse og gennemførte oprydningen.
+

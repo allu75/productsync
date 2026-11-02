@@ -110,6 +110,7 @@
 - [ ] Modellér importkørsel, produktpost, match, ændringsforslag, konflikt og synkroniseringsresultat.
 - [ ] Beslut lagring af konfiguration, logs og kørselshistorik.
 - [x] Opret første databasestruktur til uforanderlige ændringsplaner og deres godkendelser.
+- [x] Implementér valideret, transaktionel og idempotent lagring af ændringsplan og godkendelse.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering
@@ -171,7 +172,8 @@
 
 - [x] Generér en read-only ændringsplan før eksterne data ændres.
 - [x] Definér og test auditérbar godkendelse efter projektets felt- og konfliktpolitik.
-- [ ] Persistér godkendelsen og håndhæv den ved oprettelse af en synkroniseringskørsel.
+- [x] Persistér plan og godkendelse transaktionelt med fingeraftrykskontrol.
+- [ ] Håndhæv den gemte godkendelse ved oprettelse af en synkroniseringskørsel.
 - [x] Fastlæg ændringsplanens informationsindhold og eksplicitte godkendelse.
 - [x] Definér og test feltvis friskhedskontrol mod nyere destinationsværdier før opdatering.
 - [x] Kobl standardproduktets beskrivelse til read-only genlæsning og friskhedskontrol i PrestaShop-adapteren.

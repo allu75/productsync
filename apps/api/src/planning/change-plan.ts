@@ -1,4 +1,8 @@
-import type { ProductCreationPlan } from '../adapters/prestashop/product-creation-plan.js';
+import { z } from 'zod';
+import {
+  productCreationPlanSchema,
+  type ProductCreationPlan,
+} from '../adapters/prestashop/product-creation-plan.js';
 import type { ConflictDecision } from '../conflicts/conflict-decision.js';
 import type {
   ComparisonValue,
@@ -73,6 +77,103 @@ export type ChangePlan = {
     unresolvedConflicts: number;
   };
 };
+
+const comparableFieldSchema = z.enum([
+  'description',
+  'purchasePrice',
+  'specification',
+  'depthMillimeters',
+  'widthMillimeters',
+  'heightMillimeters',
+  'weightGrams',
+  'ean',
+  'images',
+  'salePrice',
+  'categories',
+  'supplierStock',
+]);
+const comparisonScalarSchema = z.union([
+  z.string(),
+  z.number(),
+  z.boolean(),
+  z.null(),
+]);
+const comparisonValueSchema = z.union([
+  comparisonScalarSchema,
+  z.array(z.string()),
+  z.record(z.string(), comparisonScalarSchema),
+]);
+const destinationReferenceSchema = z
+  .object({
+    productId: z.number().int().positive(),
+    variantId: z.number().int().positive().nullable(),
+  })
+  .strict();
+
+export const changePlanSchema: z.ZodType<ChangePlan> = z
+  .object({
+    planId: z.string().trim().min(1).max(128),
+    importRunId: z.string().trim().min(1).max(128),
+    createdAt: z.iso.datetime({ offset: true }),
+    status: z.enum(['blocked', 'ready-for-approval']),
+    updates: z.array(
+      z
+        .object({
+          decisionId: z.string().trim().min(1),
+          candidateKey: z.string().trim().min(1),
+          sourceVariantIndex: z.number().int().nonnegative(),
+          destination: destinationReferenceSchema,
+          field: comparableFieldSchema,
+          expectedExistingValue: comparisonValueSchema,
+          newValue: comparisonValueSchema,
+        })
+        .strict(),
+    ),
+    creations: z.array(
+      z
+        .object({
+          candidateKey: z.string().trim().min(1),
+          sourceVariantIndexes: z.array(z.number().int().nonnegative()),
+          plan: productCreationPlanSchema,
+          activation: z.literal('inactive'),
+          visibility: z.literal('none'),
+          availableForOrder: z.literal(false),
+        })
+        .strict(),
+    ),
+    blockers: z.array(
+      z
+        .object({
+          code: z.enum([
+            'UNRESOLVED_MATCH',
+            'DECISION_REQUIRED',
+            'DUPLICATE_DECISION',
+            'DECISION_SNAPSHOT_MISMATCH',
+            'ORPHAN_DECISION',
+          ]),
+          candidateKey: z.string().trim().min(1),
+          sourceVariantIndex: z.number().int().nonnegative(),
+          field: comparableFieldSchema,
+          message: z.string().min(1),
+        })
+        .strict(),
+    ),
+    summary: z
+      .object({
+        newProducts: z.number().int().nonnegative(),
+        updatedProducts: z.number().int().nonnegative(),
+        affectedVariants: z.number().int().nonnegative(),
+        fieldChanges: z.number().int().nonnegative(),
+        keptExisting: z.number().int().nonnegative(),
+        protectedFields: z.number().int().nonnegative(),
+        informationalFields: z.number().int().nonnegative(),
+        unchangedFields: z.number().int().nonnegative(),
+        ignoredVariants: z.number().int().nonnegative(),
+        unresolvedConflicts: z.number().int().nonnegative(),
+      })
+      .strict(),
+  })
+  .strict();
 
 export type BuildChangePlanInput = {
   planId: string;

@@ -332,10 +332,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Én tabel med nullable godkendelsesfelter blev fravalgt, fordi planens og godkendelsens forskellige livscyklusser da blandes sammen. Kun at gemme plan-id og fingeraftryk blev fravalgt, fordi det fulde auditgrundlag så afhænger af andre mutable data. Flere godkendelser på samme plan blev fravalgt i første version; en ændret plan skal have et nyt plan-id og godkendes på ny.
 - **Konsekvens:** Repositorylaget skal være insert-orienteret og kontrollere, at planens dokument svarer til fingeraftrykket. Godkendelsen skal gemmes transaktionelt og må kun referere til en eksisterende, godkendelig plan. Bruger- og importkørselsrelationer får fremmednøgler, når de tabeller etableres.
 
+## D-037 — Repositoryskrivninger er idempotente og dokumenter genvalideres
+
+- **Dato:** 2026-11-02
+- **Status:** Accepteret
+- **Beslutning:** Gentagen lagring af samme plan eller godkendelse med identisk indhold returnerer den eksisterende post. Genbrug af samme plan-id med andet indhold eller en anden godkendelse af planen afvises. Plan og godkendelse gemmes i én transaktion, og JSON, indeksfelter samt fingeraftryk valideres igen ved genindlæsning.
+- **Begrundelse:** Netværksfejl kan gøre det uklart, om en anmodning nåede databasen. Idempotens gør et sikkert genforsøg muligt uden dubletgodkendelser. Genvalidering forhindrer, at beskadigede eller manuelt ændrede databaseposter bruges som skrivegrundlag.
+- **Alternativer:** At returnere databasefejl ved enhver gentagelse blev fravalgt, fordi klienten så ikke sikkert kan gentage en identisk anmodning. Upsert med overskrivning blev fravalgt, fordi en godkendt plan skal være uforanderlig. Kun at validere før indsættelse blev fravalgt, fordi databasedata også skal behandles som en sikkerhedsgrænse ved senere brug.
+- **Konsekvens:** API-laget skal genbruge de idempotente repositoryfunktioner og må ikke opdatere planens JSON. En ændret plan får nyt id og ny godkendelse. En senere synkroniseringskørsel skal indlæse den validerede, gemte godkendelse frem for at stole på klientens kopi.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-037 — Kort titel
+## D-038 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

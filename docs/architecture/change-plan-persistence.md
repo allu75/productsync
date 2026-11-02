@@ -32,7 +32,23 @@ Der kan højst være én godkendelse pr. plan. Fremmednøglen forhindrer, at en 
 
 Tabeller til brugere og importkørsler er endnu ikke oprettet. `actor_user_id` og `import_run_id` gemmes derfor som obligatoriske identifikatorer uden fremmednøgler. Relationerne skal tilføjes, når de tilhørende domænetabeller etableres.
 
-Migrationen opretter kun databasens struktur. Repositoryfunktioner, transaktionel lagring, dubletkontrol og genindlæsning implementeres i næste trin.
+## Repositoryregler
+
+`apps/api/src/db/change-plan-repository.ts` validerer alle dokumenter ved både skrivning og genindlæsning.
+
+- En plan får beregnet sit indholdsfingeraftryk på serveren.
+- Gentagen lagring af samme plan-id og samme indhold er idempotent.
+- Samme plan-id med ændret indhold afvises som en konflikt.
+- Plan og godkendelse kan gemmes i én databasetransaktion.
+- Godkendelsen skal passe til både den indsendte og den allerede gemte planversion.
+- Højst én godkendelse accepteres pr. plan; en identisk gentagelse er idempotent.
+- JSON-dokument, indeksfelter og fingeraftryk krydstjekkes ved genindlæsning. Ugyldige eller manipulerede poster afvises.
+
+Den lokale `db:plans-check`-kontrol opretter entydige diagnose-id'er, gemmer og genindlæser plan og godkendelse, kontrollerer idempotens samt afvisning af ændret indhold og fjerner derefter præcis sine egne poster.
+
+Kontrollen er gennemført mod den lokale MySQL-database: plan og godkendelse blev gemt og genindlæst, en identisk gentagelse blev accepteret idempotent, og samme plan-id med ændret indhold blev afvist. `finally`-oprydningen fjernede diagnoseposterne.
+
+API-ruter, bruger-session og oprettelse af en egentlig synkroniseringskørsel er fortsat ikke implementeret.
 
 ## Lokal verifikation
 

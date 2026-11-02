@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
-import type { ChangePlan } from './change-plan.js';
+import { changePlanSchema, type ChangePlan } from './change-plan.js';
 
 export const changePlanApprovalCommandSchema = z
   .object({
@@ -31,6 +31,19 @@ export type ChangePlanApproval = ChangePlanApprovalContext & {
   note: string | null;
   planSnapshot: ChangePlan;
 };
+
+export const changePlanApprovalSchema: z.ZodType<ChangePlanApproval> = z
+  .object({
+    approvalId: z.string().trim().min(1).max(128),
+    actorUserId: z.string().trim().min(1).max(128),
+    approvedAt: z.iso.datetime({ offset: true }),
+    planId: z.string().trim().min(1).max(128),
+    importRunId: z.string().trim().min(1).max(128),
+    planFingerprint: z.string().regex(/^[0-9a-f]{64}$/),
+    note: z.string().trim().min(1).max(1000).nullable(),
+    planSnapshot: changePlanSchema,
+  })
+  .strict();
 
 export class ChangePlanNotApprovableError extends Error {
   readonly code = 'CHANGE_PLAN_NOT_APPROVABLE';

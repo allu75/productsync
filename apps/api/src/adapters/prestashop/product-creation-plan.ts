@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const productCreationPlanSchema = z.object({
+export const productCreationPlanSchema = z.object({
   languageId: z.number().int().positive(),
   shopId: z.number().int().positive(),
   categoryId: z.number().int().positive(),
