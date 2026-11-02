@@ -34,10 +34,20 @@ Migrationen opretter kun tabeller. Den opretter ikke en kendt standardkonto elle
 
 Eksisterende plan- og kørselsrækker indeholder lokale diagnose-id'er som brugerreferencer. Der tilføjes derfor endnu ikke fremmednøgler fra disse historiske kolonner til `users`. Relationerne kan strammes, når lokale testdata er migreret eller klassificeret, uden at ødelægge det eksisterende auditspor.
 
+## Repository- og bootstrap-grænse
+
+Brugerrepositoryet validerer databasefelterne ved både skrivning og læsning, normaliserer e-mailadressen og afviser dubletter. Sessionsrepositoryet:
+
+- opretter en otte timers session og returnerer det rå token præcis én gang,
+- slår sessionen op via tokenets hash,
+- accepterer kun en aktiv bruger samt en ikke-udløbet og ikke-tilbagekaldt session,
+- kan tilbagekalde sessionen uden at gemme eller returnere tokenet igen.
+
+Den første administrator oprettes med den lokale kommando `auth:bootstrap-admin`. E-mailen gives eksplicit, og adgangskoden indtastes skjult to gange. Kommandoen stopper, hvis brugertabellen ikke er tom. Dermed kan den ikke bruges til at overskrive en konto eller indsætte en skjult ekstra administrator efter den første opsætning.
+
 ## Næste trin
 
-1. Migrér tabellerne og generér Kysely-typer.
-2. Implementér repositories til brugere og sessioner.
-3. Tilføj et eksplicit bootstrap-flow til den første administrator.
-4. Implementér login, logout og sessionvaliderende middleware.
-5. Montér først den beskyttede synkroniseringsrouter, når middleware leverer en servervalideret actor.
+1. Opret den første administrator eksplicit i den lokale database.
+2. Implementér login, logout og sessionvaliderende middleware.
+3. Tilføj administrativ oprettelse og deaktivering af efterfølgende brugere.
+4. Montér først den beskyttede synkroniseringsrouter, når middleware leverer en servervalideret actor.

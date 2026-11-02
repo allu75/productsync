@@ -113,7 +113,8 @@
 - [x] Opret første databasestruktur til uforanderlige ændringsplaner og deres godkendelser.
 - [x] Implementér valideret, transaktionel og idempotent lagring af ændringsplan og godkendelse.
 - [x] Definér bruger- og sessionstabeller samt kryptografisk password- og sessionstoken-grundlag uden standardkonto.
-- [ ] Implementér bruger- og sessionsrepositories samt eksplicit bootstrap af første administrator.
+- [x] Implementér bruger- og sessionsrepositories samt eksplicit bootstrap af første administrator.
+- [x] Opret den første lokale administrator gennem det eksplicitte bootstrap-flow.
 - [ ] Implementér login, logout og middleware, der sætter servervalideret actor-kontekst.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 

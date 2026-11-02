@@ -845,3 +845,13 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 41 testfiler og alle 238 tests bestod.
 - Migration `003_users_sessions` blev anvendt på den lokale MySQL-database. Efterfølgende codegen fandt seks tabeller og opdaterede Kyselys genererede databasetyper.
 
+## Bruger- og sessionsrepositories samt administrator-bootstrap implementeret
+
+- Brugerrepositoryet normaliserer e-mail, validerer roller og aktiv-status ved databasegrænsen og klassificerer dubletter som persistenskonflikter.
+- Sessionsrepositoryet opretter tidsafgrænsede sessioner, slår dem op via token-hash og accepterer kun aktive brugere med en gyldig, ikke-tilbagekaldt session.
+- Den første administrator oprettes med en eksplicit lokal kommando. Adgangskoden indtastes skjult og bekræftes; scriptet stopper, hvis der allerede findes en bruger.
+- Ingen login-route eller synkroniseringsroute er monteret endnu. Først skal sessionmiddleware implementeres og testes.
+- TypeScript-build og lint bestod. Den samlede lokale testsuite og MySQL-bootstrap skal verificeres af brugeren.
+- Brugeren kørte hele API-testsuiten lokalt: 44 testfiler og alle 251 tests bestod. Den første lokale administrator blev derefter oprettet med den valgte e-mail og en adgangskode, som ikke blev delt eller logget.
+- MySQL-kontrollen fandt den aktive administrator, oprettede og validerede en midlertidig session, tilbagekaldte den og bekræftede, at den ikke længere kunne autentificere. Sessionen blev derefter slettet, og tokenet blev aldrig vist.
+

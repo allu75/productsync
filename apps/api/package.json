@@ -8,6 +8,8 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
+    "auth:bootstrap-admin": "tsx --env-file=.env src/auth/bootstrap-admin-check.ts",
+    "db:auth-check": "tsx --env-file=.env src/auth/auth-repository-check.ts",
     "prestashop:check": "tsx --env-file=.env src/adapters/prestashop/check.ts",
     "prestashop:products": "tsx --env-file=.env src/adapters/prestashop/products-check.ts",
     "prestashop:product-schema": "tsx --env-file=.env src/adapters/prestashop/product-schema-check.ts",

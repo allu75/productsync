@@ -431,10 +431,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Klartekst eller reversibel kryptering af adgangskoder blev afvist. JWT i browseren blev fravalgt til MVP'en, fordi tilbagekaldelse og aktiv sessionskontrol er enklere med serverlagrede sessioner. Et fælles login og en automatisk standardadministrator blev fravalgt af hensyn til sporbarhed og sikker installation.
 - **Konsekvens:** Databasen får `users` og `user_sessions`, men eksisterende diagnosebaserede actor-id'er får ikke fremmednøgler endnu. Første administrator kræver et senere eksplicit bootstrap-trin. Login-API, repositories og middleware implementeres efter migrationsgrundlaget, og synkroniseringsrouteren forbliver umonteret indtil da.
 
+## D-048 — Første administrator oprettes kun gennem et lokalt engangsbootstrap
+
+- **Dato:** 2026-11-03
+- **Status:** Accepteret
+- **Beslutning:** Den første administrator oprettes med en eksplicit lokal kommando, der kræver e-mail og skjult dobbelt indtastning af adgangskoden. Kommandoen må kun gennemføre, når brugertabellen er tom. Senere konti skal oprettes gennem den kommende beskyttede brugeradministration.
+- **Begrundelse:** En installation skal kunne få sin første betroede identitet uden en hardkodet standardkonto. Den tomme-tabel-regel gør bootstrap til en afgrænset installationshandling og forhindrer, at kommandoen senere bruges som en alternativ vej uden om adgangskontrollen.
+- **Alternativer:** En bruger i migrationen og credentials i `.env` eller kommandolinjeargumenter blev fravalgt, fordi hemmeligheder da kan ende i repository, procesliste eller terminalhistorik. En permanent ubeskyttet oprettelsesroute blev fravalgt som en alvorlig adgangsvej.
+- **Konsekvens:** Bootstrap-scriptet må ikke logge adgangskoden og returnerer kun ufølsomme brugerdata. Loginlaget skal genbruge repositories til aktive brugere og serverlagrede sessioner. Glemt administratoradgang kræver en særskilt, senere dokumenteret recovery-procedure og må ikke løses ved at genåbne bootstrap automatisk.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-048 — Kort titel
+## D-049 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist
