@@ -109,6 +109,7 @@
 - [ ] Definér grænser mellem kerne, import, adapter og web-UI.
 - [ ] Modellér importkørsel, produktpost, match, ændringsforslag, konflikt og synkroniseringsresultat.
 - [ ] Beslut lagring af konfiguration, logs og kørselshistorik.
+- [x] Opret første databasestruktur til uforanderlige ændringsplaner og deres godkendelser.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering

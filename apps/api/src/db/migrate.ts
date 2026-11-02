@@ -1,6 +1,6 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { FileMigrationProvider, Migrator } from 'kysely/migration';
 import { loadEnvironment } from '../config/env.js';
 import { createDatabase } from './database.js';
@@ -15,6 +15,7 @@ const migrator = new Migrator({
     fs,
     path,
     migrationFolder,
+    import: (modulePath) => import(pathToFileURL(modulePath).href),
   }),
 });
 

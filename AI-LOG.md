@@ -733,3 +733,14 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - En lokal `prestashop:freshness`-diagnose bygger en midlertidig godkendt plan omkring det dedikerede testprodukt og genlæser beskrivelsen uden at skrive noget.
 - TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 31 testfiler og alle 175 tests bestod. Den read-only lokale diagnose genlæste derefter beskrivelsen for PrestaShop-produkt 20 og gav status `ready` uden skrivning.
 
+## Databasestruktur til ændringsplan og godkendelse defineret
+
+- Den første domænemigration opretter separate tabeller til ændringsplaner og godkendelser.
+- Planen gemmer importkørsel, status, tidspunkt, indholdsfingeraftryk og hele JSON-dokumentet. Databasen begrænser de tilladte plantilstande og fingeraftrykkets format.
+- Godkendelsen gemmer planreference, ansvarlig bruger, tidspunkt, note, fingeraftryk og det godkendte planøjebliksbillede. En unik begrænsning tillader højst én godkendelse pr. plan.
+- Godkendelsen kan ikke eksistere uden planen, og planen kan ikke slettes, mens godkendelsen refererer til den.
+- Bruger- og importkørsels-id gemmes uden fremmednøgler, indtil de tilhørende tabeller etableres. Repositorylaget implementeres efter den lokale migration er verificeret.
+- Den første migrationskørsel afslørede, at Kyselys standard-filprovider sendte en rå Windows-sti til Node 24s ESM-loader. Migrationsindlæseren konverterer nu eksplicit stien til en `file://`-URL.
+- Migration `001_change_plans` blev derefter gennemført mod den lokale MySQL-database. Codegen-konfigurationen blev gjort selvstændig for at fungere gennem værktøjets midlertidige CommonJS-indlæsning, og outputstien blev rettet relativt til konfigurationsfilen.
+- Kysely-codegen introspekterede de to tabeller og opdaterede `src/db/generated.ts`. TypeScript-build og lint bestod efter den lokale migration og typegenerering. Brugeren kørte derefter hele API-testsuiten lokalt: 31 testfiler og alle 175 tests bestod.
+

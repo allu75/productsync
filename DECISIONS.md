@@ -323,10 +323,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At hente `full` og mappe alle felter direkte blev fravalgt, fordi formatlighed ikke dokumenterer semantisk lighed. At behandle ikke-understøttede felter som manglende blev fravalgt, fordi en konfigurationsmangel da kan ligne en midlertidig læsefejl.
 - **Konsekvens:** Ikke-understøttede planfelter stopper adapterkontrollen med en klassificeret fejl. Hvert nyt felt skal have dokumenteret mapping, normalisering og tests for både uændret og nyere destinationsværdi. Beskrivelsespiloten kan afprøves lokalt uden at skrive til PrestaShop.
 
+## D-036 — Ændringsplan og godkendelse lagres som separate uforanderlige poster
+
+- **Dato:** 2026-11-01
+- **Status:** Accepteret
+- **Beslutning:** Ændringsplanens dokument og indholdsfingeraftryk lagres i `change_plans`. Den eksplicitte godkendelse lagres separat med ansvarlig bruger, tidspunkt, samme planfingeraftryk og et godkendt planøjebliksbillede. Der tillades højst én godkendelse pr. plan.
+- **Begrundelse:** Planen eksisterer før godkendelsen og kan være blokeret. Separate poster bevarer dette forløb og gør det muligt at dokumentere præcis, hvilken plan der senere blev godkendt, uden at overskrive den oprindelige planpost.
+- **Alternativer:** Én tabel med nullable godkendelsesfelter blev fravalgt, fordi planens og godkendelsens forskellige livscyklusser da blandes sammen. Kun at gemme plan-id og fingeraftryk blev fravalgt, fordi det fulde auditgrundlag så afhænger af andre mutable data. Flere godkendelser på samme plan blev fravalgt i første version; en ændret plan skal have et nyt plan-id og godkendes på ny.
+- **Konsekvens:** Repositorylaget skal være insert-orienteret og kontrollere, at planens dokument svarer til fingeraftrykket. Godkendelsen skal gemmes transaktionelt og må kun referere til en eksisterende, godkendelig plan. Bruger- og importkørselsrelationer får fremmednøgler, når de tabeller etableres.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-036 — Kort titel
+## D-037 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

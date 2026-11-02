@@ -1,19 +1,30 @@
 import { defineConfig } from 'kysely-codegen';
-import { loadEnvironment } from '../config/env.js';
 
 process.loadEnvFile('.env');
 
-const environment = loadEnvironment();
+function requiredEnvironmentValue(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`Miljøvariablen ${name} mangler til database-codegen.`);
+  }
+  return value;
+}
+
+const databasePort = process.env.DB_PORT ?? '3306';
+if (!/^\d+$/.test(databasePort) || Number(databasePort) < 1) {
+  throw new Error('Miljøvariablen DB_PORT er ugyldig til database-codegen.');
+}
+
 const connectionUrl = new URL('mysql://localhost');
-connectionUrl.hostname = environment.DB_HOST;
-connectionUrl.port = String(environment.DB_PORT);
-connectionUrl.username = environment.DB_USER;
-connectionUrl.password = environment.DB_PASSWORD;
-connectionUrl.pathname = environment.DB_NAME;
+connectionUrl.hostname = requiredEnvironmentValue('DB_HOST');
+connectionUrl.port = databasePort;
+connectionUrl.username = requiredEnvironmentValue('DB_USER');
+connectionUrl.password = requiredEnvironmentValue('DB_PASSWORD');
+connectionUrl.pathname = requiredEnvironmentValue('DB_NAME');
 
 export default defineConfig({
   dialect: 'mysql',
   excludePattern: '^kysely_',
-  outFile: './src/db/generated.ts',
+  outFile: './generated.ts',
   url: connectionUrl.toString(),
 });
