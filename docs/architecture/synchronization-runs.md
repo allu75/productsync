@@ -59,6 +59,14 @@ Hvis handlingens resultat allerede er gemt, men kørslen stadig er `running`, sp
 
 Genoptagelsesforløbene er verificeret sammen med resten af API'et: 38 testfiler og 222 tests bestod uden live-skrivning.
 
+## Lokal ende-til-ende-diagnose uden live-skrivning
+
+Kommandoen `npm.cmd run db:description-run-check -w @productsync/api` opretter en midlertidig plan, godkendelse og forberedt kørsel i den lokale MySQL-database. PrestaShop-svarene simuleres i processen, mens orkestratoren, repositorylagene og alle statusopdateringer er de rigtige implementeringer.
+
+Diagnosen kræver præcis én simuleret `PATCH`, et verificeret `succeeded`-resultat og samlet status `completed`. Til sidst slettes handling, kørsel, godkendelse og plan i sikker rækkefølge. Den sender ingen netværksanmodning til den lokale PrestaShop-installation.
+
+Kontrollen er gennemført mod den lokale MySQL-database med det forventede resultat. Alle midlertidige poster blev ryddet op, og PrestaShop blev ikke kontaktet.
+
 Livscykluslogikken er verificeret sammen med resten af API'et: 35 testfiler og 203 tests bestod.
 
 Efter MySQL-repositoryet blev koblet på, bestod den fulde API-testsuite med 36 testfiler og 209 tests.

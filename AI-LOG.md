@@ -811,3 +811,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Dette dækker afbrud både efter ekstern skrivning og efter lokal resultatlagring. Andre operationstyper skal have deres egen idempotensregel.
 - TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 38 testfiler og alle 222 tests bestod. Ingen live-skrivning er udført.
 
+## Lokal ende-til-ende-diagnose med MySQL og simuleret PrestaShop tilføjet
+
+- Diagnosen opretter en unik plan, godkendelse og synkroniseringskørsel i den lokale ProductSync-database og anvender de rigtige repositories og orkestrator.
+- PrestaShop-version, læsninger og `PATCH` simuleres lokalt uden netværksadgang. Kontrollen kræver præcis én patch og efterverificerer den simulerede målværdi.
+- Handlingen skal ende som `succeeded` uden fejl, og kørslen skal ende som `completed`. Alle diagnoseposter slettes i `finally` i relationelt sikker rækkefølge.
+- TypeScript-build og lint bestod. Den lokale MySQL-diagnose gennemførte derefter hele forløbet med én simuleret patch, handlingsstatus `succeeded` og kørselsstatus `completed`. Diagnoseposterne blev ryddet op, og ingen live PrestaShop-skrivning blev udført.
+
