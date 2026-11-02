@@ -252,3 +252,13 @@ Patchen indeholder kun produkt-id og den lokaliserede beskrivelse i XML. Efter s
 Den samlede API-testsuite bestod efter implementeringen med 37 testfiler og 214 tests.
 
 Ved genoptagelse læser executoren beskrivelsen før en eventuel ny patch. Hvis værdien allerede svarer til den godkendte målværdi, returneres succes med markering af, at ingen ny skrivning blev udført. Denne regel er specifik for den idempotente beskrivelsesmålværdi og kan ikke uden videre overføres til eksempelvis lagerjusteringer eller andre ikke-idempotente operationer.
+
+### Forberedt live-diagnose
+
+Live-diagnosen bruger skrive-nøglen og kræver det eksplicitte flag `--confirm-live-write`. Før planlægning slår den den faste reference `PRODUCTSYNC-WRITE-TEST` op og kræver, at produktet er inaktivt. Den aktuelle `description` bliver planens forventede før-værdi, mens den nye værdi er en tidsstemplet ProductSync-testtekst.
+
+En vellykket kørsel efterlader den nye beskrivelse på testproduktet og bevarer alle auditposter i ProductSyncs MySQL-database. Der foretages ikke automatisk rollback eller oprydning af live-sporet.
+
+Før live-kørslen bestod den fulde API-testsuite med 38 testfiler og 222 tests.
+
+Den eksplicit bekræftede live-kørsel `description-live-run-1793658192488` opdaterede derefter `description` på det inaktive testprodukt 20. Executoren genlæste og verificerede målværdien, kørslen sluttede som gennemført, og auditposterne blev bevaret i ProductSync-databasen. Dette dokumenterer den første komplette vertikale vej fra godkendt plan til verificeret ekstern ændring og lokalt resultatspor.

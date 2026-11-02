@@ -818,3 +818,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Handlingen skal ende som `succeeded` uden fejl, og kørslen skal ende som `completed`. Alle diagnoseposter slettes i `finally` i relationelt sikker rækkefølge.
 - TypeScript-build og lint bestod. Den lokale MySQL-diagnose gennemførte derefter hele forløbet med én simuleret patch, handlingsstatus `succeeded` og kørselsstatus `completed`. Diagnoseposterne blev ryddet op, og ingen live PrestaShop-skrivning blev udført.
 
+## Kontrolleret live-diagnose for beskrivelse forberedt
+
+- Scriptet kræver `--confirm-live-write`; uden flaget stopper det før database- eller PrestaShop-handlinger.
+- Det finder kun den faste reference `PRODUCTSYNC-WRITE-TEST` og kræver, at produktet er inaktivt. Produkt-id vælges ikke frit eller hårdkodes.
+- Den aktuelle PrestaShop-beskrivelse læses som planens før-værdi. En tidsstemplet ny beskrivelse går derefter gennem samme godkendelses-, kørsels-, friskheds-, skrive- og verifikationskæde som den implementerede vertikale funktion.
+- En succesfuld live-test bevarer både den nye testbeskrivelse og alle auditposter. Der udføres ikke automatisk rollback eller sletning.
+- TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 38 testfiler og alle 222 tests bestod.
+- Den eksplicit bekræftede live-diagnose gennemførte derefter kørsel `description-live-run-1793658192488`. ProductSync opdaterede og efterverificerede beskrivelsen på det inaktive PrestaShop-testprodukt 20, afsluttede kørslen og bevarede plan, godkendelse, handling og resultat i MySQL.
+

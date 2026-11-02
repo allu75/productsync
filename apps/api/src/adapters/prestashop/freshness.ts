@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import type { ChangePlanApproval } from '../../planning/change-plan-approval.js';
-import type { ChangePlan, PlannedFieldUpdate } from '../../planning/change-plan.js';
+import type {
+  ChangePlan,
+  PlannedFieldUpdate,
+} from '../../planning/change-plan.js';
 import {
   checkApprovedPlanBeforeWrite,
   type CurrentDestinationValue,
@@ -32,10 +35,12 @@ export class PrestaShopFreshnessFieldUnsupportedError extends Error {
 }
 
 function isSupportedDescriptionUpdate(update: PlannedFieldUpdate): boolean {
-  return update.field === 'description' && update.destination.variantId === null;
+  return (
+    update.field === 'description' && update.destination.variantId === null
+  );
 }
 
-async function readProductDescription(
+export async function readPrestaShopProductDescription(
   connection: PrestaShopConnection,
   productId: number,
   fetchImplementation: typeof fetch,
@@ -88,7 +93,7 @@ export async function readCurrentPrestaShopValues(
   const descriptions = await Promise.all(
     productIds.map(async (productId) => ({
       productId,
-      value: await readProductDescription(
+      value: await readPrestaShopProductDescription(
         connection,
         productId,
         fetchImplementation,

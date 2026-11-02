@@ -183,6 +183,7 @@
 - [x] Orkestrér én gemt beskrivelseshandling fra godkendt plan til klassificeret kørselsresultat.
 - [x] Understøt sikker genoptagelse af den første beskrivelsesexecutor efter afbrudt resultatlagring eller kørselsafslutning.
 - [x] Tilføj en lokal ende-til-ende-diagnose med rigtig MySQL-persistens og simuleret PrestaShop.
+- [x] Forbered en eksplicit bekræftet live-diagnose, der kun kan ændre det inaktive ProductSync-testprodukt.
 - [ ] Sørg for, at genforsøg ikke skaber ukontrollerede dobbeltændringer.
 - [ ] Log hvem/hvad/hvornår/resultat for hver kørsel.
 - [x] Definér kørsels- og handlingskontrakt med bruger, tider, snapshots og fejlplads.

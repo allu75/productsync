@@ -404,10 +404,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Blind gentagelse af `PATCH` blev fravalgt som usikker. At markere den allerede nye værdi som konflikt blev fravalgt, fordi det godkendte mål allerede er opnået. Automatisk rollback blev fravalgt; første niveau er fortsat fremadrettet genoptagelse og præcis audit.
 - **Konsekvens:** Den første executor er sikkert genoptagelig for en idempotent beskrivelsesmålværdi. Andre adapteroperationer skal definere deres egen observerbare idempotensregel, før de kobles til automatisk genforsøg. Plan, godkendelse og handlingssnapshot genvalideres fortsat fra databasen.
 
+## D-045 — Live-diagnosen er eksplicit, målbegrænset og bevarer auditsporet
+
+- **Dato:** 2026-11-02
+- **Status:** Accepteret
+- **Beslutning:** Live-diagnosen kræver kommandoflaget `--confirm-live-write`, finder produktet via den faste reference `PRODUCTSYNC-WRITE-TEST` og stopper, hvis produktet er aktivt. Den læser den aktuelle beskrivelse som planens før-værdi, skriver en ny tidsstemplet testbeskrivelse og bevarer plan, godkendelse, kørsel og handlingsresultat i ProductSync-databasen.
+- **Begrundelse:** En reel vertikal verifikation kræver en observerbar ekstern ændring, men må ikke kunne ramme et vilkårligt eller aktivt produkt. Det bevarede auditspor dokumenterer sammenhængen mellem før-værdi, godkendelse, skrivning og resultat.
+- **Alternativer:** Automatisk valg af produkt-id blev fravalgt som farligt. Automatisk rollback blev fravalgt, fordi det ville skjule den verificerede sluttilstand og kræve en ekstra ekstern skrivning. Automatisk sletning af auditposter blev fravalgt, fordi live-testens dokumentationsværdi da går tabt.
+- **Konsekvens:** Testproduktets beskrivelse forbliver den nye testværdi efter en vellykket kørsel. Scriptet må kun køres efter særskilt brugeraccept og med den lokale skrive-nøgle. Resultatet skal efterfølgende kontrolleres både i PrestaShop og ProductSyncs database.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-045 — Kort titel
+## D-046 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

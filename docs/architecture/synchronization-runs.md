@@ -67,6 +67,8 @@ Diagnosen kræver præcis én simuleret `PATCH`, et verificeret `succeeded`-resu
 
 Kontrollen er gennemført mod den lokale MySQL-database med det forventede resultat. Alle midlertidige poster blev ryddet op, og PrestaShop blev ikke kontaktet.
 
+Den efterfølgende eksplicit godkendte live-diagnose gennemførte kørsel `description-live-run-1793658192488` mod det inaktive PrestaShop-testprodukt 20. Beskrivelsen blev skrevet og genlæst med den forventede værdi, og auditposterne blev bevaret i MySQL.
+
 Livscykluslogikken er verificeret sammen med resten af API'et: 35 testfiler og 203 tests bestod.
 
 Efter MySQL-repositoryet blev koblet på, bestod den fulde API-testsuite med 36 testfiler og 209 tests.
