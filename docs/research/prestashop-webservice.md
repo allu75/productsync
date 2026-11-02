@@ -250,3 +250,5 @@ Den første egentlige executor er begrænset til en godkendt plan med præcis é
 Patchen indeholder kun produkt-id og den lokaliserede beskrivelse i XML. Efter skrivning genlæses beskrivelsen; en teknisk succesrespons er ikke i sig selv nok til at registrere handlingen som gennemført. Kombinationsbeskrivelser, andre felter, produktoprettelser og planer med flere handlinger er fortsat eksplicit afvist. Foreløbig er forløbet kun verificeret med simulerede API-svar og har ikke udført en ny live-skrivning.
 
 Den samlede API-testsuite bestod efter implementeringen med 37 testfiler og 214 tests.
+
+Ved genoptagelse læser executoren beskrivelsen før en eventuel ny patch. Hvis værdien allerede svarer til den godkendte målværdi, returneres succes med markering af, at ingen ny skrivning blev udført. Denne regel er specifik for den idempotente beskrivelsesmålværdi og kan ikke uden videre overføres til eksempelvis lagerjusteringer eller andre ikke-idempotente operationer.

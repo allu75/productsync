@@ -18,6 +18,7 @@ export type DescriptionUpdateExecutionResult =
       update: PlannedFieldUpdate;
       previousValue: string;
       newValue: string;
+      writePerformed: boolean;
     }
   | {
       status: 'blocked';
@@ -133,6 +134,15 @@ export async function executeApprovedDescriptionUpdate(input: {
     [update],
     fetchImplementation,
   );
+  if (currentValues[0]?.value === update.newValue) {
+    return {
+      status: 'succeeded',
+      update: structuredClone(update),
+      previousValue: update.expectedExistingValue,
+      newValue: update.newValue,
+      writePerformed: false,
+    };
+  }
   const preflight = checkApprovedPlanBeforeWrite({
     plan: input.plan,
     approval: input.approval,
@@ -171,5 +181,6 @@ export async function executeApprovedDescriptionUpdate(input: {
     update: structuredClone(update),
     previousValue: update.expectedExistingValue,
     newValue: update.newValue,
+    writePerformed: true,
   };
 }

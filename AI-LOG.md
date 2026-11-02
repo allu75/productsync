@@ -803,3 +803,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Afbrudt kontekstindlæsning starter ikke kørslen. Testene bruger injicerede afhængigheder og simulerede adaptersvar; der udføres ingen live-skrivning.
 - TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 38 testfiler og alle 219 tests bestod.
 
+## Sikker genoptagelse af beskrivelseskørsel implementeret
+
+- Executoren genkender nu, når den godkendte nye beskrivelse allerede står i PrestaShop, og returnerer succes uden endnu en `PATCH`.
+- Orkestratoren kan indlæse både en `prepared` og en `running` kørsel, men kræver fortsat præcis én valideret beskrivelseshandling samt overensstemmelse mellem handlingssnapshot, plan, godkendelse og fingeraftryk.
+- En `running` kørsel med en ventende handling fortsætter ved genlæsning af destinationen. En `running` kørsel med et allerede gemt terminalt handlingsresultat springer adapteren over og afslutter kun kørslen.
+- Dette dækker afbrud både efter ekstern skrivning og efter lokal resultatlagring. Andre operationstyper skal have deres egen idempotensregel.
+- TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 38 testfiler og alle 222 tests bestod. Ingen live-skrivning er udført.
+

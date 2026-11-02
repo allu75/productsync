@@ -11,6 +11,7 @@ import { PrestaShopRequestError } from '../adapters/prestashop/request.js';
 import {
   findChangePlan,
   findChangePlanApproval,
+  parseStoredJson,
 } from '../db/change-plan-repository.js';
 import type { DB } from '../db/generated.js';
 import {
@@ -19,7 +20,6 @@ import {
   startStoredSyncRun,
   type StoredSyncRunProgress,
 } from '../db/sync-run-lifecycle-repository.js';
-import { findPreparedSyncRun } from '../db/sync-run-repository.js';
 
 type TerminalActionResult = {
   status: 'succeeded' | 'blocked' | 'failed';
@@ -30,6 +30,8 @@ export type DescriptionRunContext = {
   plan: ChangePlan;
   approval: ChangePlanApproval;
   actionId: string;
+  runStatus: 'prepared' | 'running';
+  actionStatus: 'pending' | 'succeeded' | 'blocked' | 'failed';
 };
 
 export type DescriptionRunDependencies = {
@@ -63,6 +65,24 @@ export class DescriptionRunOrchestrationError extends Error {
   }
 }
 
+function canonicalize(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonicalize);
+  if (value !== null && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value)
+        .sort(([left], [right]) => left.localeCompare(right))
+        .map(([key, entry]) => [key, canonicalize(entry)]),
+    );
+  }
+  return value;
+}
+
+function valuesEqual(left: unknown, right: unknown): boolean {
+  return (
+    JSON.stringify(canonicalize(left)) === JSON.stringify(canonicalize(right))
+  );
+}
+
 function classifyExecutionError(error: unknown): TerminalActionResult {
   if (error instanceof PrestaShopRequestError) {
     return {
@@ -94,7 +114,12 @@ export async function orchestrateDescriptionRun(
 ): Promise<StoredSyncRunProgress> {
   const context = await dependencies.loadContext(runId);
   const runStartedAt = dependencies.now();
-  await dependencies.startRun(runId, runStartedAt);
+  if (context.runStatus === 'prepared') {
+    await dependencies.startRun(runId, runStartedAt);
+  }
+  if (context.actionStatus !== 'pending') {
+    return dependencies.completeRun(runId, dependencies.now());
+  }
   const actionStartedAt = dependencies.now();
   let result: TerminalActionResult;
   try {
@@ -135,26 +160,58 @@ export async function executeStoredDescriptionRun(input: {
   return orchestrateDescriptionRun(input.runId, {
     now,
     loadContext: async (runId) => {
-      const prepared = await findPreparedSyncRun(input.database, runId);
+      const [run, actions] = await Promise.all([
+        input.database
+          .selectFrom('sync_runs')
+          .selectAll()
+          .where('id', '=', runId)
+          .executeTakeFirst(),
+        input.database
+          .selectFrom('sync_run_actions')
+          .selectAll()
+          .where('run_id', '=', runId)
+          .orderBy('action_index')
+          .execute(),
+      ]);
       if (
-        !prepared ||
-        prepared.actions.length !== 1 ||
-        prepared.actions[0]?.actionType !== 'field-update'
+        !run ||
+        !['prepared', 'running'].includes(run.status) ||
+        actions.length !== 1 ||
+        actions[0]?.action_type !== 'field-update' ||
+        !['pending', 'succeeded', 'blocked', 'failed'].includes(
+          actions[0].status,
+        ) ||
+        (run.status === 'prepared' && actions[0].status !== 'pending')
       ) {
         throw new DescriptionRunOrchestrationError(
-          'Kørslen skal være forberedt med præcis én feltændring.',
+          'Kørslen skal være forberedt eller kørende med præcis én ventende feltændring.',
         );
       }
       const [plan, approval] = await Promise.all([
-        findChangePlan(input.database, prepared.planId),
-        findChangePlanApproval(input.database, prepared.planId),
+        findChangePlan(input.database, run.plan_id),
+        findChangePlanApproval(input.database, run.plan_id),
       ]);
-      if (!plan || !approval) {
+      const actionSnapshot = parseStoredJson(actions[0].action_json);
+      if (
+        !plan ||
+        !approval ||
+        approval.approvalId !== run.approval_id ||
+        approval.planFingerprint !== run.plan_fingerprint ||
+        plan.updates.length !== 1 ||
+        !valuesEqual(actionSnapshot, plan.updates[0])
+      ) {
         throw new DescriptionRunOrchestrationError(
-          'Kørslens gemte plan og godkendelse kunne ikke indlæses.',
+          'Kørslens gemte handling, plan og godkendelse stemmer ikke overens.',
         );
       }
-      return { plan, approval, actionId: prepared.actions[0].actionId };
+      return {
+        plan,
+        approval,
+        actionId: actions[0].id,
+        runStatus: run.status as 'prepared' | 'running',
+        actionStatus: actions[0].status as
+          'pending' | 'succeeded' | 'blocked' | 'failed',
+      };
     },
     startRun: async (runId, startedAt) => {
       await startStoredSyncRun(input.database, runId, { startedAt });

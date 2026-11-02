@@ -101,9 +101,31 @@ describe('approved PrestaShop description execution', () => {
         status: 'succeeded',
         previousValue: 'Original',
         newValue: 'Ny',
+        writePerformed: true,
       }),
     );
     expect(fetchImplementation.mock.calls[2]?.[1]?.method).toBe('PATCH');
+  });
+
+  it('treats an already applied target value as success without another PATCH', async () => {
+    const { plan, approval } = approvedPlan();
+    const fetchImplementation = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(versionResponse())
+      .mockResolvedValueOnce(descriptionResponse('Ny'));
+
+    await expect(
+      executeApprovedDescriptionUpdate({
+        connection,
+        plan,
+        approval,
+        checkedAt: '2026-11-02T10:03:00Z',
+        fetchImplementation,
+      }),
+    ).resolves.toEqual(
+      expect.objectContaining({ status: 'succeeded', writePerformed: false }),
+    );
+    expect(fetchImplementation).toHaveBeenCalledTimes(2);
   });
 
   it('blocks without PATCH when the destination changed', async () => {

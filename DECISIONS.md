@@ -395,10 +395,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Klientleveret plan og godkendelse blev fravalgt som en omgåelse af persistensgrænsen. At lade adapterfejl afbryde uden resultatregistrering blev fravalgt, fordi kørslen da forbliver uforklarligt uafsluttet. Rå ukendte fejltekster blev fravalgt af hensyn til sikkerhed og stabil UI-kommunikation.
 - **Konsekvens:** Kendte PrestaShop-fejl og friskhedsblokeringer får stabile koder; ukendte fejl gemmes med en generisk meddelelse. Før live-kørsel skal genoptagelse efter et muligt udfald mellem ekstern skrivning og lokal resultatlagring afklares og testes.
 
+## D-044 — Genoptagelse verificerer observeret tilstand før nyt adapterkald
+
+- **Dato:** 2026-11-02
+- **Status:** Accepteret
+- **Beslutning:** En `running` beskrivelseskørsel med en ventende handling må genoptages. Hvis PrestaShop allerede indeholder præcis den godkendte målværdi, registreres succes uden ny `PATCH`. Hvis handlingsresultatet allerede er gemt, springes adapteren helt over, og kun kørslen afsluttes.
+- **Begrundelse:** En forbindelse kan afbrydes efter ekstern skrivning eller efter lokal resultatlagring. Uden observeret genkontrol kan et retry enten sende en unødvendig dobbeltændring eller efterlade kørslen permanent åben.
+- **Alternativer:** Blind gentagelse af `PATCH` blev fravalgt som usikker. At markere den allerede nye værdi som konflikt blev fravalgt, fordi det godkendte mål allerede er opnået. Automatisk rollback blev fravalgt; første niveau er fortsat fremadrettet genoptagelse og præcis audit.
+- **Konsekvens:** Den første executor er sikkert genoptagelig for en idempotent beskrivelsesmålværdi. Andre adapteroperationer skal definere deres egen observerbare idempotensregel, før de kobles til automatisk genforsøg. Plan, godkendelse og handlingssnapshot genvalideres fortsat fra databasen.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-044 — Kort titel
+## D-045 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

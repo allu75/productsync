@@ -181,6 +181,7 @@
 - [ ] Kobl friskhedskontrollen til genlæsning fra PrestaShop umiddelbart før hver skriveoperation.
 - [x] Implementér første afgrænsede beskrivelsesexecutor med versionskontrol, friskhedstjek og efterverifikation.
 - [x] Orkestrér én gemt beskrivelseshandling fra godkendt plan til klassificeret kørselsresultat.
+- [x] Understøt sikker genoptagelse af den første beskrivelsesexecutor efter afbrudt resultatlagring eller kørselsafslutning.
 - [ ] Sørg for, at genforsøg ikke skaber ukontrollerede dobbeltændringer.
 - [ ] Log hvem/hvad/hvornår/resultat for hver kørsel.
 - [x] Definér kørsels- og handlingskontrakt med bruger, tider, snapshots og fejlplads.

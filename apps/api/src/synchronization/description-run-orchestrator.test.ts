@@ -44,6 +44,8 @@ function dependencies(
       plan,
       approval,
       actionId: 'run-1:action:0',
+      runStatus: 'prepared',
+      actionStatus: 'pending',
     }),
     startRun: vi.fn().mockResolvedValue(undefined),
     executeUpdate,
@@ -74,6 +76,37 @@ describe('description synchronization orchestration', () => {
       'run-1',
       '2026-11-02T10:00:03Z',
     );
+  });
+
+  it('resumes a running execution without starting it again', async () => {
+    const deps = dependencies();
+    deps.loadContext.mockResolvedValue({
+      plan,
+      approval,
+      actionId: 'run-1:action:0',
+      runStatus: 'running',
+      actionStatus: 'pending',
+    });
+    await orchestrateDescriptionRun('run-1', deps);
+    expect(deps.startRun).not.toHaveBeenCalled();
+    expect(deps.executeUpdate).toHaveBeenCalledOnce();
+    expect(deps.recordResult).toHaveBeenCalledOnce();
+  });
+
+  it('finishes a running execution whose action result was already stored', async () => {
+    const deps = dependencies();
+    deps.loadContext.mockResolvedValue({
+      plan,
+      approval,
+      actionId: 'run-1:action:0',
+      runStatus: 'running',
+      actionStatus: 'succeeded',
+    });
+    await orchestrateDescriptionRun('run-1', deps);
+    expect(deps.startRun).not.toHaveBeenCalled();
+    expect(deps.executeUpdate).not.toHaveBeenCalled();
+    expect(deps.recordResult).not.toHaveBeenCalled();
+    expect(deps.completeRun).toHaveBeenCalledOnce();
   });
 
   it('records a freshness block and still completes the run', async () => {
