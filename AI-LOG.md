@@ -855,3 +855,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Brugeren kørte hele API-testsuiten lokalt: 44 testfiler og alle 251 tests bestod. Den første lokale administrator blev derefter oprettet med den valgte e-mail og en adgangskode, som ikke blev delt eller logget.
 - MySQL-kontrollen fandt den aktive administrator, oprettede og validerede en midlertidig session, tilbagekaldte den og bekræftede, at den ikke længere kunne autentificere. Sessionen blev derefter slettet, og tokenet blev aldrig vist.
 
+## Login, logout og sessionmiddleware implementeret
+
+- Login validerer et strengt requestformat og returnerer samme offentlige fejl ved ukendt e-mail, forkert adgangskode og deaktiveret konto. En ukendt konto bruger et gyldigt dummy-hash under passwordkontrollen.
+- En vellykket loginservice opretter en serverlagret session og returnerer kun ufølsomme brugerdata sammen med tokenet til cookiegrænsen.
+- HTTP-laget sætter en `HttpOnly`, `SameSite=Strict` sessioncookie, viser den aktuelle validerede bruger og tilbagekalder samt rydder sessionen ved logout.
+- Middleware accepterer kun den navngivne, syntaktisk gyldige cookie og sætter actor ud fra databasesessionen. En forfalsket brugerheader påvirker ikke identiteten i synkroniserings-API'et.
+- Produktionsserveren monterer endnu ikke lagene. Før dette sker, skal den skjulte live-login-kontrol bestå, og miljøets HTTPS-status skal styre cookieflaget `Secure`.
+- Brugeren kørte hele API-testsuiten lokalt: 46 testfiler og alle 264 tests bestod. Den skjulte MySQL-kontrol verificerede derefter administratorens credentials, oprettede og genvaliderede sessionen samt tilbagekaldte den ved logout uden at vise tokenet.
+

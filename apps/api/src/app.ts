@@ -4,11 +4,17 @@ import {
   createSynchronizationRouter,
   type SynchronizationApiDependencies,
 } from './api/synchronization-routes.js';
+import {
+  createAuthenticationRouter,
+  createSessionAuthenticationMiddleware,
+  type AuthenticationHttpDependencies,
+} from './auth/auth-http.js';
 
 export function createApp(
   options: {
     synchronization?: SynchronizationApiDependencies;
     authentication?: RequestHandler;
+    authenticationApi?: AuthenticationHttpDependencies;
   } = {},
 ) {
   const app = express();
@@ -17,8 +23,18 @@ export function createApp(
   app.get('/health', (_request, response) => {
     response.json({ status: 'ok' });
   });
+  if (options.authenticationApi) {
+    app.use(
+      createSessionAuthenticationMiddleware(
+        options.authenticationApi.authenticate,
+      ),
+    );
+    app.use('/api/auth', createAuthenticationRouter(options.authenticationApi));
+  }
   if (options.synchronization) {
-    if (options.authentication) app.use(options.authentication);
+    if (!options.authenticationApi && options.authentication) {
+      app.use(options.authentication);
+    }
     app.use('/api', createSynchronizationRouter(options.synchronization));
   }
 

@@ -45,9 +45,23 @@ Brugerrepositoryet validerer databasefelterne ved både skrivning og læsning, n
 
 Den første administrator oprettes med den lokale kommando `auth:bootstrap-admin`. E-mailen gives eksplicit, og adgangskoden indtastes skjult to gange. Kommandoen stopper, hvis brugertabellen ikke er tom. Dermed kan den ikke bruges til at overskrive en konto eller indsætte en skjult ekstra administrator efter den første opsætning.
 
+## Login, cookie og middleware
+
+Det afhængighedsinjicerede HTTP-lag definerer:
+
+- `POST /api/auth/login` med e-mail og adgangskode,
+- `GET /api/auth/session` til den aktuelle, servervaliderede bruger,
+- `POST /api/auth/logout`, som tilbagekalder sessionen og rydder cookien.
+
+Ukendt e-mail, forkert adgangskode, deaktiveret bruger og andre ugyldige credentials giver samme offentlige fejl. Ved en ukendt bruger udføres passwordafledningen mod et fast dummy-hash, så denne kodevej ikke springer den dyre kontrol over.
+
+Middleware læser kun det uigennemsigtige token fra den navngivne cookie, slår tokenets hash op gennem sessionsrepositoryet og sætter derefter actor-konteksten. Bruger-id eller rolle fra body og vilkårlige headers ignoreres. En manglende eller ugyldig session efterlader requesten uden actor, så beskyttede routes svarer med `401`.
+
+Routeren kan monteres gennem `createApp`, men produktionsserveren opretter endnu ikke databaseafhængighederne. Den lokale live-login-kontrol har verificeret credentials, session og logout mod MySQL. Før den egentlige montering skal serverens sikre cookieindstilling bindes til miljøets HTTPS-status.
+
 ## Næste trin
 
 1. Opret den første administrator eksplicit i den lokale database.
-2. Implementér login, logout og sessionvaliderende middleware.
+2. Bind autentificeringsafhængigheder og sikker cookieindstilling i produktionsserverens composition root.
 3. Tilføj administrativ oprettelse og deaktivering af efterfølgende brugere.
-4. Montér først den beskyttede synkroniseringsrouter, når middleware leverer en servervalideret actor.
+4. Montér den beskyttede synkroniseringsrouter gennem samme middleware.

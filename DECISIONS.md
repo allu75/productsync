@@ -440,10 +440,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** En bruger i migrationen og credentials i `.env` eller kommandolinjeargumenter blev fravalgt, fordi hemmeligheder da kan ende i repository, procesliste eller terminalhistorik. En permanent ubeskyttet oprettelsesroute blev fravalgt som en alvorlig adgangsvej.
 - **Konsekvens:** Bootstrap-scriptet må ikke logge adgangskoden og returnerer kun ufølsomme brugerdata. Loginlaget skal genbruge repositories til aktive brugere og serverlagrede sessioner. Glemt administratoradgang kræver en særskilt, senere dokumenteret recovery-procedure og må ikke løses ved at genåbne bootstrap automatisk.
 
+## D-049 — Login bruger serverlagret session og én generisk credential-fejl
+
+- **Dato:** 2026-11-03
+- **Status:** Accepteret
+- **Beslutning:** Login opretter en uigennemsigtig serverlagret session og sender tokenet i en `HttpOnly`, `SameSite=Strict` cookie. Ukendt e-mail, forkert adgangskode og deaktiveret konto returnerer samme offentlige credential-fejl. Middleware henter actor-identiteten fra den validerede session; body og brugerheaders kan ikke angive identiteten.
+- **Begrundelse:** En ensartet fejl reducerer direkte kontoopremsning, mens dummy-passwordkontrol undgår en åbenlys hurtig kodevej for ukendte adresser. Serverlagrede sessioner kan tilbagekaldes straks og passer til kravet om personligt, auditérbart login.
+- **Alternativer:** Forskellige fejl for e-mail og adgangskode blev fravalgt, fordi de afslører konti. JWT i browserlager og klientleveret actor blev fravalgt på grund af vanskeligere tilbagekaldelse og risiko for identitetsforfalskning. GET-baseret logout blev fravalgt, fordi logout ændrer sessionstilstand.
+- **Konsekvens:** Login, sessionsvisning og logout er afhængighedsinjicerede API-routes. Logout er idempotent og rydder cookien. Produktionsserveren må først montere dem med rigtig database og korrekt `Secure`-indstilling; beskyttelse mod gentagne loginforsøg skal tilføjes før offentlig drift.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-049 — Kort titel
+## D-050 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

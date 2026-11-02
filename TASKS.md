@@ -115,7 +115,9 @@
 - [x] Definér bruger- og sessionstabeller samt kryptografisk password- og sessionstoken-grundlag uden standardkonto.
 - [x] Implementér bruger- og sessionsrepositories samt eksplicit bootstrap af første administrator.
 - [x] Opret den første lokale administrator gennem det eksplicitte bootstrap-flow.
-- [ ] Implementér login, logout og middleware, der sætter servervalideret actor-kontekst.
+- [x] Implementér login, logout og middleware, der sætter servervalideret actor-kontekst.
+- [x] Verificér credentials, session og logout mod den lokale administratorkonto uden at vise tokenet.
+- [ ] Bind autentificering og sikker cookiepolitik i serverens composition root.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering
