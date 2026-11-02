@@ -182,6 +182,7 @@
 - [ ] Sørg for, at genforsøg ikke skaber ukontrollerede dobbeltændringer.
 - [ ] Log hvem/hvad/hvornår/resultat for hver kørsel.
 - [x] Definér kørsels- og handlingskontrakt med bruger, tider, snapshots og fejlplads.
+- [x] Definér og test sikre statusovergange samt samlet resultat for en synkroniseringskørsel.
 - [ ] Undersøg og beslut behovet for rollback.
 - [ ] Beskyt credentials og undgå følsomme data i logs og repository.
 

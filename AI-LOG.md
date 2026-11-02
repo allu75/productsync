@@ -770,3 +770,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 34 testfiler og alle 194 tests bestod.
 - Den lokale MySQL-kontrol gemte og genindlæste en forberedt kørsel, verificerede idempotens og konfliktbeskyttelse samt oprettede en retry med korrekt reference til originalen. Kontrollen ryddede sine egne midlertidige poster op og udførte ingen PrestaShop-skrivning.
 
+## Ren livscyklus for kørselsresultater implementeret
+
+- En forberedt kørsel kan nu startes med et backend-ejet tidspunkt, hvorefter handlinger registreres enkeltvis som gennemført, blokeret eller fejlet.
+- Resultatkommandoen kan ikke angive audit-tidspunkter. En succes må ikke bære en fejl, mens blokerede og fejlede handlinger kræver både kode og meddelelse.
+- Ukendte handlinger, gentagen afslutning og ugyldig tidsrækkefølge afvises. Kørslen kan ikke afsluttes, før alle handlinger har et resultat.
+- Samlet status beregnes deterministisk som `completed`, `partially-failed` eller `failed` ud fra handlingsresultaterne.
+- Laget er rent og udfører hverken database- eller PrestaShop-skrivning. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 35 testfiler og alle 203 tests bestod.
+

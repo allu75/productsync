@@ -359,10 +359,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At indsende hele planen ved kørselsstart blev fravalgt, fordi klientkopien kan være ændret. At overskrive en eksisterende kørsel blev fravalgt, fordi auditsporet da går tabt. At genbruge samme run-id ved retry blev fravalgt, fordi originalens resultat skal bevares.
 - **Konsekvens:** Kørsel og handlinger genvalideres ved indlæsning mod den gemte plan og godkendelse. Statusovergange og PrestaShop-skrivninger skal bygges som et separat lag oven på den uforanderlige forberedelse.
 
+## D-040 — Kørslens samlede resultat afledes af alle handlingsresultater
+
+- **Dato:** 2026-11-02
+- **Status:** Accepteret
+- **Beslutning:** En handling går direkte fra `pending` til `succeeded`, `blocked` eller `failed` og kan kun afsluttes én gang. Kørslen afsluttes først, når alle handlinger har et resultat. Alle succeser giver `completed`; en blanding af succes og blokering/fejl giver `partially-failed`; ingen succeser giver `failed`.
+- **Begrundelse:** Resultatet skal præcist vise, hvad der lykkedes og fejlede, samtidig med at uafhængige handlinger kan fortsætte. En deterministisk beregning forhindrer, at kørselsstatus modsiger handlingsloggen.
+- **Alternativer:** At stoppe ved første fejl blev fravalgt i overensstemmelse med den godkendte fortsættelsespolitik. En manuelt angivet samlet status blev fravalgt, fordi den kan blive inkonsistent. At regne en helt blokeret kørsel som delvist mislykket blev fravalgt, fordi ingen ændring da lykkedes.
+- **Konsekvens:** Backend ejer tidspunkter og statusovergange. Blokerede og fejlede handlinger skal have kode og meddelelse; succeser må ikke have en fejl. Repositorylaget skal senere håndhæve overgangen atomisk og afvise gentagen afslutning.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-040 — Kort titel
+## D-041 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

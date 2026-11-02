@@ -29,6 +29,20 @@ En kørsel starter som `prepared`. Senere mulige tilstande er `running`, `comple
 
 En handling starter som `pending` og kan senere blive `succeeded`, `blocked` eller `failed`. Den unikke kombination af kørsel og handlingsindeks forhindrer dubletter i samme kørsel.
 
+## Livscyklus
+
+Den rene domænelogik starter en `prepared` kørsel som `running` og registrerer derefter hvert handlingsresultat med serverejede start- og sluttidspunkter. En succes må ikke have en fejl, mens en blokeret eller fejlet handling skal have en klassificeret fejlkode og en forståelig meddelelse. En afsluttet handling kan ikke afsluttes igen.
+
+Kørslen kan først afsluttes, når ingen handlinger er `pending`:
+
+- `completed`, når alle handlinger lykkedes,
+- `partially-failed`, når mindst én lykkedes og mindst én blev blokeret eller fejlede,
+- `failed`, når ingen handlinger lykkedes.
+
+Dette lag ændrer endnu ikke databasen og kalder ikke PrestaShop. Databaseovergange kobles på i næste trin.
+
+Livscykluslogikken er verificeret sammen med resten af API'et: 35 testfiler og 203 tests bestod.
+
 ## Forberedelse
 
 `prepareSyncRun` kontrollerer planens godkendelsesfingeraftryk og danner handlingerne deterministisk: feltændringer først og produktoprettelser derefter. Konteksten med kørsel, bruger, tidspunkt og eventuel retry-relation leveres af backenden. En tom plan kan ikke blive til en kørsel.
