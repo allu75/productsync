@@ -38,6 +38,8 @@ Kopiér `apps/api/.env.example` til `apps/api/.env`, når API'et får brug for d
 
 Databaseforbindelsen angives som separate lokale felter for host, port, databasenavn, bruger og password. Passwordet må aldrig skrives i dokumentation, logs eller commits.
 
+`AUTH_COOKIE_SECURE` skal vælges eksplicit i `apps/api/.env`. Brug `false` ved lokal udvikling over `http://localhost`; brug `true`, når API'et tilgås gennem HTTPS. Produktionslignende miljøer må ikke anvende `false`.
+
 ## Udvikling
 
 Start frontend og API i hver sin terminal:
@@ -52,6 +54,17 @@ npm.cmd run dev:api
 
 - Frontend: `http://localhost:5173`
 - API health check: `http://localhost:3000/health`
+- Login-API: `POST http://localhost:3000/api/auth/login`
+- Aktuel session: `GET http://localhost:3000/api/auth/session`
+- Logout: `POST http://localhost:3000/api/auth/logout`
+
+Login-, sessions- og logout-ruterne er monteret med den lokale MySQL-database. Synkroniseringsruterne monteres først, når den samlede servergrænse er verificeret. Adgangskoder og sessionstokens må ikke kopieres til dokumentation eller logs.
+
+Med API-serveren kørende kan det lokale autentificeringsflow verificeres uden at vise adgangskode eller cookie:
+
+```powershell
+npm.cmd run auth:http-check -w @productsync/api -- --email "DIN_EMAIL"
+```
 
 ## Kvalitetskontrol
 

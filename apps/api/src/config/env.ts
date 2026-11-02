@@ -7,6 +7,9 @@ const environmentSchema = z.object({
   DB_NAME: z.string().min(1),
   DB_USER: z.string().min(1),
   DB_PASSWORD: z.string().min(1),
+  AUTH_COOKIE_SECURE: z
+    .enum(['true', 'false'])
+    .transform((value) => value === 'true'),
 });
 
 export type Environment = z.infer<typeof environmentSchema>;

@@ -57,11 +57,14 @@ Ukendt e-mail, forkert adgangskode, deaktiveret bruger og andre ugyldige credent
 
 Middleware læser kun det uigennemsigtige token fra den navngivne cookie, slår tokenets hash op gennem sessionsrepositoryet og sætter derefter actor-konteksten. Bruger-id eller rolle fra body og vilkårlige headers ignoreres. En manglende eller ugyldig session efterlader requesten uden actor, så beskyttede routes svarer med `401`.
 
-Routeren kan monteres gennem `createApp`, men produktionsserveren opretter endnu ikke databaseafhængighederne. Den lokale live-login-kontrol har verificeret credentials, session og logout mod MySQL. Før den egentlige montering skal serverens sikre cookieindstilling bindes til miljøets HTTPS-status.
+Routeren monteres nu gennem `createApp`, og serverens composition root binder den til den lokale MySQL-database. Den lokale live-login-kontrol har verificeret credentials, session og logout mod MySQL. `AUTH_COOKIE_SECURE` er obligatorisk og accepterer kun den eksplicitte tekst `true` eller `false`; lokal HTTP bruger `false`, mens HTTPS kræver `true`.
+
+Serveren lukker databasepoolen ved `SIGINT` og `SIGTERM`. Synkroniseringsrouteren er fortsat ikke monteret, så dette trin eksponerer kun health check og autentificeringsruterne.
+
+Den lokale HTTP-diagnose er gennemført mod den startede API-server. Den verificerede login, sessionsopslag, logout og afvisning af den tilbagekaldte cookie uden at vise credentials eller token. Udviklingsscriptet indlæser eksplicit `apps/api/.env`.
 
 ## Næste trin
 
 1. Opret den første administrator eksplicit i den lokale database.
-2. Bind autentificeringsafhængigheder og sikker cookieindstilling i produktionsserverens composition root.
-3. Tilføj administrativ oprettelse og deaktivering af efterfølgende brugere.
-4. Montér den beskyttede synkroniseringsrouter gennem samme middleware.
+2. Tilføj administrativ oprettelse og deaktivering af efterfølgende brugere.
+3. Montér den beskyttede synkroniseringsrouter gennem samme middleware.

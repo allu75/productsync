@@ -117,7 +117,8 @@
 - [x] Opret den første lokale administrator gennem det eksplicitte bootstrap-flow.
 - [x] Implementér login, logout og middleware, der sætter servervalideret actor-kontekst.
 - [x] Verificér credentials, session og logout mod den lokale administratorkonto uden at vise tokenet.
-- [ ] Bind autentificering og sikker cookiepolitik i serverens composition root.
+- [x] Bind autentificering og sikker cookiepolitik i serverens composition root.
+- [x] Verificér de monterede login-, session- og logout-ruter over lokal HTTP.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering

@@ -449,10 +449,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Forskellige fejl for e-mail og adgangskode blev fravalgt, fordi de afslører konti. JWT i browserlager og klientleveret actor blev fravalgt på grund af vanskeligere tilbagekaldelse og risiko for identitetsforfalskning. GET-baseret logout blev fravalgt, fordi logout ændrer sessionstilstand.
 - **Konsekvens:** Login, sessionsvisning og logout er afhængighedsinjicerede API-routes. Logout er idempotent og rydder cookien. Produktionsserveren må først montere dem med rigtig database og korrekt `Secure`-indstilling; beskyttelse mod gentagne loginforsøg skal tilføjes før offentlig drift.
 
+## D-050 — Cookie-sikkerhed vælges eksplicit ved serverstart
+
+- **Dato:** 2026-11-03
+- **Status:** Accepteret
+- **Beslutning:** Serverens composition root monterer autentificeringsruterne med den rigtige MySQL-database. Miljøvariablen `AUTH_COOKIE_SECURE` er obligatorisk og må kun være `true` eller `false`; lokal HTTP bruger `false`, og HTTPS-miljøer bruger `true`. Databasepoolen lukkes ved kontrolleret processtop.
+- **Begrundelse:** Express kan ikke selv afgøre pålideligt, om en installation terminerer HTTPS foran applikationen. Et eksplicit og valideret valg undgår både en cookie, der ikke virker lokalt, og en tavs usikker cookie i drift. Composition root er samtidig det rigtige sted at binde konkrete databaseafhængigheder til det testbare HTTP-lag.
+- **Alternativer:** Automatisk valg ud fra `NODE_ENV` blev fravalgt, fordi miljønavnet ikke beviser transportformen. En standardværdi på `false` blev fravalgt som en usikker fejlretning. At montere synkroniserings-API'et samtidig blev fravalgt, så loginserveren kan verificeres separat først.
+- **Konsekvens:** Den lokale `.env` skal opdateres med `AUTH_COOKIE_SECURE=false`. En HTTPS-installation skal vælge `true`. Health check og autentificeringsruter er aktive ved normal serverstart; synkroniseringsruterne forbliver afkoblet indtil næste kontrollerede servertrin.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-050 — Kort titel
+## D-051 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

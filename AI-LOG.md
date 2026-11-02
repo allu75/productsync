@@ -864,3 +864,13 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Produktionsserveren monterer endnu ikke lagene. Før dette sker, skal den skjulte live-login-kontrol bestå, og miljøets HTTPS-status skal styre cookieflaget `Secure`.
 - Brugeren kørte hele API-testsuiten lokalt: 46 testfiler og alle 264 tests bestod. Den skjulte MySQL-kontrol verificerede derefter administratorens credentials, oprettede og genvaliderede sessionen samt tilbagekaldte den ved logout uden at vise tokenet.
 
+## Autentificering bundet til den rigtige API-server
+
+- Serverens composition root opretter ProductSync-databasen og binder login, sessionvalidering og logout til de eksisterende repositories.
+- `AUTH_COOKIE_SECURE` er en obligatorisk, strengt valideret miljøværdi. Lokal HTTP skal bruge `false`; HTTPS skal bruge `true`.
+- Serveren forsøger kontrolleret at lukke både HTTP-server og databasepool ved `SIGINT` og `SIGTERM` uden at logge interne fejl eller credentials.
+- Synkroniseringsrouteren forbliver afkoblet. Før næste servertrin skal autentificeringsruterne verificeres over lokal HTTP med den rigtige administratorkonto.
+- Brugeren tilføjede `AUTH_COOKIE_SECURE=false` i den ignorerede lokale `.env` og kørte hele API-testsuiten: 47 testfiler og alle 267 tests bestod.
+- Første serverstart afslørede, at udviklingsscriptet ikke indlæste `.env`; scriptet blev rettet til eksplicit `--env-file=.env`, hvorefter API'et startede på port 3000.
+- Den skjulte HTTP-diagnose verificerede de faktisk monterede ruter: login satte sessionscookien, sessionsopslaget returnerede den validerede administrator, logout tilbagekaldte sessionen, og den gamle cookie blev efterfølgende afvist med `401`. Hverken adgangskode eller cookie blev vist.
+
