@@ -97,6 +97,7 @@ try {
       languageId: 1,
     },
     runId,
+    actorUserId: 'local-orchestrator-check',
     fetchImplementation,
     now: () => times.shift()!,
   });

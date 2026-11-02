@@ -1,0 +1,154 @@
+import type { AddressInfo } from 'node:net';
+import type { Server } from 'node:http';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { RequestHandler } from 'express';
+import { createApp } from '../app.js';
+import type { SynchronizationApiDependencies } from './synchronization-routes.js';
+
+const servers: Server[] = [];
+
+afterEach(async () => {
+  await Promise.all(
+    servers
+      .splice(0)
+      .map(
+        (server) =>
+          new Promise<void>((resolve, reject) =>
+            server.close((error) => (error ? reject(error) : resolve())),
+          ),
+      ),
+  );
+});
+
+async function startApi(options: {
+  dependencies?: Partial<SynchronizationApiDependencies>;
+  actor?: { userId: string; role: 'admin' | 'operator' };
+}) {
+  const dependencies = {
+    findPlan: vi.fn().mockResolvedValue({ planId: 'plan-1' }),
+    findRun: vi.fn().mockResolvedValue({ runId: 'run-1', status: 'prepared' }),
+    executeRun: vi.fn().mockResolvedValue({
+      runId: 'run-1',
+      status: 'completed',
+    }),
+    ...options.dependencies,
+  } as unknown as SynchronizationApiDependencies;
+  const authentication: RequestHandler | undefined = options.actor
+    ? (_request, response, next) => {
+        response.locals.actor = options.actor;
+        next();
+      }
+    : undefined;
+  const app = createApp({
+    synchronization: dependencies,
+    ...(authentication ? { authentication } : {}),
+  });
+  const server = app.listen(0, '127.0.0.1');
+  servers.push(server);
+  await new Promise<void>((resolve) => server.once('listening', resolve));
+  const { port } = server.address() as AddressInfo;
+  return { baseUrl: `http://127.0.0.1:${port}`, dependencies };
+}
+
+describe('synchronization HTTP API', () => {
+  it('returns a stored change plan', async () => {
+    const { baseUrl } = await startApi({
+      actor: { userId: 'operator-1', role: 'operator' },
+    });
+    const response = await fetch(`${baseUrl}/api/change-plans/plan-1`);
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({
+      plan: { planId: 'plan-1' },
+    });
+  });
+
+  it('returns 404 for a missing run', async () => {
+    const { baseUrl } = await startApi({
+      dependencies: { findRun: vi.fn().mockResolvedValue(null) },
+      actor: { userId: 'operator-1', role: 'operator' },
+    });
+    const response = await fetch(`${baseUrl}/api/sync-runs/missing`);
+    expect(response.status).toBe(404);
+    await expect(response.json()).resolves.toEqual({
+      code: 'SYNC_RUN_NOT_FOUND',
+    });
+  });
+
+  it('protects plan and run reads without authenticated context', async () => {
+    const { baseUrl, dependencies } = await startApi({});
+    const [planResponse, runResponse] = await Promise.all([
+      fetch(`${baseUrl}/api/change-plans/plan-1`),
+      fetch(`${baseUrl}/api/sync-runs/run-1`),
+    ]);
+    expect(planResponse.status).toBe(401);
+    expect(runResponse.status).toBe(401);
+    expect(dependencies.findPlan).not.toHaveBeenCalled();
+    expect(dependencies.findRun).not.toHaveBeenCalled();
+  });
+
+  it('refuses execution without authenticated server context', async () => {
+    const { baseUrl, dependencies } = await startApi({});
+    const response = await fetch(`${baseUrl}/api/sync-runs/run-1/execute`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: true, userId: 'forged-user' }),
+    });
+    expect(response.status).toBe(401);
+    expect(dependencies.executeRun).not.toHaveBeenCalled();
+  });
+
+  it('refuses execution by an operator', async () => {
+    const { baseUrl, dependencies } = await startApi({
+      actor: { userId: 'operator-1', role: 'operator' },
+    });
+    const response = await fetch(`${baseUrl}/api/sync-runs/run-1/execute`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: true }),
+    });
+    expect(response.status).toBe(403);
+    expect(dependencies.executeRun).not.toHaveBeenCalled();
+  });
+
+  it('requires explicit execution confirmation', async () => {
+    const { baseUrl, dependencies } = await startApi({
+      actor: { userId: 'admin-1', role: 'admin' },
+    });
+    const response = await fetch(`${baseUrl}/api/sync-runs/run-1/execute`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: false }),
+    });
+    expect(response.status).toBe(422);
+    expect(dependencies.executeRun).not.toHaveBeenCalled();
+  });
+
+  it('uses the authenticated administrator identity for execution', async () => {
+    const { baseUrl, dependencies } = await startApi({
+      actor: { userId: 'admin-1', role: 'admin' },
+    });
+    const response = await fetch(`${baseUrl}/api/sync-runs/run-1/execute`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: true }),
+    });
+    expect(response.status).toBe(200);
+    expect(dependencies.executeRun).toHaveBeenCalledWith('run-1', 'admin-1');
+  });
+
+  it('returns a generic error without exposing internal details', async () => {
+    const { baseUrl } = await startApi({
+      dependencies: {
+        findPlan: vi
+          .fn()
+          .mockRejectedValue(new Error('database password leaked')),
+      },
+      actor: { userId: 'admin-1', role: 'admin' },
+    });
+    const response = await fetch(`${baseUrl}/api/change-plans/plan-1`);
+    expect(response.status).toBe(500);
+    await expect(response.json()).resolves.toEqual({
+      code: 'INTERNAL_SERVER_ERROR',
+    });
+  });
+});

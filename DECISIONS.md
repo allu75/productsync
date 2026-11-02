@@ -413,10 +413,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Automatisk valg af produkt-id blev fravalgt som farligt. Automatisk rollback blev fravalgt, fordi det ville skjule den verificerede sluttilstand og kræve en ekstra ekstern skrivning. Automatisk sletning af auditposter blev fravalgt, fordi live-testens dokumentationsværdi da går tabt.
 - **Konsekvens:** Testproduktets beskrivelse forbliver den nye testværdi efter en vellykket kørsel. Scriptet må kun køres efter særskilt brugeraccept og med den lokale skrive-nøgle. Resultatet skal efterfølgende kontrolleres både i PrestaShop og ProductSyncs database.
 
+## D-046 — API-identitet må kun komme fra serverens autentificeringskontekst
+
+- **Dato:** 2026-11-02
+- **Status:** Accepteret
+- **Beslutning:** Plan- og resultatlæsning kræver et personligt login. Operatør og administrator må læse; kun administrator må udføre en kørsel. Bruger-id og rolle hentes fra serverens autentificeringsmiddleware og accepteres ikke fra request-body eller vilkårlige headers. Udførelse kræver desuden `{ "confirm": true }`.
+- **Begrundelse:** Auditsporet mister sin værdi, hvis klienten selv kan påstå at være en anden bruger. Planer og kørselsresultater indeholder også forretningsdata, som ikke bør være offentligt læsbare. Eksplicit bekræftelse mindsker risikoen for et utilsigtet klik eller automatisk request.
+- **Alternativer:** Et fælles administrativt login blev tidligere erstattet af personlige logins. En midlertidig `X-User-Id`-header blev fravalgt, fordi den kan forfalskes. At montere skrive-API'et før loginlaget blev fravalgt som en farlig genvej.
+- **Konsekvens:** Routeren forbliver afhængighedsinjiceret og umonteret i produktionsserveren, indtil session og roller er implementeret. Autentificeringsmiddleware er den eneste komponent, der må sætte requestens actor-kontekst. Udførelseslaget kontrollerer samtidig actor mod kørslens gemte initiativtager.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-046 — Kort titel
+## D-047 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

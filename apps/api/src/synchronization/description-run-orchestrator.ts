@@ -153,6 +153,7 @@ export async function executeStoredDescriptionRun(input: {
   database: Kysely<DB>;
   connection: PrestaShopConnection;
   runId: string;
+  actorUserId: string;
   fetchImplementation?: typeof fetch;
   now?: () => string;
 }): Promise<StoredSyncRunProgress> {
@@ -175,6 +176,7 @@ export async function executeStoredDescriptionRun(input: {
       ]);
       if (
         !run ||
+        run.initiated_by_user_id !== input.actorUserId ||
         !['prepared', 'running'].includes(run.status) ||
         actions.length !== 1 ||
         actions[0]?.action_type !== 'field-update' ||

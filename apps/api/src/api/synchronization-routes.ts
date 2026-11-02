@@ -1,0 +1,93 @@
+import { Router, type RequestHandler } from 'express';
+import { z } from 'zod';
+import type { ChangePlan } from '../planning/change-plan.js';
+import type { StoredSyncRunProgress } from '../db/sync-run-lifecycle-repository.js';
+
+const identifierSchema = z.string().trim().min(1).max(128);
+const executeCommandSchema = z.object({ confirm: z.literal(true) }).strict();
+
+export type AuthenticatedActor = {
+  userId: string;
+  role: 'admin' | 'operator';
+};
+
+export type SynchronizationApiDependencies = {
+  findPlan: (planId: string) => Promise<ChangePlan | null>;
+  findRun: (runId: string) => Promise<StoredSyncRunProgress | null>;
+  executeRun: (
+    runId: string,
+    actorUserId: string,
+  ) => Promise<StoredSyncRunProgress>;
+};
+
+function actorFrom(response: Parameters<RequestHandler>[1]) {
+  return response.locals.actor as AuthenticatedActor | undefined;
+}
+
+export function createSynchronizationRouter(
+  dependencies: SynchronizationApiDependencies,
+): Router {
+  const router = Router();
+
+  router.get('/change-plans/:planId', async (request, response) => {
+    if (!actorFrom(response)) {
+      response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
+      return;
+    }
+    const parsedId = identifierSchema.safeParse(request.params.planId);
+    if (!parsedId.success) {
+      response.status(400).json({ code: 'INVALID_PLAN_ID' });
+      return;
+    }
+    const plan = await dependencies.findPlan(parsedId.data);
+    if (!plan) {
+      response.status(404).json({ code: 'CHANGE_PLAN_NOT_FOUND' });
+      return;
+    }
+    response.json({ plan });
+  });
+
+  router.get('/sync-runs/:runId', async (request, response) => {
+    if (!actorFrom(response)) {
+      response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
+      return;
+    }
+    const parsedId = identifierSchema.safeParse(request.params.runId);
+    if (!parsedId.success) {
+      response.status(400).json({ code: 'INVALID_RUN_ID' });
+      return;
+    }
+    const run = await dependencies.findRun(parsedId.data);
+    if (!run) {
+      response.status(404).json({ code: 'SYNC_RUN_NOT_FOUND' });
+      return;
+    }
+    response.json({ run });
+  });
+
+  router.post('/sync-runs/:runId/execute', async (request, response) => {
+    const actor = actorFrom(response);
+    if (!actor) {
+      response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
+      return;
+    }
+    if (actor.role !== 'admin') {
+      response.status(403).json({ code: 'ADMIN_ROLE_REQUIRED' });
+      return;
+    }
+    const parsedId = identifierSchema.safeParse(request.params.runId);
+    if (!parsedId.success) {
+      response.status(400).json({ code: 'INVALID_RUN_ID' });
+      return;
+    }
+    const command = executeCommandSchema.safeParse(request.body);
+    if (!command.success) {
+      response.status(422).json({ code: 'EXECUTION_CONFIRMATION_REQUIRED' });
+      return;
+    }
+    const run = await dependencies.executeRun(parsedId.data, actor.userId);
+    response.json({ run });
+  });
+
+  return router;
+}

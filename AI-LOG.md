@@ -827,3 +827,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 38 testfiler og alle 222 tests bestod.
 - Den eksplicit bekræftede live-diagnose gennemførte derefter kørsel `description-live-run-1793658192488`. ProductSync opdaterede og efterverificerede beskrivelsen på det inaktive PrestaShop-testprodukt 20, afsluttede kørslen og bevarede plan, godkendelse, handling og resultat i MySQL.
 
+## Beskyttet synkroniserings-API defineret
+
+- En afhængighedsinjiceret Express-router eksponerer læsning af ændringsplan og kørselsstatus samt bekræftet udførelse af den afgrænsede beskrivelseskørsel.
+- Alle endpoints kræver en servervalideret actor. Operatører kan læse, mens kun administratorer kan udføre. Udførelse kræver den strikte body `{ "confirm": true }`.
+- Klientleveret bruger-id anvendes ikke. Orkestratoren kontrollerer også, at den autentificerede administrator er kørslens gemte initiativtager.
+- Ukendte serverfejl returnerer en generisk kode uden intern fejltekst. Tests starter en lokal, midlertidig HTTP-server med simulerede afhængigheder.
+- Routeren er ikke monteret i produktionsserveren, før et rigtigt personligt login- og sessionslag findes. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 39 testfiler og alle 230 tests bestod.
+

@@ -112,6 +112,7 @@ try {
     database,
     connection,
     runId,
+    actorUserId: 'local-live-check',
   });
   if (
     progress.status !== 'completed' ||
