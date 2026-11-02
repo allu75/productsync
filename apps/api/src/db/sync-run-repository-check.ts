@@ -6,6 +6,11 @@ import { buildChangePlan } from '../planning/change-plan.js';
 import { saveApprovedChangePlan } from './change-plan-repository.js';
 import { createDatabase } from './database.js';
 import {
+  completeStoredSyncRun,
+  recordStoredSyncActionResult,
+  startStoredSyncRun,
+} from './sync-run-lifecycle-repository.js';
+import {
   createPreparedSyncRun,
   findPreparedSyncRun,
   SyncRunPersistenceConflictError,
@@ -103,8 +108,49 @@ try {
     throw new Error('Retry-relationen blev ikke gemt korrekt.');
   }
 
+  const startedAt = new Date(Date.now() + 1_000).toISOString();
+  const actionStartedAt = new Date(Date.now() + 2_000).toISOString();
+  const actionCompletedAt = new Date(Date.now() + 3_000).toISOString();
+  const completedAt = new Date(Date.now() + 4_000).toISOString();
+  const startContext = { startedAt };
+  await startStoredSyncRun(database, runId, startContext);
+  await startStoredSyncRun(database, runId, startContext);
+  const resultCommand = {
+    actionId: first.actions[0]!.actionId,
+    status: 'succeeded' as const,
+    error: null,
+  };
+  const resultContext = {
+    startedAt: actionStartedAt,
+    completedAt: actionCompletedAt,
+  };
+  await recordStoredSyncActionResult(
+    database,
+    runId,
+    resultCommand,
+    resultContext,
+  );
+  await recordStoredSyncActionResult(
+    database,
+    runId,
+    resultCommand,
+    resultContext,
+  );
+  const completed = await completeStoredSyncRun(database, runId, {
+    completedAt,
+  });
+  const completedAgain = await completeStoredSyncRun(database, runId, {
+    completedAt,
+  });
+  if (
+    completed.status !== 'completed' ||
+    completedAgain.summary.succeededActions !== 1
+  ) {
+    throw new Error('Kørslens afsluttede resultat blev ikke gemt korrekt.');
+  }
+
   console.log(
-    `Kørsel ${runId}: planens handling blev gemt, genindlæst og dubletkontrolleret; retry ${retryRunId} refererer korrekt til originalen. Ingen PrestaShop-skrivning blev udført.`,
+    `Kørsel ${runId}: planens handling blev gemt, startet og afsluttet idempotent med status "completed"; retry ${retryRunId} refererer korrekt til originalen. Ingen PrestaShop-skrivning blev udført.`,
   );
 } finally {
   await database

@@ -368,10 +368,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At stoppe ved første fejl blev fravalgt i overensstemmelse med den godkendte fortsættelsespolitik. En manuelt angivet samlet status blev fravalgt, fordi den kan blive inkonsistent. At regne en helt blokeret kørsel som delvist mislykket blev fravalgt, fordi ingen ændring da lykkedes.
 - **Konsekvens:** Backend ejer tidspunkter og statusovergange. Blokerede og fejlede handlinger skal have kode og meddelelse; succeser må ikke have en fejl. Repositorylaget skal senere håndhæve overgangen atomisk og afvise gentagen afslutning.
 
+## D-041 — Statusovergange lagres atomisk og kan gentages sikkert
+
+- **Dato:** 2026-11-02
+- **Status:** Accepteret
+- **Beslutning:** Hver statusovergang låser den berørte kørsel eller handling og opdaterer kun fra den forventede tidligere status. En identisk gentagelse accepteres som idempotent, mens et andet resultat under samme identitet afvises. Kørslens slutstatus beregnes fra de gemte handlingsresultater.
+- **Begrundelse:** Afbrudte netværksforbindelser kan gøre det uklart, om et resultat blev gemt. Sikker gentagelse forebygger dubletbehandling, mens betingede opdateringer beskytter mod samtidige eller modstridende overgange.
+- **Alternativer:** Ubetingede opdateringer blev fravalgt, fordi de kan overskrive et afsluttet resultat. At lade klienten angive samlet status blev fravalgt, fordi den kan modsige handlingerne. At behandle enhver gentagelse som fejl blev fravalgt, fordi et sikkert retry efter forbindelsesfejl da ikke er muligt.
+- **Konsekvens:** Backend ejer status og tidspunkter. Repositoryet registrerer kun resultater og udfører ingen adapterhandling. Det senere udførelseslag skal levere en stabil handlingsidentitet og klassificerede fejl til repositoryet.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-041 — Kort titel
+## D-042 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

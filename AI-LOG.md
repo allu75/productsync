@@ -778,3 +778,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Samlet status beregnes deterministisk som `completed`, `partially-failed` eller `failed` ud fra handlingsresultaterne.
 - Laget er rent og udfører hverken database- eller PrestaShop-skrivning. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 35 testfiler og alle 203 tests bestod.
 
+## Kørselslivscyklus koblet atomisk til MySQL
+
+- Repositoryet starter kun en `prepared` kørsel, registrerer kun resultater på `pending` handlinger i en `running` kørsel og afslutter kun, når ingen handlinger afventer.
+- Kørsel og handling låses under overgangen, og databaseopdateringen kræver fortsat den forventede tidligere status. Det reducerer risikoen for samtidige, modstridende resultater.
+- Identisk gentagelse af start, handling eller afslutning returnerer den gemte tilstand. Samme identitet med andet indhold afvises som en konflikt.
+- Slutstatus beregnes ud fra de gemte handlingsresultater. Klienten kan ikke selv vælge `completed`, `partially-failed` eller `failed`.
+- Den lokale MySQL-diagnose er udvidet til at gennemføre og gentage hele statusforløbet uden PrestaShop-kald. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 36 testfiler og alle 209 tests bestod.
+- MySQL-kontrollen gemte, startede og afsluttede derefter en kørsel idempotent med status `completed`. Retry-relationen blev genindlæst korrekt, diagnoseposterne blev ryddet op, og der blev ikke skrevet til PrestaShop.
+

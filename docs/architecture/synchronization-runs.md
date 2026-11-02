@@ -39,9 +39,15 @@ Kørslen kan først afsluttes, når ingen handlinger er `pending`:
 - `partially-failed`, når mindst én lykkedes og mindst én blev blokeret eller fejlede,
 - `failed`, når ingen handlinger lykkedes.
 
-Dette lag ændrer endnu ikke databasen og kalder ikke PrestaShop. Databaseovergange kobles på i næste trin.
+Livscyklusrepositoryet kobler nu reglerne til MySQL. Kørsel og handling låses under hver overgang, og opdateringen kræver den forventede tidligere status. Identisk gentagelse af start, handlingsresultat eller afslutning er idempotent; en modstridende gentagelse afvises. Samlet slutstatus beregnes fra de gemte handlingsstatusser og kan ikke angives frit af klienten.
+
+Laget kalder fortsat ikke PrestaShop. Det registrerer kun resultater, som et senere udførelseslag leverer efter kontrollerede adapteroperationer.
 
 Livscykluslogikken er verificeret sammen med resten af API'et: 35 testfiler og 203 tests bestod.
+
+Efter MySQL-repositoryet blev koblet på, bestod den fulde API-testsuite med 36 testfiler og 209 tests.
+
+Den udvidede MySQL-kontrol gennemførte originalens handling med status `succeeded`, afsluttede kørslen som `completed` og gentog alle overgange idempotent. Retry-relation og oprydning blev samtidig verificeret, uden at PrestaShop blev kaldt.
 
 ## Forberedelse
 
@@ -57,6 +63,6 @@ Statusovergange, udførelse af handlinger og adapterkald implementeres separat. 
 
 Migration `002_sync_runs` er gennemført mod den lokale MySQL-database. Kysely-codegen introspekterede derefter fire domænetabeller og genererede typer til `sync_runs` og `sync_run_actions` sammen med plan- og godkendelsestabellerne. Build, lint og den fulde unit-testsuite bestod.
 
-Den lokale kommando `npm.cmd run db:sync-runs-check -w @productsync/api` opretter midlertidigt en godkendt plan, en original kørsel og en retry. Den kontrollerer genindlæsning, idempotens og konfliktbeskyttelse og sletter derefter præcis sine egne diagnoseposter.
+Den lokale kommando `npm.cmd run db:sync-runs-check -w @productsync/api` opretter midlertidigt en godkendt plan, en original kørsel og en retry. Den kontrollerer genindlæsning, idempotens og konfliktbeskyttelse, gennemfører originalens ene handling og sletter derefter præcis sine egne diagnoseposter.
 
 Kontrollen er gennemført mod den lokale MySQL-database: original og retry blev genindlæst korrekt, gentagelsen var idempotent, og der blev ikke skrevet til PrestaShop. Den fulde API-testsuite bestod samtidig med 34 testfiler og 194 tests.

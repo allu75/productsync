@@ -124,6 +124,22 @@ function summarize(actions: RunningSyncAction[]): SyncRunSummary {
   };
 }
 
+export function deriveCompletedSyncRunStatus(
+  summary: SyncRunSummary,
+): CompletedSyncRun['status'] {
+  if (summary.pendingActions > 0) {
+    throw new SyncRunLifecycleError(
+      'PENDING_ACTIONS_REMAIN',
+      'Kørslen kan ikke afsluttes, mens handlinger stadig afventer.',
+    );
+  }
+  return summary.succeededActions === summary.totalActions
+    ? 'completed'
+    : summary.succeededActions > 0
+      ? 'partially-failed'
+      : 'failed';
+}
+
 export function startSyncRun(
   run: PreparedSyncRun,
   contextInput: unknown,
@@ -188,18 +204,7 @@ export function completeSyncRun(
   const context = completeSyncRunContextSchema.parse(contextInput);
   ensureNotBefore(context.completedAt, run.startedAt);
   const summary = summarize(run.actions);
-  if (summary.pendingActions > 0) {
-    throw new SyncRunLifecycleError(
-      'PENDING_ACTIONS_REMAIN',
-      'Kørslen kan ikke afsluttes, mens handlinger stadig afventer.',
-    );
-  }
-  const status =
-    summary.succeededActions === summary.totalActions
-      ? 'completed'
-      : summary.succeededActions > 0
-        ? 'partially-failed'
-        : 'failed';
+  const status = deriveCompletedSyncRunStatus(summary);
   return {
     ...structuredClone(run),
     status,
