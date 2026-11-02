@@ -174,7 +174,7 @@
 - [x] Generér en read-only ændringsplan før eksterne data ændres.
 - [x] Definér og test auditérbar godkendelse efter projektets felt- og konfliktpolitik.
 - [x] Persistér plan og godkendelse transaktionelt med fingeraftrykskontrol.
-- [ ] Håndhæv den gemte godkendelse ved oprettelse af en synkroniseringskørsel.
+- [x] Håndhæv den gemte godkendelse ved transaktionel og idempotent oprettelse af en synkroniseringskørsel.
 - [x] Fastlæg ændringsplanens informationsindhold og eksplicitte godkendelse.
 - [x] Definér og test feltvis friskhedskontrol mod nyere destinationsværdier før opdatering.
 - [x] Kobl standardproduktets beskrivelse til read-only genlæsning og friskhedskontrol i PrestaShop-adapteren.

@@ -35,8 +35,14 @@ En handling starter som `pending` og kan senere blive `succeeded`, `blocked` ell
 
 ## Afgrænsning
 
-Migrationen og domænekontrakten gemmer eller udfører endnu ikke kørslen. Repositorylaget skal i næste trin indlæse den gemte plan og godkendelse, oprette kørsel og handlinger transaktionelt og sikre idempotens. Statusovergange og adapterudførelse implementeres separat.
+Repositorylaget gemmer nu en forberedt kørsel og alle dens handlinger i én transaktion. Det indlæser udelukkende den validerede plan og godkendelse fra databasen; en klientkopi kan derfor ikke bruges som skrivegrundlag. Gentagelse med samme run-id og identisk indhold er idempotent, mens andet indhold afvises. En retry får et nyt run-id og skal referere til en eksisterende kørsel af samme plan.
+
+Statusovergange, udførelse af handlinger og adapterkald implementeres separat. Repositorylaget udfører ingen PrestaShop-skrivning.
 
 ## Lokal verifikation
 
 Migration `002_sync_runs` er gennemført mod den lokale MySQL-database. Kysely-codegen introspekterede derefter fire domænetabeller og genererede typer til `sync_runs` og `sync_run_actions` sammen med plan- og godkendelsestabellerne. Build, lint og den fulde unit-testsuite bestod.
+
+Den lokale kommando `npm.cmd run db:sync-runs-check -w @productsync/api` opretter midlertidigt en godkendt plan, en original kørsel og en retry. Den kontrollerer genindlæsning, idempotens og konfliktbeskyttelse og sletter derefter præcis sine egne diagnoseposter.
+
+Kontrollen er gennemført mod den lokale MySQL-database: original og retry blev genindlæst korrekt, gentagelsen var idempotent, og der blev ikke skrevet til PrestaShop. Den fulde API-testsuite bestod samtidig med 34 testfiler og 194 tests.

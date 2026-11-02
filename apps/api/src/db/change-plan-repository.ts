@@ -37,7 +37,7 @@ export class StoredChangePlanInvalidError extends Error {
   }
 }
 
-function parseJsonColumn(value: JsonValue | string): unknown {
+export function parseStoredJson(value: JsonValue | string): unknown {
   if (typeof value !== 'string') return value;
   try {
     return JSON.parse(value) as unknown;
@@ -61,7 +61,7 @@ export function encodeChangePlanRow(planInput: ChangePlan) {
 }
 
 export function decodeChangePlanRow(row: ChangePlanRow): ChangePlan {
-  const parsed = changePlanSchema.safeParse(parseJsonColumn(row.document_json));
+  const parsed = changePlanSchema.safeParse(parseStoredJson(row.document_json));
   if (!parsed.success) {
     throw new StoredChangePlanInvalidError(
       'Den gemte ændringsplan havde et ugyldigt dokumentformat.',
@@ -104,7 +104,7 @@ export function decodeChangePlanApprovalRow(
   row: ChangePlanApprovalRow,
 ): ChangePlanApproval {
   const planSnapshot = changePlanSchema.safeParse(
-    parseJsonColumn(row.plan_snapshot_json),
+    parseStoredJson(row.plan_snapshot_json),
   );
   if (!planSnapshot.success) {
     throw new StoredChangePlanInvalidError(

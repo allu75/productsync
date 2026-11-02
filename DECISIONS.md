@@ -350,10 +350,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Én status pr. produkt blev fravalgt, fordi flere feltændringer kan få forskellige resultater. Én samlet logtekst blev fravalgt, fordi den ikke understøtter filtrering, genforsøg eller maskinel evaluering. At genbruge samme kørsel ved retry blev fravalgt, fordi historikken da overskrives.
 - **Konsekvens:** Kørslens repository skal oprette alle handlinger transaktionelt og idempotent. Udførelseslaget skal opdatere hver handling separat og beregne samlet status ud fra delresultaterne. Et genforsøg får nyt run-id og en reference til den tidligere kørsel.
 
+## D-039 — En forberedt kørsel dannes kun fra det gemte godkendelsesgrundlag
+
+- **Dato:** 2026-11-02
+- **Status:** Accepteret
+- **Beslutning:** Repositoryet indlæser plan og godkendelse fra databasen og opretter kørsel samt alle handlinger i én transaktion. Samme run-id med identisk indhold er idempotent; andet indhold afvises. En retry får nyt run-id og må kun referere til en tidligere kørsel af samme plan.
+- **Begrundelse:** Klienten må ikke kunne udskifte den plan, som medarbejderen godkendte. Transaktion og idempotens beskytter mod halve kørsler og usikre gentagelser efter netværksfejl, mens en særskilt retry bevarer historikken.
+- **Alternativer:** At indsende hele planen ved kørselsstart blev fravalgt, fordi klientkopien kan være ændret. At overskrive en eksisterende kørsel blev fravalgt, fordi auditsporet da går tabt. At genbruge samme run-id ved retry blev fravalgt, fordi originalens resultat skal bevares.
+- **Konsekvens:** Kørsel og handlinger genvalideres ved indlæsning mod den gemte plan og godkendelse. Statusovergange og PrestaShop-skrivninger skal bygges som et separat lag oven på den uforanderlige forberedelse.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-039 — Kort titel
+## D-040 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

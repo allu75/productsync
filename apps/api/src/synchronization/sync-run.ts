@@ -17,9 +17,7 @@ export const prepareSyncRunContextSchema = z
   })
   .strict();
 
-export type PrepareSyncRunContext = z.infer<
-  typeof prepareSyncRunContextSchema
->;
+export type PrepareSyncRunContext = z.infer<typeof prepareSyncRunContextSchema>;
 
 type SyncActionBase = {
   actionId: string;
@@ -45,8 +43,7 @@ export type SyncProductCreateAction = SyncActionBase & {
 };
 
 export type PreparedSyncAction =
-  | SyncFieldUpdateAction
-  | SyncProductCreateAction;
+  SyncFieldUpdateAction | SyncProductCreateAction;
 
 export type PreparedSyncRun = {
   runId: string;
@@ -72,10 +69,7 @@ export type PreparedSyncRun = {
 export class SyncRunPreparationError extends Error {
   readonly code: 'APPROVAL_MISMATCH' | 'EMPTY_CHANGE_PLAN';
 
-  constructor(
-    code: SyncRunPreparationError['code'],
-    message: string,
-  ) {
+  constructor(code: SyncRunPreparationError['code'], message: string) {
     super(message);
     this.name = 'SyncRunPreparationError';
     this.code = code;
@@ -112,21 +106,23 @@ export function prepareSyncRun(
       error: null,
       actionSnapshot: structuredClone(update),
     })),
-    ...plan.creations.map((creation, creationIndex): SyncProductCreateAction => {
-      const index = plan.updates.length + creationIndex;
-      return {
-        actionId: actionId(context.runId, index),
-        actionIndex: index,
-        actionType: 'product-create',
-        candidateKey: creation.candidateKey,
-        sourceVariantIndexes: [...creation.sourceVariantIndexes],
-        destination: null,
-        field: null,
-        status: 'pending',
-        error: null,
-        actionSnapshot: structuredClone(creation),
-      };
-    }),
+    ...plan.creations.map(
+      (creation, creationIndex): SyncProductCreateAction => {
+        const index = plan.updates.length + creationIndex;
+        return {
+          actionId: actionId(context.runId, index),
+          actionIndex: index,
+          actionType: 'product-create',
+          candidateKey: creation.candidateKey,
+          sourceVariantIndexes: [...creation.sourceVariantIndexes],
+          destination: null,
+          field: null,
+          status: 'pending',
+          error: null,
+          actionSnapshot: structuredClone(creation),
+        };
+      },
+    ),
   ];
 
   if (actions.length === 0) {
@@ -143,7 +139,7 @@ export function prepareSyncRun(
     planFingerprint: approval.planFingerprint,
     initiatedByUserId: context.initiatedByUserId,
     retryOfRunId: context.retryOfRunId,
-    preparedAt: context.preparedAt,
+    preparedAt: new Date(context.preparedAt).toISOString(),
     startedAt: null,
     completedAt: null,
     status: 'prepared',

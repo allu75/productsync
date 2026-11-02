@@ -760,3 +760,13 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Migration `002_sync_runs` definerer tabeller til kørsler og handlinger, statusbegrænsninger, relationer og unik rækkefølge pr. kørsel.
 - Dette trin udfører ingen PrestaShop-skrivning og gemmer endnu ikke kørslen. Brugeren kørte hele API-testsuiten lokalt: 33 testfiler og alle 187 tests bestod. Migration `002_sync_runs` blev gennemført lokalt, og Kysely-codegen introspekterede de nu fire domænetabeller. TypeScript-build og lint bestod med de nygenererede typer.
 
+## Repository til forberedte synkroniseringskørsler implementeret
+
+- Repositoryet indlæser den validerede plan og godkendelse fra MySQL og danner ikke en kørsel ud fra klientleveret planindhold.
+- Kørsel og alle handlinger indsættes transaktionelt. Identisk gentagelse er idempotent, mens samme run-id med andet indhold afvises.
+- En retry får et nyt run-id og valideres mod en eksisterende kørsel af samme plan. Originalen overskrives ikke.
+- Genindlæsning kontrollerer databasefelter, handlingernes rækkefølge, snapshots og startstatus mod det godkendte grundlag. JSON sammenlignes kanonisk, så MySQLs nøglerækkefølge ikke skaber falske konflikter.
+- En lokal integrationskontrol er tilføjet og rydder kun sine egne midlertidige plan-, godkendelses-, kørsels- og handlingsposter op. Kontrollen udfører ingen PrestaShop-skrivning.
+- TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 34 testfiler og alle 194 tests bestod.
+- Den lokale MySQL-kontrol gemte og genindlæste en forberedt kørsel, verificerede idempotens og konfliktbeskyttelse samt oprettede en retry med korrekt reference til originalen. Kontrollen ryddede sine egne midlertidige poster op og udførte ingen PrestaShop-skrivning.
+

@@ -23,6 +23,7 @@
     "prestashop:write-spike": "tsx --env-file=.env src/adapters/prestashop/write-spike-check.ts",
     "db:check": "tsx --env-file=.env src/db/check.ts",
     "db:plans-check": "tsx --env-file=.env src/db/change-plan-repository-check.ts",
+    "db:sync-runs-check": "tsx --env-file=.env src/db/sync-run-repository-check.ts",
     "db:migrate": "tsx --env-file=.env src/db/migrate.ts",
     "db:codegen": "kysely-codegen --config-file src/db/codegen.config.ts"
   },
