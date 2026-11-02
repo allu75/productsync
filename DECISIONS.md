@@ -377,10 +377,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Ubetingede opdateringer blev fravalgt, fordi de kan overskrive et afsluttet resultat. At lade klienten angive samlet status blev fravalgt, fordi den kan modsige handlingerne. At behandle enhver gentagelse som fejl blev fravalgt, fordi et sikkert retry efter forbindelsesfejl da ikke er muligt.
 - **Konsekvens:** Backend ejer status og tidspunkter. Repositoryet registrerer kun resultater og udfører ingen adapterhandling. Det senere udførelseslag skal levere en stabil handlingsidentitet og klassificerede fejl til repositoryet.
 
+## D-042 — Første skriveexecutor afgrænses til én godkendt produktbeskrivelse
+
+- **Dato:** 2026-11-02
+- **Status:** Accepteret
+- **Beslutning:** Første udførelsesadapter accepterer kun en godkendt plan med præcis én beskrivelsesændring på et standardprodukt og ingen produktoprettelser. Den kræver verificeret PrestaShop-version, genlæser beskrivelsen umiddelbart før skrivning, sender en minimal lokaliseret `PATCH` og genlæser værdien bagefter.
+- **Begrundelse:** En smal vertikal funktion gør det muligt at evaluere hele sikkerhedskæden uden skjulte antagelser om kombinationer, enheder eller andre PrestaShop-felter. Efterverifikation opdager svar, hvor API-kaldet lykkes teknisk, men værdien ikke blev anvendt som forventet.
+- **Alternativer:** En generisk feltskriver blev fravalgt, fordi felter har forskellig semantik og placering i PrestaShop. At stole på HTTP-succes uden genlæsning blev fravalgt som utilstrækkelig dokumentation. At udføre flere planhandlinger i første version blev fravalgt for at holde risiko og fejlsøgning afgrænset.
+- **Konsekvens:** Andre felter, kombinationer, produktoprettelser og planer med flere handlinger afvises eksplicit. Næste orkestreringslag skal hente planen fra databasen og registrere adapterresultatet i kørselsrepositoryet. Lokal live-test må kun bruge det dedikerede inaktive testprodukt.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-042 — Kort titel
+## D-043 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

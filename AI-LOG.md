@@ -787,3 +787,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den lokale MySQL-diagnose er udvidet til at gennemføre og gentage hele statusforløbet uden PrestaShop-kald. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 36 testfiler og alle 209 tests bestod.
 - MySQL-kontrollen gemte, startede og afsluttede derefter en kørsel idempotent med status `completed`. Retry-relationen blev genindlæst korrekt, diagnoseposterne blev ryddet op, og der blev ikke skrevet til PrestaShop.
 
+## Første kontrollerede PrestaShop-beskrivelsesexecutor implementeret
+
+- Udførelsesadapteren accepterer kun én godkendt beskrivelsesændring på et standardprodukt. Planer med flere ændringer, produktoprettelser, kombinationer eller andre felter afvises.
+- Den verificerer først den eksplicit understøttede PrestaShop-version og genlæser derefter destinationsbeskrivelsen umiddelbart før skrivning.
+- Hvis før-værdien ikke længere svarer til den godkendte plan, returneres et blokeret resultat uden `PATCH`. Ellers sendes en minimal lokaliseret XML-patch.
+- Beskrivelsen genlæses efter skrivningen. Manglende bekræftelse klassificeres som udførelsesfejl frem for falsk succes.
+- Tests bruger simulerede PrestaShop-svar; dette trin har ikke udført en live-skrivning. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 37 testfiler og alle 214 tests bestod.
+

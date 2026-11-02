@@ -242,3 +242,11 @@ Den første adapterkobling genlæser `description` fra `/api/products/` med eksa
 Koblingen er foreløbig begrænset til standardproduktets beskrivelse. Felter med enheder, associationer eller kombinationssemantik understøttes ikke, før deres mapping er dokumenteret. Den lokale kommando `npm.cmd run prestashop:freshness -w @productsync/api` udfører to læsninger af det dedikerede testprodukt og ingen skrivning.
 
 Den første live-kørsel viste, at enkeltprodukt-endpointets JSON-format afveg fra listeformatet. Læsningen blev derfor flyttet til `/api/products/` med et eksakt `filter[id]`, samme validerede `products`-struktur som adapterens øvrige produktlæsninger og kontrol af præcis ét forventet produkt. Den efterfølgende live-kørsel genlæste produkt 20 og gav status `ready` uden skrivning.
+
+## Afgrænset beskrivelsesexecutor
+
+Den første egentlige executor er begrænset til en godkendt plan med præcis én ændring af `description` på et standardprodukt. Den verificerer PrestaShop-versionen, genlæser før-værdien, anvender den eksisterende friskhedskontrol og sender kun `PATCH`, hvis værdien stadig svarer til planen.
+
+Patchen indeholder kun produkt-id og den lokaliserede beskrivelse i XML. Efter skrivning genlæses beskrivelsen; en teknisk succesrespons er ikke i sig selv nok til at registrere handlingen som gennemført. Kombinationsbeskrivelser, andre felter, produktoprettelser og planer med flere handlinger er fortsat eksplicit afvist. Foreløbig er forløbet kun verificeret med simulerede API-svar og har ikke udført en ny live-skrivning.
+
+Den samlede API-testsuite bestod efter implementeringen med 37 testfiler og 214 tests.

@@ -179,6 +179,7 @@
 - [x] Definér og test feltvis friskhedskontrol mod nyere destinationsværdier før opdatering.
 - [x] Kobl standardproduktets beskrivelse til read-only genlæsning og friskhedskontrol i PrestaShop-adapteren.
 - [ ] Kobl friskhedskontrollen til genlæsning fra PrestaShop umiddelbart før hver skriveoperation.
+- [x] Implementér første afgrænsede beskrivelsesexecutor med versionskontrol, friskhedstjek og efterverifikation.
 - [ ] Sørg for, at genforsøg ikke skaber ukontrollerede dobbeltændringer.
 - [ ] Log hvem/hvad/hvornår/resultat for hver kørsel.
 - [x] Definér kørsels- og handlingskontrakt med bruger, tider, snapshots og fejlplads.
