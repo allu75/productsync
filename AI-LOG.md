@@ -795,3 +795,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Beskrivelsen genlæses efter skrivningen. Manglende bekræftelse klassificeres som udførelsesfejl frem for falsk succes.
 - Tests bruger simulerede PrestaShop-svar; dette trin har ikke udført en live-skrivning. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 37 testfiler og alle 214 tests bestod.
 
+## Gemt beskrivelseskørsel orkestreret ende-til-ende
+
+- Orkestratoren tager kun imod run-id og indlæser den forberedte handling, plan og godkendelse fra databasen. Den accepterer ikke klientleveret planindhold.
+- Kørsel startes før adapterkaldet. Adapterens succes eller friskhedsblokering registreres på handlingen, hvorefter kørslen afsluttes med repositoryets beregnede status.
+- Klassificerede PrestaShop-fejl bliver stabile auditkoder. Ukendte fejl registreres med en generisk meddelelse, så interne detaljer ikke lækkes til resultatloggen.
+- Afbrudt kontekstindlæsning starter ikke kørslen. Testene bruger injicerede afhængigheder og simulerede adaptersvar; der udføres ingen live-skrivning.
+- TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 38 testfiler og alle 219 tests bestod.
+

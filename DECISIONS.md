@@ -386,10 +386,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** En generisk feltskriver blev fravalgt, fordi felter har forskellig semantik og placering i PrestaShop. At stole på HTTP-succes uden genlæsning blev fravalgt som utilstrækkelig dokumentation. At udføre flere planhandlinger i første version blev fravalgt for at holde risiko og fejlsøgning afgrænset.
 - **Konsekvens:** Andre felter, kombinationer, produktoprettelser og planer med flere handlinger afvises eksplicit. Næste orkestreringslag skal hente planen fra databasen og registrere adapterresultatet i kørselsrepositoryet. Lokal live-test må kun bruge det dedikerede inaktive testprodukt.
 
+## D-043 — Orkestratoren bruger kun serverlagret kontekst og afslutter med et klassificeret resultat
+
+- **Dato:** 2026-11-02
+- **Status:** Accepteret
+- **Beslutning:** Run-id er orkestratorens eneste reference til skrivegrundlaget. Plan, godkendelse og handlings-id indlæses fra databasen. Efter adapterkaldet registreres handlingen altid som `succeeded`, `blocked` eller `failed`, hvorefter kørslen afsluttes ud fra de gemte resultater.
+- **Begrundelse:** Klienten må ikke kunne udskifte godkendt indhold under udførelse. En afsluttet resultatpost gør både succes, friskhedsblokering og teknisk fejl synlig og understøtter projektets krav om præcis rapportering efter fortsat kørsel.
+- **Alternativer:** Klientleveret plan og godkendelse blev fravalgt som en omgåelse af persistensgrænsen. At lade adapterfejl afbryde uden resultatregistrering blev fravalgt, fordi kørslen da forbliver uforklarligt uafsluttet. Rå ukendte fejltekster blev fravalgt af hensyn til sikkerhed og stabil UI-kommunikation.
+- **Konsekvens:** Kendte PrestaShop-fejl og friskhedsblokeringer får stabile koder; ukendte fejl gemmes med en generisk meddelelse. Før live-kørsel skal genoptagelse efter et muligt udfald mellem ekstern skrivning og lokal resultatlagring afklares og testes.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-043 — Kort titel
+## D-044 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

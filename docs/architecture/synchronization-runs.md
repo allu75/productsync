@@ -43,6 +43,14 @@ Livscyklusrepositoryet kobler nu reglerne til MySQL. Kørsel og handling låses 
 
 Laget kalder fortsat ikke PrestaShop. Det registrerer kun resultater, som et senere udførelseslag leverer efter kontrollerede adapteroperationer.
 
+## Første orkestrerede udførelse
+
+Beskrivelsesorkestratoren indlæser den forberedte kørsel, plan og godkendelse fra databasen ud fra run-id. Den accepterer kun én forberedt feltændring, starter kørslen, kalder den afgrænsede PrestaShop-executor og registrerer resultatet som `succeeded`, `blocked` eller `failed`, før kørslen afsluttes.
+
+Friskhedsblokeringer bevarer den konkrete kode. Klassificerede PrestaShop-fejl omsættes til stabile resultatkoder, mens ukendte interne fejl får en generisk meddelelse, så tekniske eller følsomme detaljer ikke kopieres ukontrolleret til auditloggen. Dette trin testes med simulerede adaptersvar og udfører ikke en live-skrivning.
+
+Orkestreringslaget er verificeret sammen med resten af API'et: 38 testfiler og 219 tests bestod.
+
 Livscykluslogikken er verificeret sammen med resten af API'et: 35 testfiler og 203 tests bestod.
 
 Efter MySQL-repositoryet blev koblet på, bestod den fulde API-testsuite med 36 testfiler og 209 tests.
