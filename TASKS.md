@@ -36,7 +36,7 @@
 - [x] Fastlæg rettigheder, bekræftelse, forhåndsvisning og audit for leverandørmapping.
 - [x] Fastlæg grundlæggende valideringspolitik for filfejl, postfejl og advarsler.
 - [x] Fremskaf eller konstruér en strukturelt anderledes CSV-referencecase til demonstration af generisk mapping.
-- [ ] Vælg sikker sessions- og autentifikationsmekanisme til personlige konti.
+- [x] Vælg sikker sessions- og autentifikationsmekanisme til personlige konti.
 - [ ] Design minimal brugeradministration for administrator og medarbejder.
 - [ ] Definér audit-hændelser og nødvendig opbevaring af gamle/nye værdier.
 - [ ] Design synkroniseringshistorik med status pr. produkt, variant og felt.
@@ -112,6 +112,9 @@
 - [ ] Beslut lagring af konfiguration, logs og kørselshistorik.
 - [x] Opret første databasestruktur til uforanderlige ændringsplaner og deres godkendelser.
 - [x] Implementér valideret, transaktionel og idempotent lagring af ændringsplan og godkendelse.
+- [x] Definér bruger- og sessionstabeller samt kryptografisk password- og sessionstoken-grundlag uden standardkonto.
+- [ ] Implementér bruger- og sessionsrepositories samt eksplicit bootstrap af første administrator.
+- [ ] Implementér login, logout og middleware, der sætter servervalideret actor-kontekst.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering

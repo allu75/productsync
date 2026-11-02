@@ -5,6 +5,10 @@
 
 import type { ColumnType } from "kysely";
 
+export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
+  ? ColumnType<S, I | undefined, U>
+  : ColumnType<T, T | undefined, T>;
+
 export type Json = ColumnType<JsonValue, string, string>;
 
 export type JsonArray = JsonValue[];
@@ -67,9 +71,30 @@ export interface SyncRuns {
   status: string;
 }
 
+export interface Users {
+  active: Generated<number>;
+  created_at: Date;
+  email: string;
+  id: string;
+  password_hash: string;
+  role: string;
+  updated_at: Date;
+}
+
+export interface UserSessions {
+  created_at: Date;
+  expires_at: Date;
+  id: string;
+  revoked_at: Date | null;
+  token_hash: string;
+  user_id: string;
+}
+
 export interface DB {
   change_plan_approvals: ChangePlanApprovals;
   change_plans: ChangePlans;
   sync_run_actions: SyncRunActions;
   sync_runs: SyncRuns;
+  user_sessions: UserSessions;
+  users: Users;
 }

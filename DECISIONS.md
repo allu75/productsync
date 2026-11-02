@@ -422,10 +422,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Et fælles administrativt login blev tidligere erstattet af personlige logins. En midlertidig `X-User-Id`-header blev fravalgt, fordi den kan forfalskes. At montere skrive-API'et før loginlaget blev fravalgt som en farlig genvej.
 - **Konsekvens:** Routeren forbliver afhængighedsinjiceret og umonteret i produktionsserveren, indtil session og roller er implementeret. Autentificeringsmiddleware er den eneste komponent, der må sætte requestens actor-kontekst. Udførelseslaget kontrollerer samtidig actor mod kørslens gemte initiativtager.
 
+## D-047 — Adgangskoder hashes med scrypt, og sessionstokens gemmes kun som hash
+
+- **Dato:** 2026-11-02
+- **Status:** Accepteret
+- **Beslutning:** Personlige konti bruger normaliserede e-mailadresser og adgangskoder afledt med Nodes `scrypt` samt en tilfældig salt. Browsersessioner bruger kryptografisk tilfældige, uigennemsigtige tokens; kun SHA-256-hash af tokenet gemmes i MySQL. Cookien skal være `HttpOnly`, `SameSite=Strict` og `Secure` i HTTPS-miljøer. Ingen standardadministrator eller standardadgangskode oprettes automatisk.
+- **Begrundelse:** Løsningen kan implementeres med Node-platformens vedligeholdte kryptografi uden at gemme genanvendelige adgangskoder eller sessionstokens. Personlige sessioner giver et servervalideret bruger-id til auditsporet, mens fraværet af en standardkonto undgår en kendt bagdør i installationen.
+- **Alternativer:** Klartekst eller reversibel kryptering af adgangskoder blev afvist. JWT i browseren blev fravalgt til MVP'en, fordi tilbagekaldelse og aktiv sessionskontrol er enklere med serverlagrede sessioner. Et fælles login og en automatisk standardadministrator blev fravalgt af hensyn til sporbarhed og sikker installation.
+- **Konsekvens:** Databasen får `users` og `user_sessions`, men eksisterende diagnosebaserede actor-id'er får ikke fremmednøgler endnu. Første administrator kræver et senere eksplicit bootstrap-trin. Login-API, repositories og middleware implementeres efter migrationsgrundlaget, og synkroniseringsrouteren forbliver umonteret indtil da.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-047 — Kort titel
+## D-048 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

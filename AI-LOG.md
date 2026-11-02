@@ -835,3 +835,13 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Ukendte serverfejl returnerer en generisk kode uden intern fejltekst. Tests starter en lokal, midlertidig HTTP-server med simulerede afhængigheder.
 - Routeren er ikke monteret i produktionsserveren, før et rigtigt personligt login- og sessionslag findes. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 39 testfiler og alle 230 tests bestod.
 
+## Personligt login- og sessionsgrundlag defineret
+
+- Brugertabellen afgrænser rollerne til administrator og medarbejder/operator, gemmer normaliseret e-mail og indeholder kun et afledt password-hash.
+- Adgangskoder afledes med Nodes `scrypt`, tilfældig salt og faste parametre. Verifikation bruger konstant-tids-sammenligning og afviser ukendte hashformater sikkert.
+- Sessioner anvender tilfældige 256-bit tokens. Kun SHA-256-hash gemmes i databasen; cookiepolitikken er `HttpOnly`, `SameSite=Strict` og `Secure` under HTTPS.
+- Migrationen opretter ingen standardkonto eller adgangskode. Første administrator kræver et senere, eksplicit bootstrap-trin.
+- Eksisterende actor-id'er fra lokale diagnoser bevares uden nye fremmednøgler, så historiske auditposter ikke gør migrationen ugyldig.
+- TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 41 testfiler og alle 238 tests bestod.
+- Migration `003_users_sessions` blev anvendt på den lokale MySQL-database. Efterfølgende codegen fandt seks tabeller og opdaterede Kyselys genererede databasetyper.
+
