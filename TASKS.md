@@ -107,7 +107,8 @@
 - [ ] Tegn et systemkontekstdiagram.
 - [x] Definér det normaliserede produktformat.
 - [ ] Definér grænser mellem kerne, import, adapter og web-UI.
-- [ ] Modellér importkørsel, produktpost, match, ændringsforslag, konflikt og synkroniseringsresultat.
+- [ ] Modellér importkørsel, produktpost, match, ændringsforslag og konflikt.
+- [x] Modellér synkroniseringskørsel og resultat pr. planhandling.
 - [ ] Beslut lagring af konfiguration, logs og kørselshistorik.
 - [x] Opret første databasestruktur til uforanderlige ændringsplaner og deres godkendelser.
 - [x] Implementér valideret, transaktionel og idempotent lagring af ændringsplan og godkendelse.
@@ -180,6 +181,7 @@
 - [ ] Kobl friskhedskontrollen til genlæsning fra PrestaShop umiddelbart før hver skriveoperation.
 - [ ] Sørg for, at genforsøg ikke skaber ukontrollerede dobbeltændringer.
 - [ ] Log hvem/hvad/hvornår/resultat for hver kørsel.
+- [x] Definér kørsels- og handlingskontrakt med bruger, tider, snapshots og fejlplads.
 - [ ] Undersøg og beslut behovet for rollback.
 - [ ] Beskyt credentials og undgå følsomme data i logs og repository.
 

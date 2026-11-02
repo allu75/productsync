@@ -36,7 +36,40 @@ export interface ChangePlans {
   status: string;
 }
 
+export interface SyncRunActions {
+  action_index: number;
+  action_json: Json;
+  action_type: string;
+  candidate_key: string;
+  completed_at: Date | null;
+  destination_product_id: number | null;
+  destination_variant_id: number | null;
+  error_code: string | null;
+  error_message: string | null;
+  field_name: string | null;
+  id: string;
+  run_id: string;
+  source_variant_indexes_json: Json;
+  started_at: Date | null;
+  status: string;
+}
+
+export interface SyncRuns {
+  approval_id: string;
+  completed_at: Date | null;
+  id: string;
+  initiated_by_user_id: string;
+  plan_fingerprint: string;
+  plan_id: string;
+  prepared_at: Date;
+  retry_of_run_id: string | null;
+  started_at: Date | null;
+  status: string;
+}
+
 export interface DB {
   change_plan_approvals: ChangePlanApprovals;
   change_plans: ChangePlans;
+  sync_run_actions: SyncRunActions;
+  sync_runs: SyncRuns;
 }

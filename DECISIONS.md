@@ -341,10 +341,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At returnere databasefejl ved enhver gentagelse blev fravalgt, fordi klienten så ikke sikkert kan gentage en identisk anmodning. Upsert med overskrivning blev fravalgt, fordi en godkendt plan skal være uforanderlig. Kun at validere før indsættelse blev fravalgt, fordi databasedata også skal behandles som en sikkerhedsgrænse ved senere brug.
 - **Konsekvens:** API-laget skal genbruge de idempotente repositoryfunktioner og må ikke opdatere planens JSON. En ændret plan får nyt id og ny godkendelse. En senere synkroniseringskørsel skal indlæse den validerede, gemte godkendelse frem for at stole på klientens kopi.
 
+## D-038 — Synkroniseringsresultater registreres pr. godkendt planhandling
+
+- **Dato:** 2026-11-02
+- **Status:** Accepteret
+- **Beslutning:** En synkroniseringskørsel indeholder én selvstændig handling pr. godkendt feltændring eller produktoprettelse. Handlingerne starter som `pending` og bevarer deres plansnapshot, kandidat, kildevarianter og eventuelle destination. Kørsel og handlinger har separate statusser, og en ny kørsel kan referere til en tidligere kørsel som genforsøg.
+- **Begrundelse:** Projektets krav om at fortsætte efter enkeltfejl og vise præcise resultater kan ikke opfyldes med én samlet succesmarkering. Handlinger skal kunne lykkes, blokeres eller fejle uafhængigt og stadig spores til det godkendte grundlag.
+- **Alternativer:** Én status pr. produkt blev fravalgt, fordi flere feltændringer kan få forskellige resultater. Én samlet logtekst blev fravalgt, fordi den ikke understøtter filtrering, genforsøg eller maskinel evaluering. At genbruge samme kørsel ved retry blev fravalgt, fordi historikken da overskrives.
+- **Konsekvens:** Kørslens repository skal oprette alle handlinger transaktionelt og idempotent. Udførelseslaget skal opdatere hver handling separat og beregne samlet status ud fra delresultaterne. Et genforsøg får nyt run-id og en reference til den tidligere kørsel.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-038 — Kort titel
+## D-039 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

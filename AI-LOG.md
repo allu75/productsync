@@ -752,3 +752,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Plan og godkendelse gemmes i én Kysely-transaktion. Godkendelsen skal passe til både den indsendte plan og den allerede gemte planversion.
 - En lokal integrationskontrol opretter entydige diagnoseposter og rydder kun disse poster op igen. TypeScript-build og lint bestod. Brugeren kørte hele API-testsuiten lokalt: 32 testfiler og alle 181 tests bestod. MySQL-kontrollen gemte og genindlæste derefter plan og godkendelse, verificerede idempotens samt konfliktbeskyttelse og gennemførte oprydningen.
 
+## Synkroniseringskørsel og handlingskontrakt defineret
+
+- En forberedt kørsel knyttes til plan, godkendelse, fingeraftryk, backend-bruger og tidspunkt samt valgfri tidligere kørsel ved genforsøg.
+- Hver godkendt feltændring og produktoprettelse bliver en selvstændig, deterministisk indekseret handling med eget plansnapshot og startstatus `pending`.
+- En plan uden handlinger kan ikke blive til en synkroniseringskørsel, og en plan der er ændret efter godkendelsen afvises.
+- Migration `002_sync_runs` definerer tabeller til kørsler og handlinger, statusbegrænsninger, relationer og unik rækkefølge pr. kørsel.
+- Dette trin udfører ingen PrestaShop-skrivning og gemmer endnu ikke kørslen. Brugeren kørte hele API-testsuiten lokalt: 33 testfiler og alle 187 tests bestod. Migration `002_sync_runs` blev gennemført lokalt, og Kysely-codegen introspekterede de nu fire domænetabeller. TypeScript-build og lint bestod med de nygenererede typer.
+
