@@ -44,6 +44,19 @@ test('shows the administrator user list', async ({ page }) => {
       }),
     });
   });
+  await page.route('**/api/admin/users/*/status', async (route) => {
+    const target = users.find((entry) => entry.userId === 'operator-1');
+    if (!target) {
+      await route.fulfill({ status: 404, body: '' });
+      return;
+    }
+    target.active = false;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ user: target }),
+    });
+  });
   await page.route('**/api/admin/users', async (route) => {
     if (route.request().method() !== 'POST') {
       await route.fallback();
@@ -81,5 +94,14 @@ test('shows the administrator user list', async ({ page }) => {
   await page.getByRole('button', { name: 'Opret konto' }).click();
   await expect(
     userTable.getByText('operator@example.com', { exact: true }),
+  ).toBeVisible();
+
+  await page.getByRole('button', { name: 'Deaktivér' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Deaktivér bruger?' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Ja, deaktivér bruger' }).click();
+  await expect(
+    userTable.getByText('Deaktiveret', { exact: true }),
   ).toBeVisible();
 });

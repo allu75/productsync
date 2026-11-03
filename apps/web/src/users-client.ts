@@ -81,3 +81,26 @@ export async function createUser(
   if (!response.ok) throw new UsersRequestError('REQUEST_FAILED');
   return readManagedUser(response);
 }
+
+export async function deactivateUser(
+  userId: string,
+  fetchImplementation: typeof fetch = fetch,
+): Promise<ManagedUser> {
+  const response = await fetchImplementation(
+    `/api/admin/users/${encodeURIComponent(userId)}/status`,
+    {
+      method: 'PATCH',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ active: false }),
+    },
+  );
+  if (response.status === 401 || response.status === 403) {
+    throw new UsersRequestError('FORBIDDEN');
+  }
+  if (response.status === 422) {
+    throw new UsersRequestError('INVALID_INPUT');
+  }
+  if (!response.ok) throw new UsersRequestError('REQUEST_FAILED');
+  return readManagedUser(response);
+}

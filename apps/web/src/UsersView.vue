@@ -2,10 +2,13 @@
 import { onMounted, ref } from 'vue';
 import {
   createUser,
+  deactivateUser,
   listUsers,
   UsersRequestError,
   type ManagedUser,
 } from './users-client.js';
+
+defineProps<{ currentUserId: string }>();
 
 const users = ref<ManagedUser[]>([]);
 const loading = ref(true);
@@ -18,6 +21,9 @@ const confirmPassword = ref('');
 const creating = ref(false);
 const createError = ref('');
 const successMessage = ref('');
+const pendingDeactivation = ref<ManagedUser | null>(null);
+const deactivating = ref(false);
+const deactivationError = ref('');
 
 function roleLabel(role: ManagedUser['role']) {
   return role === 'admin' ? 'Administrator' : 'Medarbejder';
@@ -84,6 +90,29 @@ async function submitCreateUser() {
           : 'Brugeren kunne ikke oprettes. Prøv igen.';
   } finally {
     creating.value = false;
+  }
+}
+
+function requestDeactivation(managedUser: ManagedUser) {
+  deactivationError.value = '';
+  successMessage.value = '';
+  pendingDeactivation.value = managedUser;
+}
+
+async function confirmDeactivation() {
+  if (!pendingDeactivation.value) return;
+  deactivationError.value = '';
+  deactivating.value = true;
+  const target = pendingDeactivation.value;
+  try {
+    const deactivated = await deactivateUser(target.userId);
+    pendingDeactivation.value = null;
+    await loadUsers();
+    successMessage.value = `${deactivated.email} blev deaktiveret, og aktive sessioner blev tilbagekaldt.`;
+  } catch {
+    deactivationError.value = 'Brugeren kunne ikke deaktiveres. Prøv igen.';
+  } finally {
+    deactivating.value = false;
   }
 }
 </script>
@@ -206,6 +235,50 @@ async function submitCreateUser() {
     </p>
 
     <section
+      v-if="pendingDeactivation"
+      class="confirmation-card"
+      aria-labelledby="deactivate-heading"
+    >
+      <div>
+        <p class="eyebrow">
+          Bekræft handling
+        </p>
+        <h2 id="deactivate-heading">
+          Deaktivér bruger?
+        </h2>
+        <p>
+          <strong>{{ pendingDeactivation.email }}</strong> mister straks adgang,
+          og alle aktive sessioner tilbagekaldes. Tidligere auditspor bevares.
+        </p>
+        <p
+          v-if="deactivationError"
+          class="error-message"
+          role="alert"
+        >
+          {{ deactivationError }}
+        </p>
+      </div>
+      <div class="confirmation-actions">
+        <button
+          class="secondary-button"
+          type="button"
+          :disabled="deactivating"
+          @click="pendingDeactivation = null"
+        >
+          Annuller
+        </button>
+        <button
+          class="danger-button"
+          type="button"
+          :disabled="deactivating"
+          @click="confirmDeactivation"
+        >
+          {{ deactivating ? 'Deaktiverer…' : 'Ja, deaktivér bruger' }}
+        </button>
+      </div>
+    </section>
+
+    <section
       class="users-card"
       aria-live="polite"
     >
@@ -258,6 +331,9 @@ async function submitCreateUser() {
               <th scope="col">
                 Oprettet
               </th>
+              <th scope="col">
+                Handling
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -279,6 +355,20 @@ async function submitCreateUser() {
                 </span>
               </td>
               <td>{{ formattedDate(managedUser.createdAt) }}</td>
+              <td>
+                <button
+                  v-if="managedUser.active && managedUser.userId !== currentUserId"
+                  class="table-action"
+                  type="button"
+                  @click="requestDeactivation(managedUser)"
+                >
+                  Deaktivér
+                </button>
+                <span
+                  v-else
+                  class="muted-action"
+                >—</span>
+              </td>
             </tr>
           </tbody>
         </table>

@@ -494,10 +494,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Direkte redigering i tabellen og én samlet formular til alle kontooperationer blev fravalgt som mindre tydeligt. Automatisk genereret eller vist standardadgangskode blev fravalgt, fordi den lettere kan blive delt eller gemt usikkert.
 - **Konsekvens:** Frontenden viser forståelige fejl ved dublet og ugyldige felter, men serveren er fortsat autoritet for validering og rolle. Password-reset og genaktivering er fortsat uden for dette trin.
 
+## D-055 — Deaktivering kræver målrettet bekræftelse og beskytter egen konto
+
+- **Dato:** 2026-11-03
+- **Status:** Accepteret
+- **Beslutning:** Kun aktive konti, som ikke er den aktuelle administrators egen konto, får en deaktiveringshandling i Vue. Handlingen åbner en målrettet bekræftelse med kontoens e-mail og konsekvensen for aktive sessioner. Først den eksplicitte bekræftelse sender den strikte statuskommando til API'et.
+- **Begrundelse:** Deaktivering afbryder adgang med det samme og er derfor en væsentlig handling. En særskilt bekræftelse mindsker fejl, mens både frontend- og backendbeskyttelse af egen konto reducerer risikoen for administrativ lockout.
+- **Alternativer:** Direkte deaktivering fra tabellen uden bekræftelse og klientkontrol alene blev fravalgt. Sletning af kontoen blev allerede fravalgt, fordi historisk auditidentitet skal bevares.
+- **Konsekvens:** Listen genindlæses efter succes og viser den serverlagrede status. Eksisterende sessioner bliver ugyldige og sender brugeren tilbage til login ved næste sessionskontrol. Genaktivering og password-reset er fortsat uden for dette flow.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-055 — Kort titel
+## D-056 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createUser, listUsers, UsersRequestError } from './users-client.js';
+import {
+  createUser,
+  deactivateUser,
+  listUsers,
+  UsersRequestError,
+} from './users-client.js';
 
 const user = {
   userId: 'user-1',
@@ -91,5 +96,21 @@ describe('users client', () => {
         request,
       ),
     ).rejects.toEqual(new UsersRequestError(code));
+  });
+
+  it('deactivates and validates a managed user', async () => {
+    const inactiveUser = { ...user, active: false };
+    const request = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(new Response(JSON.stringify({ user: inactiveUser })));
+    await expect(deactivateUser('user/1', request)).resolves.toEqual(
+      inactiveUser,
+    );
+    expect(request).toHaveBeenCalledWith('/api/admin/users/user%2F1/status', {
+      method: 'PATCH',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ active: false }),
+    });
   });
 });

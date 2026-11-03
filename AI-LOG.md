@@ -920,3 +920,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Frontendens 3 testfiler og alle 15 tests bestod. Begge Playwright-scenarier bestod, inklusive simuleret oprettelse og genindlæsning af tabellen.
 - Brugeren oprettede den midlertidige medarbejder `productsync-ui-test@example.com` gennem den rigtige brugerflade og bekræftede, at kontoen blev vist som aktiv. Adgangskoden blev ikke delt.
 
+## Brugerdeaktivering i Vue
+
+- Den aktuelle administrators bruger-id sendes som prop til brugersiden, så egen konto ikke får en deaktiveringsknap. Backenden beholder sin uafhængige selvbeskyttelse.
+- En aktiv anden konto kan vælges til deaktivering, hvorefter en særskilt bekræftelse viser e-mail, øjeblikkeligt adgangstab, sessionstilbagekaldelse og bevarelse af auditspor.
+- Frontendklienten sender kun den strikte statuskommando `{ active: false }`, validerer svaret og genindlæser listen fra serveren efter succes.
+- Frontendens 3 testfiler og alle 16 tests bestod. Begge Playwright-scenarier bestod, inklusive oprettelse, bekræftelse og visning af deaktiveret status.
+- Brugeren loggede ind som den midlertidige medarbejder i et privat browservindue, deaktiverede kontoen fra administratorvinduet og bekræftede status **Deaktiveret**. Efter `F5` blev medarbejderens tidligere session afvist, og loginformularen blev vist.
+

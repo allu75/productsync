@@ -230,7 +230,10 @@ async function submitLogout() {
         </div>
       </header>
 
-      <UsersView v-if="currentPage === 'users' && user.role === 'admin'" />
+      <UsersView
+        v-if="currentPage === 'users' && user.role === 'admin'"
+        :current-user-id="user.userId"
+      />
 
       <main
         v-else

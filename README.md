@@ -67,6 +67,8 @@ En administrator kan åbne **Brugere** i venstremenuen og se en read-only oversi
 
 Administratorens **Opret bruger**-formular kræver e-mail, rolle, mindst 12 tegn i adgangskoden og en identisk gentagelse. Adgangskodefelterne ryddes efter både succes og serverfejl. En vellykket oprettelse genindlæser listen og viser en bekræftelse; adgangskoden vises aldrig igen.
 
+En aktiv konto kan deaktiveres gennem et særskilt bekræftelsestrin. Administratorens egen konto får ingen deaktiveringsknap. Efter bekræftelse genindlæses status fra serveren, og brugerens aktive sessioner tilbagekaldes; tidligere auditspor bevares.
+
 Login-, sessions-, brugeradministrations- og synkroniseringsruterne er monteret med den lokale MySQL-database. Synkroniseringsruterne kræver en valideret session, og udførelse kræver administratorrollen samt eksplicit bekræftelse. Adgangskoder og sessionstokens må ikke kopieres til dokumentation eller logs.
 
 Med API-serveren kørende kan det lokale autentificeringsflow verificeres uden at vise adgangskode eller cookie:

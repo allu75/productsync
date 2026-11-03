@@ -89,6 +89,18 @@ td strong, .muted-id { display: block; }
 .form-submit { display: flex; justify-content: flex-end; }
 .form-submit .primary-button { min-width: 10rem; padding: .7rem 1rem; }
 .success-message { margin: 0 0 1rem; padding: .8rem 1rem; border-radius: 10px; background: #ddf2e7; color: #1f6a4d; font-size: .9rem; font-weight: 700; }
+.confirmation-card { margin-bottom: 1.25rem; padding: 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; border: 1px solid #e4b7b2; border-radius: 16px; background: #fff7f6; }
+.confirmation-card .eyebrow { margin-top: 0; color: #93463f; }
+.confirmation-card h2 { margin: 0; font-size: 1.35rem; }
+.confirmation-card p { margin: .5rem 0 0; color: #644e4b; line-height: 1.5; }
+.confirmation-actions { display: flex; align-items: center; gap: .75rem; flex: 0 0 auto; }
+.confirmation-actions .secondary-button { margin-top: 0; }
+.danger-button { padding: .7rem 1rem; border: 0; border-radius: 9px; background: #a4362d; color: #fff; font-weight: 800; }
+.danger-button:hover:not(:disabled) { background: #862b24; }
+.danger-button:disabled, .secondary-button:disabled { cursor: wait; opacity: .65; }
+.table-action { padding: .45rem .7rem; border: 1px solid #d7a7a2; border-radius: 8px; background: #fff; color: #92372f; font-size: .8rem; font-weight: 800; }
+.table-action:hover { background: #fff3f2; }
+.muted-action { color: #9aa49e; }
 
 @media (max-width: 800px) {
   .login-page { grid-template-columns: 1fr; }
@@ -105,4 +117,6 @@ td strong, .muted-id { display: block; }
   .page-heading { align-items: flex-start; flex-direction: column; }
   .page-actions { width: 100%; justify-content: space-between; }
   .form-grid { grid-template-columns: 1fr; }
+  .confirmation-card { align-items: stretch; flex-direction: column; }
+  .confirmation-actions { justify-content: flex-end; }
 }
