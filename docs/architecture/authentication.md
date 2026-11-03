@@ -79,4 +79,4 @@ Tabellen `user_admin_events` bevarer actor, målbruger, handling, resultat, tids
 
 Den første lokale administrator er oprettet. Databasekontrollen har verificeret oprettelse af en midlertidig medarbejder, session, deaktivering, sessionstilbagekaldelse og begge auditposter. HTTP-kontrollen har derefter verificeret oprettelse, listevisning, rollebeskyttelse, deaktivering og afvisning af den tilbagekaldte session gennem de monterede routes.
 
-Næste servertrin er at montere den beskyttede synkroniseringsrouter gennem samme middleware.
+Den beskyttede synkroniseringsrouter er nu monteret gennem samme middleware. Plan- og kørselslæsning kræver en aktiv session; udførelse kræver desuden administratorrollen og en eksplicit bekræftelse. Brugeridentiteten kommer alene fra den servervaliderede session.

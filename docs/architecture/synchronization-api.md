@@ -18,8 +18,12 @@ En operatør kan læse plan og resultat, men kan ikke udføre kørslen. Bruger-i
 
 Validerings-, adgangs- og ikke-fundet-fejl returnerer stabile koder. Ukendte serverfejl returnerer kun `INTERNAL_SERVER_ERROR`; interne fejltekster eller credentials sendes ikke til klienten.
 
-## Afgrænsning
+## Serverbinding og afgrænsning
 
-Routeren er afhængighedsinjiceret og kan testes med simulerede repositories. Den er endnu ikke monteret med produktionsafhængigheder i `server.ts`, fordi det personlige login- og sessionslag ikke er implementeret. Produktionsserveren må ikke aktivere skrive-endpointet ved at stole på klientleverede headers eller request-data.
+Routeren er afhængighedsinjiceret og kan testes med simulerede repositories. Produktionsserveren binder den til de eksisterende MySQL-repositories, den afgrænsede beskrivelsesorkestrering og PrestaShop-forbindelsen. Sessionmiddleware kører før routeren, så klientleverede headers eller request-data aldrig vælges som actor-identitet.
 
-API-kontrakten er verificeret sammen med resten af backenden: 39 testfiler og 230 tests bestod.
+Den lokale HTTP-diagnose er read-only: den kontrollerer afvisning uden session samt autentificeret læsning af en gemt ændringsplan og kørselsstatus. Den kalder ikke udførelses-endpointet og skriver derfor ikke til PrestaShop.
+
+Diagnosen er gennemført mod den startede API-server med den lokale administratorkonto og rigtige MySQL-data. Både plan og kørselsstatus blev genlæst korrekt gennem sessionbeskyttelsen, mens requesten uden session blev afvist.
+
+Efter serverbindingen bestod hele API-testsuiten fortsat med 49 testfiler og 278 tests.

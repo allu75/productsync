@@ -1,4 +1,5 @@
 import { createApp } from './app.js';
+import { loadPrestaShopWriteEnvironment } from './adapters/prestashop/config.js';
 import {
   authenticateToken,
   loginWithPassword,
@@ -11,9 +12,21 @@ import {
   deactivateManagedUser,
   listManagedUsers,
 } from './auth/user-administration.js';
+import { findChangePlan } from './db/change-plan-repository.js';
+import {
+  readStoredSyncRunProgress,
+  StoredSyncRunNotFoundError,
+} from './db/sync-run-lifecycle-repository.js';
+import { executeStoredDescriptionRun } from './synchronization/description-run-orchestrator.js';
 
 const environment = loadEnvironment();
+const prestaShopEnvironment = loadPrestaShopWriteEnvironment();
 const database = createDatabase(environment);
+const prestaShopConnection = {
+  baseUrl: prestaShopEnvironment.PRESTASHOP_BASE_URL,
+  apiKey: prestaShopEnvironment.PRESTASHOP_WRITE_API_KEY,
+  languageId: prestaShopEnvironment.PRESTASHOP_LANGUAGE_ID,
+};
 const app = createApp({
   authenticationApi: {
     login: (email, password) => loginWithPassword(database, email, password),
@@ -26,6 +39,24 @@ const app = createApp({
     createUser: (actor, input) => createManagedUser(database, actor, input),
     deactivateUser: (actor, targetUserId) =>
       deactivateManagedUser(database, actor, targetUserId),
+  },
+  synchronization: {
+    findPlan: (planId) => findChangePlan(database, planId),
+    findRun: async (runId) => {
+      try {
+        return await readStoredSyncRunProgress(database, runId);
+      } catch (error) {
+        if (error instanceof StoredSyncRunNotFoundError) return null;
+        throw error;
+      }
+    },
+    executeRun: (runId, actorUserId) =>
+      executeStoredDescriptionRun({
+        database,
+        connection: prestaShopConnection,
+        runId,
+        actorUserId,
+      }),
   },
 });
 

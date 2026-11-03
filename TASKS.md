@@ -122,6 +122,8 @@
 - [x] Implementér administratorbeskyttet oprettelse, listevisning og deaktivering af personlige konti.
 - [x] Migrér og verificér transaktionelt auditspor samt sessionstilbagekaldelse ved deaktivering.
 - [x] Verificér administratorruter, rollebeskyttelse og deaktivering over lokal HTTP.
+- [x] Bind den sessionsbeskyttede synkroniserings-API til MySQL og PrestaShop-adapteren i serverens composition root.
+- [x] Verificér monteret, sessionsbeskyttet læsning af ændringsplan og kørselsstatus over lokal HTTP.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering

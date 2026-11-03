@@ -61,7 +61,7 @@ npm.cmd run dev:api
 - Opret bruger: `POST http://localhost:3000/api/admin/users`
 - Deaktivér bruger: `PATCH http://localhost:3000/api/admin/users/:userId/status`
 
-Login-, sessions- og logout-ruterne er monteret med den lokale MySQL-database. Synkroniseringsruterne monteres først, når den samlede servergrænse er verificeret. Adgangskoder og sessionstokens må ikke kopieres til dokumentation eller logs.
+Login-, sessions-, brugeradministrations- og synkroniseringsruterne er monteret med den lokale MySQL-database. Synkroniseringsruterne kræver en valideret session, og udførelse kræver administratorrollen samt eksplicit bekræftelse. Adgangskoder og sessionstokens må ikke kopieres til dokumentation eller logs.
 
 Med API-serveren kørende kan det lokale autentificeringsflow verificeres uden at vise adgangskode eller cookie:
 
@@ -73,6 +73,12 @@ Brugeradministrationen kan tilsvarende verificeres med en midlertidig konto, der
 
 ```powershell
 npm.cmd run auth:user-admin-http-check -w @productsync/api -- --actor-email "DIN_EMAIL"
+```
+
+Den monterede synkroniseringsgrænse kan kontrolleres read-only mod gemte planer og kørsler:
+
+```powershell
+npm.cmd run sync:http-check -w @productsync/api -- --actor-email "DIN_EMAIL"
 ```
 
 ## Kvalitetskontrol

@@ -886,3 +886,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Databasekontrollen verificerede oprettelse, session, deaktivering, sessionstilbagekaldelse og præcis to auditposter for en midlertidig medarbejder.
 - Den efterfølgende HTTP-kontrol verificerede oprettelse, listevisning, rollebeskyttelse, deaktivering og afvisning af den tilbagekaldte medarbejdersession. Testdata blev ryddet op, og hverken adgangskoder eller sessionstokens blev vist.
 
+## Synkroniserings-API bundet til autentificeret server
+
+- Serverens composition root binder nu planlæsning til ændringsplanrepositoryet, kørselsstatus til livscyklusrepositoryet og administratorbekræftet udførelse til den eksisterende beskrivelsesorkestrering.
+- Synkroniseringsrouteren kører efter sessionmiddleware og bruger kun actor-id og rolle fra den servervaliderede session.
+- En ny read-only HTTP-diagnose logger ind uden at vise credentials eller cookie, kontrollerer afvisning uden session og læser en eksisterende plan samt kørselsstatus gennem de monterede routes.
+- Diagnosen kalder ikke udførelses-endpointet og udfører derfor ingen PrestaShop-skrivning.
+- Brugeren kørte hele API-testsuiten efter serverbindingen: 49 testfiler og alle 278 tests bestod.
+- Den read-only HTTP-diagnose blev gennemført mod den startede server og verificerede sessionsbeskyttet læsning af en gemt ændringsplan og kørselsstatus uden PrestaShop-skrivning.
+

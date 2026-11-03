@@ -14,6 +14,7 @@
     "db:auth-check": "tsx --env-file=.env src/auth/auth-repository-check.ts",
     "db:user-admin-check": "tsx --env-file=.env src/auth/user-administration-check.ts",
     "auth:user-admin-http-check": "tsx --env-file=.env src/auth/user-administration-http-check.ts",
+    "sync:http-check": "tsx --env-file=.env src/api/synchronization-http-check.ts",
     "prestashop:check": "tsx --env-file=.env src/adapters/prestashop/check.ts",
     "prestashop:products": "tsx --env-file=.env src/adapters/prestashop/products-check.ts",
     "prestashop:product-schema": "tsx --env-file=.env src/adapters/prestashop/product-schema-check.ts",

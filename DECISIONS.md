@@ -467,10 +467,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Selvregistrering og en ubeskyttet brugerroute blev fravalgt i kravanalysen. At gemme audit i almindelige applikationslogs blev fravalgt, fordi de ikke giver samme relationelle integritet. At slette brugere blev fravalgt, fordi tidligere auditidentitet skal bevares.
 - **Konsekvens:** Databasen får `user_admin_events`. API-svar indeholder aldrig password-hash. Før commit skal migration, codegen, tests samt en midlertidig opret/deaktiver-kontrol gennemføres. Password-reset og genaktivering er ikke del af dette trin.
 
+## D-052 — Synkroniserings-API'et bruger kun servervalideret actor og eksplicit skrivebekræftelse
+
+- **Dato:** 2026-11-03
+- **Status:** Accepteret
+- **Beslutning:** Den eksisterende synkroniseringsrouter monteres efter sessionmiddleware og bindes til MySQL-repositories samt den afgrænsede PrestaShop-beskrivelsesorkestrering. Læsning kræver en aktiv personlig session. Udførelse kræver administratorrollen, body `{ "confirm": true }` og et actor-id fra den validerede session.
+- **Begrundelse:** Bindingen forbinder det udviklede kerneflow med den autentificerede server uden at åbne en alternativ identitetsvej. Eksplicit bekræftelse og rollekrav reducerer risikoen for utilsigtet skrivning, mens repositorydata fortsat er den autoritative plan og kørselsstatus.
+- **Alternativer:** Klientleveret bruger-id og særskilte ubeskyttede integrationsroutes blev fravalgt, fordi de kan omgå sporbarheden. Automatisk udførelse ved læsning eller serverstart blev fravalgt som en farlig sideeffekt.
+- **Konsekvens:** Serverstart kræver også den validerede PrestaShop-skriveforbindelse. En read-only HTTP-diagnose verificerer monteringen uden at kalde skrive-endpointet. Senere UI skal vise en tydelig, særskilt bekræftelse før udførelse.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-052 — Kort titel
+## D-053 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist
