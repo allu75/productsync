@@ -37,7 +37,7 @@
 - [x] Fastlæg grundlæggende valideringspolitik for filfejl, postfejl og advarsler.
 - [x] Fremskaf eller konstruér en strukturelt anderledes CSV-referencecase til demonstration af generisk mapping.
 - [x] Vælg sikker sessions- og autentifikationsmekanisme til personlige konti.
-- [ ] Design minimal brugeradministration for administrator og medarbejder.
+- [x] Design minimal brugeradministration for administrator og medarbejder.
 - [ ] Definér audit-hændelser og nødvendig opbevaring af gamle/nye værdier.
 - [ ] Design synkroniseringshistorik med status pr. produkt, variant og felt.
 - [ ] Design kontrolleret rollback-plan efter kerneflowet, hvis Should-scope kan nås.
@@ -119,6 +119,9 @@
 - [x] Verificér credentials, session og logout mod den lokale administratorkonto uden at vise tokenet.
 - [x] Bind autentificering og sikker cookiepolitik i serverens composition root.
 - [x] Verificér de monterede login-, session- og logout-ruter over lokal HTTP.
+- [x] Implementér administratorbeskyttet oprettelse, listevisning og deaktivering af personlige konti.
+- [x] Migrér og verificér transaktionelt auditspor samt sessionstilbagekaldelse ved deaktivering.
+- [x] Verificér administratorruter, rollebeskyttelse og deaktivering over lokal HTTP.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering

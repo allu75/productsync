@@ -874,3 +874,15 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Første serverstart afslørede, at udviklingsscriptet ikke indlæste `.env`; scriptet blev rettet til eksplicit `--env-file=.env`, hvorefter API'et startede på port 3000.
 - Den skjulte HTTP-diagnose verificerede de faktisk monterede ruter: login satte sessionscookien, sessionsopslaget returnerede den validerede administrator, logout tilbagekaldte sessionen, og den gamle cookie blev efterfølgende afvist med `401`. Hverken adgangskode eller cookie blev vist.
 
+## Minimal brugeradministration implementeret
+
+- En administratorbeskyttet API-grænse kan liste konti, oprette en konto med rollen `admin` eller `operator` og deaktivere en anden konto.
+- Liste- og mutationssvar indeholder kun ufølsomme kontofelter; password-hash vælges ikke ved listevisning og returneres aldrig.
+- Oprettelse og deaktivering registreres i den nye append-orienterede tabel `user_admin_events` med actor, målbruger, handling, resultat og tidspunkt.
+- Deaktivering, tilbagekaldelse af alle målbrugerens aktive sessioner og auditpost udføres i samme transaktion. Administratoren kan ikke deaktivere sin egen konto.
+- En lokal databasekontrol er forberedt til at oprette en tilfældig midlertidig medarbejder, verificere en session, deaktivere kontoen, kontrollere sessionstilbagekaldelse og auditspor samt rydde testdata op.
+- Brugeren kørte hele API-testsuiten: 49 testfiler og alle 278 tests bestod.
+- Migration `004_user_admin_events` blev gennemført, og Kysely-typerne blev genereret fra syv tabeller.
+- Databasekontrollen verificerede oprettelse, session, deaktivering, sessionstilbagekaldelse og præcis to auditposter for en midlertidig medarbejder.
+- Den efterfølgende HTTP-kontrol verificerede oprettelse, listevisning, rollebeskyttelse, deaktivering og afvisning af den tilbagekaldte medarbejdersession. Testdata blev ryddet op, og hverken adgangskoder eller sessionstokens blev vist.
+

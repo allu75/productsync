@@ -71,6 +71,17 @@ export interface SyncRuns {
   status: string;
 }
 
+export interface UserAdminEvents {
+  actor_user_id: string;
+  event_type: string;
+  id: string;
+  occurred_at: Date;
+  result: string;
+  target_email: string;
+  target_role: string;
+  target_user_id: string;
+}
+
 export interface Users {
   active: Generated<number>;
   created_at: Date;
@@ -95,6 +106,7 @@ export interface DB {
   change_plans: ChangePlans;
   sync_run_actions: SyncRunActions;
   sync_runs: SyncRuns;
+  user_admin_events: UserAdminEvents;
   user_sessions: UserSessions;
   users: Users;
 }

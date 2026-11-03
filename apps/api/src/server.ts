@@ -6,6 +6,11 @@ import {
 } from './auth/auth-service.js';
 import { loadEnvironment } from './config/env.js';
 import { createDatabase } from './db/database.js';
+import {
+  createManagedUser,
+  deactivateManagedUser,
+  listManagedUsers,
+} from './auth/user-administration.js';
 
 const environment = loadEnvironment();
 const database = createDatabase(environment);
@@ -15,6 +20,12 @@ const app = createApp({
     authenticate: (token) => authenticateToken(database, token),
     logout: (token) => logoutSession(database, token),
     secureCookies: environment.AUTH_COOKIE_SECURE,
+  },
+  userAdministration: {
+    listUsers: (actor) => listManagedUsers(database, actor),
+    createUser: (actor, input) => createManagedUser(database, actor, input),
+    deactivateUser: (actor, targetUserId) =>
+      deactivateManagedUser(database, actor, targetUserId),
   },
 });
 

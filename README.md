@@ -57,6 +57,9 @@ npm.cmd run dev:api
 - Login-API: `POST http://localhost:3000/api/auth/login`
 - Aktuel session: `GET http://localhost:3000/api/auth/session`
 - Logout: `POST http://localhost:3000/api/auth/logout`
+- Brugerliste: `GET http://localhost:3000/api/admin/users`
+- Opret bruger: `POST http://localhost:3000/api/admin/users`
+- Deaktivér bruger: `PATCH http://localhost:3000/api/admin/users/:userId/status`
 
 Login-, sessions- og logout-ruterne er monteret med den lokale MySQL-database. Synkroniseringsruterne monteres først, når den samlede servergrænse er verificeret. Adgangskoder og sessionstokens må ikke kopieres til dokumentation eller logs.
 
@@ -64,6 +67,12 @@ Med API-serveren kørende kan det lokale autentificeringsflow verificeres uden a
 
 ```powershell
 npm.cmd run auth:http-check -w @productsync/api -- --email "DIN_EMAIL"
+```
+
+Brugeradministrationen kan tilsvarende verificeres med en midlertidig konto, der ryddes op efter kontrollen:
+
+```powershell
+npm.cmd run auth:user-admin-http-check -w @productsync/api -- --actor-email "DIN_EMAIL"
 ```
 
 ## Kvalitetskontrol

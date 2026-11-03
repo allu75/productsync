@@ -9,12 +9,17 @@ import {
   createSessionAuthenticationMiddleware,
   type AuthenticationHttpDependencies,
 } from './auth/auth-http.js';
+import {
+  createUserAdministrationRouter,
+  type UserAdministrationHttpDependencies,
+} from './auth/user-administration-http.js';
 
 export function createApp(
   options: {
     synchronization?: SynchronizationApiDependencies;
     authentication?: RequestHandler;
     authenticationApi?: AuthenticationHttpDependencies;
+    userAdministration?: UserAdministrationHttpDependencies;
   } = {},
 ) {
   const app = express();
@@ -30,6 +35,15 @@ export function createApp(
       ),
     );
     app.use('/api/auth', createAuthenticationRouter(options.authenticationApi));
+  }
+  if (options.userAdministration) {
+    if (!options.authenticationApi) {
+      throw new Error('Brugeradministration kræver sessionautentificering.');
+    }
+    app.use(
+      '/api/admin',
+      createUserAdministrationRouter(options.userAdministration),
+    );
   }
   if (options.synchronization) {
     if (!options.authenticationApi && options.authentication) {

@@ -458,10 +458,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Automatisk valg ud fra `NODE_ENV` blev fravalgt, fordi miljønavnet ikke beviser transportformen. En standardværdi på `false` blev fravalgt som en usikker fejlretning. At montere synkroniserings-API'et samtidig blev fravalgt, så loginserveren kan verificeres separat først.
 - **Konsekvens:** Den lokale `.env` skal opdateres med `AUTH_COOKIE_SECURE=false`. En HTTPS-installation skal vælge `true`. Health check og autentificeringsruter er aktive ved normal serverstart; synkroniseringsruterne forbliver afkoblet indtil næste kontrollerede servertrin.
 
+## D-051 — Brugeradministration er administratorbeskyttet og transaktionelt auditeret
+
+- **Dato:** 2026-11-03
+- **Status:** Accepteret
+- **Beslutning:** Kun en autentificeret administrator må liste, oprette og deaktivere brugere. Oprettelse og deaktivering skriver en særskilt auditpost med actor, mål, tidspunkt, handling og resultat. Deaktivering, tilbagekaldelse af målbrugerens aktive sessioner og auditpost udføres i samme transaktion. En administrator må ikke deaktivere sin egen konto.
+- **Begrundelse:** Personlige konti giver kun reel sporbarhed, hvis kontolivscyklussen selv er beskyttet og kan undersøges. Transaktionen forhindrer en tilstand, hvor kontoen er deaktiveret, men sessioner eller auditspor mangler. Selvbeskyttelsen reducerer risikoen for utilsigtet administrativ lockout.
+- **Alternativer:** Selvregistrering og en ubeskyttet brugerroute blev fravalgt i kravanalysen. At gemme audit i almindelige applikationslogs blev fravalgt, fordi de ikke giver samme relationelle integritet. At slette brugere blev fravalgt, fordi tidligere auditidentitet skal bevares.
+- **Konsekvens:** Databasen får `user_admin_events`. API-svar indeholder aldrig password-hash. Før commit skal migration, codegen, tests samt en midlertidig opret/deaktiver-kontrol gennemføres. Password-reset og genaktivering er ikke del af dette trin.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-051 — Kort titel
+## D-052 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

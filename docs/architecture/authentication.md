@@ -63,8 +63,20 @@ Serveren lukker databasepoolen ved `SIGINT` og `SIGTERM`. Synkroniseringsroutere
 
 Den lokale HTTP-diagnose er gennemført mod den startede API-server. Den verificerede login, sessionsopslag, logout og afvisning af den tilbagekaldte cookie uden at vise credentials eller token. Udviklingsscriptet indlæser eksplicit `apps/api/.env`.
 
+## Minimal brugeradministration
+
+Den monterede administratorgrænse definerer:
+
+- `GET /api/admin/users`, som kun returnerer ufølsomme kontofelter,
+- `POST /api/admin/users`, som opretter en personlig konto med rollen `admin` eller `operator`,
+- `PATCH /api/admin/users/:userId/status` med den strikte kommando `{ "active": false }`.
+
+Alle tre routes kræver en aktiv administratorsession. Oprettelse hasher adgangskoden før persistens, og hverken adgangskode eller hash indgår i svaret. En administrator må ikke deaktivere sin egen konto. Deaktivering ændrer kontoen, tilbagekalder alle dens aktive sessioner og skriver auditposten i samme transaktion.
+
+Tabellen `user_admin_events` bevarer actor, målbruger, handling, resultat, tidspunkt samt målbrugerens e-mail og rolle på handlingstidspunktet. Den opbevarer ingen adgangskoder, hashes eller sessionstokens. Oprettelse og deaktivering registreres som separate, uforanderlige hændelser.
+
 ## Næste trin
 
-1. Opret den første administrator eksplicit i den lokale database.
-2. Tilføj administrativ oprettelse og deaktivering af efterfølgende brugere.
-3. Montér den beskyttede synkroniseringsrouter gennem samme middleware.
+Den første lokale administrator er oprettet. Databasekontrollen har verificeret oprettelse af en midlertidig medarbejder, session, deaktivering, sessionstilbagekaldelse og begge auditposter. HTTP-kontrollen har derefter verificeret oprettelse, listevisning, rollebeskyttelse, deaktivering og afvisning af den tilbagekaldte session gennem de monterede routes.
+
+Næste servertrin er at montere den beskyttede synkroniseringsrouter gennem samme middleware.

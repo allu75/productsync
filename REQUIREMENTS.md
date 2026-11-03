@@ -523,7 +523,7 @@ Disse muligheder er fravalgt for at holde transformationerne forståelige, testb
   - Både administrator og medarbejder må oprette og ændre leverandørens feltmapping, når ændringen forhåndsvises og registreres i audit-loggen.
   - Loginoplysninger må ikke lagres eller logges i klartekst.
   - En udløbet eller ugyldig session skal afvises på backend, også hvis API'et kaldes uden om Vue-frontenden.
-- **Status:** Valideret; konkret sessions- og autentifikationsmekanisme vælges senere.
+- **Status:** Implementeret og backend-verificeret for login, logout, personlige konti, roller, oprettelse og deaktivering. Frontend til brugeradministration udestår.
 
 ### Afgrænsning af brugeradministration
 
