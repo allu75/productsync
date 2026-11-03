@@ -895,3 +895,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Brugeren kørte hele API-testsuiten efter serverbindingen: 49 testfiler og alle 278 tests bestod.
 - Den read-only HTTP-diagnose blev gennemført mod den startede server og verificerede sessionsbeskyttet læsning af en gemt ændringsplan og kørselsstatus uden PrestaShop-skrivning.
 
+## Første beskyttede Vue-brugerflade
+
+- En lille frontendklient håndterer sessionsopslag, login og logout med relative cookie-baserede API-kald og validerer, at brugersvaret har en kendt rolle.
+- Vue viser en tilgængelig loginformular uden aktiv session og en responsiv administrationsramme med e-mail, rolle og logout ved en gyldig session. Administratorens kommende brugerområde skjules for medarbejderrollen.
+- Vite videresender `/api` til den lokale Express-server, så HttpOnly-sessionen kan bruges uden at lægge tokenet i klientens JavaScript-lager.
+- ESLint blev korrigeret til at analysere TypeScript inde i `.vue`-filer; efter mekanisk formattering bestod lint og Vue-typekontrol.
+- Frontendens 2 testfiler og alle 7 tests bestod. Playwrights login-smoke-test bestod også.
+- Brugeren verificerede visuelt logout til loginformularen, nyt login, visning af administratorrollen og genkendelse af den aktive session ved sideindlæsning.
+

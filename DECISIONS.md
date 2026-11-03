@@ -476,10 +476,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Klientleveret bruger-id og særskilte ubeskyttede integrationsroutes blev fravalgt, fordi de kan omgå sporbarheden. Automatisk udførelse ved læsning eller serverstart blev fravalgt som en farlig sideeffekt.
 - **Konsekvens:** Serverstart kræver også den validerede PrestaShop-skriveforbindelse. En read-only HTTP-diagnose verificerer monteringen uden at kalde skrive-endpointet. Senere UI skal vise en tydelig, særskilt bekræftelse før udførelse.
 
+## D-053 — Frontenden genbruger den serverlagrede session
+
+- **Dato:** 2026-11-03
+- **Status:** Accepteret
+- **Beslutning:** Vue-klienten spørger ved opstart efter den aktuelle session og viser enten login eller en beskyttet administrationsramme. Login og logout bruger relative `/api`-kald med cookies; Vite videresender dem lokalt til Express. Klienten viser kun e-mail og rolle fra det servervaliderede svar og lagrer ikke sessionstokenet i JavaScript-lager.
+- **Begrundelse:** Løsningen bevarer serveren som autoritet for identitet og rolle, understøtter genindlæsning uden nyt login og undgår at eksponere sessionstokenet for klientkode. En enkel ramme giver et stabilt UX-grundlag for de kommende arbejdsflows.
+- **Alternativer:** Token i `localStorage`, klientleveret rolle og et separat frontend-login uden sessionsopslag blev fravalgt på grund af svagere sikkerhed eller dårligere brugeroplevelse. En fuld router- og designsystemopsætning blev udskudt, fordi dette trin kun etablerer den første beskyttede skærm.
+- **Konsekvens:** API og frontend skal køre samtidigt lokalt. Administratorer ser det kommende brugerområde; medarbejdere gør ikke. De viste menupunkter er foreløbige pladsholdere og skal kobles til testede arbejdsflows trinvist.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-053 — Kort titel
+## D-054 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

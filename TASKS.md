@@ -124,6 +124,7 @@
 - [x] Verificér administratorruter, rollebeskyttelse og deaktivering over lokal HTTP.
 - [x] Bind den sessionsbeskyttede synkroniserings-API til MySQL og PrestaShop-adapteren i serverens composition root.
 - [x] Verificér monteret, sessionsbeskyttet læsning af ændringsplan og kørselsstatus over lokal HTTP.
+- [x] Implementér og verificér Vue-login, automatisk sessionskontrol, logout og en rollebevidst administrationsramme.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering
