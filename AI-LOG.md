@@ -912,3 +912,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Frontendens 3 testfiler og alle 12 tests bestod. Efter præcisering af en tvetydig tekstselektor bestod begge Playwright-scenarier.
 - Brugeren verificerede siden visuelt med den rigtige lokale administrator: én konto blev vist med korrekt rolle og aktiv status.
 
+## Brugeroprettelse i Vue
+
+- Administratorens brugerside fik en separat oprettelsesformular med e-mail, rolle, adgangskode og gentagelse. Frontenden kræver mindst 12 tegn og identiske adgangskoder, mens serveren fortsat udfører den autoritative validering.
+- Klienten klassificerer dublet, ugyldige input, manglende rettighed og ukendte serverfejl uden at vise interne fejltekster.
+- Adgangskodefelterne ryddes efter både succes og fejl. Ved succes genindlæses den autoritative brugerliste, og der vises en kort bekræftelse.
+- Frontendens 3 testfiler og alle 15 tests bestod. Begge Playwright-scenarier bestod, inklusive simuleret oprettelse og genindlæsning af tabellen.
+- Brugeren oprettede den midlertidige medarbejder `productsync-ui-test@example.com` gennem den rigtige brugerflade og bekræftede, at kontoen blev vist som aktiv. Adgangskoden blev ikke delt.
+

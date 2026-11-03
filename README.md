@@ -65,6 +65,8 @@ Frontendens udviklingsserver videresender lokale `/api`-kald til Express på por
 
 En administrator kan åbne **Brugere** i venstremenuen og se en read-only oversigt over personlige konti, roller, status og oprettelsestidspunkt. Medarbejdere får ikke menupunktet. Oprettelse og deaktivering tilføjes som separate, bekræftede UI-trin.
 
+Administratorens **Opret bruger**-formular kræver e-mail, rolle, mindst 12 tegn i adgangskoden og en identisk gentagelse. Adgangskodefelterne ryddes efter både succes og serverfejl. En vellykket oprettelse genindlæser listen og viser en bekræftelse; adgangskoden vises aldrig igen.
+
 Login-, sessions-, brugeradministrations- og synkroniseringsruterne er monteret med den lokale MySQL-database. Synkroniseringsruterne kræver en valideret session, og udførelse kræver administratorrollen samt eksplicit bekræftelse. Adgangskoder og sessionstokens må ikke kopieres til dokumentation eller logs.
 
 Med API-serveren kørende kan det lokale autentificeringsflow verificeres uden at vise adgangskode eller cookie:

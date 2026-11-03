@@ -7,7 +7,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; min-height: 100vh; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button { cursor: pointer; }
 .login-page { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(420px, .95fr); }
 .login-intro { padding: clamp(3rem, 8vw, 8rem); display: flex; flex-direction: column; justify-content: center; background: #173d31; color: #f5fbf7; }
@@ -26,10 +26,12 @@ button { cursor: pointer; }
 .form-help { margin: .4rem 0 0; color: #607067; }
 label { display: grid; gap: .45rem; font-size: .88rem; font-weight: 700; }
 input { width: 100%; padding: .85rem 1rem; border: 1px solid #b9c5bd; border-radius: 10px; color: #17211b; background: #fff; outline: none; }
-input:focus { border-color: #236c54; box-shadow: 0 0 0 3px rgb(35 108 84 / 14%); }
+select { width: 100%; padding: .85rem 1rem; border: 1px solid #b9c5bd; border-radius: 10px; color: #17211b; background: #fff; outline: none; }
+input:focus, select:focus { border-color: #236c54; box-shadow: 0 0 0 3px rgb(35 108 84 / 14%); }
 .primary-button { min-height: 3rem; border: 0; border-radius: 10px; background: #173d31; color: #fff; font-weight: 800; }
 .primary-button:hover:not(:disabled) { background: #236c54; }
 .primary-button:disabled { cursor: wait; opacity: .65; }
+.primary-button.compact { min-height: 2.5rem; padding: .55rem 1rem; }
 .error-message { margin: 0; padding: .8rem 1rem; border-radius: 10px; background: #fff0ef; color: #9c2922; font-size: .88rem; }
 .loading-screen { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 1rem; color: #557064; }
 .app-shell { min-height: 100vh; display: grid; grid-template-columns: 17rem 1fr; }
@@ -62,6 +64,7 @@ input:focus { border-color: #236c54; box-shadow: 0 0 0 3px rgb(35 108 84 / 14%);
 .page-heading .eyebrow { margin-top: 0; }
 .page-heading h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.05em; }
 .page-heading p:last-child { margin: .5rem 0 0; color: #607067; }
+.page-actions { display: flex; align-items: center; gap: .75rem; }
 .count-badge { padding: .5rem .8rem; border-radius: 999px; background: #e3e9e5; color: #40594d; font-size: .8rem; font-weight: 800; white-space: nowrap; }
 .users-card { overflow: hidden; border: 1px solid #dbe1dc; border-radius: 16px; background: #fff; }
 .table-scroll { overflow-x: auto; }
@@ -77,6 +80,15 @@ td strong, .muted-id { display: block; }
 .empty-state { margin: 0; padding: 3rem 1.5rem; color: #607067; text-align: center; }
 .empty-state .error-message { display: inline-block; }
 .secondary-button { margin-top: 1rem; padding: .65rem 1rem; border: 1px solid #aebbb3; border-radius: 9px; background: #fff; color: #244f3e; font-weight: 800; }
+.create-user-card { margin-bottom: 1.25rem; padding: 1.5rem; display: grid; gap: 1rem; border: 1px solid #cad6ce; border-radius: 16px; background: #fff; box-shadow: 0 14px 35px rgb(23 61 49 / 7%); }
+.form-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.form-heading .eyebrow { margin-top: 0; }
+.form-heading h2 { margin: 0; font-size: 1.35rem; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.create-user-card .form-help { margin: 0; }
+.form-submit { display: flex; justify-content: flex-end; }
+.form-submit .primary-button { min-width: 10rem; padding: .7rem 1rem; }
+.success-message { margin: 0 0 1rem; padding: .8rem 1rem; border-radius: 10px; background: #ddf2e7; color: #1f6a4d; font-size: .9rem; font-weight: 700; }
 
 @media (max-width: 800px) {
   .login-page { grid-template-columns: 1fr; }
@@ -90,4 +102,7 @@ td strong, .muted-id { display: block; }
   .topbar { padding: 1rem; align-items: flex-start; }
   .account-actions { align-items: flex-end; flex-direction: column; gap: .4rem; }
   .status-grid { grid-template-columns: 1fr; }
+  .page-heading { align-items: flex-start; flex-direction: column; }
+  .page-actions { width: 100%; justify-content: space-between; }
+  .form-grid { grid-template-columns: 1fr; }
 }

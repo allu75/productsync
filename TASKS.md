@@ -126,6 +126,7 @@
 - [x] Verificér monteret, sessionsbeskyttet læsning af ændringsplan og kørselsstatus over lokal HTTP.
 - [x] Implementér og verificér Vue-login, automatisk sessionskontrol, logout og en rollebevidst administrationsramme.
 - [x] Implementér og verificér administratorens read-only brugerliste med rolle og aktiv status.
+- [x] Implementér og verificér kontrolleret brugeroprettelse i Vue med rollevalg og adgangskodebekræftelse.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering

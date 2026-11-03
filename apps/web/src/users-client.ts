@@ -8,10 +8,25 @@ export type ManagedUser = {
 };
 
 export class UsersRequestError extends Error {
-  constructor(readonly code: 'FORBIDDEN' | 'INVALID_RESPONSE' | 'REQUEST_FAILED') {
+  constructor(
+    readonly code:
+      | 'FORBIDDEN'
+      | 'USER_ALREADY_EXISTS'
+      | 'INVALID_INPUT'
+      | 'INVALID_RESPONSE'
+      | 'REQUEST_FAILED',
+  ) {
     super(code);
     this.name = 'UsersRequestError';
   }
+}
+
+async function readManagedUser(response: Response): Promise<ManagedUser> {
+  const body = (await response.json()) as { user?: unknown };
+  if (!isManagedUser(body.user)) {
+    throw new UsersRequestError('INVALID_RESPONSE');
+  }
+  return body.user;
 }
 
 function isManagedUser(value: unknown): value is ManagedUser {
@@ -42,4 +57,27 @@ export async function listUsers(
     throw new UsersRequestError('INVALID_RESPONSE');
   }
   return body.users;
+}
+
+export async function createUser(
+  input: { email: string; password: string; role: 'admin' | 'operator' },
+  fetchImplementation: typeof fetch = fetch,
+): Promise<ManagedUser> {
+  const response = await fetchImplementation('/api/admin/users', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  });
+  if (response.status === 401 || response.status === 403) {
+    throw new UsersRequestError('FORBIDDEN');
+  }
+  if (response.status === 409) {
+    throw new UsersRequestError('USER_ALREADY_EXISTS');
+  }
+  if (response.status === 422) {
+    throw new UsersRequestError('INVALID_INPUT');
+  }
+  if (!response.ok) throw new UsersRequestError('REQUEST_FAILED');
+  return readManagedUser(response);
 }

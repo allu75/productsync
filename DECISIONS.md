@@ -485,10 +485,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Token i `localStorage`, klientleveret rolle og et separat frontend-login uden sessionsopslag blev fravalgt på grund af svagere sikkerhed eller dårligere brugeroplevelse. En fuld router- og designsystemopsætning blev udskudt, fordi dette trin kun etablerer den første beskyttede skærm.
 - **Konsekvens:** API og frontend skal køre samtidigt lokalt. Administratorer ser det kommende brugerområde; medarbejdere gør ikke. De viste menupunkter er foreløbige pladsholdere og skal kobles til testede arbejdsflows trinvist.
 
+## D-054 — Brugeroprettelse adskilles fra deaktivering i UI'et
+
+- **Dato:** 2026-11-03
+- **Status:** Accepteret
+- **Beslutning:** Administratorens brugerflade tilføjer oprettelse som et selvstændigt, sammenklappeligt flow med e-mail, rolle, adgangskode og gentagelse. Adgangskodefelterne ryddes straks efter requesten, og listen genindlæses fra serveren efter succes. Deaktivering implementeres som et separat senere flow med egen bekræftelse.
+- **Begrundelse:** Oprettelse og deaktivering har forskellige risici og feedbackbehov. Et afgrænset flow gør brugerens handling tydelig, reducerer risikoen for utilsigtede statusændringer og undgår at beholde adgangskoden i frontendens tilstand længere end nødvendigt.
+- **Alternativer:** Direkte redigering i tabellen og én samlet formular til alle kontooperationer blev fravalgt som mindre tydeligt. Automatisk genereret eller vist standardadgangskode blev fravalgt, fordi den lettere kan blive delt eller gemt usikkert.
+- **Konsekvens:** Frontenden viser forståelige fejl ved dublet og ugyldige felter, men serveren er fortsat autoritet for validering og rolle. Password-reset og genaktivering er fortsat uden for dette trin.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-054 — Kort titel
+## D-055 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

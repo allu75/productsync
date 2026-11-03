@@ -12,6 +12,16 @@ test('shows the ProductSync login', async ({ page }) => {
 });
 
 test('shows the administrator user list', async ({ page }) => {
+  const users = [
+    {
+      userId: 'admin-1',
+      email: 'admin@example.com',
+      role: 'admin',
+      active: true,
+      createdAt: '2026-11-03T18:00:00.000Z',
+      updatedAt: '2026-11-03T18:00:00.000Z',
+    },
+  ];
   await page.route('**/api/auth/session', async (route) => {
     await route.fulfill({
       status: 200,
@@ -30,17 +40,28 @@ test('shows the administrator user list', async ({ page }) => {
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify({
-        users: [
-          {
-            userId: 'admin-1',
-            email: 'admin@example.com',
-            role: 'admin',
-            active: true,
-            createdAt: '2026-11-03T18:00:00.000Z',
-            updatedAt: '2026-11-03T18:00:00.000Z',
-          },
-        ],
+        users,
       }),
+    });
+  });
+  await page.route('**/api/admin/users', async (route) => {
+    if (route.request().method() !== 'POST') {
+      await route.fallback();
+      return;
+    }
+    const created = {
+      userId: 'operator-1',
+      email: 'operator@example.com',
+      role: 'operator',
+      active: true,
+      createdAt: '2026-11-03T19:00:00.000Z',
+      updatedAt: '2026-11-03T19:00:00.000Z',
+    } as const;
+    users.push(created);
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({ user: created }),
     });
   });
 
@@ -52,4 +73,13 @@ test('shows the administrator user list', async ({ page }) => {
     userTable.getByText('admin@example.com', { exact: true }),
   ).toBeVisible();
   await expect(userTable.getByText('Aktiv', { exact: true })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Opret bruger' }).click();
+  await page.getByLabel('E-mail', { exact: true }).fill('operator@example.com');
+  await page.getByLabel('Adgangskode', { exact: true }).fill('long-password');
+  await page.getByLabel('Gentag adgangskode').fill('long-password');
+  await page.getByRole('button', { name: 'Opret konto' }).click();
+  await expect(
+    userTable.getByText('operator@example.com', { exact: true }),
+  ).toBeVisible();
 });

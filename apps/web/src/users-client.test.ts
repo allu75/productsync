@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { listUsers, UsersRequestError } from './users-client.js';
+import { createUser, listUsers, UsersRequestError } from './users-client.js';
 
 const user = {
   userId: 'user-1',
@@ -48,5 +48,48 @@ describe('users client', () => {
     await expect(listUsers(request)).rejects.toEqual(
       new UsersRequestError('REQUEST_FAILED'),
     );
+  });
+
+  it('creates and validates a managed user', async () => {
+    const request = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(
+        new Response(JSON.stringify({ user }), { status: 201 }),
+      );
+    await expect(
+      createUser(
+        {
+          email: 'operator@example.com',
+          password: 'long-password',
+          role: 'operator',
+        },
+        request,
+      ),
+    ).resolves.toEqual(user);
+    expect(request).toHaveBeenCalledWith('/api/admin/users', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'operator@example.com',
+        password: 'long-password',
+        role: 'operator',
+      }),
+    });
+  });
+
+  it.each([
+    [409, 'USER_ALREADY_EXISTS'],
+    [422, 'INVALID_INPUT'],
+  ] as const)('classifies create status %s', async (status, code) => {
+    const request = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(new Response(null, { status }));
+    await expect(
+      createUser(
+        { email: 'operator@example.com', password: 'long-password', role: 'operator' },
+        request,
+      ),
+    ).rejects.toEqual(new UsersRequestError(code));
   });
 });
