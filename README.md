@@ -71,6 +71,8 @@ En aktiv konto kan deaktiveres gennem et særskilt bekræftelsestrin. Administra
 
 Import-siden kan forhåndsvise en lokal CSV- eller XML-fil på højst 1 MB. CSV understøtter komma eller semikolon, mens XML kræver en enkel poststi som `catalog.product`. Hele filen valideres på serveren, men kun de første fem poster vises. Forhåndsvisningen gemmer ingen data og ændrer ikke PrestaShop.
 
+Efter filkontrollen kan brugeren under **Forbind felter** vælge betydningen af leverandørens felter eller fravælge dem. ProductSync foreslår almindelige forbindelser og viser oprindelige samt fortolkede værdier gennem den eksisterende mappingmotor. Forbindelserne er stadig midlertidige og gemmes ikke i dette trin.
+
 Login-, sessions-, brugeradministrations- og synkroniseringsruterne er monteret med den lokale MySQL-database. Synkroniseringsruterne kræver en valideret session, og udførelse kræver administratorrollen samt eksplicit bekræftelse. Adgangskoder og sessionstokens må ikke kopieres til dokumentation eller logs.
 
 Med API-serveren kørende kan det lokale autentificeringsflow verificeres uden at vise adgangskode eller cookie:

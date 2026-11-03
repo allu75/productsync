@@ -15,6 +15,33 @@ export type ImportPreview = {
   truncated: boolean;
 };
 
+export type MappingChoice =
+  | 'group.externalGroupReference'
+  | 'group.name'
+  | 'variant.supplierSku'
+  | 'variant.ean'
+  | 'variant.name'
+  | 'variant.purchasePriceDkk'
+  | 'variant.weightGrams';
+
+export type MappingPreview = {
+  success: boolean;
+  recordCount?: number;
+  fieldErrorCount?: number;
+  profileIssues?: { message: string }[];
+  records?: Array<{
+    sourceRecordIndex: number;
+    status: 'ready' | 'has-errors';
+    fields: Array<{
+      sourceField: string;
+      rawValue: string | null;
+      result:
+        | { success: true; value: string | number | null }
+        | { success: false; error: { message: string } };
+    }>;
+  }>;
+};
+
 export class ImportPreviewError extends Error {
   constructor(
     readonly code: 'INVALID_FILE' | 'INVALID_RESPONSE' | 'REQUEST_FAILED',
@@ -69,4 +96,36 @@ export async function requestImportPreview(
     throw new ImportPreviewError('INVALID_RESPONSE');
   }
   return body.preview;
+}
+
+export async function requestMappingPreview(
+  input: {
+    sourceName: string;
+    format: 'csv' | 'xml';
+    content: string;
+    delimiter?: 'comma' | 'semicolon';
+    recordPath?: string;
+    mappings: Array<{ sourceField: string; target: MappingChoice }>;
+  },
+  fetchImplementation: typeof fetch = fetch,
+): Promise<MappingPreview> {
+  const response = await fetchImplementation('/api/import/mapping-preview', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  });
+  if (response.status === 422) {
+    const body = (await response.json()) as { message?: unknown };
+    throw new ImportPreviewError(
+      'INVALID_FILE',
+      typeof body.message === 'string' ? body.message : undefined,
+    );
+  }
+  if (!response.ok) throw new ImportPreviewError('REQUEST_FAILED');
+  const body = (await response.json()) as { mappingPreview?: unknown };
+  if (!body.mappingPreview || typeof body.mappingPreview !== 'object') {
+    throw new ImportPreviewError('INVALID_RESPONSE');
+  }
+  return body.mappingPreview as MappingPreview;
 }

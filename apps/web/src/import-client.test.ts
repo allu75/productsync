@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ImportPreviewError, requestImportPreview } from './import-client.js';
+import {
+  ImportPreviewError,
+  requestImportPreview,
+  requestMappingPreview,
+} from './import-client.js';
 
 describe('requestImportPreview', () => {
   it('requests and validates a read-only preview', async () => {
@@ -48,6 +52,34 @@ describe('requestImportPreview', () => {
       expect.objectContaining<Partial<ImportPreviewError>>({
         code: 'INVALID_FILE',
         detail: 'CSV-filen mangler overskrifter.',
+      }),
+    );
+  });
+});
+
+describe('requestMappingPreview', () => {
+  it('sends the selected field connections', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ mappingPreview: { success: true, records: [] } }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+    await requestMappingPreview(
+      {
+        sourceName: 'supplier.csv',
+        format: 'csv',
+        delimiter: 'semicolon',
+        content: 'sku\nA-1',
+        mappings: [{ sourceField: 'sku', target: 'variant.supplierSku' }],
+      },
+      fetchMock,
+    );
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/import/mapping-preview',
+      expect.objectContaining({
+        method: 'POST',
+        body: expect.stringContaining('variant.supplierSku'),
       }),
     );
   });

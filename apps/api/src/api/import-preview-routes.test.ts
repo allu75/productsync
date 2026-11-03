@@ -96,4 +96,43 @@ describe('import preview HTTP API', () => {
     });
     expect(response.status).toBe(401);
   });
+
+  it('previews field connections through the mapping engine', async () => {
+    const baseUrl = await startApi(true);
+    const response = await fetch(`${baseUrl}/api/import/mapping-preview`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Cookie: `productsync_session=${'a'.repeat(43)}`,
+      },
+      body: JSON.stringify({
+        sourceName: 'supplier.csv',
+        format: 'csv',
+        delimiter: 'semicolon',
+        content: 'parent;sku;cost\nFAMILY-1; ITEM-1 ;249,95',
+        mappings: [
+          { sourceField: 'parent', target: 'group.externalGroupReference' },
+          { sourceField: 'sku', target: 'variant.supplierSku' },
+          { sourceField: 'cost', target: 'variant.purchasePriceDkk' },
+        ],
+      }),
+    });
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({
+      mappingPreview: {
+        success: true,
+        recordCount: 1,
+        fieldErrorCount: 0,
+        records: [
+          {
+            fields: [
+              { result: { success: true, value: 'FAMILY-1' } },
+              { result: { success: true, value: 'ITEM-1' } },
+              { result: { success: true, value: '249.95' } },
+            ],
+          },
+        ],
+      },
+    });
+  });
 });

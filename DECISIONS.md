@@ -512,10 +512,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Direkte import ved filvalg blev fravalgt som for risikabelt. Parsing kun i browseren blev fravalgt, fordi serverens eksisterende, testede parser skal være autoritativ. Ubegrænset upload og automatisk gæt af komplekse XML-strukturer blev udskudt.
 - **Konsekvens:** Ruten kræver en aktiv personlig session. UI'et bruger almindelige betegnelser og markerer eksplicit, at visningen ikke gemmer eller synkroniserer data. Mapping, leverandørprofil og egentlig import bliver efterfølgende, separate trin.
 
+## D-057 — Første feltforbindelse bruger sikre forslag og eksplicit fravalg
+
+- **Dato:** 2026-11-03
+- **Status:** Accepteret
+- **Beslutning:** Efter filforhåndsvisningen foreslår ProductSync forbindelser for produktgruppereference, produktnavn, SKU, EAN, variantnavn, indkøbspris i DKK og vægt i gram. Brugeren kan ændre hvert forslag eller vælge "Brug ikke dette felt". Forbindelserne kontrolleres skrivefrit af serverens mapping- og transformationsmotor.
+- **Begrundelse:** Almindelige brugerbetegnelser gør mapping forståelig uden at skjule beslutningen. Eksplicit fravalg forhindrer, at ukendte felter fortolkes automatisk, og serverkontrollen viser værdier efter transformation før lagring.
+- **Alternativer:** Automatisk mapping uden bekræftelse blev fravalgt som for risikabelt. Farve, størrelse og lagerstatus blev ikke presset ind i simple felter, fordi de kræver navngivne variantegenskaber og leverandørspecifikke oversættelsesregler.
+- **Konsekvens:** Midlertidige forbindelser gemmes endnu ikke. Dublette målfelter afvises. Pris fortolkes foreløbigt som DKK med decimalkomma og ukendt momsgrundlag; dette skal kunne konfigureres i leverandørprofilen senere.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-057 — Kort titel
+## D-058 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

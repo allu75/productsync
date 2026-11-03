@@ -147,6 +147,38 @@ test('previews a CSV file without importing it', async ({ page }) => {
       }),
     });
   });
+  await page.route('**/api/import/mapping-preview', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        mappingPreview: {
+          success: true,
+          sourceName: 'supplier.csv',
+          recordCount: 2,
+          fieldErrorCount: 0,
+          records: [
+            {
+              sourceRecordIndex: 0,
+              status: 'ready',
+              fields: [
+                {
+                  sourceField: 'sku',
+                  rawValue: 'A-1',
+                  result: { success: true, value: 'A-1' },
+                },
+                {
+                  sourceField: 'name',
+                  rawValue: 'Hjul',
+                  result: { success: true, value: 'Hjul' },
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    });
+  });
 
   await page.goto('/');
   await page.getByRole('button', { name: 'Import' }).click();
@@ -161,5 +193,13 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await expect(page.getByText('Hjul')).toBeVisible();
   await expect(
     page.getByText('Der er ikke gemt data eller foretaget ændringer i PrestaShop.'),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Kontrollér forbindelser' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Felterne kan forbindes' }),
+  ).toBeVisible();
+  await expect(page.getByText('Klar til næste trin')).toBeVisible();
+  await expect(
+    page.getByText('Forbindelserne er kun forhåndsvist og er endnu ikke gemt.'),
   ).toBeVisible();
 });

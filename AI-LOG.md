@@ -937,3 +937,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Brugeren kørte hele testsuiten: API'et bestod 50 testfiler og 281 tests, webklienten bestod 4 testfiler og 18 tests, og kontraktpakken bestod sine tests. Alle tre Playwright-scenarier bestod.
 - Den rigtige sessionsbeskyttede server blev derefter verificeret visuelt med `alternate-supplier.csv`: 2 poster og 9 felter blev vist korrekt, en manglende barcode blev vist som tom værdi, og UI'et oplyste tydeligt, at ingen data var gemt eller ændret i PrestaShop.
 
+## Skrivefri feltforbindelse i importflowet
+
+- Importflowets andet trin viser leverandørens feltnavne med redigerbare forslag i almindelige brugerbetegnelser. Ukendte felter fravælges som sikker standard.
+- Den sessionsbeskyttede mapping-preview-rute opbygger en midlertidig profil og genbruger den eksisterende validerings- og transformationsmotor. Tekst trimmes, tomme værdier bevares som manglende, DKK-priser fortolkes med decimalkomma, og gramvægt valideres numerisk.
+- API-testsuiten bestod 50 testfiler og 282 tests; webklienten bestod 4 testfiler og 19 tests. Alle tre Playwright-scenarier bestod efter udvidelsen med feltforbindelser.
+- Brugeren verificerede live `alternate-supplier.csv`: de foreslåede kernefelter gav 2 poster og 0 feltfejl, `249,95` blev fortolket som `249.95`, og manglende EAN forblev tom. UI'et bekræftede, at forbindelserne ikke var gemt.
+

@@ -3,7 +3,10 @@ import { computed, ref } from 'vue';
 import {
   ImportPreviewError,
   requestImportPreview,
+  requestMappingPreview,
   type ImportPreview,
+  type MappingChoice,
+  type MappingPreview,
 } from './import-client.js';
 
 const MAX_FILE_SIZE = 1_000_000;
@@ -14,6 +17,20 @@ const recordPath = ref('catalog.product');
 const loading = ref(false);
 const errorMessage = ref('');
 const preview = ref<ImportPreview | null>(null);
+const mappingSelections = ref<Record<string, MappingChoice | ''>>({});
+const mappingPreview = ref<MappingPreview | null>(null);
+const mappingLoading = ref(false);
+const mappingError = ref('');
+
+const targetOptions: Array<{ value: MappingChoice; label: string }> = [
+  { value: 'group.externalGroupReference', label: 'Produktgruppens reference' },
+  { value: 'group.name', label: 'Produktnavn' },
+  { value: 'variant.supplierSku', label: 'Variantens SKU / varenummer' },
+  { value: 'variant.ean', label: 'Variantens EAN' },
+  { value: 'variant.name', label: 'Variantnavn' },
+  { value: 'variant.purchasePriceDkk', label: 'Indkøbspris i DKK' },
+  { value: 'variant.weightGrams', label: 'Vægt i gram' },
+];
 
 const fileDescription = computed(() => {
   if (!selectedFile.value) return 'Ingen fil valgt';
@@ -24,6 +41,7 @@ function selectFile(event: Event) {
   const input = event.target as HTMLInputElement;
   selectedFile.value = input.files?.[0] ?? null;
   preview.value = null;
+  mappingPreview.value = null;
   errorMessage.value = '';
   const extension = selectedFile.value?.name.split('.').pop()?.toLowerCase();
   if (extension === 'xml') format.value = 'xml';
@@ -34,6 +52,17 @@ function locationLabel(record: ImportPreview['records'][number]) {
   return record.location.kind === 'csv-row'
     ? `Række ${record.location.rowNumber}`
     : `Element ${record.location.occurrence}`;
+}
+
+function suggestedTarget(field: string): MappingChoice | '' {
+  const normalized = field.toLowerCase();
+  if (normalized.includes('parent') || normalized.includes('group')) return 'group.externalGroupReference';
+  if (normalized.includes('barcode') || normalized === 'ean') return 'variant.ean';
+  if (normalized.includes('item') || normalized.includes('sku')) return 'variant.supplierSku';
+  if (normalized.includes('title') || normalized.includes('name')) return 'variant.name';
+  if (normalized.includes('cost') || normalized.includes('purchase')) return 'variant.purchasePriceDkk';
+  if (normalized.includes('weight')) return 'variant.weightGrams';
+  return '';
 }
 
 async function createPreview() {
@@ -58,6 +87,10 @@ async function createPreview() {
         ? { delimiter: delimiter.value }
         : { recordPath: recordPath.value }),
     });
+    mappingSelections.value = Object.fromEntries(
+      preview.value.discoveredFields.map((field) => [field, suggestedTarget(field)]),
+    );
+    mappingPreview.value = null;
   } catch (error) {
     errorMessage.value =
       error instanceof ImportPreviewError && error.detail
@@ -65,6 +98,45 @@ async function createPreview() {
         : 'Filen kunne ikke forhåndsvises. Kontrollér formatet og prøv igen.';
   } finally {
     loading.value = false;
+  }
+}
+
+async function previewConnections() {
+  if (!selectedFile.value || !preview.value) return;
+  mappingError.value = '';
+  mappingPreview.value = null;
+  const mappings = Object.entries(mappingSelections.value)
+    .filter((entry): entry is [string, MappingChoice] => entry[1] !== '')
+    .map(([sourceField, target]) => ({ sourceField, target }));
+  if (mappings.length === 0) {
+    mappingError.value = 'Forbind mindst ét leverandørfelt for at fortsætte.';
+    return;
+  }
+  if (new Set(mappings.map((mapping) => mapping.target)).size !== mappings.length) {
+    mappingError.value = 'Det samme ProductSync-felt må kun vælges én gang.';
+    return;
+  }
+
+  mappingLoading.value = true;
+  try {
+    mappingPreview.value = await requestMappingPreview({
+      sourceName: selectedFile.value.name,
+      format: format.value,
+      content: await selectedFile.value.text(),
+      mappings,
+      ...(format.value === 'csv'
+        ? { delimiter: delimiter.value }
+        : { recordPath: recordPath.value }),
+    });
+    if (!mappingPreview.value.success) {
+      mappingError.value = mappingPreview.value.profileIssues?.map((issue) => issue.message).join(' ') ?? 'Felterne kunne ikke forbindes.';
+    }
+  } catch (error) {
+    mappingError.value = error instanceof ImportPreviewError && error.detail
+      ? error.detail
+      : 'Forhåndsvisningen af de forbundne felter mislykkedes.';
+  } finally {
+    mappingLoading.value = false;
   }
 }
 </script>
@@ -149,6 +221,106 @@ async function createPreview() {
           {{ loading ? 'Kontrollerer fil…' : 'Vis filens indhold' }}
         </button>
       </div>
+    </section>
+
+    <section
+      v-if="preview"
+      class="mapping-card"
+      aria-labelledby="mapping-heading"
+    >
+      <div class="form-heading">
+        <div>
+          <p class="eyebrow">
+            Trin 2
+          </p>
+          <h2 id="mapping-heading">
+            Forbind felter
+          </h2>
+          <p class="form-help">
+            Vælg hvad hvert felt fra leverandøren betyder i ProductSync. Forslagene kan ændres.
+          </p>
+        </div>
+      </div>
+      <div class="mapping-list">
+        <label
+          v-for="field in preview.discoveredFields"
+          :key="field"
+        >
+          <span><code>{{ field }}</code></span>
+          <select v-model="mappingSelections[field]">
+            <option value="">Brug ikke dette felt</option>
+            <option
+              v-for="option in targetOptions"
+              :key="option.value"
+              :value="option.value"
+            >
+              {{ option.label }}
+            </option>
+          </select>
+        </label>
+      </div>
+      <p
+        v-if="mappingError"
+        class="error-message"
+        role="alert"
+      >
+        {{ mappingError }}
+      </p>
+      <div class="form-submit">
+        <button
+          class="primary-button"
+          type="button"
+          :disabled="mappingLoading"
+          @click="previewConnections"
+        >
+          {{ mappingLoading ? 'Kontrollerer forbindelser…' : 'Kontrollér forbindelser' }}
+        </button>
+      </div>
+    </section>
+
+    <section
+      v-if="mappingPreview?.success"
+      class="mapping-result"
+      aria-labelledby="mapping-result-heading"
+    >
+      <div class="preview-summary">
+        <div>
+          <p class="eyebrow">
+            Resultat
+          </p>
+          <h2 id="mapping-result-heading">
+            Felterne kan forbindes
+          </h2>
+          <p>{{ mappingPreview.recordCount }} poster · {{ mappingPreview.fieldErrorCount }} feltfejl</p>
+        </div>
+        <span class="status-badge is-active">Klar til næste trin</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Post</th><th>Kildefelt</th><th>Oprindelig værdi</th><th>Fortolket værdi</th></tr></thead>
+          <tbody>
+            <template
+              v-for="record in mappingPreview.records"
+              :key="record.sourceRecordIndex"
+            >
+              <tr
+                v-for="field in record.fields"
+                :key="`${record.sourceRecordIndex}-${field.sourceField}`"
+              >
+                <td>{{ record.sourceRecordIndex + 1 }}</td>
+                <td><code>{{ field.sourceField }}</code></td>
+                <td>{{ field.rawValue ?? '—' }}</td>
+                <td :class="{ 'mapping-error': !field.result.success }">
+                  {{ field.result.success ? (field.result.value ?? '—') : field.result.error.message }}
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+      <p class="preview-note">
+        Forbindelserne er kun forhåndsvist og er endnu ikke gemt.
+      </p>
     </section>
 
     <section

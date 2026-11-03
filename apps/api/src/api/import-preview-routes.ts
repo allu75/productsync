@@ -3,6 +3,12 @@ import { z } from 'zod';
 import type { AuthenticatedUser } from '../auth/auth-service.js';
 import { CsvSourceError, parseCsvSource } from '../importing/csv-parser.js';
 import { XmlSourceError, parseXmlSource } from '../importing/xml-parser.js';
+import { createMappingPreview } from '../importing/mapping-preview.js';
+import type {
+  FieldMapping,
+  MappingTarget,
+  MappingTransformation,
+} from '../importing/mapping-profile.js';
 
 const MAX_SOURCE_SIZE = 1_000_000;
 const previewRequestSchema = z
@@ -30,6 +36,71 @@ const previewRequestSchema = z
       });
     }
   });
+
+const mappingChoiceSchema = z.enum([
+  'group.externalGroupReference',
+  'group.name',
+  'variant.supplierSku',
+  'variant.ean',
+  'variant.name',
+  'variant.purchasePriceDkk',
+  'variant.weightGrams',
+]);
+
+const mappingPreviewRequestSchema = previewRequestSchema.and(
+  z.object({
+    mappings: z
+      .array(
+        z.object({
+          sourceField: z.string().trim().min(1).max(255),
+          target: mappingChoiceSchema,
+        }),
+      )
+      .min(1)
+      .max(20),
+  }),
+);
+
+type MappingChoice = z.infer<typeof mappingChoiceSchema>;
+
+function mappingForChoice(
+  sourceField: string,
+  choice: MappingChoice,
+): FieldMapping {
+  const textTransformations: MappingTransformation[] = [
+    { kind: 'trim' },
+    { kind: 'empty-to-null' },
+  ];
+  let target: MappingTarget;
+  let transformations = textTransformations;
+
+  if (choice === 'variant.purchasePriceDkk') {
+    target = {
+      kind: 'money',
+      field: 'variant.purchasePrice',
+      currency: 'DKK',
+      taxBasis: 'unknown',
+    };
+    transformations = [
+      ...textTransformations,
+      { kind: 'parse-decimal', decimalSeparator: 'comma' },
+    ];
+  } else if (choice === 'variant.weightGrams') {
+    target = {
+      kind: 'field',
+      field: 'variant.dimensions.weightGrams',
+    };
+    transformations = [
+      ...textTransformations,
+      { kind: 'parse-decimal', decimalSeparator: 'comma' },
+      { kind: 'weight-to-grams', sourceUnit: 'gram' },
+    ];
+  } else {
+    target = { kind: 'field', field: choice };
+  }
+
+  return { sourceField, target, transformations };
+}
 
 function authenticatedUser(response: Response) {
   return response.locals.authenticatedUser as AuthenticatedUser | undefined;
@@ -73,6 +144,62 @@ export function createImportPreviewRouter(): Router {
           records: document.records.slice(0, 5),
           truncated: document.records.length > 5,
         },
+      });
+    } catch (error) {
+      if (error instanceof CsvSourceError || error instanceof XmlSourceError) {
+        response.status(422).json({ code: error.code, message: error.message });
+        return;
+      }
+      throw error;
+    }
+  });
+
+  router.post('/import/mapping-preview', (request, response) => {
+    if (!authenticatedUser(response)) {
+      response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
+      return;
+    }
+
+    const input = mappingPreviewRequestSchema.safeParse(request.body);
+    if (!input.success) {
+      response.status(422).json({ code: 'INVALID_MAPPING_PREVIEW_REQUEST' });
+      return;
+    }
+
+    try {
+      const document =
+        input.data.format === 'csv'
+          ? parseCsvSource({
+              sourceName: input.data.sourceName,
+              content: input.data.content,
+              delimiter: input.data.delimiter!,
+            })
+          : parseXmlSource({
+              sourceName: input.data.sourceName,
+              content: input.data.content,
+              recordPath: input.data.recordPath!,
+            });
+      const groupingMapping = input.data.mappings.find(
+        (mapping) => mapping.target === 'group.externalGroupReference',
+      );
+      const result = createMappingPreview(document, {
+        profileId: 'temporary-preview',
+        name: 'Midlertidig forhåndsvisning',
+        source:
+          input.data.format === 'csv'
+            ? { format: 'csv', delimiter: input.data.delimiter! }
+            : { format: 'xml', recordPath: input.data.recordPath! },
+        groupingSourceField: groupingMapping?.sourceField ?? null,
+        mappings: input.data.mappings.map((mapping) =>
+          mappingForChoice(mapping.sourceField, mapping.target),
+        ),
+      });
+
+      response.json({
+        mappingPreview:
+          result.success
+            ? { ...result, records: result.records.slice(0, 5) }
+            : result,
       });
     } catch (error) {
       if (error instanceof CsvSourceError || error instanceof XmlSourceError) {
