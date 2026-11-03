@@ -7,6 +7,7 @@ import {
   logout,
   type SessionUser,
 } from './auth-client.js';
+import UsersView from './UsersView.vue';
 
 const user = ref<SessionUser | null>(null);
 const email = ref('');
@@ -15,6 +16,7 @@ const loadingSession = ref(true);
 const submitting = ref(false);
 const loginError = ref('');
 const shellError = ref('');
+const currentPage = ref<'overview' | 'users'>('overview');
 
 const roleLabel = computed(() =>
   user.value?.role === 'admin' ? 'Administrator' : 'Medarbejder',
@@ -53,6 +55,7 @@ async function submitLogout() {
     await logout();
     user.value = null;
     email.value = '';
+    currentPage.value = 'overview';
   } catch {
     shellError.value = 'Logout kunne ikke gennemføres. Prøv igen.';
   }
@@ -182,15 +185,26 @@ async function submitLogout() {
         <span>ProductSync</span>
       </div>
       <nav aria-label="Primær navigation">
-        <a
-          class="active"
-          href="#overview"
-          aria-current="page"
-        >Oversigt</a>
+        <button
+          type="button"
+          :class="{ active: currentPage === 'overview' }"
+          :aria-current="currentPage === 'overview' ? 'page' : undefined"
+          @click="currentPage = 'overview'"
+        >
+          Oversigt
+        </button>
         <span>Import</span>
         <span>Match og konflikter</span>
         <span>Synkroniseringer</span>
-        <span v-if="user.role === 'admin'">Brugere</span>
+        <button
+          v-if="user.role === 'admin'"
+          type="button"
+          :class="{ active: currentPage === 'users' }"
+          :aria-current="currentPage === 'users' ? 'page' : undefined"
+          @click="currentPage = 'users'"
+        >
+          Brugere
+        </button>
       </nav>
     </aside>
 
@@ -216,7 +230,10 @@ async function submitLogout() {
         </div>
       </header>
 
+      <UsersView v-if="currentPage === 'users' && user.role === 'admin'" />
+
       <main
+        v-else
         id="overview"
         class="dashboard"
       >

@@ -904,3 +904,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Frontendens 2 testfiler og alle 7 tests bestod. Playwrights login-smoke-test bestod også.
 - Brugeren verificerede visuelt logout til loginformularen, nyt login, visning af administratorrollen og genkendelse af den aktive session ved sideindlæsning.
 
+## Read-only brugeroversigt i Vue
+
+- En separat frontendklient henter administratorens brugerliste med sessioncookie og validerer alle ufølsomme kontofelter, før de vises.
+- Brugersiden viser e-mail, internt id, dansk rollebetegnelse, aktiv/deaktiveret status, oprettelsestidspunkt og samlet antal konti. Fejltilstanden kan forsøges igen.
+- Menupunktet er kun tilgængeligt for den servervaliderede administratorrolle. Dette trin indeholder ingen oprettelses- eller deaktiveringshandlinger.
+- Frontendens 3 testfiler og alle 12 tests bestod. Efter præcisering af en tvetydig tekstselektor bestod begge Playwright-scenarier.
+- Brugeren verificerede siden visuelt med den rigtige lokale administrator: én konto blev vist med korrekt rolle og aktiv status.
+

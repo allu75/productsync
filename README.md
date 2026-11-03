@@ -63,6 +63,8 @@ npm.cmd run dev:api
 
 Frontendens udviklingsserver videresender lokale `/api`-kald til Express på port 3000. Start derfor API'et før frontenden, når det rigtige loginflow skal afprøves. Loginvisningen anvender personlige konti, genfinder en aktiv session ved sideindlæsning og viser den validerede rolle i administrationsrammen.
 
+En administrator kan åbne **Brugere** i venstremenuen og se en read-only oversigt over personlige konti, roller, status og oprettelsestidspunkt. Medarbejdere får ikke menupunktet. Oprettelse og deaktivering tilføjes som separate, bekræftede UI-trin.
+
 Login-, sessions-, brugeradministrations- og synkroniseringsruterne er monteret med den lokale MySQL-database. Synkroniseringsruterne kræver en valideret session, og udførelse kræver administratorrollen samt eksplicit bekræftelse. Adgangskoder og sessionstokens må ikke kopieres til dokumentation eller logs.
 
 Med API-serveren kørende kan det lokale autentificeringsflow verificeres uden at vise adgangskode eller cookie:
