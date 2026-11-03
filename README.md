@@ -69,6 +69,8 @@ Administratorens **Opret bruger**-formular kræver e-mail, rolle, mindst 12 tegn
 
 En aktiv konto kan deaktiveres gennem et særskilt bekræftelsestrin. Administratorens egen konto får ingen deaktiveringsknap. Efter bekræftelse genindlæses status fra serveren, og brugerens aktive sessioner tilbagekaldes; tidligere auditspor bevares.
 
+Import-siden kan forhåndsvise en lokal CSV- eller XML-fil på højst 1 MB. CSV understøtter komma eller semikolon, mens XML kræver en enkel poststi som `catalog.product`. Hele filen valideres på serveren, men kun de første fem poster vises. Forhåndsvisningen gemmer ingen data og ændrer ikke PrestaShop.
+
 Login-, sessions-, brugeradministrations- og synkroniseringsruterne er monteret med den lokale MySQL-database. Synkroniseringsruterne kræver en valideret session, og udførelse kræver administratorrollen samt eksplicit bekræftelse. Adgangskoder og sessionstokens må ikke kopieres til dokumentation eller logs.
 
 Med API-serveren kørende kan det lokale autentificeringsflow verificeres uden at vise adgangskode eller cookie:

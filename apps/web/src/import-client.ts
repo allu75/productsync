@@ -1,0 +1,72 @@
+export type ImportPreviewRecord = {
+  recordIndex: number;
+  location:
+    | { kind: 'csv-row'; rowNumber: number }
+    | { kind: 'xml-element'; elementPath: string; occurrence: number };
+  values: Record<string, string | null>;
+};
+
+export type ImportPreview = {
+  sourceName: string;
+  format: 'csv' | 'xml';
+  discoveredFields: string[];
+  recordCount: number;
+  records: ImportPreviewRecord[];
+  truncated: boolean;
+};
+
+export class ImportPreviewError extends Error {
+  constructor(
+    readonly code: 'INVALID_FILE' | 'INVALID_RESPONSE' | 'REQUEST_FAILED',
+    readonly detail?: string,
+  ) {
+    super(code);
+    this.name = 'ImportPreviewError';
+  }
+}
+
+function isPreview(value: unknown): value is ImportPreview {
+  if (!value || typeof value !== 'object') return false;
+  const preview = value as Record<string, unknown>;
+  return (
+    typeof preview.sourceName === 'string' &&
+    (preview.format === 'csv' || preview.format === 'xml') &&
+    Array.isArray(preview.discoveredFields) &&
+    preview.discoveredFields.every((field) => typeof field === 'string') &&
+    typeof preview.recordCount === 'number' &&
+    Array.isArray(preview.records) &&
+    typeof preview.truncated === 'boolean'
+  );
+}
+
+export async function requestImportPreview(
+  input: {
+    sourceName: string;
+    format: 'csv' | 'xml';
+    content: string;
+    delimiter?: 'comma' | 'semicolon';
+    recordPath?: string;
+  },
+  fetchImplementation: typeof fetch = fetch,
+): Promise<ImportPreview> {
+  const response = await fetchImplementation('/api/import/preview', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  });
+
+  if (response.status === 422) {
+    const body = (await response.json()) as { message?: unknown };
+    throw new ImportPreviewError(
+      'INVALID_FILE',
+      typeof body.message === 'string' ? body.message : undefined,
+    );
+  }
+  if (!response.ok) throw new ImportPreviewError('REQUEST_FAILED');
+  const body = (await response.json()) as { preview?: unknown };
+  if (!isPreview(body.preview)) {
+    throw new ImportPreviewError('INVALID_RESPONSE');
+  }
+  return body.preview;
+}

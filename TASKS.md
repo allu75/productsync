@@ -128,6 +128,8 @@
 - [x] Implementér og verificér administratorens read-only brugerliste med rolle og aktiv status.
 - [x] Implementér og verificér kontrolleret brugeroprettelse i Vue med rollevalg og adgangskodebekræftelse.
 - [x] Implementér og verificér bekræftet brugerdeaktivering samt tilbagekaldelse af aktive sessioner gennem Vue-flowet.
+- [x] Implementér en sessionsbeskyttet, skrivefri CSV/XML-forhåndsvisning med filstørrelsesgrænse.
+- [x] Implementér første Vue-importtrin med filvalg, formatindstillinger, fundne felter og højst fem eksempelposter.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering

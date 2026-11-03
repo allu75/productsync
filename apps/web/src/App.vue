@@ -8,6 +8,7 @@ import {
   type SessionUser,
 } from './auth-client.js';
 import UsersView from './UsersView.vue';
+import ImportView from './ImportView.vue';
 
 const user = ref<SessionUser | null>(null);
 const email = ref('');
@@ -16,7 +17,7 @@ const loadingSession = ref(true);
 const submitting = ref(false);
 const loginError = ref('');
 const shellError = ref('');
-const currentPage = ref<'overview' | 'users'>('overview');
+const currentPage = ref<'overview' | 'import' | 'users'>('overview');
 
 const roleLabel = computed(() =>
   user.value?.role === 'admin' ? 'Administrator' : 'Medarbejder',
@@ -193,7 +194,14 @@ async function submitLogout() {
         >
           Oversigt
         </button>
-        <span>Import</span>
+        <button
+          type="button"
+          :class="{ active: currentPage === 'import' }"
+          :aria-current="currentPage === 'import' ? 'page' : undefined"
+          @click="currentPage = 'import'"
+        >
+          Import
+        </button>
         <span>Match og konflikter</span>
         <span>Synkroniseringer</span>
         <button
@@ -234,6 +242,8 @@ async function submitLogout() {
         v-if="currentPage === 'users' && user.role === 'admin'"
         :current-user-id="user.userId"
       />
+
+      <ImportView v-else-if="currentPage === 'import'" />
 
       <main
         v-else

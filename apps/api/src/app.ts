@@ -13,6 +13,7 @@ import {
   createUserAdministrationRouter,
   type UserAdministrationHttpDependencies,
 } from './auth/user-administration-http.js';
+import { createImportPreviewRouter } from './api/import-preview-routes.js';
 
 export function createApp(
   options: {
@@ -20,11 +21,12 @@ export function createApp(
     authentication?: RequestHandler;
     authenticationApi?: AuthenticationHttpDependencies;
     userAdministration?: UserAdministrationHttpDependencies;
+    importPreview?: boolean;
   } = {},
 ) {
   const app = express();
 
-  app.use(express.json());
+  app.use(express.json({ limit: '1mb' }));
   app.get('/health', (_request, response) => {
     response.json({ status: 'ok' });
   });
@@ -44,6 +46,12 @@ export function createApp(
       '/api/admin',
       createUserAdministrationRouter(options.userAdministration),
     );
+  }
+  if (options.importPreview) {
+    if (!options.authenticationApi) {
+      throw new Error('Importforhåndsvisning kræver sessionautentificering.');
+    }
+    app.use('/api', createImportPreviewRouter());
   }
   if (options.synchronization) {
     if (!options.authenticationApi && options.authentication) {

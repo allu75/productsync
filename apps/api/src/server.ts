@@ -28,6 +28,7 @@ const prestaShopConnection = {
   languageId: prestaShopEnvironment.PRESTASHOP_LANGUAGE_ID,
 };
 const app = createApp({
+  importPreview: true,
   authenticationApi: {
     login: (email, password) => loginWithPassword(database, email, password),
     authenticate: (token) => authenticateToken(database, token),

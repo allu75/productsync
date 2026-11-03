@@ -1,0 +1,99 @@
+import type { AddressInfo } from 'node:net';
+import type { Server } from 'node:http';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createApp } from '../app.js';
+
+const servers: Server[] = [];
+
+afterEach(async () => {
+  await Promise.all(
+    servers.splice(0).map(
+      (server) =>
+        new Promise<void>((resolve, reject) =>
+          server.close((error) => (error ? reject(error) : resolve())),
+        ),
+    ),
+  );
+});
+
+async function startApi(authenticated: boolean) {
+  const app = createApp({
+    importPreview: true,
+    authenticationApi: {
+      login: vi.fn(),
+      logout: vi.fn(),
+      secureCookies: false,
+      authenticate: vi.fn().mockResolvedValue(
+        authenticated
+          ? { userId: 'operator-1', email: 'operator@example.com', role: 'operator' }
+          : null,
+      ),
+    },
+  });
+  const server = app.listen(0, '127.0.0.1');
+  servers.push(server);
+  await new Promise<void>((resolve) => server.once('listening', resolve));
+  const { port } = server.address() as AddressInfo;
+  return `http://127.0.0.1:${port}`;
+}
+
+describe('import preview HTTP API', () => {
+  it('returns a bounded CSV preview without persistence', async () => {
+    const baseUrl = await startApi(true);
+    const response = await fetch(`${baseUrl}/api/import/preview`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Cookie: `productsync_session=${'a'.repeat(43)}`,
+      },
+      body: JSON.stringify({
+        sourceName: 'supplier.csv',
+        format: 'csv',
+        delimiter: 'semicolon',
+        content: 'sku;name\nA-1;Hjul\nA-2;Deck',
+      }),
+    });
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({
+      preview: {
+        sourceName: 'supplier.csv',
+        format: 'csv',
+        discoveredFields: ['sku', 'name'],
+        recordCount: 2,
+        truncated: false,
+      },
+    });
+  });
+
+  it('returns an understandable XML parsing error', async () => {
+    const baseUrl = await startApi(true);
+    const response = await fetch(`${baseUrl}/api/import/preview`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Cookie: `productsync_session=${'a'.repeat(43)}`,
+      },
+      body: JSON.stringify({
+        sourceName: 'supplier.xml',
+        format: 'xml',
+        recordPath: 'catalog.product',
+        content: '<catalog><item><sku>A-1</sku></item></catalog>',
+      }),
+    });
+    expect(response.status).toBe(422);
+    await expect(response.json()).resolves.toMatchObject({
+      code: 'XML_RECORD_PATH_NOT_FOUND',
+    });
+  });
+
+  it('requires an authenticated session', async () => {
+    const baseUrl = await startApi(false);
+    const response = await fetch(`${baseUrl}/api/import/preview`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    expect(response.status).toBe(401);
+  });
+});

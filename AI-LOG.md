@@ -928,3 +928,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Frontendens 3 testfiler og alle 16 tests bestod. Begge Playwright-scenarier bestod, inklusive oprettelse, bekræftelse og visning af deaktiveret status.
 - Brugeren loggede ind som den midlertidige medarbejder i et privat browservindue, deaktiverede kontoen fra administratorvinduet og bekræftede status **Deaktiveret**. Efter `F5` blev medarbejderens tidligere session afvist, og loginformularen blev vist.
 
+## Første skrivefri importforhåndsvisning
+
+- En sessionsbeskyttet API-rute modtager afgrænsede CSV- eller XML-filer og genbruger de eksisterende, testede parsere. Ugyldige filer returnerer forståelige parserfejl uden interne detaljer.
+- Filindholdet begrænses til 1 MB. Hele dokumentet valideres, men svaret indeholder kun feltnavne, samlet antal og højst fem eksempelposter; der udføres ingen database- eller PrestaShop-skrivning.
+- Vue-menuens Import-punkt åbner et selvstændigt første trin med filvalg, CSV-skilletegn eller XML-poststi og en tabelbaseret forhåndsvisning med kildeplacering.
+- Typekontrol og lint bestod. Vitest kunne ikke startes i Codex-miljøet på grund af den kendte Windows-fejl `spawn EPERM`; testene skal derfor køres i brugerens PowerShell.
+- Brugeren kørte hele testsuiten: API'et bestod 50 testfiler og 281 tests, webklienten bestod 4 testfiler og 18 tests, og kontraktpakken bestod sine tests. Alle tre Playwright-scenarier bestod.
+- Den rigtige sessionsbeskyttede server blev derefter verificeret visuelt med `alternate-supplier.csv`: 2 poster og 9 felter blev vist korrekt, en manglende barcode blev vist som tom værdi, og UI'et oplyste tydeligt, at ingen data var gemt eller ændret i PrestaShop.
+

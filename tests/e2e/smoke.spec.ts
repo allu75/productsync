@@ -105,3 +105,61 @@ test('shows the administrator user list', async ({ page }) => {
     userTable.getByText('Deaktiveret', { exact: true }),
   ).toBeVisible();
 });
+
+test('previews a CSV file without importing it', async ({ page }) => {
+  await page.route('**/api/auth/session', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        user: {
+          userId: 'operator-1',
+          email: 'operator@example.com',
+          role: 'operator',
+        },
+      }),
+    });
+  });
+  await page.route('**/api/import/preview', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        preview: {
+          sourceName: 'supplier.csv',
+          format: 'csv',
+          discoveredFields: ['sku', 'name'],
+          recordCount: 2,
+          records: [
+            {
+              recordIndex: 0,
+              location: { kind: 'csv-row', rowNumber: 2 },
+              values: { sku: 'A-1', name: 'Hjul' },
+            },
+            {
+              recordIndex: 1,
+              location: { kind: 'csv-row', rowNumber: 3 },
+              values: { sku: 'A-2', name: 'Deck' },
+            },
+          ],
+          truncated: false,
+        },
+      }),
+    });
+  });
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Import' }).click();
+  await page.getByLabel('CSV- eller XML-fil').setInputFiles({
+    name: 'supplier.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from('sku;name\nA-1;Hjul\nA-2;Deck'),
+  });
+  await page.getByRole('button', { name: 'Vis filens indhold' }).click();
+  await expect(page.getByRole('heading', { name: 'supplier.csv' })).toBeVisible();
+  await expect(page.getByText('2 poster · 2 fundne felter')).toBeVisible();
+  await expect(page.getByText('Hjul')).toBeVisible();
+  await expect(
+    page.getByText('Der er ikke gemt data eller foretaget ændringer i PrestaShop.'),
+  ).toBeVisible();
+});

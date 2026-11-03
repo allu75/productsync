@@ -503,10 +503,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Direkte deaktivering fra tabellen uden bekræftelse og klientkontrol alene blev fravalgt. Sletning af kontoen blev allerede fravalgt, fordi historisk auditidentitet skal bevares.
 - **Konsekvens:** Listen genindlæses efter succes og viser den serverlagrede status. Eksisterende sessioner bliver ugyldige og sender brugeren tilbage til login ved næste sessionskontrol. Genaktivering og password-reset er fortsat uden for dette flow.
 
+## D-056 — Manuel filimport starter med en skrivefri, afgrænset forhåndsvisning
+
+- **Dato:** 2026-11-03
+- **Status:** Accepteret
+- **Beslutning:** Første importtrin accepterer lokale CSV- og XML-filer på højst 1 MB. CSV kræver valg mellem komma og semikolon; XML kræver en enkel poststi. Serveren validerer hele filen, men returnerer højst fem eksempelposter. Trinnet gemmer intet og skriver ikke til PrestaShop.
+- **Begrundelse:** En tydelig forhåndsvisning giver brugeren mulighed for at opdage forkert filtype, skilletegn, XML-sti og uventede felter før mapping og synkronisering. En fast grænse beskytter den synkrone HTTP-proces i MVP'en.
+- **Alternativer:** Direkte import ved filvalg blev fravalgt som for risikabelt. Parsing kun i browseren blev fravalgt, fordi serverens eksisterende, testede parser skal være autoritativ. Ubegrænset upload og automatisk gæt af komplekse XML-strukturer blev udskudt.
+- **Konsekvens:** Ruten kræver en aktiv personlig session. UI'et bruger almindelige betegnelser og markerer eksplicit, at visningen ikke gemmer eller synkroniserer data. Mapping, leverandørprofil og egentlig import bliver efterfølgende, separate trin.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-056 — Kort titel
+## D-057 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist
