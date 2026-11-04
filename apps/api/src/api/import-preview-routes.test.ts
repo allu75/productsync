@@ -7,12 +7,14 @@ const servers: Server[] = [];
 
 afterEach(async () => {
   await Promise.all(
-    servers.splice(0).map(
-      (server) =>
-        new Promise<void>((resolve, reject) =>
-          server.close((error) => (error ? reject(error) : resolve())),
-        ),
-    ),
+    servers
+      .splice(0)
+      .map(
+        (server) =>
+          new Promise<void>((resolve, reject) =>
+            server.close((error) => (error ? reject(error) : resolve())),
+          ),
+      ),
   );
 });
 
@@ -40,11 +42,17 @@ async function startApi(authenticated: boolean, withMatchTargets = false) {
       login: vi.fn(),
       logout: vi.fn(),
       secureCookies: false,
-      authenticate: vi.fn().mockResolvedValue(
-        authenticated
-          ? { userId: 'operator-1', email: 'operator@example.com', role: 'operator' }
-          : null,
-      ),
+      authenticate: vi
+        .fn()
+        .mockResolvedValue(
+          authenticated
+            ? {
+                userId: 'operator-1',
+                email: 'operator@example.com',
+                role: 'operator',
+              }
+            : null,
+        ),
     },
   });
   const server = app.listen(0, '127.0.0.1');
@@ -127,7 +135,8 @@ describe('import preview HTTP API', () => {
         sourceName: 'supplier.csv',
         format: 'csv',
         delimiter: 'semicolon',
-        content: 'parent;sku;cost;colour;size;stock\nFAMILY-1; ITEM-1 ;249,95;Blue;M;limited',
+        content:
+          'parent;sku;cost;colour;size;stock\nFAMILY-1; ITEM-1 ;249,95;Blue;M;limited',
         mappings: [
           { sourceField: 'parent', target: 'group.externalGroupReference' },
           { sourceField: 'sku', target: 'variant.supplierSku' },
@@ -188,7 +197,9 @@ describe('import preview HTTP API', () => {
                       currency: 'DKK',
                       taxBasis: 'unknown',
                     },
-                    supplierStock: expect.objectContaining({ status: 'limited' }),
+                    supplierStock: expect.objectContaining({
+                      status: 'limited',
+                    }),
                   },
                 ],
               },
@@ -198,6 +209,14 @@ describe('import preview HTTP API', () => {
         matchingPreview: {
           status: 'ready',
           productsScanned: 2,
+          destinationsTruncated: false,
+          destinations: [
+            expect.objectContaining({
+              productId: 20,
+              variantId: 31,
+              productName: 'Protective gear',
+            }),
+          ],
           variants: [
             expect.objectContaining({
               candidateKey: 'group:FAMILY-1',

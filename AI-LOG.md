@@ -1011,3 +1011,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Brugeren kørte alle testsuiter: API 52 testfiler og 294 tests, web 5 testfiler og 24 tests samt kontrakter 2 testfiler og 2 tests. Alle tre Playwright-scenarier bestod efter præcisering af en locator, fordi teksten "Mangler EAN" nu vises i to relevante tabeller.
 - Ved manuel kontrol læste ProductSync 21 produkter fra den lokale PrestaShop. Begge varianter i `alternate-supplier.csv` gav korrekt **Intet match** og **Opret som ny**; resultatet blev kun forhåndsvist, og PrestaShop blev ikke ændret.
 
+## Lokal gennemgang af matchresultater
+
+- Matchforhåndsvisningen er udvidet med tællere og filtre for alle, sikre, tvetydige og umatchede varianter.
+- Varianter uden sikkert automatisk match kan lokalt markeres til en eksisterende PrestaShop-destination, oprettelse som ny eller ignorering.
+- API'et returnerer højst 200 læsbare destinationer til valget og oplyser, hvis listen er afgrænset.
+- Valgene gemmes ikke, opretter ingen ændringsplan og skriver ikke til PrestaShop. Typekontrol for API og web samt lint bestod; den samlede testkørsel udføres i brugerens PowerShell.
+- Brugeren kørte alle testsuiter: API 52 testfiler og 294 tests, web 5 testfiler og 24 tests samt kontrakter 2 testfiler og 2 tests. Alle tre Playwright-scenarier bestod.
+- Ved manuel kontrol mod den lokale PrestaShop blev 21 produkter undersøgt. De to umatchede leverandørvarianter kunne henholdsvis markeres som **Opret som ny** og forbindes til en eksisterende PrestaShop-variant. Tælleren viste 2 midlertidige valg, mens siden fortsat oplyste, at intet var gemt eller ændret i PrestaShop.
+

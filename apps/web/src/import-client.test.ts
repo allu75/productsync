@@ -33,16 +33,21 @@ describe('requestImportPreview', () => {
       fetchMock,
     );
     expect(preview.recordCount).toBe(1);
-    expect(fetchMock).toHaveBeenCalledWith('/api/import/preview',
-      expect.objectContaining({ method: 'POST', credentials: 'include' }));
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/import/preview',
+      expect.objectContaining({ method: 'POST', credentials: 'include' }),
+    );
   });
 
   it('keeps the server parsing message for the user', async () => {
     const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ message: 'CSV-filen mangler overskrifter.' }), {
-        status: 422,
-        headers: { 'Content-Type': 'application/json' },
-      }),
+      new Response(
+        JSON.stringify({ message: 'CSV-filen mangler overskrifter.' }),
+        {
+          status: 422,
+          headers: { 'Content-Type': 'application/json' },
+        },
+      ),
     );
     await expect(
       requestImportPreview(
@@ -72,27 +77,42 @@ describe('requestMappingPreview', () => {
       ],
     };
     const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({
-        mappingPreview: {
-          success: true,
-          records: [],
-          profileDocument,
-          normalizedPreview: {
-            candidateCount: 1,
-            issueCount: 0,
-            truncated: false,
-            candidates: [],
+      new Response(
+        JSON.stringify({
+          mappingPreview: {
+            success: true,
+            records: [],
+            profileDocument,
+            normalizedPreview: {
+              candidateCount: 1,
+              issueCount: 0,
+              truncated: false,
+              candidates: [],
+            },
+            matchingPreview: {
+              status: 'ready',
+              productsScanned: 21,
+              variants: [],
+              destinations: [
+                {
+                  productId: 20,
+                  variantId: 31,
+                  ean: null,
+                  sku: 'ITEM-1',
+                  productName: 'Protective gear',
+                  variantLabel: 'Farve: Blue',
+                  active: false,
+                },
+              ],
+              destinationsTruncated: false,
+            },
           },
-          matchingPreview: {
-            status: 'ready',
-            productsScanned: 21,
-            variants: [],
-          },
+        }),
+        {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
         },
-      }), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      }),
+      ),
     );
     const result = await requestMappingPreview(
       {
@@ -126,6 +146,7 @@ describe('requestMappingPreview', () => {
     expect(result.matchingPreview).toMatchObject({
       status: 'ready',
       productsScanned: 21,
+      destinationsTruncated: false,
     });
   });
 });

@@ -5,7 +5,9 @@ test('shows the ProductSync login', async ({ page }) => {
     await route.fulfill({ status: 401, body: '' });
   });
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'ProductSync' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'ProductSync' }),
+  ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Log ind' })).toBeVisible();
   await expect(page.getByLabel('E-mail')).toBeVisible();
   await expect(page.getByLabel('Adgangskode')).toBeVisible();
@@ -141,12 +143,24 @@ test('previews a CSV file without importing it', async ({ page }) => {
             {
               recordIndex: 0,
               location: { kind: 'csv-row', rowNumber: 2 },
-              values: { sku: 'A-1', name: 'Hjul', colour: 'Blue', size: 'M', stock_status: 'available' },
+              values: {
+                sku: 'A-1',
+                name: 'Hjul',
+                colour: 'Blue',
+                size: 'M',
+                stock_status: 'available',
+              },
             },
             {
               recordIndex: 1,
               location: { kind: 'csv-row', rowNumber: 3 },
-              values: { sku: 'A-2', name: 'Deck', colour: 'Red', size: 'L', stock_status: 'limited' },
+              values: {
+                sku: 'A-2',
+                name: 'Deck',
+                colour: 'Red',
+                size: 'L',
+                stock_status: 'limited',
+              },
             },
           ],
           truncated: false,
@@ -198,7 +212,11 @@ test('previews a CSV file without importing it', async ({ page }) => {
                         { name: 'Størrelse', value: 'M', unit: null },
                       ],
                       dimensions: { weightGrams: 780 },
-                      purchasePrice: { decimalAmount: '249.95', currency: 'DKK', taxBasis: 'unknown' },
+                      purchasePrice: {
+                        decimalAmount: '249.95',
+                        currency: 'DKK',
+                        taxBasis: 'unknown',
+                      },
                       supplierStock: { status: 'available' },
                     },
                     {
@@ -211,7 +229,11 @@ test('previews a CSV file without importing it', async ({ page }) => {
                         { name: 'Størrelse', value: 'L', unit: null },
                       ],
                       dimensions: { weightGrams: 0 },
-                      purchasePrice: { decimalAmount: '249.95', currency: 'DKK', taxBasis: 'unknown' },
+                      purchasePrice: {
+                        decimalAmount: '249.95',
+                        currency: 'DKK',
+                        taxBasis: 'unknown',
+                      },
                       supplierStock: { status: 'limited' },
                     },
                   ],
@@ -222,6 +244,27 @@ test('previews a CSV file without importing it', async ({ page }) => {
           matchingPreview: {
             status: 'ready',
             productsScanned: 21,
+            destinations: [
+              {
+                productId: 20,
+                variantId: 31,
+                ean: '5701234567898',
+                sku: 'ITEM-10-BLUE',
+                productName: 'Protective gear',
+                variantLabel: 'Farve: Blue, Størrelse: M',
+                active: false,
+              },
+              {
+                productId: 19,
+                variantId: null,
+                ean: null,
+                sku: 'DEMO-19',
+                productName: 'Demo product',
+                variantLabel: null,
+                active: true,
+              },
+            ],
+            destinationsTruncated: false,
             variants: [
               {
                 candidateKey: 'group:FAMILY-10',
@@ -289,7 +332,10 @@ test('previews a CSV file without importing it', async ({ page }) => {
                   {
                     sourceField: 'sku',
                     target: { kind: 'field', field: 'variant.supplierSku' },
-                    transformations: [{ kind: 'trim' }, { kind: 'empty-to-null' }],
+                    transformations: [
+                      { kind: 'trim' },
+                      { kind: 'empty-to-null' },
+                    ],
                   },
                   {
                     sourceField: 'colour',
@@ -299,7 +345,10 @@ test('previews a CSV file without importing it', async ({ page }) => {
                       name: 'Farve',
                       unit: null,
                     },
-                    transformations: [{ kind: 'trim' }, { kind: 'empty-to-null' }],
+                    transformations: [
+                      { kind: 'trim' },
+                      { kind: 'empty-to-null' },
+                    ],
                   },
                   {
                     sourceField: 'size',
@@ -309,11 +358,17 @@ test('previews a CSV file without importing it', async ({ page }) => {
                       name: 'Størrelse',
                       unit: null,
                     },
-                    transformations: [{ kind: 'trim' }, { kind: 'empty-to-null' }],
+                    transformations: [
+                      { kind: 'trim' },
+                      { kind: 'empty-to-null' },
+                    ],
                   },
                   {
                     sourceField: 'stock_status',
-                    target: { kind: 'field', field: 'variant.supplierStock.status' },
+                    target: {
+                      kind: 'field',
+                      field: 'variant.supplierStock.status',
+                    },
                     transformations: [
                       { kind: 'trim' },
                       { kind: 'empty-to-null' },
@@ -321,7 +376,10 @@ test('previews a CSV file without importing it', async ({ page }) => {
                         kind: 'map-stock-status',
                         caseSensitive: false,
                         values: [
-                          { sourceValue: 'available', targetStatus: 'available' },
+                          {
+                            sourceValue: 'available',
+                            targetStatus: 'available',
+                          },
                           { sourceValue: 'limited', targetStatus: 'limited' },
                         ],
                       },
@@ -340,7 +398,10 @@ test('previews a CSV file without importing it', async ({ page }) => {
       });
       return;
     }
-    savedProfileRequest = route.request().postDataJSON() as Record<string, unknown>;
+    savedProfileRequest = route.request().postDataJSON() as Record<
+      string,
+      unknown
+    >;
     await route.fulfill({
       status: 201,
       contentType: 'application/json',
@@ -362,20 +423,24 @@ test('previews a CSV file without importing it', async ({ page }) => {
 
   await page.goto('/');
   await page.getByRole('button', { name: 'Import' }).click();
-  await page.getByLabel('Gemte leverandørforbindelser').selectOption(
-    'profile-existing',
-  );
+  await page
+    .getByLabel('Gemte leverandørforbindelser')
+    .selectOption('profile-existing');
   await page.getByLabel('CSV- eller XML-fil').setInputFiles({
     name: 'supplier.csv',
     mimeType: 'text/csv',
     buffer: Buffer.from('sku;name\nA-1;Hjul\nA-2;Deck'),
   });
   await page.getByRole('button', { name: 'Vis filens indhold' }).click();
-  await expect(page.getByRole('heading', { name: 'supplier.csv' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'supplier.csv' }),
+  ).toBeVisible();
   await expect(page.getByText('2 poster · 5 fundne felter')).toBeVisible();
   await expect(page.getByText('Hjul')).toBeVisible();
   await expect(
-    page.getByText('Der er ikke gemt data eller foretaget ændringer i PrestaShop.'),
+    page.getByText(
+      'Der er ikke gemt data eller foretaget ændringer i PrestaShop.',
+    ),
   ).toBeVisible();
   await expect(page.getByLabel('colour')).toHaveValue(
     'variant.attributeColour',
@@ -409,9 +474,20 @@ test('previews a CSV file without importing it', async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText('Sikkert match via EAN')).toBeVisible();
   await expect(page.getByText('Intet match')).toBeVisible();
-  await expect(page.getByText('Opret som ny')).toBeVisible();
+  await expect(page.getByText('Ingen automatisk destination')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Alle 2' })).toBeVisible();
+  await page
+    .getByLabel('Handling for Protective gear, red')
+    .selectOption('create-new');
   await expect(
-    page.getByText('Produktgrupperne er ikke gemt, matchet eller sendt til PrestaShop.'),
+    page.getByText(
+      '1 midlertidige valg er registreret i denne forhåndsvisning.',
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      'Produktgrupperne er ikke gemt, matchet eller sendt til PrestaShop.',
+    ),
   ).toBeVisible();
   await expect(
     page.getByText('Forbindelserne er kun forhåndsvist og er endnu ikke gemt.'),

@@ -74,11 +74,23 @@ export type VariantMatchPreview = {
   candidates: Array<{ productId: number; variantId: number | null }>;
 };
 
+export type MatchDestinationPreview = {
+  productId: number;
+  variantId: number | null;
+  ean: string | null;
+  sku: string | null;
+  productName: string;
+  variantLabel: string | null;
+  active: boolean;
+};
+
 export type MatchingPreview =
   | {
       status: 'ready';
       productsScanned: number;
       variants: VariantMatchPreview[];
+      destinations: MatchDestinationPreview[];
+      destinationsTruncated: boolean;
     }
   | { status: 'unavailable' };
 

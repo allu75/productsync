@@ -137,6 +137,13 @@ td strong, .muted-id { display: block; }
 .normalized-product-heading p { margin: .3rem 0 0; color: #607067; font-size: .85rem; }
 .candidate-warning { margin: 1rem; padding: .8rem 1rem; border-radius: 9px; background: #fff2dd; color: #7b5116; font-size: .88rem; }
 .matching-preview-card { margin-bottom: 1.25rem; padding: 1.5rem; display: grid; gap: 1.25rem; border: 1px solid #cbd8d0; border-radius: 16px; background: #fff; }
+.match-review { display: grid; gap: 1rem; }
+.match-summary { display: flex; flex-wrap: wrap; gap: .55rem; }
+.match-summary button { padding: .55rem .8rem; border: 1px solid #cbd8d0; border-radius: 999px; background: #f6f8f6; color: #31483e; font-weight: 700; cursor: pointer; }
+.match-summary button.active { border-color: #174b3a; background: #174b3a; color: #fff; }
+.match-choice-select { min-width: 16rem; padding: .55rem; border: 1px solid #b9c6be; border-radius: 8px; background: #fff; }
+.match-choice-fixed { color: #176443; font-size: .85rem; font-weight: 700; }
+.temporary-choice-note { margin: 0; padding: .8rem 1rem; border: 1px solid #d8e3b5; border-radius: 9px; background: #f3f8df; color: #53640d; }
 .match-status { display: inline-flex; padding: .3rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 800; white-space: nowrap; }
 .match-status.is-safe-ean, .match-status.is-safe-sku { background: #dff3e9; color: #176443; }
 .match-status.is-ambiguous { background: #fff2dd; color: #7b5116; }

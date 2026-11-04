@@ -29,7 +29,9 @@ const mappingSelections = ref<Record<string, MappingChoice | ''>>({});
 const mappingPreview = ref<MappingPreview | null>(null);
 const mappingLoading = ref(false);
 const mappingError = ref('');
-const stockStatusSelections = ref<Record<string, Record<string, StockStatus | ''>>>({});
+const stockStatusSelections = ref<
+  Record<string, Record<string, StockStatus | ''>>
+>({});
 const profileName = ref('');
 const profileSaving = ref(false);
 const profileError = ref('');
@@ -39,6 +41,8 @@ const selectedProfileId = ref('');
 const profilesLoading = ref(false);
 const profilesError = ref('');
 const profileApplicationMessage = ref('');
+const matchFilter = ref<'all' | 'safe' | 'review' | 'unmatched'>('all');
+const temporaryMatchChoices = ref<Record<string, string>>({});
 
 const targetOptions: Array<{ value: MappingChoice; label: string }> = [
   { value: 'group.externalGroupReference', label: 'Produktgruppens reference' },
@@ -83,13 +87,19 @@ function selectFile(event: Event) {
 function applySuggestedMappings() {
   if (!preview.value) return;
   mappingSelections.value = Object.fromEntries(
-    preview.value.discoveredFields.map((field) => [field, suggestedTarget(field)]),
+    preview.value.discoveredFields.map((field) => [
+      field,
+      suggestedTarget(field),
+    ]),
   );
   stockStatusSelections.value = Object.fromEntries(
     preview.value.discoveredFields.map((field) => [
       field,
       Object.fromEntries(
-        distinctSourceValues(field).map((value) => [value, suggestedStockStatus(value)]),
+        distinctSourceValues(field).map((value) => [
+          value,
+          suggestedStockStatus(value),
+        ]),
       ),
     ]),
   );
@@ -102,6 +112,8 @@ function invalidateConnectionPreview() {
   mappingError.value = '';
   profileError.value = '';
   savedProfile.value = null;
+  temporaryMatchChoices.value = {};
+  matchFilter.value = 'all';
 }
 
 function locationLabel(record: ImportPreview['records'][number]) {
@@ -112,15 +124,23 @@ function locationLabel(record: ImportPreview['records'][number]) {
 
 function suggestedTarget(field: string): MappingChoice | '' {
   const normalized = field.toLowerCase();
-  if (normalized.includes('parent') || normalized.includes('group')) return 'group.externalGroupReference';
-  if (normalized.includes('barcode') || normalized === 'ean') return 'variant.ean';
-  if (normalized.includes('item') || normalized.includes('sku')) return 'variant.supplierSku';
-  if (normalized.includes('title') || normalized.includes('name')) return 'variant.name';
-  if (normalized.includes('cost') || normalized.includes('purchase')) return 'variant.purchasePriceDkk';
+  if (normalized.includes('parent') || normalized.includes('group'))
+    return 'group.externalGroupReference';
+  if (normalized.includes('barcode') || normalized === 'ean')
+    return 'variant.ean';
+  if (normalized.includes('item') || normalized.includes('sku'))
+    return 'variant.supplierSku';
+  if (normalized.includes('title') || normalized.includes('name'))
+    return 'variant.name';
+  if (normalized.includes('cost') || normalized.includes('purchase'))
+    return 'variant.purchasePriceDkk';
   if (normalized.includes('weight')) return 'variant.weightGrams';
-  if (normalized.includes('colour') || normalized.includes('color')) return 'variant.attributeColour';
-  if (normalized === 'size' || normalized.includes('størrelse')) return 'variant.attributeSize';
-  if (normalized.includes('stock') || normalized.includes('lager')) return 'variant.supplierStockStatus';
+  if (normalized.includes('colour') || normalized.includes('color'))
+    return 'variant.attributeColour';
+  if (normalized === 'size' || normalized.includes('størrelse'))
+    return 'variant.attributeSize';
+  if (normalized.includes('stock') || normalized.includes('lager'))
+    return 'variant.supplierStockStatus';
   return '';
 }
 
@@ -129,24 +149,33 @@ function distinctSourceValues(field: string): string[] {
   if (preview.value.distinctValues[field]) {
     return preview.value.distinctValues[field];
   }
-  return [...new Set(
-    preview.value.records
-      .map((record) => record.values[field]?.trim())
-      .filter((value): value is string => Boolean(value)),
-  )];
+  return [
+    ...new Set(
+      preview.value.records
+        .map((record) => record.values[field]?.trim())
+        .filter((value): value is string => Boolean(value)),
+    ),
+  ];
 }
 
 function suggestedStockStatus(value: string): StockStatus | '' {
   switch (value.toLocaleLowerCase('en-US')) {
-    case 'available': return 'available';
-    case 'limited': return 'limited';
-    case 'unavailable': return 'unavailable';
-    default: return '';
+    case 'available':
+      return 'available';
+    case 'limited':
+      return 'limited';
+    case 'unavailable':
+      return 'unavailable';
+    default:
+      return '';
   }
 }
 
 function stockStatusLabel(status: StockStatus | undefined) {
-  return stockStatusOptions.find((option) => option.value === status)?.label ?? 'Ikke oplyst';
+  return (
+    stockStatusOptions.find((option) => option.value === status)?.label ??
+    'Ikke oplyst'
+  );
 }
 
 function attributeLabel(
@@ -155,7 +184,10 @@ function attributeLabel(
   return attributes.length === 0
     ? '—'
     : attributes
-        .map((attribute) => `${attribute.name}: ${attribute.value}${attribute.unit ? ` ${attribute.unit}` : ''}`)
+        .map(
+          (attribute) =>
+            `${attribute.name}: ${attribute.value}${attribute.unit ? ` ${attribute.unit}` : ''}`,
+        )
         .join(' · ');
 }
 
@@ -184,13 +216,57 @@ function matchDestinationLabel(match: VariantMatchPreview | undefined) {
   if (!match.destination) {
     return match.candidates.length > 0
       ? `${match.candidates.length} mulige produkter`
-      : 'Opret som ny';
+      : 'Ingen automatisk destination';
   }
-  const product = match.destination.productName ?? `Produkt ${match.destination.productId}`;
+  const product =
+    match.destination.productName ?? `Produkt ${match.destination.productId}`;
   return match.destination.variantLabel
     ? `${product} · ${match.destination.variantLabel}`
     : product;
 }
+
+function matchChoiceKey(candidateKey: string, sourceVariantIndex: number) {
+  return `${candidateKey}:${sourceVariantIndex}`;
+}
+
+function isSafeMatch(match: VariantMatchPreview | undefined) {
+  return match?.status === 'safe-ean' || match?.status === 'safe-sku';
+}
+
+function matchVisible(match: VariantMatchPreview | undefined) {
+  if (matchFilter.value === 'all') return true;
+  if (matchFilter.value === 'safe') return isSafeMatch(match);
+  if (matchFilter.value === 'review') return match?.status === 'ambiguous';
+  return match?.status === 'unmatched';
+}
+
+function destinationOptionLabel(destination: {
+  productId: number;
+  variantId: number | null;
+  productName: string;
+  variantLabel: string | null;
+  sku: string | null;
+}) {
+  const parts = [destination.productName];
+  if (destination.variantLabel) parts.push(destination.variantLabel);
+  if (destination.sku) parts.push(`SKU ${destination.sku}`);
+  return parts.join(' · ');
+}
+
+const matchCounts = computed(() => {
+  const matching = mappingPreview.value?.matchingPreview;
+  const variants = matching?.status === 'ready' ? matching.variants : [];
+  return {
+    all: variants.length,
+    safe: variants.filter((match) => isSafeMatch(match)).length,
+    review: variants.filter((match) => match.status === 'ambiguous').length,
+    unmatched: variants.filter((match) => match.status === 'unmatched').length,
+  };
+});
+
+const temporaryMatchChoiceCount = computed(
+  () => Object.values(temporaryMatchChoices.value).filter(Boolean).length,
+);
 
 function mappingChoiceForTarget(
   target: Record<string, unknown>,
@@ -213,7 +289,7 @@ function mappingChoiceForTarget(
     'variant.dimensions.weightGrams': 'variant.weightGrams',
     'variant.supplierStock.status': 'variant.supplierStockStatus',
   };
-  return typeof target.field === 'string' ? choices[target.field] ?? '' : '';
+  return typeof target.field === 'string' ? (choices[target.field] ?? '') : '';
 }
 
 function stockRulesFromTransformations(
@@ -360,9 +436,16 @@ async function previewConnections() {
       target,
       ...(target === 'variant.supplierStockStatus'
         ? {
-            stockStatusRules: Object.entries(stockStatusSelections.value[sourceField] ?? {})
-              .filter((entry): entry is [string, StockStatus] => entry[1] !== '')
-              .map(([sourceValue, targetStatus]) => ({ sourceValue, targetStatus })),
+            stockStatusRules: Object.entries(
+              stockStatusSelections.value[sourceField] ?? {},
+            )
+              .filter(
+                (entry): entry is [string, StockStatus] => entry[1] !== '',
+              )
+              .map(([sourceValue, targetStatus]) => ({
+                sourceValue,
+                targetStatus,
+              })),
           }
         : {}),
     }));
@@ -370,13 +453,17 @@ async function previewConnections() {
     mappingError.value = 'Forbind mindst ét leverandørfelt for at fortsætte.';
     return;
   }
-  if (new Set(mappings.map((mapping) => mapping.target)).size !== mappings.length) {
+  if (
+    new Set(mappings.map((mapping) => mapping.target)).size !== mappings.length
+  ) {
     mappingError.value = 'Det samme ProductSync-felt må kun vælges én gang.';
     return;
   }
   const incompleteStockField = mappings.find(
-    (mapping) => mapping.target === 'variant.supplierStockStatus' &&
-      mapping.stockStatusRules?.length !== distinctSourceValues(mapping.sourceField).length,
+    (mapping) =>
+      mapping.target === 'variant.supplierStockStatus' &&
+      mapping.stockStatusRules?.length !==
+        distinctSourceValues(mapping.sourceField).length,
   );
   if (incompleteStockField) {
     mappingError.value = 'Vælg betydningen af alle leverandørens lagerværdier.';
@@ -395,12 +482,16 @@ async function previewConnections() {
         : { recordPath: recordPath.value }),
     });
     if (!mappingPreview.value.success) {
-      mappingError.value = mappingPreview.value.profileIssues?.map((issue) => issue.message).join(' ') ?? 'Felterne kunne ikke forbindes.';
+      mappingError.value =
+        mappingPreview.value.profileIssues
+          ?.map((issue) => issue.message)
+          .join(' ') ?? 'Felterne kunne ikke forbindes.';
     }
   } catch (error) {
-    mappingError.value = error instanceof ImportPreviewError && error.detail
-      ? error.detail
-      : 'Forhåndsvisningen af de forbundne felter mislykkedes.';
+    mappingError.value =
+      error instanceof ImportPreviewError && error.detail
+        ? error.detail
+        : 'Forhåndsvisningen af de forbundne felter mislykkedes.';
   } finally {
     mappingLoading.value = false;
   }
@@ -485,7 +576,9 @@ onMounted(loadProfiles);
           @change="selectExistingProfile"
         >
           <option value="">
-            {{ profilesLoading ? 'Henter profiler…' : 'Brug forslag ud fra filen' }}
+            {{
+              profilesLoading ? 'Henter profiler…' : 'Brug forslag ud fra filen'
+            }}
           </option>
           <option
             v-for="stored in availableProfiles"
@@ -495,7 +588,8 @@ onMounted(loadProfiles);
             {{ stored.profile.name }} (version {{ stored.version }})
           </option>
         </select>
-        <small>En valgt profil udfylder forbindelserne, men starter ikke import.</small>
+        <small>En valgt profil udfylder forbindelserne, men starter ikke
+          import.</small>
       </label>
       <p
         v-if="profilesError"
@@ -573,10 +667,12 @@ onMounted(loadProfiles);
             Sammenligning med PrestaShop
           </h2>
           <p v-if="mappingPreview.matchingPreview.status === 'ready'">
-            {{ mappingPreview.matchingPreview.productsScanned }} produkter i PrestaShop blev undersøgt.
+            {{ mappingPreview.matchingPreview.productsScanned }} produkter i
+            PrestaShop blev undersøgt.
           </p>
           <p v-else>
-            PrestaShop kunne ikke læses lige nu. Feltforbindelserne kan stadig kontrolleres.
+            PrestaShop kunne ikke læses lige nu. Feltforbindelserne kan stadig
+            kontrolleres.
           </p>
         </div>
         <span class="safety-badge">Kun forhåndsvisning</span>
@@ -584,46 +680,163 @@ onMounted(loadProfiles);
 
       <div
         v-if="mappingPreview.matchingPreview.status === 'ready'"
-        class="table-scroll"
+        class="match-review"
       >
-        <table>
-          <thead>
-            <tr>
-              <th>Leverandørvariant</th><th>EAN</th><th>SKU</th>
-              <th>Matchresultat</th><th>PrestaShop</th>
-            </tr>
-          </thead>
-          <tbody>
-            <template
-              v-for="candidate in mappingPreview.normalizedPreview?.candidates ?? []"
-              :key="candidate.candidateKey"
-            >
-              <tr
-                v-for="(variant, variantIndex) in candidate.product.variants"
-                :key="`${candidate.candidateKey}-${variant.sourceRecordIndex}`"
-              >
-                <td>{{ variant.name ?? variant.supplierSku ?? 'Unavngiven variant' }}</td>
-                <td>{{ variant.ean ?? 'Mangler EAN' }}</td>
-                <td>{{ variant.supplierSku ?? 'Mangler SKU' }}</td>
-                <td>
-                  <span
-                    v-if="variantMatch(candidate.candidateKey, variantIndex)"
-                    class="match-status"
-                    :class="`is-${variantMatch(candidate.candidateKey, variantIndex)!.status}`"
-                  >
-                    {{ matchStatusLabel(variantMatch(candidate.candidateKey, variantIndex)!) }}
-                  </span>
-                </td>
-                <td>
-                  {{ matchDestinationLabel(variantMatch(candidate.candidateKey, variantIndex)!) }}
-                </td>
+        <div
+          class="match-summary"
+          aria-label="Filtrér matchresultater"
+        >
+          <button
+            type="button"
+            :class="{ active: matchFilter === 'all' }"
+            @click="matchFilter = 'all'"
+          >
+            Alle {{ matchCounts.all }}
+          </button>
+          <button
+            type="button"
+            :class="{ active: matchFilter === 'safe' }"
+            @click="matchFilter = 'safe'"
+          >
+            Sikre {{ matchCounts.safe }}
+          </button>
+          <button
+            type="button"
+            :class="{ active: matchFilter === 'review' }"
+            @click="matchFilter = 'review'"
+          >
+            Til vurdering {{ matchCounts.review }}
+          </button>
+          <button
+            type="button"
+            :class="{ active: matchFilter === 'unmatched' }"
+            @click="matchFilter = 'unmatched'"
+          >
+            Uden match {{ matchCounts.unmatched }}
+          </button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Leverandørvariant</th>
+                <th>EAN</th>
+                <th>SKU</th>
+                <th>Matchresultat</th>
+                <th>PrestaShop</th>
+                <th>Medarbejderens valg</th>
               </tr>
-            </template>
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              <template
+                v-for="candidate in mappingPreview.normalizedPreview
+                  ?.candidates ?? []"
+                :key="candidate.candidateKey"
+              >
+                <tr
+                  v-for="(variant, variantIndex) in candidate.product.variants"
+                  v-show="
+                    matchVisible(
+                      variantMatch(candidate.candidateKey, variantIndex),
+                    )
+                  "
+                  :key="`${candidate.candidateKey}-${variant.sourceRecordIndex}`"
+                >
+                  <td>
+                    {{
+                      variant.name ??
+                        variant.supplierSku ??
+                        'Unavngiven variant'
+                    }}
+                  </td>
+                  <td>{{ variant.ean ?? 'Mangler EAN' }}</td>
+                  <td>{{ variant.supplierSku ?? 'Mangler SKU' }}</td>
+                  <td>
+                    <span
+                      v-if="variantMatch(candidate.candidateKey, variantIndex)"
+                      class="match-status"
+                      :class="`is-${variantMatch(candidate.candidateKey, variantIndex)!.status}`"
+                    >
+                      {{
+                        matchStatusLabel(
+                          variantMatch(candidate.candidateKey, variantIndex)!,
+                        )
+                      }}
+                    </span>
+                  </td>
+                  <td>
+                    {{
+                      matchDestinationLabel(
+                        variantMatch(candidate.candidateKey, variantIndex)!,
+                      )
+                    }}
+                  </td>
+                  <td>
+                    <span
+                      v-if="
+                        isSafeMatch(
+                          variantMatch(candidate.candidateKey, variantIndex),
+                        )
+                      "
+                      class="match-choice-fixed"
+                    >
+                      Automatisk sikkert match
+                    </span>
+                    <select
+                      v-else
+                      v-model="
+                        temporaryMatchChoices[
+                          matchChoiceKey(candidate.candidateKey, variantIndex)
+                        ]
+                      "
+                      :aria-label="`Handling for ${variant.name ?? variant.supplierSku ?? 'variant'}`"
+                      class="match-choice-select"
+                    >
+                      <option value="">
+                        Vælg handling
+                      </option>
+                      <option value="create-new">
+                        Opret som ny
+                      </option>
+                      <option value="ignore">
+                        Ignorér i denne forhåndsvisning
+                      </option>
+                      <option disabled>
+                        ──────────
+                      </option>
+                      <option
+                        v-for="destination in mappingPreview.matchingPreview
+                          .destinations"
+                        :key="`${destination.productId}-${destination.variantId ?? 0}`"
+                        :value="`destination:${destination.productId}:${destination.variantId ?? 0}`"
+                      >
+                        {{ destinationOptionLabel(destination) }}
+                      </option>
+                    </select>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <p
+          v-if="temporaryMatchChoiceCount > 0"
+          class="temporary-choice-note"
+        >
+          {{ temporaryMatchChoiceCount }} midlertidige valg er registreret i
+          denne forhåndsvisning.
+        </p>
+        <p
+          v-if="mappingPreview.matchingPreview.destinationsTruncated"
+          class="preview-note"
+        >
+          Listen over mulige PrestaShop-varianter er afgrænset. Søgning tilføjes
+          i et senere trin.
+        </p>
       </div>
       <p class="preview-note">
-        Matchene er ikke gemt eller godkendt, og PrestaShop er ikke ændret.
+        Match og medarbejdervalg er ikke gemt eller godkendt, og PrestaShop er
+        ikke ændret.
       </p>
     </section>
 
@@ -641,7 +854,8 @@ onMounted(loadProfiles);
             Forbind felter
           </h2>
           <p class="form-help">
-            Vælg hvad hvert felt fra leverandøren betyder i ProductSync. Forslagene kan ændres.
+            Vælg hvad hvert felt fra leverandøren betyder i ProductSync.
+            Forslagene kan ændres.
           </p>
         </div>
       </div>
@@ -682,9 +896,7 @@ onMounted(loadProfiles);
                 v-model="stockStatusSelections[field]![sourceValue]"
                 @change="invalidateConnectionPreview"
               >
-                <option value="">
-                  Vælg betydning
-                </option>
+                <option value="">Vælg betydning</option>
                 <option
                   v-for="option in stockStatusOptions"
                   :key="option.value"
@@ -718,7 +930,11 @@ onMounted(loadProfiles);
           :disabled="mappingLoading"
           @click="previewConnections"
         >
-          {{ mappingLoading ? 'Kontrollerer forbindelser…' : 'Kontrollér forbindelser' }}
+          {{
+            mappingLoading
+              ? 'Kontrollerer forbindelser…'
+              : 'Kontrollér forbindelser'
+          }}
         </button>
       </div>
     </section>
@@ -737,8 +953,8 @@ onMounted(loadProfiles);
             Sådan bliver produkterne forstået
           </h2>
           <p>
-            {{ mappingPreview.normalizedPreview.candidateCount }} produktgruppe ·
-            {{ mappingPreview.normalizedPreview.issueCount }} grupperingsfejl
+            {{ mappingPreview.normalizedPreview.candidateCount }} produktgruppe
+            · {{ mappingPreview.normalizedPreview.issueCount }} grupperingsfejl
           </p>
         </div>
         <span class="safety-badge">Kun forhåndsvisning</span>
@@ -752,7 +968,13 @@ onMounted(loadProfiles);
         <div class="normalized-product-heading">
           <div>
             <span>Produktgruppe</span>
-            <h3>{{ candidate.product.name ?? candidate.product.externalGroupReference ?? 'Uden produktnavn' }}</h3>
+            <h3>
+              {{
+                candidate.product.name ??
+                  candidate.product.externalGroupReference ??
+                  'Uden produktnavn'
+              }}
+            </h3>
             <p v-if="candidate.product.externalGroupReference">
               Reference: {{ candidate.product.externalGroupReference }}
             </p>
@@ -764,15 +986,23 @@ onMounted(loadProfiles);
           v-if="candidate.requiresManualGrouping || candidate.issues.length > 0"
           class="candidate-warning"
         >
-          {{ candidate.issues[0]?.message ?? 'Produktet kræver manuel gruppering.' }}
+          {{
+            candidate.issues[0]?.message ??
+              'Produktet kræver manuel gruppering.'
+          }}
         </div>
 
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
-                <th>Variant</th><th>SKU</th><th>EAN</th><th>Egenskaber</th>
-                <th>Indkøbspris</th><th>Vægt</th><th>Leverandørlager</th>
+                <th>Variant</th>
+                <th>SKU</th>
+                <th>EAN</th>
+                <th>Egenskaber</th>
+                <th>Indkøbspris</th>
+                <th>Vægt</th>
+                <th>Leverandørlager</th>
               </tr>
             </thead>
             <tbody>
@@ -791,9 +1021,19 @@ onMounted(loadProfiles);
                 </td>
                 <td>{{ attributeLabel(variant.attributes) }}</td>
                 <td>
-                  {{ variant.purchasePrice ? `${variant.purchasePrice.decimalAmount} ${variant.purchasePrice.currency}` : '—' }}
+                  {{
+                    variant.purchasePrice
+                      ? `${variant.purchasePrice.decimalAmount} ${variant.purchasePrice.currency}`
+                      : '—'
+                  }}
                 </td>
-                <td>{{ variant.dimensions.weightGrams === null ? '—' : `${variant.dimensions.weightGrams} g` }}</td>
+                <td>
+                  {{
+                    variant.dimensions.weightGrams === null
+                      ? '—'
+                      : `${variant.dimensions.weightGrams} g`
+                  }}
+                </td>
                 <td>{{ stockStatusLabel(variant.supplierStock?.status) }}</td>
               </tr>
             </tbody>
@@ -825,13 +1065,23 @@ onMounted(loadProfiles);
           <h2 id="mapping-result-heading">
             Felterne kan forbindes
           </h2>
-          <p>{{ mappingPreview.recordCount }} poster · {{ mappingPreview.fieldErrorCount }} feltfejl</p>
+          <p>
+            {{ mappingPreview.recordCount }} poster ·
+            {{ mappingPreview.fieldErrorCount }} feltfejl
+          </p>
         </div>
         <span class="status-badge is-active">Klar til næste trin</span>
       </div>
       <div class="table-scroll">
         <table>
-          <thead><tr><th>Post</th><th>Kildefelt</th><th>Oprindelig værdi</th><th>Fortolket værdi</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Post</th>
+              <th>Kildefelt</th>
+              <th>Oprindelig værdi</th>
+              <th>Fortolket værdi</th>
+            </tr>
+          </thead>
           <tbody>
             <template
               v-for="record in mappingPreview.records"
@@ -842,10 +1092,16 @@ onMounted(loadProfiles);
                 :key="`${record.sourceRecordIndex}-${field.sourceField}`"
               >
                 <td>{{ record.sourceRecordIndex + 1 }}</td>
-                <td><code>{{ field.sourceField }}</code></td>
+                <td>
+                  <code>{{ field.sourceField }}</code>
+                </td>
                 <td>{{ field.rawValue ?? '—' }}</td>
                 <td :class="{ 'mapping-error': !field.result.success }">
-                  {{ field.result.success ? (field.result.value ?? '—') : field.result.error.message }}
+                  {{
+                    field.result.success
+                      ? (field.result.value ?? '—')
+                      : field.result.error.message
+                  }}
                 </td>
               </tr>
             </template>
@@ -871,7 +1127,8 @@ onMounted(loadProfiles);
             Gem forbindelserne
           </h2>
           <p class="form-help">
-            Gem opsætningen som en leverandørprofil, så den kan genbruges ved næste fil.
+            Gem opsætningen som en leverandørprofil, så den kan genbruges ved
+            næste fil.
           </p>
         </div>
         <span class="safety-badge">Starter ikke import</span>
@@ -907,11 +1164,18 @@ onMounted(loadProfiles);
           :disabled="profileSaving || Boolean(savedProfile)"
           @click="saveProfile"
         >
-          {{ profileSaving ? 'Gemmer profil…' : savedProfile ? 'Profilen er gemt' : 'Gem som leverandørprofil' }}
+          {{
+            profileSaving
+              ? 'Gemmer profil…'
+              : savedProfile
+                ? 'Profilen er gemt'
+                : 'Gem som leverandørprofil'
+          }}
         </button>
       </div>
       <p class="preview-note">
-        Der gemmes kun feltforbindelser og regler. Produktdata importeres ikke, og PrestaShop ændres ikke.
+        Der gemmes kun feltforbindelser og regler. Produktdata importeres ikke,
+        og PrestaShop ændres ikke.
       </p>
     </section>
 
@@ -928,7 +1192,10 @@ onMounted(loadProfiles);
           <h2 id="preview-heading">
             {{ preview.sourceName }}
           </h2>
-          <p>{{ preview.recordCount }} poster · {{ preview.discoveredFields.length }} fundne felter</p>
+          <p>
+            {{ preview.recordCount }} poster ·
+            {{ preview.discoveredFields.length }} fundne felter
+          </p>
         </div>
         <span class="status-badge is-active">Filen kan læses</span>
       </div>
@@ -940,7 +1207,9 @@ onMounted(loadProfiles);
         <span
           v-for="field in preview.discoveredFields"
           :key="field"
-        >{{ field }}</span>
+        >{{
+          field
+        }}</span>
       </div>
 
       <div class="table-scroll">
@@ -961,7 +1230,9 @@ onMounted(loadProfiles);
               v-for="record in preview.records"
               :key="record.recordIndex"
             >
-              <td><strong>{{ locationLabel(record) }}</strong></td>
+              <td>
+                <strong>{{ locationLabel(record) }}</strong>
+              </td>
               <td
                 v-for="field in preview.discoveredFields"
                 :key="field"

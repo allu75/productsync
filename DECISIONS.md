@@ -593,10 +593,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Automatisk lagring af match blev fravalgt, fordi tvetydige resultater kræver en personlig, auditérbar beslutning. Match kun på SKU blev fravalgt som mindre pålideligt. At blokere hele feltkontrollen ved en utilgængelig PrestaShop blev fravalgt; normaliseringen kan stadig forhåndsvises.
 - **Konsekvens:** Matchvisningen er read-only og viser matchmetode samt destination. Den gemmer ingen beslutning, opretter ingen ændringsplan og skriver ikke til PrestaShop. PrestaShop-fejl vises som en utilgængelig matchforhåndsvisning uden at kassere den allerede validerede filfortolkning.
 
+## D-066 — Manuel matchvurdering afprøves lokalt før auditlagring
+
+- **Dato:** 2026-11-04
+- **Status:** Accepteret
+- **Beslutning:** Matchoversigten opdeles i sikre, tvetydige og umatchede varianter. For tvetydige og umatchede varianter kan medarbejderen i forhåndsvisningen vælge en eksisterende PrestaShop-variant, markere varianten til oprettelse som ny eller ignorere den. Valget er midlertidigt og gemmes endnu ikke.
+- **Begrundelse:** Arbejdsgangen og benævnelserne skal kunne afprøves, før de kobles til den auditérbare beslutningskontrakt. Det reducerer risikoen for at persistere en uhensigtsmæssig brugeroplevelse.
+- **Alternativer:** Automatisk oprettelse ved manglende match blev fravalgt som for risikabelt. Direkte lagring af første UI-version blev fravalgt, fordi beslutningsflowet endnu ikke er brugertestet.
+- **Konsekvens:** API'et returnerer en afgrænset liste over mulige destinationer. Filtre og medarbejdervalg findes kun i browserens aktuelle forhåndsvisning og forsvinder ved ny kontrol. Der oprettes ingen auditpost eller ændringsplan, og PrestaShop ændres ikke.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-066 — Kort titel
+## D-067 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

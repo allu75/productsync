@@ -17,6 +17,7 @@ import type {
 } from '../importing/mapping-profile.js';
 
 const MAX_SOURCE_SIZE = 1_000_000;
+const MAX_MATCH_DESTINATIONS = 200;
 const previewRequestSchema = z
   .object({
     sourceName: z.string().trim().min(1).max(255),
@@ -62,31 +63,37 @@ const stockStatusRuleSchema = z.object({
 });
 
 const mappingPreviewRequestSchema = previewRequestSchema.and(
-  z.object({
-    mappings: z
-      .array(
-        z.object({
-          sourceField: z.string().trim().min(1).max(255),
-          target: mappingChoiceSchema,
-          stockStatusRules: z.array(stockStatusRuleSchema).min(1).max(50).optional(),
-        }),
-      )
-      .min(1)
-      .max(20),
-  }).superRefine((input, context) => {
-    input.mappings.forEach((mapping, index) => {
-      if (
-        mapping.target === 'variant.supplierStockStatus' &&
-        !mapping.stockStatusRules
-      ) {
-        context.addIssue({
-          code: 'custom',
-          path: ['mappings', index, 'stockStatusRules'],
-          message: 'Leverandørens lagerværdier skal have en valgt betydning.',
-        });
-      }
-    });
-  }),
+  z
+    .object({
+      mappings: z
+        .array(
+          z.object({
+            sourceField: z.string().trim().min(1).max(255),
+            target: mappingChoiceSchema,
+            stockStatusRules: z
+              .array(stockStatusRuleSchema)
+              .min(1)
+              .max(50)
+              .optional(),
+          }),
+        )
+        .min(1)
+        .max(20),
+    })
+    .superRefine((input, context) => {
+      input.mappings.forEach((mapping, index) => {
+        if (
+          mapping.target === 'variant.supplierStockStatus' &&
+          !mapping.stockStatusRules
+        ) {
+          context.addIssue({
+            code: 'custom',
+            path: ['mappings', index, 'stockStatusRules'],
+            message: 'Leverandørens lagerværdier skal have en valgt betydning.',
+          });
+        }
+      });
+    }),
 );
 
 type MappingChoice = z.infer<typeof mappingChoiceSchema>;
@@ -204,11 +211,13 @@ export function createImportPreviewRouter(
           distinctValues: Object.fromEntries(
             document.discoveredFields.map((field) => [
               field,
-              [...new Set(
-                document.records
-                  .map((record) => record.values[field]?.trim())
-                  .filter((value): value is string => Boolean(value)),
-              )].slice(0, 50),
+              [
+                ...new Set(
+                  document.records
+                    .map((record) => record.values[field]?.trim())
+                    .filter((value): value is string => Boolean(value)),
+                ),
+              ].slice(0, 50),
             ]),
           ),
           recordCount: document.records.length,
@@ -282,6 +291,8 @@ export function createImportPreviewRouter(
             status: 'ready';
             productsScanned: number;
             variants: ReturnType<typeof matchCandidateVariants>;
+            destinations: MatchTargetVariant[];
+            destinationsTruncated: boolean;
           }
         | { status: 'unavailable' }
         | undefined;
@@ -295,6 +306,12 @@ export function createImportPreviewRouter(
             variants: normalizedPreview.candidates.flatMap((candidate) =>
               matchCandidateVariants(candidate, targetIndex.destinations),
             ),
+            destinations: targetIndex.destinations.slice(
+              0,
+              MAX_MATCH_DESTINATIONS,
+            ),
+            destinationsTruncated:
+              targetIndex.destinations.length > MAX_MATCH_DESTINATIONS,
           };
         } catch {
           matchingPreview = { status: 'unavailable' };
@@ -302,25 +319,24 @@ export function createImportPreviewRouter(
       }
 
       response.json({
-        mappingPreview:
-          result.success
-            ? {
-                ...result,
-                records: result.records.slice(0, 5),
-                profileDocument: {
-                  source: temporaryProfile.source,
-                  groupingSourceField: temporaryProfile.groupingSourceField,
-                  mappings: temporaryProfile.mappings,
-                },
-                normalizedPreview: normalizedPreview && {
-                  candidateCount: normalizedPreview.candidateCount,
-                  issueCount: normalizedPreview.issueCount,
-                  candidates: normalizedPreview.candidates.slice(0, 20),
-                  truncated: normalizedPreview.candidateCount > 20,
-                },
-                matchingPreview,
-              }
-            : result,
+        mappingPreview: result.success
+          ? {
+              ...result,
+              records: result.records.slice(0, 5),
+              profileDocument: {
+                source: temporaryProfile.source,
+                groupingSourceField: temporaryProfile.groupingSourceField,
+                mappings: temporaryProfile.mappings,
+              },
+              normalizedPreview: normalizedPreview && {
+                candidateCount: normalizedPreview.candidateCount,
+                issueCount: normalizedPreview.issueCount,
+                candidates: normalizedPreview.candidates.slice(0, 20),
+                truncated: normalizedPreview.candidateCount > 20,
+              },
+              matchingPreview,
+            }
+          : result,
       });
     } catch (error) {
       if (error instanceof CsvSourceError || error instanceof XmlSourceError) {

@@ -193,6 +193,7 @@
 - [ ] Definér konkrete valideringskoder og brugerrettede fejltekster for MVP-felterne.
 - [x] Fastlæg informationsindholdet i datakvalitetsvisningen og prioriter CSV-fejlrapport som Should.
 - [ ] Design en sammenligningsvisning for gammel og ny værdi.
+- [x] Tilføj skrivefri filtrering og midlertidige medarbejdervalg til matchforhåndsvisningen.
 - [ ] Design behandling af mange konflikter uden at miste overblik.
 - [ ] Gennemfør en tidlig brugertest og registrér fund.
 - [ ] Iterér og evaluer den sammenhængende løsning.

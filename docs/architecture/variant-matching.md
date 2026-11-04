@@ -50,6 +50,8 @@ Brugerkommandoen indeholder kun handling, destination og en valgfri note. Beslut
 
 Beslutningen bevarer kandidatnøgle, kildevariant, kildepost og et uafhængigt øjebliksbillede af det automatiske matchresultat. Det gør det senere muligt at forklare både maskinens forslag og medarbejderens valg. Kontrakten kan også bruges til at tilsidesætte et tilsyneladende sikkert automatisk match efter manuel kontrol.
 
+Den aktuelle brugerflade afprøver denne arbejdsgang skrivefrit. Den viser statusfiltre og lader medarbejderen vælge en eksisterende destination, `create-new` eller `ignore` for varianter uden sikkert automatisk match. Valgene ligger kun i browserens aktuelle tilstand og er derfor ikke gyldige auditbeslutninger. Destinationslisten er afgrænset til 200 poster i API-svaret.
+
 ## Senere trin
 
 Beslutningerne skal senere gemmes transaktionelt og indgå i den fælles audit-log. Det effektive matchresultat skal derefter være input til konfliktsammenligning; match og datakonflikt forbliver to forskellige beslutninger.
