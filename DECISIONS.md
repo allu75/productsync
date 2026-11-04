@@ -602,10 +602,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Automatisk oprettelse ved manglende match blev fravalgt som for risikabelt. Direkte lagring af første UI-version blev fravalgt, fordi beslutningsflowet endnu ikke er brugertestet.
 - **Konsekvens:** API'et returnerer en afgrænset liste over mulige destinationer. Filtre og medarbejdervalg findes kun i browserens aktuelle forhåndsvisning og forsvinder ved ny kontrol. Der oprettes ingen auditpost eller ændringsplan, og PrestaShop ændres ikke.
 
+## D-067 — Manuelle matchbeslutninger gemmes append-only med matchøjebliksbillede
+
+- **Dato:** 2026-11-04
+- **Status:** Accepteret
+- **Beslutning:** Et manuelt matchvalg gemmes som en uforanderlig auditpost med importkørsel, kandidat, variant, kildepost, personlig bruger, tidspunkt, handling, eventuel destination og et fuldt øjebliksbillede af det automatiske matchresultat. Et ændret valg bliver en ny beslutning frem for en overskrivning.
+- **Begrundelse:** Både systemets forslag og medarbejderens valg skal kunne forklares, også hvis kataloget eller matchresultatet senere ændrer sig. Append-only historik understøtter ansvarlig opfølgning uden at skjule tidligere vurderinger.
+- **Alternativer:** Kun at gemme det seneste valg blev fravalgt, fordi historikken forsvinder. At gemme bruger-id og tidspunkt fra browseren blev fravalgt, fordi auditidentiteten skal komme fra den validerede serversession.
+- **Konsekvens:** Databasen får en særskilt beslutningstabel med reference til brugeren og eksterne PrestaShop-id'er. Et senere repository og API skal validere dokumentet, håndtere gentagne requests idempotent og vælge den seneste gyldige beslutning. Dette trin skriver ikke til PrestaShop.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-067 — Kort titel
+## D-068 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

@@ -52,6 +52,12 @@ Beslutningen bevarer kandidatnøgle, kildevariant, kildepost og et uafhængigt �
 
 Den aktuelle brugerflade afprøver denne arbejdsgang skrivefrit. Den viser statusfiltre og lader medarbejderen vælge en eksisterende destination, `create-new` eller `ignore` for varianter uden sikkert automatisk match. Valgene ligger kun i browserens aktuelle tilstand og er derfor ikke gyldige auditbeslutninger. Destinationslisten er afgrænset til 200 poster i API-svaret.
 
+## Persistensfundament
+
+Migration `006_manual_match_decisions` etablerer en append-only tabel til den eksisterende beslutningskontrakt. Den bevarer medarbejder, tidspunkt, kildereferencer, handling, eventuel destination og hele det automatiske matchøjebliksbillede. Se `manual-match-decision-persistence.md`.
+
+Databasestrukturen er endnu ikke koblet til brugerfladen. De aktuelle valg er derfor fortsat kun lokale og må ikke betragtes som gemte auditbeslutninger.
+
 ## Senere trin
 
-Beslutningerne skal senere gemmes transaktionelt og indgå i den fælles audit-log. Det effektive matchresultat skal derefter være input til konfliktsammenligning; match og datakonflikt forbliver to forskellige beslutninger.
+Et repository skal gemme beslutningerne transaktionelt og idempotent. Derefter skal en sessionsbeskyttet API koble brugerfladens eksplicitte gemmehandling til auditsporet. Det effektive matchresultat skal efterfølgende være input til konfliktsammenligning; match og datakonflikt forbliver to forskellige beslutninger.

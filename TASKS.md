@@ -194,6 +194,7 @@
 - [x] Fastlæg informationsindholdet i datakvalitetsvisningen og prioriter CSV-fejlrapport som Should.
 - [ ] Design en sammenligningsvisning for gammel og ny værdi.
 - [x] Tilføj skrivefri filtrering og midlertidige medarbejdervalg til matchforhåndsvisningen.
+- [x] Persistér manuelle matchbeslutninger append-only med bruger, tidspunkt og automatisk matchøjebliksbillede.
 - [ ] Design behandling af mange konflikter uden at miste overblik.
 - [ ] Gennemfør en tidlig brugertest og registrér fund.
 - [ ] Iterér og evaluer den sammenhængende løsning.

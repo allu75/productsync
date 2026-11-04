@@ -1020,3 +1020,14 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Brugeren kørte alle testsuiter: API 52 testfiler og 294 tests, web 5 testfiler og 24 tests samt kontrakter 2 testfiler og 2 tests. Alle tre Playwright-scenarier bestod.
 - Ved manuel kontrol mod den lokale PrestaShop blev 21 produkter undersøgt. De to umatchede leverandørvarianter kunne henholdsvis markeres som **Opret som ny** og forbindes til en eksisterende PrestaShop-variant. Tælleren viste 2 midlertidige valg, mens siden fortsat oplyste, at intet var gemt eller ændret i PrestaShop.
 
+## Persistensfundament for manuelle matchbeslutninger
+
+- Der blev defineret en append-only migration til medarbejderens matchvalg med bruger, tidspunkt, import- og kildereferencer, handling, eventuel PrestaShop-destination og automatisk matchøjebliksbillede.
+- Databasebegrænsninger sikrer, at `select-existing` har et produkt-id, mens `create-new` og `ignore` ikke kan bære destinations-id'er.
+- Beslutningshistorikken overskrives ikke. Et senere repository skal validere og gemme domænedokumenterne idempotent, før brugerfladen kobles til lagringen.
+- Trinnet starter ingen import, opretter ingen ændringsplan og skriver ikke til PrestaShop.
+- Migrationen blev anvendt, og databaseinterfacet blev genereret fra 10 tabeller.
+- Repository-codec validerer kolonner og matchøjebliksbillede samlet. Lagringen er append-only, identiske gentagelser er idempotente, og modstridende genbrug af et beslutnings-id afvises.
+- API-testsuiten bestod 53 testfiler og 298 tests. Typekontrol og lint bestod også.
+- MySQL-kontrollen gemte og genindlæste en midlertidig beslutning, accepterede en identisk gentagelse uden dublet og afviste samme id med andet indhold. Testposten blev ryddet op, og der blev ikke udført import eller PrestaShop-skrivning.
+
