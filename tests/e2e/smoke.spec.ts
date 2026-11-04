@@ -199,6 +199,73 @@ test('previews a CSV file without importing it', async ({ page }) => {
   });
   let savedProfileRequest: Record<string, unknown> | undefined;
   await page.route('**/api/supplier-mapping-profiles', async (route) => {
+    if (route.request().method() === 'GET') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          profiles: [
+            {
+              profile: {
+                profileId: 'profile-existing',
+                name: 'Eksisterende leverandør',
+                source: { format: 'csv', delimiter: 'semicolon' },
+                groupingSourceField: null,
+                mappings: [
+                  {
+                    sourceField: 'sku',
+                    target: { kind: 'field', field: 'variant.supplierSku' },
+                    transformations: [{ kind: 'trim' }, { kind: 'empty-to-null' }],
+                  },
+                  {
+                    sourceField: 'colour',
+                    target: {
+                      kind: 'named-value',
+                      field: 'variant.attribute',
+                      name: 'Farve',
+                      unit: null,
+                    },
+                    transformations: [{ kind: 'trim' }, { kind: 'empty-to-null' }],
+                  },
+                  {
+                    sourceField: 'size',
+                    target: {
+                      kind: 'named-value',
+                      field: 'variant.attribute',
+                      name: 'Størrelse',
+                      unit: null,
+                    },
+                    transformations: [{ kind: 'trim' }, { kind: 'empty-to-null' }],
+                  },
+                  {
+                    sourceField: 'stock_status',
+                    target: { kind: 'field', field: 'variant.supplierStock.status' },
+                    transformations: [
+                      { kind: 'trim' },
+                      { kind: 'empty-to-null' },
+                      {
+                        kind: 'map-stock-status',
+                        caseSensitive: false,
+                        values: [
+                          { sourceValue: 'available', targetStatus: 'available' },
+                          { sourceValue: 'limited', targetStatus: 'limited' },
+                        ],
+                      },
+                    ],
+                  },
+                ],
+              },
+              version: 1,
+              createdByUserId: 'operator-1',
+              updatedByUserId: 'operator-1',
+              createdAt: '2026-11-04T12:00:00.000Z',
+              updatedAt: '2026-11-04T12:00:00.000Z',
+            },
+          ],
+        }),
+      });
+      return;
+    }
     savedProfileRequest = route.request().postDataJSON() as Record<string, unknown>;
     await route.fulfill({
       status: 201,
@@ -221,6 +288,9 @@ test('previews a CSV file without importing it', async ({ page }) => {
 
   await page.goto('/');
   await page.getByRole('button', { name: 'Import' }).click();
+  await page.getByLabel('Gemte leverandørforbindelser').selectOption(
+    'profile-existing',
+  );
   await page.getByLabel('CSV- eller XML-fil').setInputFiles({
     name: 'supplier.csv',
     mimeType: 'text/csv',
@@ -242,6 +312,11 @@ test('previews a CSV file without importing it', async ({ page }) => {
   );
   await expect(page.getByLabel('available betyder')).toHaveValue('available');
   await expect(page.getByLabel('limited betyder')).toHaveValue('limited');
+  await expect(
+    page.getByText(
+      'Eksisterende leverandør version 1 udfyldte 4 feltforbindelser. Kontrollér dem før næste trin.',
+    ),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Kontrollér forbindelser' }).click();
   await expect(
     page.getByRole('heading', { name: 'Felterne kan forbindes' }),

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import {
   ImportPreviewError,
   requestImportPreview,
@@ -11,6 +11,7 @@ import {
 } from './import-client.js';
 import {
   createSupplierMappingProfile,
+  listSupplierMappingProfiles,
   SupplierMappingProfileRequestError,
   type StoredSupplierMappingProfile,
 } from './supplier-mapping-profile-client.js';
@@ -32,6 +33,11 @@ const profileName = ref('');
 const profileSaving = ref(false);
 const profileError = ref('');
 const savedProfile = ref<StoredSupplierMappingProfile | null>(null);
+const availableProfiles = ref<StoredSupplierMappingProfile[]>([]);
+const selectedProfileId = ref('');
+const profilesLoading = ref(false);
+const profilesError = ref('');
+const profileApplicationMessage = ref('');
 
 const targetOptions: Array<{ value: MappingChoice; label: string }> = [
   { value: 'group.externalGroupReference', label: 'Produktgruppens reference' },
@@ -67,9 +73,27 @@ function selectFile(event: Event) {
   profileName.value = '';
   profileError.value = '';
   savedProfile.value = null;
+  profileApplicationMessage.value = '';
   const extension = selectedFile.value?.name.split('.').pop()?.toLowerCase();
   if (extension === 'xml') format.value = 'xml';
   if (extension === 'csv') format.value = 'csv';
+}
+
+function applySuggestedMappings() {
+  if (!preview.value) return;
+  mappingSelections.value = Object.fromEntries(
+    preview.value.discoveredFields.map((field) => [field, suggestedTarget(field)]),
+  );
+  stockStatusSelections.value = Object.fromEntries(
+    preview.value.discoveredFields.map((field) => [
+      field,
+      Object.fromEntries(
+        distinctSourceValues(field).map((value) => [value, suggestedStockStatus(value)]),
+      ),
+    ]),
+  );
+  profileApplicationMessage.value = '';
+  invalidateConnectionPreview();
 }
 
 function invalidateConnectionPreview() {
@@ -120,6 +144,127 @@ function suggestedStockStatus(value: string): StockStatus | '' {
   }
 }
 
+function mappingChoiceForTarget(
+  target: Record<string, unknown>,
+): MappingChoice | '' {
+  if (target.kind === 'money' && target.field === 'variant.purchasePrice') {
+    return 'variant.purchasePriceDkk';
+  }
+  if (target.kind === 'named-value' && target.field === 'variant.attribute') {
+    if (target.name === 'Farve') return 'variant.attributeColour';
+    if (target.name === 'Størrelse') return 'variant.attributeSize';
+    return '';
+  }
+  if (target.kind !== 'field') return '';
+  const choices: Partial<Record<string, MappingChoice>> = {
+    'group.externalGroupReference': 'group.externalGroupReference',
+    'group.name': 'group.name',
+    'variant.supplierSku': 'variant.supplierSku',
+    'variant.ean': 'variant.ean',
+    'variant.name': 'variant.name',
+    'variant.dimensions.weightGrams': 'variant.weightGrams',
+    'variant.supplierStock.status': 'variant.supplierStockStatus',
+  };
+  return typeof target.field === 'string' ? choices[target.field] ?? '' : '';
+}
+
+function stockRulesFromTransformations(
+  transformations: Array<Record<string, unknown>>,
+): Array<{ sourceValue: string; targetStatus: StockStatus }> {
+  const transformation = transformations.find(
+    (candidate) => candidate.kind === 'map-stock-status',
+  );
+  if (!transformation || !Array.isArray(transformation.values)) return [];
+  return transformation.values.filter(
+    (value): value is { sourceValue: string; targetStatus: StockStatus } => {
+      if (!value || typeof value !== 'object') return false;
+      const rule = value as Record<string, unknown>;
+      return (
+        typeof rule.sourceValue === 'string' &&
+        ['available', 'limited', 'unavailable', 'unknown'].includes(
+          String(rule.targetStatus),
+        )
+      );
+    },
+  );
+}
+
+function applySelectedProfile() {
+  profileApplicationMessage.value = '';
+  if (!preview.value || !selectedProfileId.value) return;
+  const stored = availableProfiles.value.find(
+    (candidate) => candidate.profile.profileId === selectedProfileId.value,
+  );
+  if (!stored) return;
+  if (stored.profile.source.format !== preview.value.format) {
+    profileApplicationMessage.value =
+      'Den valgte profil bruger en anden filtype og er derfor ikke anvendt.';
+    return;
+  }
+
+  mappingSelections.value = Object.fromEntries(
+    preview.value.discoveredFields.map((field) => [field, '']),
+  );
+  stockStatusSelections.value = Object.fromEntries(
+    preview.value.discoveredFields.map((field) => [field, {}]),
+  );
+  let appliedMappings = 0;
+  for (const mapping of stored.profile.mappings) {
+    if (!preview.value.discoveredFields.includes(mapping.sourceField)) continue;
+    const choice = mappingChoiceForTarget(mapping.target);
+    if (!choice) continue;
+    mappingSelections.value[mapping.sourceField] = choice;
+    appliedMappings += 1;
+    if (choice === 'variant.supplierStockStatus') {
+      const rules = stockRulesFromTransformations(mapping.transformations);
+      stockStatusSelections.value[mapping.sourceField] = Object.fromEntries(
+        distinctSourceValues(mapping.sourceField).map((sourceValue) => {
+          const rule = rules.find(
+            (candidate) =>
+              candidate.sourceValue.toLocaleLowerCase('en-US') ===
+              sourceValue.toLocaleLowerCase('en-US'),
+          );
+          return [sourceValue, rule?.targetStatus ?? ''];
+        }),
+      );
+    }
+  }
+  invalidateConnectionPreview();
+  profileApplicationMessage.value = `${stored.profile.name} version ${stored.version} udfyldte ${appliedMappings} feltforbindelser. Kontrollér dem før næste trin.`;
+}
+
+function selectExistingProfile() {
+  profileApplicationMessage.value = '';
+  const stored = availableProfiles.value.find(
+    (candidate) => candidate.profile.profileId === selectedProfileId.value,
+  );
+  if (!stored) {
+    applySuggestedMappings();
+    return;
+  }
+  if (!preview.value) {
+    format.value = stored.profile.source.format;
+    if (stored.profile.source.format === 'csv') {
+      delimiter.value = stored.profile.source.delimiter;
+    } else {
+      recordPath.value = stored.profile.source.recordPath;
+    }
+  }
+  applySelectedProfile();
+}
+
+async function loadProfiles() {
+  profilesLoading.value = true;
+  profilesError.value = '';
+  try {
+    availableProfiles.value = await listSupplierMappingProfiles();
+  } catch {
+    profilesError.value = 'Gemte leverandørprofiler kunne ikke hentes.';
+  } finally {
+    profilesLoading.value = false;
+  }
+}
+
 async function createPreview() {
   errorMessage.value = '';
   preview.value = null;
@@ -142,18 +287,8 @@ async function createPreview() {
         ? { delimiter: delimiter.value }
         : { recordPath: recordPath.value }),
     });
-    mappingSelections.value = Object.fromEntries(
-      preview.value.discoveredFields.map((field) => [field, suggestedTarget(field)]),
-    );
-    stockStatusSelections.value = Object.fromEntries(
-      preview.value.discoveredFields.map((field) => [
-        field,
-        Object.fromEntries(
-          distinctSourceValues(field).map((value) => [value, suggestedStockStatus(value)]),
-        ),
-      ]),
-    );
-    mappingPreview.value = null;
+    applySuggestedMappings();
+    applySelectedProfile();
   } catch (error) {
     errorMessage.value =
       error instanceof ImportPreviewError && error.detail
@@ -243,6 +378,14 @@ async function saveProfile() {
       name,
       ...profileDocument,
     });
+    availableProfiles.value = [
+      savedProfile.value,
+      ...availableProfiles.value.filter(
+        (candidate) =>
+          candidate.profile.profileId !== savedProfile.value?.profile.profileId,
+      ),
+    ];
+    selectedProfileId.value = savedProfile.value.profile.profileId;
   } catch (error) {
     profileError.value =
       error instanceof SupplierMappingProfileRequestError &&
@@ -253,6 +396,8 @@ async function saveProfile() {
     profileSaving.value = false;
   }
 }
+
+onMounted(loadProfiles);
 </script>
 
 <template>
@@ -265,6 +410,7 @@ async function saveProfile() {
         <h1>Importér fil</h1>
         <p>Kontrollér filens indhold, før du går videre til felttilknytning.</p>
       </div>
+
       <span class="safety-badge">Kun forhåndsvisning</span>
     </header>
 
@@ -282,6 +428,34 @@ async function saveProfile() {
           </h2>
         </div>
       </div>
+
+      <label class="profile-selector">
+        Gemte leverandørforbindelser
+        <select
+          v-model="selectedProfileId"
+          :disabled="profilesLoading"
+          @change="selectExistingProfile"
+        >
+          <option value="">
+            {{ profilesLoading ? 'Henter profiler…' : 'Brug forslag ud fra filen' }}
+          </option>
+          <option
+            v-for="stored in availableProfiles"
+            :key="stored.profile.profileId"
+            :value="stored.profile.profileId"
+          >
+            {{ stored.profile.name }} (version {{ stored.version }})
+          </option>
+        </select>
+        <small>En valgt profil udfylder forbindelserne, men starter ikke import.</small>
+      </label>
+      <p
+        v-if="profilesError"
+        class="error-message"
+        role="alert"
+      >
+        {{ profilesError }}
+      </p>
 
       <label class="file-picker">
         <span>CSV- eller XML-fil</span>
@@ -407,6 +581,13 @@ async function saveProfile() {
           </div>
         </div>
       </div>
+      <p
+        v-if="profileApplicationMessage"
+        class="profile-application-message"
+        role="status"
+      >
+        {{ profileApplicationMessage }}
+      </p>
       <p
         v-if="mappingError"
         class="error-message"

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   createSupplierMappingProfile,
+  listSupplierMappingProfiles,
   SupplierMappingProfileRequestError,
 } from './supplier-mapping-profile-client.js';
 
@@ -66,6 +67,46 @@ describe('createSupplierMappingProfile', () => {
     );
 
     await expect(createSupplierMappingProfile(input, fetchMock)).rejects.toEqual(
+      expect.objectContaining<Partial<SupplierMappingProfileRequestError>>({
+        code: 'INVALID_RESPONSE',
+      }),
+    );
+  });
+});
+
+describe('listSupplierMappingProfiles', () => {
+  it('lists profiles using the personal session', async () => {
+    const stored = {
+      profile: { profileId: 'profile-1', ...input },
+      version: 1,
+      createdByUserId: 'operator-1',
+      updatedByUserId: 'operator-1',
+      createdAt: '2026-11-04T12:00:00.000Z',
+      updatedAt: '2026-11-04T12:00:00.000Z',
+    };
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ profiles: [stored] }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+
+    await expect(listSupplierMappingProfiles(fetchMock)).resolves.toEqual([stored]);
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/supplier-mapping-profiles',
+      { credentials: 'include' },
+    );
+  });
+
+  it('rejects an invalid profile list', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ profiles: [{ version: 1 }] }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+
+    await expect(listSupplierMappingProfiles(fetchMock)).rejects.toEqual(
       expect.objectContaining<Partial<SupplierMappingProfileRequestError>>({
         code: 'INVALID_RESPONSE',
       }),

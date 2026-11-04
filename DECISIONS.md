@@ -566,10 +566,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At konstruere profildokumentet igen i Vue blev fravalgt på grund af risikoen for afvigelser. Automatisk lagring ved feltkontrol blev fravalgt, fordi brugeren skal skelne mellem en midlertidig forhåndsvisning og en bevidst, auditérbar gemmehandling.
 - **Konsekvens:** Gemmehandlingen kræver en aktiv session og starter hverken import, synkronisering eller PrestaShop-skrivning. Ændres en feltforbindelse efter kontrollen, bortfalder det tidligere resultat, og forbindelserne skal kontrolleres igen.
 
+## D-063 — Gemte leverandørprofiler udfylder forbindelser, men kræver ny kontrol
+
+- **Dato:** 2026-11-04
+- **Status:** Accepteret
+- **Beslutning:** Brugeren kan vælge en eksisterende, versioneret leverandørprofil før filforhåndsvisningen. Når filen er læst, udfylder ProductSync kun de gemte forbindelser og lagerregler, som findes i den aktuelle fils felter og understøttes af brugerfladen. Brugeren skal kontrollere forbindelserne igen, før flowet kan fortsætte.
+- **Begrundelse:** Genbrug sparer gentaget arbejde, mens en ny serverkontrol beskytter mod ændrede leverandørfiler, manglende felter og forældede antagelser. Profilens version og navn gør den anvendte opsætning synlig.
+- **Alternativer:** Automatisk fortsættelse uden kontrol blev fravalgt som for risikabelt. At kopiere ukendte eller ikke-understøttede forbindelser skjult blev fravalgt, fordi brugeren skal kunne forstå og efterprøve resultatet.
+- **Konsekvens:** Valg af profil starter ingen import og skriver ikke til PrestaShop. Valg af standardforslag gendanner filbaserede forslag. Ugyldige profilsvar afvises, og en profil med en anden filtype anvendes ikke.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-063 — Kort titel
+## D-064 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

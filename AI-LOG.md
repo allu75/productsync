@@ -985,3 +985,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Typekontrol og lint bestod. Brugeren kørte testsuiterne: API 52 testfiler og 294 tests, web 5 testfiler og 22 tests samt kontrakter 2 testfiler og 2 tests. Alle tre Playwright-scenarier bestod, inklusive profiloprettelsen.
 - Brugeren gennemførte derefter flowet mod den rigtige lokale server og MySQL. `alternate-supplier.csv` blev kontrolleret, og **Alternate supplier CSV** blev gemt som version 1. UI'et bekræftede, at profilen var klar til genbrug, mens import og PrestaShop-skrivning forblev inaktive.
 
+## Genbrug leverandørprofil i importflowet
+
+- Importflowet henter brugerens gemte leverandørprofiler og kan anvende en valgt versions feltforbindelser og lagerregler på en ny filforhåndsvisning.
+- Kun felter, der findes i den aktuelle fil og understøttes af brugerfladen, udfyldes. Skift tilbage til standardvalget gendanner filbaserede forslag, og forbindelserne skal altid kontrolleres igen.
+- Profilsvar valideres i webklienten, og forskellig filtype afvises synligt. Valg og anvendelse af en profil starter hverken import eller PrestaShop-skrivning.
+- Typekontrol og lint bestod. Brugeren kørte testsuiterne: API 52 testfiler og 294 tests, web 5 testfiler og 24 tests samt kontrakter 2 testfiler og 2 tests. Alle tre Playwright-scenarier bestod.
+- Ved manuel kontrol mod den rigtige lokale server og MySQL blev **Alternate supplier CSV (version 1)** hentet, alle 9 feltforbindelser blev udfyldt, og serverkontrollen gav 2 poster og 0 feltfejl uden import eller PrestaShop-skrivning.
+

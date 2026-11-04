@@ -136,6 +136,7 @@
 - [x] Persistér versionerede leverandørprofiler med transaktionelt auditspor.
 - [x] Montér og verificér en sessionsbeskyttet API til læsning, oprettelse og versionssikker opdatering af leverandørprofiler.
 - [x] Lad brugeren navngive og gemme servervaliderede feltforbindelser som leverandørprofil version 1 uden at starte import.
+- [x] Genbrug en eksisterende leverandørprofil i importflowet og kræv ny skrivefri kontrol af forbindelserne.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering

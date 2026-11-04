@@ -126,6 +126,9 @@ td strong, .muted-id { display: block; }
 .profile-save-card input { min-height: 3rem; padding: .7rem .85rem; border: 1px solid #b9c6be; border-radius: 9px; background: #fff; }
 .profile-save-success { padding: 1rem; display: grid; gap: .25rem; border: 1px solid #b8ddca; border-radius: 10px; background: #e8f6ee; color: #1f6249; }
 .profile-save-success span { font-size: .9rem; }
+.profile-selector { display: grid; gap: .4rem; max-width: 38rem; margin-bottom: 1rem; font-weight: 700; }
+.profile-selector small { color: #637168; font-weight: 400; }
+.profile-application-message { margin: 1rem 0 0; padding: .85rem 1rem; border: 1px solid #b8ddca; border-radius: 9px; background: #e8f6ee; color: #1f6249; }
 
 @media (max-width: 800px) {
   .login-page { grid-template-columns: 1fr; }
