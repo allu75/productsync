@@ -14,6 +14,10 @@ import {
   type UserAdministrationHttpDependencies,
 } from './auth/user-administration-http.js';
 import { createImportPreviewRouter } from './api/import-preview-routes.js';
+import {
+  createSupplierMappingProfileRouter,
+  type SupplierMappingProfileApiDependencies,
+} from './api/supplier-mapping-profile-routes.js';
 
 export function createApp(
   options: {
@@ -22,6 +26,7 @@ export function createApp(
     authenticationApi?: AuthenticationHttpDependencies;
     userAdministration?: UserAdministrationHttpDependencies;
     importPreview?: boolean;
+    supplierMappingProfiles?: SupplierMappingProfileApiDependencies;
   } = {},
 ) {
   const app = express();
@@ -52,6 +57,15 @@ export function createApp(
       throw new Error('Importforhåndsvisning kræver sessionautentificering.');
     }
     app.use('/api', createImportPreviewRouter());
+  }
+  if (options.supplierMappingProfiles) {
+    if (!options.authenticationApi) {
+      throw new Error('Leverandørprofiler kræver sessionautentificering.');
+    }
+    app.use(
+      '/api',
+      createSupplierMappingProfileRouter(options.supplierMappingProfiles),
+    );
   }
   if (options.synchronization) {
     if (!options.authenticationApi && options.authentication) {

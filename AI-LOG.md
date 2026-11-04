@@ -969,3 +969,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Alle tests bestod: API 51 testfiler og 287 tests, web 4 testfiler og 19 tests samt kontrakter 2 testfiler og 2 tests.
 - MySQL-integrationskontrollen oprettede og opdaterede en unik leverandørprofil og verificerede version 1 og 2 samt oprettelses- og opdateringsaudit. Der blev ikke udført import eller skrivning til PrestaShop.
 
+## Sessionsbeskyttet API til leverandørprofiler
+
+- API'et tilbyder listevisning, detaljelæsning, oprettelse og versionssikker opdatering af leverandørprofiler for brugere med en aktiv personlig session.
+- Profil-id'et oprettes på serveren, og aktøren hentes fra sessionen. Klienten kan derfor ikke vælge en anden auditidentitet.
+- Opdatering kræver klientens forventede profilversion. En forældet version giver en kontrolleret konflikt i stedet for at overskrive nyere ændringer.
+- API-testsuiten bestod 52 testfiler og 294 tests. Typekontrol og lint bestod også.
+- Den monterede lokale server blev verificeret med rigtig session og MySQL: en midlertidig profil blev oprettet, listet, læst og opdateret til version 2. Kontrollen ryddede profilen op og udførte ingen import eller PrestaShop-skrivning.
+

@@ -548,10 +548,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Kun at gemme den aktuelle profil blev fravalgt, fordi tidligere beslutninger så ikke kan rekonstrueres. At gemme leverandørfilens produktdata sammen med profilen blev fravalgt, fordi konfiguration og importkørsel har forskellige livscyklusser.
 - **Konsekvens:** Profilændring og auditpost skal gemmes transaktionelt. Dette trin starter ingen import og skriver ikke til PrestaShop. En senere API- og UI-udvidelse skal lade brugeren vælge, oprette og opdatere profiler.
 
+## D-061 — Leverandørprofil-API bruger sessionens identitet og versionskontrol
+
+- **Dato:** 2026-11-04
+- **Status:** Accepteret
+- **Beslutning:** Både administratorer og medarbejdere med en aktiv personlig session må læse, oprette og opdatere leverandørprofiler. Serveren opretter profil-id'et, henter auditaktøren fra sessionen og kræver det forventede versionsnummer ved opdatering.
+- **Begrundelse:** Mapping er en del af det almindelige importarbejde, mens serverstyret identitet og optimistisk versionskontrol beskytter sporbarheden og forhindrer ubemærkede overskrivninger mellem brugere.
+- **Alternativer:** Kun administratoradgang blev fravalgt som unødigt begrænsende. Bruger-id fra requesten og opdatering uden versionskrav blev fravalgt, fordi begge dele svækker audit og databeskyttelse.
+- **Konsekvens:** En forældet opdatering returnerer konflikt og skal genindlæses i brugerfladen. API-trinnet gemmer kun konfiguration og starter hverken import eller PrestaShop-skrivning.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-061 — Kort titel
+## D-062 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

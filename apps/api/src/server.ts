@@ -18,6 +18,12 @@ import {
   StoredSyncRunNotFoundError,
 } from './db/sync-run-lifecycle-repository.js';
 import { executeStoredDescriptionRun } from './synchronization/description-run-orchestrator.js';
+import {
+  createSupplierMappingProfile,
+  findSupplierMappingProfile,
+  listSupplierMappingProfiles,
+  updateSupplierMappingProfile,
+} from './db/supplier-mapping-profile-repository.js';
 
 const environment = loadEnvironment();
 const prestaShopEnvironment = loadPrestaShopWriteEnvironment();
@@ -29,6 +35,20 @@ const prestaShopConnection = {
 };
 const app = createApp({
   importPreview: true,
+  supplierMappingProfiles: {
+    listProfiles: () => listSupplierMappingProfiles(database),
+    findProfile: (profileId) =>
+      findSupplierMappingProfile(database, profileId),
+    createProfile: (profile, actorUserId) =>
+      createSupplierMappingProfile(database, profile, actorUserId),
+    updateProfile: (profile, actorUserId, expectedVersion) =>
+      updateSupplierMappingProfile(
+        database,
+        profile,
+        actorUserId,
+        expectedVersion,
+      ),
+  },
   authenticationApi: {
     login: (email, password) => loginWithPassword(database, email, password),
     authenticate: (token) => authenticateToken(database, token),
