@@ -40,6 +40,28 @@ export interface ChangePlans {
   status: string;
 }
 
+export interface SupplierMappingProfileEvents {
+  actor_user_id: string;
+  document_json: Json;
+  event_type: string;
+  id: string;
+  occurred_at: Date;
+  profile_id: string;
+  profile_version: number;
+}
+
+export interface SupplierMappingProfiles {
+  created_at: Date;
+  created_by_user_id: string;
+  document_json: Json;
+  id: string;
+  name: string;
+  source_format: string;
+  updated_at: Date;
+  updated_by_user_id: string;
+  version: Generated<number>;
+}
+
 export interface SyncRunActions {
   action_index: number;
   action_json: Json;
@@ -104,6 +126,8 @@ export interface UserSessions {
 export interface DB {
   change_plan_approvals: ChangePlanApprovals;
   change_plans: ChangePlans;
+  supplier_mapping_profile_events: SupplierMappingProfileEvents;
+  supplier_mapping_profiles: SupplierMappingProfiles;
   sync_run_actions: SyncRunActions;
   sync_runs: SyncRuns;
   user_admin_events: UserAdminEvents;

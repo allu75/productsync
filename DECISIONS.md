@@ -539,10 +539,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Automatisk gæt ud fra alle tænkelige tekster blev fravalgt som upålideligt. At ignorere lagerfeltet blev fravalgt, fordi informativ lagerstatus har værdi ved produktgennemgangen.
 - **Konsekvens:** Lagerstatus er fortsat kun informativ i MVP'en og kan ikke skrive lagerantal til PrestaShop. Reglerne forhåndsvises, men gemmes først senere som del af en leverandørprofil.
 
+## D-060 — Leverandørprofiler versioneres og bevarer øjebliksbilleder
+
+- **Dato:** 2026-11-04
+- **Status:** Accepteret
+- **Beslutning:** En genanvendelig leverandørprofil gemmes som et valideret profildokument med stabilt id, unikt navn, kildeformat, versionsnummer og oprettende/senest ændrende bruger. Hver oprettelse og ændring bevares desuden som en append-only auditpost med et fuldt øjebliksbillede.
+- **Begrundelse:** Feltforbindelser og transformationer påvirker alle senere fortolkninger af leverandørdata. Version og historik gør det muligt at forklare, hvilken konfiguration der blev brugt, og hvem der ændrede den.
+- **Alternativer:** Kun at gemme den aktuelle profil blev fravalgt, fordi tidligere beslutninger så ikke kan rekonstrueres. At gemme leverandørfilens produktdata sammen med profilen blev fravalgt, fordi konfiguration og importkørsel har forskellige livscyklusser.
+- **Konsekvens:** Profilændring og auditpost skal gemmes transaktionelt. Dette trin starter ingen import og skriver ikke til PrestaShop. En senere API- og UI-udvidelse skal lade brugeren vælge, oprette og opdatere profiler.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-060 — Kort titel
+## D-061 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

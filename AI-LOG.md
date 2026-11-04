@@ -959,3 +959,13 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Lagerstatus er fortsat skrivefri og kan ikke ændre PrestaShop-beholdning i MVP'en.
 - Brugeren verificerede live `alternate-supplier.csv`: `available` blev foreslået som **På lager**, `limited` som **Begrænset lager**, og serverkontrollen gav 2 poster og 0 feltfejl med de forventede normaliserede værdier.
 
+## Databasestruktur til genanvendelige leverandørprofiler
+
+- Der blev defineret en migration for den aktuelle, versionerede leverandørprofil og et separat append-only auditspor.
+- Profildokumentet adskilles fra leverandørfilens produktdata og fra konkrete import- og synkroniseringskørsler.
+- Oprettende og senest ændrende bruger samt hvert versionsøjebliksbillede bevares.
+- Migration `005_supplier_mapping_profiles` blev anvendt, og databaseinterfacet blev genereret fra alle 9 tabeller.
+- Det transaktionelle repository opretter version 1, kræver forventet version ved opdatering og gemmer profil og auditpost atomisk.
+- Alle tests bestod: API 51 testfiler og 287 tests, web 4 testfiler og 19 tests samt kontrakter 2 testfiler og 2 tests.
+- MySQL-integrationskontrollen oprettede og opdaterede en unik leverandørprofil og verificerede version 1 og 2 samt oprettelses- og opdateringsaudit. Der blev ikke udført import eller skrivning til PrestaShop.
+

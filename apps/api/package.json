@@ -33,6 +33,7 @@
     "db:plans-check": "tsx --env-file=.env src/db/change-plan-repository-check.ts",
     "db:sync-runs-check": "tsx --env-file=.env src/db/sync-run-repository-check.ts",
     "db:description-run-check": "tsx --env-file=.env src/db/description-run-orchestrator-check.ts",
+    "db:mapping-profiles-check": "tsx --env-file=.env src/db/supplier-mapping-profile-repository-check.ts",
     "db:migrate": "tsx --env-file=.env src/db/migrate.ts",
     "db:codegen": "kysely-codegen --config-file src/db/codegen.config.ts"
   },

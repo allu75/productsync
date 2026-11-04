@@ -133,6 +133,7 @@
 - [x] Implementér og verificér skrivefri feltforbindelse med forslag, eksplicit fravalg og transformerede eksempelværdier.
 - [x] Forbind og verificér farve og størrelse som fleksible, navngivne variantegenskaber.
 - [x] Tilføj skrivefri, eksplicit oversættelse af leverandørens lagertekster til informativ lagerstatus.
+- [x] Persistér versionerede leverandørprofiler med transaktionelt auditspor.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering
