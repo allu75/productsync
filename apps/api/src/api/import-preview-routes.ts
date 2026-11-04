@@ -8,6 +8,7 @@ import type {
   FieldMapping,
   MappingTarget,
   MappingTransformation,
+  SupplierMappingProfile,
 } from '../importing/mapping-profile.js';
 
 const MAX_SOURCE_SIZE = 1_000_000;
@@ -238,7 +239,7 @@ export function createImportPreviewRouter(): Router {
       const groupingMapping = input.data.mappings.find(
         (mapping) => mapping.target === 'group.externalGroupReference',
       );
-      const result = createMappingPreview(document, {
+      const temporaryProfile: SupplierMappingProfile = {
         profileId: 'temporary-preview',
         name: 'Midlertidig forhåndsvisning',
         source:
@@ -253,12 +254,21 @@ export function createImportPreviewRouter(): Router {
             mapping.stockStatusRules,
           ),
         ),
-      });
+      };
+      const result = createMappingPreview(document, temporaryProfile);
 
       response.json({
         mappingPreview:
           result.success
-            ? { ...result, records: result.records.slice(0, 5) }
+            ? {
+                ...result,
+                records: result.records.slice(0, 5),
+                profileDocument: {
+                  source: temporaryProfile.source,
+                  groupingSourceField: temporaryProfile.groupingSourceField,
+                  mappings: temporaryProfile.mappings,
+                },
+              }
             : result,
       });
     } catch (error) {

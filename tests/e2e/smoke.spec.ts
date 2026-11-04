@@ -164,6 +164,17 @@ test('previews a CSV file without importing it', async ({ page }) => {
           sourceName: 'supplier.csv',
           recordCount: 2,
           fieldErrorCount: 0,
+          profileDocument: {
+            source: { format: 'csv', delimiter: 'semicolon' },
+            groupingSourceField: null,
+            mappings: [
+              {
+                sourceField: 'sku',
+                target: { kind: 'field', field: 'variant.supplierSku' },
+                transformations: [{ kind: 'trim' }, { kind: 'empty-to-null' }],
+              },
+            ],
+          },
           records: [
             {
               sourceRecordIndex: 0,
@@ -182,6 +193,27 @@ test('previews a CSV file without importing it', async ({ page }) => {
               ],
             },
           ],
+        },
+      }),
+    });
+  });
+  let savedProfileRequest: Record<string, unknown> | undefined;
+  await page.route('**/api/supplier-mapping-profiles', async (route) => {
+    savedProfileRequest = route.request().postDataJSON() as Record<string, unknown>;
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        profile: {
+          profile: {
+            profileId: 'profile-1',
+            ...savedProfileRequest,
+          },
+          version: 1,
+          createdByUserId: 'operator-1',
+          updatedByUserId: 'operator-1',
+          createdAt: '2026-11-04T12:00:00.000Z',
+          updatedAt: '2026-11-04T12:00:00.000Z',
         },
       }),
     });
@@ -217,5 +249,18 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await expect(page.getByText('Klar til næste trin')).toBeVisible();
   await expect(
     page.getByText('Forbindelserne er kun forhåndsvist og er endnu ikke gemt.'),
+  ).toBeVisible();
+  await page.getByLabel('Navn på leverandørprofil').fill('Testleverandør');
+  await page.getByRole('button', { name: 'Gem som leverandørprofil' }).click();
+  await expect(page.getByText('Testleverandør er gemt')).toBeVisible();
+  await expect(page.getByText('Version 1 · Klar til genbrug')).toBeVisible();
+  expect(savedProfileRequest).toMatchObject({
+    name: 'Testleverandør',
+    source: { format: 'csv', delimiter: 'semicolon' },
+  });
+  await expect(
+    page.getByText(
+      'Der gemmes kun feltforbindelser og regler. Produktdata importeres ikke, og PrestaShop ændres ikke.',
+    ),
   ).toBeVisible();
 });

@@ -9,6 +9,11 @@ import {
   type MappingPreview,
   type StockStatus,
 } from './import-client.js';
+import {
+  createSupplierMappingProfile,
+  SupplierMappingProfileRequestError,
+  type StoredSupplierMappingProfile,
+} from './supplier-mapping-profile-client.js';
 
 const MAX_FILE_SIZE = 1_000_000;
 const selectedFile = ref<File | null>(null);
@@ -23,6 +28,10 @@ const mappingPreview = ref<MappingPreview | null>(null);
 const mappingLoading = ref(false);
 const mappingError = ref('');
 const stockStatusSelections = ref<Record<string, Record<string, StockStatus | ''>>>({});
+const profileName = ref('');
+const profileSaving = ref(false);
+const profileError = ref('');
+const savedProfile = ref<StoredSupplierMappingProfile | null>(null);
 
 const targetOptions: Array<{ value: MappingChoice; label: string }> = [
   { value: 'group.externalGroupReference', label: 'Produktgruppens reference' },
@@ -55,9 +64,19 @@ function selectFile(event: Event) {
   preview.value = null;
   mappingPreview.value = null;
   errorMessage.value = '';
+  profileName.value = '';
+  profileError.value = '';
+  savedProfile.value = null;
   const extension = selectedFile.value?.name.split('.').pop()?.toLowerCase();
   if (extension === 'xml') format.value = 'xml';
   if (extension === 'csv') format.value = 'csv';
+}
+
+function invalidateConnectionPreview() {
+  mappingPreview.value = null;
+  mappingError.value = '';
+  profileError.value = '';
+  savedProfile.value = null;
 }
 
 function locationLabel(record: ImportPreview['records'][number]) {
@@ -149,6 +168,8 @@ async function previewConnections() {
   if (!selectedFile.value || !preview.value) return;
   mappingError.value = '';
   mappingPreview.value = null;
+  profileError.value = '';
+  savedProfile.value = null;
   const mappings = Object.entries(mappingSelections.value)
     .filter((entry): entry is [string, MappingChoice] => entry[1] !== '')
     .map(([sourceField, target]) => ({
@@ -199,6 +220,37 @@ async function previewConnections() {
       : 'Forhåndsvisningen af de forbundne felter mislykkedes.';
   } finally {
     mappingLoading.value = false;
+  }
+}
+
+async function saveProfile() {
+  const name = profileName.value.trim();
+  const profileDocument = mappingPreview.value?.profileDocument;
+  profileError.value = '';
+  savedProfile.value = null;
+  if (!name) {
+    profileError.value = 'Skriv et navn til leverandørprofilen.';
+    return;
+  }
+  if (!profileDocument || !mappingPreview.value?.success) {
+    profileError.value = 'Kontrollér feltforbindelserne igen før gemning.';
+    return;
+  }
+
+  profileSaving.value = true;
+  try {
+    savedProfile.value = await createSupplierMappingProfile({
+      name,
+      ...profileDocument,
+    });
+  } catch (error) {
+    profileError.value =
+      error instanceof SupplierMappingProfileRequestError &&
+      error.code === 'PROFILE_ALREADY_EXISTS'
+        ? 'Der findes allerede en leverandørprofil med dette navn.'
+        : 'Leverandørprofilen kunne ikke gemmes. Prøv igen.';
+  } finally {
+    profileSaving.value = false;
   }
 }
 </script>
@@ -314,6 +366,7 @@ async function previewConnections() {
           <select
             :id="`mapping-${field}`"
             v-model="mappingSelections[field]"
+            @change="invalidateConnectionPreview"
           >
             <option value="">
               Brug ikke dette felt
@@ -335,7 +388,10 @@ async function previewConnections() {
               :key="sourceValue"
             >
               <span><code>{{ sourceValue }}</code> betyder</span>
-              <select v-model="stockStatusSelections[field]![sourceValue]">
+              <select
+                v-model="stockStatusSelections[field]![sourceValue]"
+                @change="invalidateConnectionPreview"
+              >
                 <option value="">
                   Vælg betydning
                 </option>
@@ -412,6 +468,64 @@ async function previewConnections() {
       </div>
       <p class="preview-note">
         Forbindelserne er kun forhåndsvist og er endnu ikke gemt.
+      </p>
+    </section>
+
+    <section
+      v-if="mappingPreview?.success"
+      class="mapping-card profile-save-card"
+      aria-labelledby="profile-save-heading"
+    >
+      <div class="form-heading">
+        <div>
+          <p class="eyebrow">
+            Trin 3
+          </p>
+          <h2 id="profile-save-heading">
+            Gem forbindelserne
+          </h2>
+          <p class="form-help">
+            Gem opsætningen som en leverandørprofil, så den kan genbruges ved næste fil.
+          </p>
+        </div>
+        <span class="safety-badge">Starter ikke import</span>
+      </div>
+      <label>
+        Navn på leverandørprofil
+        <input
+          v-model="profileName"
+          maxlength="120"
+          placeholder="f.eks. Centrano produktkatalog"
+          @input="profileError = ''"
+        >
+      </label>
+      <p
+        v-if="profileError"
+        class="error-message"
+        role="alert"
+      >
+        {{ profileError }}
+      </p>
+      <div
+        v-if="savedProfile"
+        class="profile-save-success"
+        role="status"
+      >
+        <strong>{{ savedProfile.profile.name }} er gemt</strong>
+        <span>Version {{ savedProfile.version }} · Klar til genbrug</span>
+      </div>
+      <div class="form-submit">
+        <button
+          class="primary-button"
+          type="button"
+          :disabled="profileSaving || Boolean(savedProfile)"
+          @click="saveProfile"
+        >
+          {{ profileSaving ? 'Gemmer profil…' : savedProfile ? 'Profilen er gemt' : 'Gem som leverandørprofil' }}
+        </button>
+      </div>
+      <p class="preview-note">
+        Der gemmes kun feltforbindelser og regler. Produktdata importeres ikke, og PrestaShop ændres ikke.
       </p>
     </section>
 

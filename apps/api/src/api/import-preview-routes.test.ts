@@ -133,6 +133,22 @@ describe('import preview HTTP API', () => {
         success: true,
         recordCount: 1,
         fieldErrorCount: 0,
+        profileDocument: {
+          source: { format: 'csv', delimiter: 'semicolon' },
+          groupingSourceField: 'parent',
+          mappings: expect.arrayContaining([
+            expect.objectContaining({
+              sourceField: 'stock',
+              target: {
+                kind: 'field',
+                field: 'variant.supplierStock.status',
+              },
+              transformations: expect.arrayContaining([
+                expect.objectContaining({ kind: 'map-stock-status' }),
+              ]),
+            }),
+          ]),
+        },
         records: [
           {
             fields: [

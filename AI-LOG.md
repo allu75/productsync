@@ -977,3 +977,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - API-testsuiten bestod 52 testfiler og 294 tests. Typekontrol og lint bestod også.
 - Den monterede lokale server blev verificeret med rigtig session og MySQL: en midlertidig profil blev oprettet, listet, læst og opdateret til version 2. Kontrollen ryddede profilen op og udførte ingen import eller PrestaShop-skrivning.
 
+## Gem leverandørprofil fra importflowet
+
+- Importflowets serverkontrol returnerer nu det præcise, validerede profildokument med feltforbindelser og transformationer. Browseren rekonstruerer derfor ikke reglerne selv.
+- Efter et resultat uden profilfejl kan brugeren give opsætningen et tydeligt navn og gemme den som leverandørprofil version 1 gennem den sessionsbeskyttede API.
+- Brugerfladen adskiller kontrolresultatet fra gemmehandlingen og oplyser eksplicit, at kun forbindelser og regler gemmes; der startes ingen import, og PrestaShop ændres ikke.
+- Typekontrol og lint bestod. Brugeren kørte testsuiterne: API 52 testfiler og 294 tests, web 5 testfiler og 22 tests samt kontrakter 2 testfiler og 2 tests. Alle tre Playwright-scenarier bestod, inklusive profiloprettelsen.
+- Brugeren gennemførte derefter flowet mod den rigtige lokale server og MySQL. `alternate-supplier.csv` blev kontrolleret, og **Alternate supplier CSV** blev gemt som version 1. UI'et bekræftede, at profilen var klar til genbrug, mens import og PrestaShop-skrivning forblev inaktive.
+

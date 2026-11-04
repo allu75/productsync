@@ -135,6 +135,7 @@
 - [x] Tilføj skrivefri, eksplicit oversættelse af leverandørens lagertekster til informativ lagerstatus.
 - [x] Persistér versionerede leverandørprofiler med transaktionelt auditspor.
 - [x] Montér og verificér en sessionsbeskyttet API til læsning, oprettelse og versionssikker opdatering af leverandørprofiler.
+- [x] Lad brugeren navngive og gemme servervaliderede feltforbindelser som leverandørprofil version 1 uden at starte import.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering

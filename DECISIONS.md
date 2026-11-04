@@ -557,10 +557,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Kun administratoradgang blev fravalgt som unødigt begrænsende. Bruger-id fra requesten og opdatering uden versionskrav blev fravalgt, fordi begge dele svækker audit og databeskyttelse.
 - **Konsekvens:** En forældet opdatering returnerer konflikt og skal genindlæses i brugerfladen. API-trinnet gemmer kun konfiguration og starter hverken import eller PrestaShop-skrivning.
 
+## D-062 — Kun servervaliderede forbindelser kan gemmes som leverandørprofil
+
+- **Dato:** 2026-11-04
+- **Status:** Accepteret
+- **Beslutning:** Efter en vellykket, skrivefri feltkontrol returnerer serveren det præcise profildokument, den selv har valideret. Brugeren skal give opsætningen et navn, før dokumentet kan gemmes som leverandørprofil version 1.
+- **Begrundelse:** Browseren bør ikke genopbygge transformationer eller lagerregler efter kontrollen, da en forskel mellem forhåndsvisning og lagret profil ville svække pålideligheden. Et synligt navn gør profilen genkendelig ved senere leverandørfiler.
+- **Alternativer:** At konstruere profildokumentet igen i Vue blev fravalgt på grund af risikoen for afvigelser. Automatisk lagring ved feltkontrol blev fravalgt, fordi brugeren skal skelne mellem en midlertidig forhåndsvisning og en bevidst, auditérbar gemmehandling.
+- **Konsekvens:** Gemmehandlingen kræver en aktiv session og starter hverken import, synkronisering eller PrestaShop-skrivning. Ændres en feltforbindelse efter kontrollen, bortfalder det tidligere resultat, og forbindelserne skal kontrolleres igen.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-062 — Kort titel
+## D-063 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

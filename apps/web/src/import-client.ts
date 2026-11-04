@@ -35,6 +35,7 @@ export type MappingPreview = {
   recordCount?: number;
   fieldErrorCount?: number;
   profileIssues?: { message: string }[];
+  profileDocument?: SupplierMappingProfileDocument;
   records?: Array<{
     sourceRecordIndex: number;
     status: 'ready' | 'has-errors';
@@ -45,6 +46,18 @@ export type MappingPreview = {
         | { success: true; value: string | number | null }
         | { success: false; error: { message: string } };
     }>;
+  }>;
+};
+
+export type SupplierMappingProfileDocument = {
+  source:
+    | { format: 'csv'; delimiter: 'comma' | 'semicolon' }
+    | { format: 'xml'; recordPath: string };
+  groupingSourceField: string | null;
+  mappings: Array<{
+    sourceField: string;
+    target: Record<string, unknown>;
+    transformations: Array<Record<string, unknown>>;
   }>;
 };
 

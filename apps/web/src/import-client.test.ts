@@ -60,13 +60,26 @@ describe('requestImportPreview', () => {
 
 describe('requestMappingPreview', () => {
   it('sends the selected field connections', async () => {
+    const profileDocument = {
+      source: { format: 'csv' as const, delimiter: 'semicolon' as const },
+      groupingSourceField: null,
+      mappings: [
+        {
+          sourceField: 'sku',
+          target: { kind: 'field', field: 'variant.supplierSku' },
+          transformations: [{ kind: 'trim' }],
+        },
+      ],
+    };
     const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ mappingPreview: { success: true, records: [] } }), {
+      new Response(JSON.stringify({
+        mappingPreview: { success: true, records: [], profileDocument },
+      }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
       }),
     );
-    await requestMappingPreview(
+    const result = await requestMappingPreview(
       {
         sourceName: 'supplier.csv',
         format: 'csv',
@@ -93,5 +106,6 @@ describe('requestMappingPreview', () => {
       }),
     );
     expect(fetchMock.mock.calls[0]?.[1]?.body).toContain('stockStatusRules');
+    expect(result.profileDocument).toEqual(profileDocument);
   });
 });

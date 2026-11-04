@@ -122,6 +122,10 @@ td strong, .muted-id { display: block; }
 .stock-rule-list { display: grid; gap: .75rem; margin-top: .85rem; padding-top: .85rem; border-top: 1px solid #dbe1dc; }
 .stock-rule-list label { display: grid; gap: .4rem; }
 .mapping-error { color: #9c2922; font-weight: 700; }
+.profile-save-card > label { display: grid; gap: .45rem; max-width: 38rem; font-weight: 700; }
+.profile-save-card input { min-height: 3rem; padding: .7rem .85rem; border: 1px solid #b9c6be; border-radius: 9px; background: #fff; }
+.profile-save-success { padding: 1rem; display: grid; gap: .25rem; border: 1px solid #b8ddca; border-radius: 10px; background: #e8f6ee; color: #1f6249; }
+.profile-save-success span { font-size: .9rem; }
 
 @media (max-width: 800px) {
   .login-page { grid-template-columns: 1fr; }
