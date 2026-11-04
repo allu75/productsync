@@ -116,8 +116,11 @@ td strong, .muted-id { display: block; }
 .preview-note { margin: 0; color: #607067; font-size: .85rem; }
 .mapping-card, .mapping-result { margin-bottom: 1.25rem; padding: 1.5rem; display: grid; gap: 1.25rem; border: 1px solid #dbe1dc; border-radius: 16px; background: #fff; }
 .mapping-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
-.mapping-list label { padding: .8rem; border: 1px solid #e2e7e3; border-radius: 10px; background: #f8faf8; }
+.mapping-list > div { padding: .8rem; border: 1px solid #e2e7e3; border-radius: 10px; background: #f8faf8; }
+.mapping-list > div > label { display: block; margin-bottom: .45rem; }
 .mapping-list code, .mapping-result code { color: #315f4e; }
+.stock-rule-list { display: grid; gap: .75rem; margin-top: .85rem; padding-top: .85rem; border-top: 1px solid #dbe1dc; }
+.stock-rule-list label { display: grid; gap: .4rem; }
 .mapping-error { color: #9c2922; font-weight: 700; }
 
 @media (max-width: 800px) {

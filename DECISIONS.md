@@ -530,10 +530,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Faste topniveau-felter for farve og størrelse blev fravalgt som mindre generiske. At ignorere felterne blev fravalgt, fordi de er centrale for at skelne varianter og senere oprette PrestaShop-kombinationer.
 - **Konsekvens:** Mappingforslag genkender foreløbigt almindelige engelske feltnavne. Egenskabsnavne og værdier skal senere kobles kontrolleret til PrestaShops attributgrupper og attributværdier.
 
+## D-059 — Leverandørens lagertekster kræver eksplicit oversættelse
+
+- **Dato:** 2026-11-04
+- **Status:** Accepteret
+- **Beslutning:** Når et leverandørfelt forbindes til lagerstatus, viser ProductSync hver forskellig lagerværdi og kræver en kontrollerbar oversættelse til `available`, `limited`, `unavailable` eller `unknown`. Almindelige engelske værdier kan foreslås, men kan ændres af brugeren. Alle værdier skal være afklaret før forhåndsvisningen fortsætter.
+- **Begrundelse:** Leverandører bruger forskellige ord og betydninger for lager. En eksplicit regel beskytter mod, at tekst som `limited` eller en ukendt kode fejlagtigt bliver fortolket som en faktisk PrestaShop-beholdning.
+- **Alternativer:** Automatisk gæt ud fra alle tænkelige tekster blev fravalgt som upålideligt. At ignorere lagerfeltet blev fravalgt, fordi informativ lagerstatus har værdi ved produktgennemgangen.
+- **Konsekvens:** Lagerstatus er fortsat kun informativ i MVP'en og kan ikke skrive lagerantal til PrestaShop. Reglerne forhåndsvises, men gemmes først senere som del af en leverandørprofil.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-059 — Kort titel
+## D-060 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

@@ -132,6 +132,7 @@
 - [x] Implementér første Vue-importtrin med filvalg, formatindstillinger, fundne felter og højst fem eksempelposter.
 - [x] Implementér og verificér skrivefri feltforbindelse med forslag, eksplicit fravalg og transformerede eksempelværdier.
 - [x] Forbind og verificér farve og størrelse som fleksible, navngivne variantegenskaber.
+- [x] Tilføj skrivefri, eksplicit oversættelse af leverandørens lagertekster til informativ lagerstatus.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering

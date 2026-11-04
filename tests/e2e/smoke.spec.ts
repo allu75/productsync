@@ -128,18 +128,25 @@ test('previews a CSV file without importing it', async ({ page }) => {
         preview: {
           sourceName: 'supplier.csv',
           format: 'csv',
-          discoveredFields: ['sku', 'name', 'colour', 'size'],
+          discoveredFields: ['sku', 'name', 'colour', 'size', 'stock_status'],
+          distinctValues: {
+            sku: ['A-1', 'A-2'],
+            name: ['Hjul', 'Deck'],
+            colour: ['Blue', 'Red'],
+            size: ['M', 'L'],
+            stock_status: ['available', 'limited'],
+          },
           recordCount: 2,
           records: [
             {
               recordIndex: 0,
               location: { kind: 'csv-row', rowNumber: 2 },
-              values: { sku: 'A-1', name: 'Hjul', colour: 'Blue', size: 'M' },
+              values: { sku: 'A-1', name: 'Hjul', colour: 'Blue', size: 'M', stock_status: 'available' },
             },
             {
               recordIndex: 1,
               location: { kind: 'csv-row', rowNumber: 3 },
-              values: { sku: 'A-2', name: 'Deck', colour: 'Red', size: 'L' },
+              values: { sku: 'A-2', name: 'Deck', colour: 'Red', size: 'L', stock_status: 'limited' },
             },
           ],
           truncated: false,
@@ -189,7 +196,7 @@ test('previews a CSV file without importing it', async ({ page }) => {
   });
   await page.getByRole('button', { name: 'Vis filens indhold' }).click();
   await expect(page.getByRole('heading', { name: 'supplier.csv' })).toBeVisible();
-  await expect(page.getByText('2 poster · 4 fundne felter')).toBeVisible();
+  await expect(page.getByText('2 poster · 5 fundne felter')).toBeVisible();
   await expect(page.getByText('Hjul')).toBeVisible();
   await expect(
     page.getByText('Der er ikke gemt data eller foretaget ændringer i PrestaShop.'),
@@ -198,6 +205,11 @@ test('previews a CSV file without importing it', async ({ page }) => {
     'variant.attributeColour',
   );
   await expect(page.getByLabel('size')).toHaveValue('variant.attributeSize');
+  await expect(page.getByLabel('stock_status')).toHaveValue(
+    'variant.supplierStockStatus',
+  );
+  await expect(page.getByLabel('available betyder')).toHaveValue('available');
+  await expect(page.getByLabel('limited betyder')).toHaveValue('limited');
   await page.getByRole('button', { name: 'Kontrollér forbindelser' }).click();
   await expect(
     page.getByRole('heading', { name: 'Felterne kan forbindes' }),

@@ -951,3 +951,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - API-testsuiten bestod fortsat 50 testfiler og 282 tests; webklienten bestod 4 testfiler og 19 tests. Browsertesten blev udvidet med præcise kontroller af begge forslag og bestod 3 af 3 scenarier.
 - Brugeren verificerede live, at `colour` og `size` blev foreslået korrekt, og at `Blue`/`Red` samt `M`/`L` gav 2 poster og 0 feltfejl gennem den rigtige servermotor.
 
+## Kontrolleret oversættelse af leverandørlager
+
+- Importflowet kan forbinde et lagerfelt til den normaliserede, informative leverandørstatus.
+- Brugerfladen viser de forskellige lagerværdier i eksempelposterne og kræver en eksplicit betydning for hver værdi. De præcise engelske værdier `available`, `limited` og `unavailable` foreslås, men kan ændres.
+- Serveren genbruger den eksisterende transformation `map-stock-status`; ukendte eller uafklarede værdier giver en synlig fejl frem for et gæt.
+- Lagerstatus er fortsat skrivefri og kan ikke ændre PrestaShop-beholdning i MVP'en.
+- Brugeren verificerede live `alternate-supplier.csv`: `available` blev foreslået som **På lager**, `limited` som **Begrænset lager**, og serverkontrollen gav 2 poster og 0 feltfejl med de forventede normaliserede værdier.
+

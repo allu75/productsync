@@ -14,6 +14,7 @@ describe('requestImportPreview', () => {
             sourceName: 'supplier.csv',
             format: 'csv',
             discoveredFields: ['sku'],
+            distinctValues: { sku: ['A-1'] },
             recordCount: 1,
             records: [],
             truncated: false,
@@ -71,7 +72,16 @@ describe('requestMappingPreview', () => {
         format: 'csv',
         delimiter: 'semicolon',
         content: 'sku\nA-1',
-        mappings: [{ sourceField: 'sku', target: 'variant.supplierSku' }],
+        mappings: [
+          { sourceField: 'sku', target: 'variant.supplierSku' },
+          {
+            sourceField: 'stock',
+            target: 'variant.supplierStockStatus',
+            stockStatusRules: [
+              { sourceValue: 'limited', targetStatus: 'limited' },
+            ],
+          },
+        ],
       },
       fetchMock,
     );
@@ -82,5 +92,6 @@ describe('requestMappingPreview', () => {
         body: expect.stringContaining('variant.supplierSku'),
       }),
     );
+    expect(fetchMock.mock.calls[0]?.[1]?.body).toContain('stockStatusRules');
   });
 });

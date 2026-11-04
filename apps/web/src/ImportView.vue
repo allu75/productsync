@@ -7,6 +7,7 @@ import {
   type ImportPreview,
   type MappingChoice,
   type MappingPreview,
+  type StockStatus,
 } from './import-client.js';
 
 const MAX_FILE_SIZE = 1_000_000;
@@ -21,6 +22,7 @@ const mappingSelections = ref<Record<string, MappingChoice | ''>>({});
 const mappingPreview = ref<MappingPreview | null>(null);
 const mappingLoading = ref(false);
 const mappingError = ref('');
+const stockStatusSelections = ref<Record<string, Record<string, StockStatus | ''>>>({});
 
 const targetOptions: Array<{ value: MappingChoice; label: string }> = [
   { value: 'group.externalGroupReference', label: 'Produktgruppens reference' },
@@ -32,6 +34,14 @@ const targetOptions: Array<{ value: MappingChoice; label: string }> = [
   { value: 'variant.weightGrams', label: 'Vægt i gram' },
   { value: 'variant.attributeColour', label: 'Variantens farve' },
   { value: 'variant.attributeSize', label: 'Variantens størrelse' },
+  { value: 'variant.supplierStockStatus', label: 'Leverandørens lagerstatus' },
+];
+
+const stockStatusOptions: Array<{ value: StockStatus; label: string }> = [
+  { value: 'available', label: 'På lager' },
+  { value: 'limited', label: 'Begrænset lager' },
+  { value: 'unavailable', label: 'Ikke på lager' },
+  { value: 'unknown', label: 'Ukendt' },
 ];
 
 const fileDescription = computed(() => {
@@ -66,7 +76,29 @@ function suggestedTarget(field: string): MappingChoice | '' {
   if (normalized.includes('weight')) return 'variant.weightGrams';
   if (normalized.includes('colour') || normalized.includes('color')) return 'variant.attributeColour';
   if (normalized === 'size' || normalized.includes('størrelse')) return 'variant.attributeSize';
+  if (normalized.includes('stock') || normalized.includes('lager')) return 'variant.supplierStockStatus';
   return '';
+}
+
+function distinctSourceValues(field: string): string[] {
+  if (!preview.value) return [];
+  if (preview.value.distinctValues[field]) {
+    return preview.value.distinctValues[field];
+  }
+  return [...new Set(
+    preview.value.records
+      .map((record) => record.values[field]?.trim())
+      .filter((value): value is string => Boolean(value)),
+  )];
+}
+
+function suggestedStockStatus(value: string): StockStatus | '' {
+  switch (value.toLocaleLowerCase('en-US')) {
+    case 'available': return 'available';
+    case 'limited': return 'limited';
+    case 'unavailable': return 'unavailable';
+    default: return '';
+  }
 }
 
 async function createPreview() {
@@ -94,6 +126,14 @@ async function createPreview() {
     mappingSelections.value = Object.fromEntries(
       preview.value.discoveredFields.map((field) => [field, suggestedTarget(field)]),
     );
+    stockStatusSelections.value = Object.fromEntries(
+      preview.value.discoveredFields.map((field) => [
+        field,
+        Object.fromEntries(
+          distinctSourceValues(field).map((value) => [value, suggestedStockStatus(value)]),
+        ),
+      ]),
+    );
     mappingPreview.value = null;
   } catch (error) {
     errorMessage.value =
@@ -111,13 +151,31 @@ async function previewConnections() {
   mappingPreview.value = null;
   const mappings = Object.entries(mappingSelections.value)
     .filter((entry): entry is [string, MappingChoice] => entry[1] !== '')
-    .map(([sourceField, target]) => ({ sourceField, target }));
+    .map(([sourceField, target]) => ({
+      sourceField,
+      target,
+      ...(target === 'variant.supplierStockStatus'
+        ? {
+            stockStatusRules: Object.entries(stockStatusSelections.value[sourceField] ?? {})
+              .filter((entry): entry is [string, StockStatus] => entry[1] !== '')
+              .map(([sourceValue, targetStatus]) => ({ sourceValue, targetStatus })),
+          }
+        : {}),
+    }));
   if (mappings.length === 0) {
     mappingError.value = 'Forbind mindst ét leverandørfelt for at fortsætte.';
     return;
   }
   if (new Set(mappings.map((mapping) => mapping.target)).size !== mappings.length) {
     mappingError.value = 'Det samme ProductSync-felt må kun vælges én gang.';
+    return;
+  }
+  const incompleteStockField = mappings.find(
+    (mapping) => mapping.target === 'variant.supplierStockStatus' &&
+      mapping.stockStatusRules?.length !== distinctSourceValues(mapping.sourceField).length,
+  );
+  if (incompleteStockField) {
+    mappingError.value = 'Vælg betydningen af alle leverandørens lagerværdier.';
     return;
   }
 
@@ -246,13 +304,20 @@ async function previewConnections() {
         </div>
       </div>
       <div class="mapping-list">
-        <label
+        <div
           v-for="field in preview.discoveredFields"
           :key="field"
         >
-          <span><code>{{ field }}</code></span>
-          <select v-model="mappingSelections[field]">
-            <option value="">Brug ikke dette felt</option>
+          <label :for="`mapping-${field}`">
+            <code>{{ field }}</code>
+          </label>
+          <select
+            :id="`mapping-${field}`"
+            v-model="mappingSelections[field]"
+          >
+            <option value="">
+              Brug ikke dette felt
+            </option>
             <option
               v-for="option in targetOptions"
               :key="option.value"
@@ -261,7 +326,30 @@ async function previewConnections() {
               {{ option.label }}
             </option>
           </select>
-        </label>
+          <div
+            v-if="mappingSelections[field] === 'variant.supplierStockStatus'"
+            class="stock-rule-list"
+          >
+            <label
+              v-for="sourceValue in distinctSourceValues(field)"
+              :key="sourceValue"
+            >
+              <span><code>{{ sourceValue }}</code> betyder</span>
+              <select v-model="stockStatusSelections[field]![sourceValue]">
+                <option value="">
+                  Vælg betydning
+                </option>
+                <option
+                  v-for="option in stockStatusOptions"
+                  :key="option.value"
+                  :value="option.value"
+                >
+                  {{ option.label }}
+                </option>
+              </select>
+            </label>
+          </div>
+        </div>
       </div>
       <p
         v-if="mappingError"

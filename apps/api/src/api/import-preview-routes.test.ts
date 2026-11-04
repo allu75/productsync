@@ -60,6 +60,7 @@ describe('import preview HTTP API', () => {
         sourceName: 'supplier.csv',
         format: 'csv',
         discoveredFields: ['sku', 'name'],
+        distinctValues: { sku: ['A-1', 'A-2'], name: ['Hjul', 'Deck'] },
         recordCount: 2,
         truncated: false,
       },
@@ -109,13 +110,20 @@ describe('import preview HTTP API', () => {
         sourceName: 'supplier.csv',
         format: 'csv',
         delimiter: 'semicolon',
-        content: 'parent;sku;cost;colour;size\nFAMILY-1; ITEM-1 ;249,95;Blue;M',
+        content: 'parent;sku;cost;colour;size;stock\nFAMILY-1; ITEM-1 ;249,95;Blue;M;limited',
         mappings: [
           { sourceField: 'parent', target: 'group.externalGroupReference' },
           { sourceField: 'sku', target: 'variant.supplierSku' },
           { sourceField: 'cost', target: 'variant.purchasePriceDkk' },
           { sourceField: 'colour', target: 'variant.attributeColour' },
           { sourceField: 'size', target: 'variant.attributeSize' },
+          {
+            sourceField: 'stock',
+            target: 'variant.supplierStockStatus',
+            stockStatusRules: [
+              { sourceValue: 'limited', targetStatus: 'limited' },
+            ],
+          },
         ],
       }),
     });
@@ -148,6 +156,13 @@ describe('import preview HTTP API', () => {
                   unit: null,
                 },
                 result: { success: true, value: 'M' },
+              },
+              {
+                target: {
+                  kind: 'field',
+                  field: 'variant.supplierStock.status',
+                },
+                result: { success: true, value: 'limited' },
               },
             ],
           },

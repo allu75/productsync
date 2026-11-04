@@ -47,7 +47,13 @@ const mappingChoiceSchema = z.enum([
   'variant.weightGrams',
   'variant.attributeColour',
   'variant.attributeSize',
+  'variant.supplierStockStatus',
 ]);
+
+const stockStatusRuleSchema = z.object({
+  sourceValue: z.string().trim().min(1).max(255),
+  targetStatus: z.enum(['available', 'limited', 'unavailable', 'unknown']),
+});
 
 const mappingPreviewRequestSchema = previewRequestSchema.and(
   z.object({
@@ -56,10 +62,24 @@ const mappingPreviewRequestSchema = previewRequestSchema.and(
         z.object({
           sourceField: z.string().trim().min(1).max(255),
           target: mappingChoiceSchema,
+          stockStatusRules: z.array(stockStatusRuleSchema).min(1).max(50).optional(),
         }),
       )
       .min(1)
       .max(20),
+  }).superRefine((input, context) => {
+    input.mappings.forEach((mapping, index) => {
+      if (
+        mapping.target === 'variant.supplierStockStatus' &&
+        !mapping.stockStatusRules
+      ) {
+        context.addIssue({
+          code: 'custom',
+          path: ['mappings', index, 'stockStatusRules'],
+          message: 'Leverandørens lagerværdier skal have en valgt betydning.',
+        });
+      }
+    });
   }),
 );
 
@@ -68,6 +88,7 @@ type MappingChoice = z.infer<typeof mappingChoiceSchema>;
 function mappingForChoice(
   sourceField: string,
   choice: MappingChoice,
+  stockStatusRules: z.infer<typeof stockStatusRuleSchema>[] = [],
 ): FieldMapping {
   const textTransformations: MappingTransformation[] = [
     { kind: 'trim' },
@@ -107,6 +128,19 @@ function mappingForChoice(
       name: choice === 'variant.attributeColour' ? 'Farve' : 'Størrelse',
       unit: null,
     };
+  } else if (choice === 'variant.supplierStockStatus') {
+    target = {
+      kind: 'field',
+      field: 'variant.supplierStock.status',
+    };
+    transformations = [
+      ...textTransformations,
+      {
+        kind: 'map-stock-status',
+        caseSensitive: false,
+        values: stockStatusRules,
+      },
+    ];
   } else {
     target = { kind: 'field', field: choice };
   }
@@ -152,6 +186,16 @@ export function createImportPreviewRouter(): Router {
           sourceName: document.sourceName,
           format: document.format,
           discoveredFields: document.discoveredFields,
+          distinctValues: Object.fromEntries(
+            document.discoveredFields.map((field) => [
+              field,
+              [...new Set(
+                document.records
+                  .map((record) => record.values[field]?.trim())
+                  .filter((value): value is string => Boolean(value)),
+              )].slice(0, 50),
+            ]),
+          ),
           recordCount: document.records.length,
           records: document.records.slice(0, 5),
           truncated: document.records.length > 5,
@@ -203,7 +247,11 @@ export function createImportPreviewRouter(): Router {
             : { format: 'xml', recordPath: input.data.recordPath! },
         groupingSourceField: groupingMapping?.sourceField ?? null,
         mappings: input.data.mappings.map((mapping) =>
-          mappingForChoice(mapping.sourceField, mapping.target),
+          mappingForChoice(
+            mapping.sourceField,
+            mapping.target,
+            mapping.stockStatusRules,
+          ),
         ),
       });
 

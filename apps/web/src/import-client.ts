@@ -10,6 +10,7 @@ export type ImportPreview = {
   sourceName: string;
   format: 'csv' | 'xml';
   discoveredFields: string[];
+  distinctValues: Record<string, string[]>;
   recordCount: number;
   records: ImportPreviewRecord[];
   truncated: boolean;
@@ -24,7 +25,10 @@ export type MappingChoice =
   | 'variant.purchasePriceDkk'
   | 'variant.weightGrams'
   | 'variant.attributeColour'
-  | 'variant.attributeSize';
+  | 'variant.attributeSize'
+  | 'variant.supplierStockStatus';
+
+export type StockStatus = 'available' | 'limited' | 'unavailable' | 'unknown';
 
 export type MappingPreview = {
   success: boolean;
@@ -62,6 +66,8 @@ function isPreview(value: unknown): value is ImportPreview {
     (preview.format === 'csv' || preview.format === 'xml') &&
     Array.isArray(preview.discoveredFields) &&
     preview.discoveredFields.every((field) => typeof field === 'string') &&
+    Boolean(preview.distinctValues) &&
+    typeof preview.distinctValues === 'object' &&
     typeof preview.recordCount === 'number' &&
     Array.isArray(preview.records) &&
     typeof preview.truncated === 'boolean'
@@ -107,7 +113,14 @@ export async function requestMappingPreview(
     content: string;
     delimiter?: 'comma' | 'semicolon';
     recordPath?: string;
-    mappings: Array<{ sourceField: string; target: MappingChoice }>;
+    mappings: Array<{
+      sourceField: string;
+      target: MappingChoice;
+      stockStatusRules?: Array<{
+        sourceValue: string;
+        targetStatus: StockStatus;
+      }>;
+    }>;
   },
   fetchImplementation: typeof fetch = fetch,
 ): Promise<MappingPreview> {
