@@ -21,6 +21,10 @@ import {
   createSupplierMappingProfileRouter,
   type SupplierMappingProfileApiDependencies,
 } from './api/supplier-mapping-profile-routes.js';
+import {
+  createManualMatchDecisionRouter,
+  type ManualMatchDecisionApiDependencies,
+} from './api/manual-match-decision-routes.js';
 
 export function createApp(
   options: {
@@ -30,6 +34,7 @@ export function createApp(
     userAdministration?: UserAdministrationHttpDependencies;
     importPreview?: boolean | ImportPreviewApiDependencies;
     supplierMappingProfiles?: SupplierMappingProfileApiDependencies;
+    manualMatchDecisions?: ManualMatchDecisionApiDependencies;
   } = {},
 ) {
   const app = express();
@@ -75,6 +80,15 @@ export function createApp(
     app.use(
       '/api',
       createSupplierMappingProfileRouter(options.supplierMappingProfiles),
+    );
+  }
+  if (options.manualMatchDecisions) {
+    if (!options.authenticationApi) {
+      throw new Error('Manuelle matchbeslutninger kræver sessionautentificering.');
+    }
+    app.use(
+      '/api',
+      createManualMatchDecisionRouter(options.manualMatchDecisions),
     );
   }
   if (options.synchronization) {

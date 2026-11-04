@@ -611,10 +611,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Kun at gemme det seneste valg blev fravalgt, fordi historikken forsvinder. At gemme bruger-id og tidspunkt fra browseren blev fravalgt, fordi auditidentiteten skal komme fra den validerede serversession.
 - **Konsekvens:** Databasen får en særskilt beslutningstabel med reference til brugeren og eksterne PrestaShop-id'er. Et senere repository og API skal validere dokumentet, håndtere gentagne requests idempotent og vælge den seneste gyldige beslutning. Dette trin skriver ikke til PrestaShop.
 
+## D-068 — Matchbeslutninger modtages gennem en sessionsbeskyttet, idempotent API
+
+- **Dato:** 2026-11-04
+- **Status:** Accepteret
+- **Beslutning:** Browseren sender beslutnings-id, importreference, det viste automatiske matchøjebliksbillede og medarbejderens valg. Serveren fastsætter den personlige bruger og tidspunktet fra den validerede session og serveruret, validerer hele dokumentet og gemmer det append-only.
+- **Begrundelse:** Auditoplysninger må ikke kunne vælges af browseren. Et beslutnings-id gør samtidig et sikkert genforsøg muligt, hvis forbindelsen afbrydes efter lagring.
+- **Alternativer:** Bruger-id og tidspunkt fra browseren blev fravalgt som utroværdige auditdata. Automatisk godkendelse eller oprettelse af en ændringsplan blev fravalgt, fordi et gemt matchvalg fortsat skal være adskilt fra en senere godkendelse og skrivning.
+- **Konsekvens:** En identisk gentagelse returnerer den eksisterende beslutning, mens samme id med ændret indhold afvises. API'et starter ingen import, opretter ingen ændringsplan og skriver ikke til PrestaShop. Matchøjebliksbilledet er dokumentation for det viste grundlag og bliver ikke i sig selv en autoritativ skriveinstruktion.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-068 — Kort titel
+## D-069 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

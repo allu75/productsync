@@ -1031,3 +1031,12 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - API-testsuiten bestod 53 testfiler og 298 tests. Typekontrol og lint bestod også.
 - MySQL-kontrollen gemte og genindlæste en midlertidig beslutning, accepterede en identisk gentagelse uden dublet og afviste samme id med andet indhold. Testposten blev ryddet op, og der blev ikke udført import eller PrestaShop-skrivning.
 
+## Beskyttet API til manuelle matchbeslutninger
+
+- Der blev tilføjet et sessionsbeskyttet endpoint til append-only lagring af medarbejderens matchvalg.
+- Browseren kan ikke fastsætte auditbrugeren eller tidspunktet; begge værdier kommer fra den validerede serversession og serveruret.
+- Requesten valideres strengt med det viste matchøjebliksbillede og handlingen `select-existing`, `create-new` eller `ignore`.
+- Identiske genforsøg med samme beslutnings-id returnerer den gemte beslutning, mens modstridende genbrug af id'et afvises med konflikt.
+- API'et er monteret med det eksisterende repository. Det opretter ingen ændringsplan og skriver ikke til PrestaShop.
+- API-typekontrollen bestod. Den målrettede Vitest-kørsel kunne ikke starte i Codex-miljøet på grund af Windows-fejlen `spawn EPERM`; testen skal køres i brugerens PowerShell.
+

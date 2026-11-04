@@ -25,6 +25,10 @@ import {
   updateSupplierMappingProfile,
 } from './db/supplier-mapping-profile-repository.js';
 import { buildPrestaShopMatchTargetIndex } from './adapters/prestashop/match-target-index.js';
+import {
+  findManualMatchDecision,
+  saveManualMatchDecision,
+} from './db/manual-match-decision-repository.js';
 
 const environment = loadEnvironment();
 const prestaShopEnvironment = loadPrestaShopWriteEnvironment();
@@ -57,6 +61,12 @@ const app = createApp({
         actorUserId,
         expectedVersion,
       ),
+  },
+  manualMatchDecisions: {
+    findDecision: (decisionId) =>
+      findManualMatchDecision(database, decisionId),
+    saveDecision: (decision) =>
+      saveManualMatchDecision(database, decision),
   },
   authenticationApi: {
     login: (email, password) => loginWithPassword(database, email, password),
