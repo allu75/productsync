@@ -993,3 +993,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Typekontrol og lint bestod. Brugeren kørte testsuiterne: API 52 testfiler og 294 tests, web 5 testfiler og 24 tests samt kontrakter 2 testfiler og 2 tests. Alle tre Playwright-scenarier bestod.
 - Ved manuel kontrol mod den rigtige lokale server og MySQL blev **Alternate supplier CSV (version 1)** hentet, alle 9 feltforbindelser blev udfyldt, og serverkontrollen gav 2 poster og 0 feltfejl uden import eller PrestaShop-skrivning.
 
+## Skrivefri produkt- og variantforhåndsvisning
+
+- Den sessionsbeskyttede feltkontrol genbruger nu serverens eksisterende normaliseringsmotor til at gruppere leverandørposter og opbygge varianter. Browseren modtager højst 20 produktgrupper samt samlet gruppe- og fejlantal.
+- Vue viser gruppereference, variantnavn, SKU, EAN, fleksible egenskaber, indkøbspris, vægt og informativ leverandørlagerstatus. Manglende EAN markeres som en synlig datamangel.
+- Produktdata bliver ikke gemt, matchet eller sendt til PrestaShop. Det efterfølgende produktmatch er fortsat et særskilt trin.
+- Typekontrol og lint bestod. Brugeren kørte testsuiterne: API 52 testfiler og 294 tests, web 5 testfiler og 24 tests samt kontrakter 2 testfiler og 2 tests. Alle tre Playwright-scenarier bestod.
+- Ved manuel kontrol blev `FAMILY-10` vist som én produktgruppe med to varianter. Farve, størrelse, pris, vægt og lagerstatus blev vist korrekt, og varianten `ITEM-10-RED` blev markeret med manglende EAN. Vægten `0 g` blev identificeret som en senere datakvalitetsregel.
+

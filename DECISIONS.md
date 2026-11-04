@@ -575,10 +575,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Automatisk fortsættelse uden kontrol blev fravalgt som for risikabelt. At kopiere ukendte eller ikke-understøttede forbindelser skjult blev fravalgt, fordi brugeren skal kunne forstå og efterprøve resultatet.
 - **Konsekvens:** Valg af profil starter ingen import og skriver ikke til PrestaShop. Valg af standardforslag gendanner filbaserede forslag. Ugyldige profilsvar afvises, og en profil med en anden filtype anvendes ikke.
 
+## D-064 — Normaliserede produktgrupper forhåndsvises før match
+
+- **Dato:** 2026-11-04
+- **Status:** Accepteret
+- **Beslutning:** Efter en vellykket feltkontrol viser ProductSync en skrivefri forhåndsvisning af de normaliserede produktgrupper og deres varianter. Visningen omfatter gruppereference, variantnavn, SKU, EAN, egenskaber, indkøbspris, vægt og informativ leverandørlagerstatus. Manglende EAN markeres synligt.
+- **Begrundelse:** Brugeren skal kunne kontrollere, hvordan leverandørrækkerne bliver samlet og fortolket, før systemet forsøger produktmatch eller opretter en ændringsplan. Det gør transformationsfejl og manglende identifikatorer forståelige tidligt i flowet.
+- **Alternativer:** At gå direkte fra feltforbindelser til automatisk match blev fravalgt, fordi grupperings- og normaliseringsfejl ellers bliver sværere at opdage. At bygge en separat normaliseringslogik i Vue blev fravalgt; serverens eksisterende motor er autoritativ.
+- **Konsekvens:** Serveren returnerer højst 20 produktgrupper til visningen, men oplyser samlet antal og fejlantal. Produktdata gemmes, matches eller sendes ikke til PrestaShop. Værdier som vægt `0` skal senere indgå i en eksplicit datakvalitetspolitik.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-064 — Kort titel
+## D-065 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

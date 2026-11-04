@@ -129,6 +129,14 @@ td strong, .muted-id { display: block; }
 .profile-selector { display: grid; gap: .4rem; max-width: 38rem; margin-bottom: 1rem; font-weight: 700; }
 .profile-selector small { color: #637168; font-weight: 400; }
 .profile-application-message { margin: 1rem 0 0; padding: .85rem 1rem; border: 1px solid #b8ddca; border-radius: 9px; background: #e8f6ee; color: #1f6249; }
+.normalized-preview-card { margin-bottom: 1.25rem; padding: 1.5rem; display: grid; gap: 1.25rem; border: 1px solid #cbd8d0; border-radius: 16px; background: #fff; }
+.normalized-product { overflow: hidden; border: 1px solid #dbe1dc; border-radius: 12px; }
+.normalized-product-heading { padding: 1rem 1.25rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; background: #f7f9f7; }
+.normalized-product-heading span:first-child { color: #607067; font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.normalized-product-heading h3 { margin: .2rem 0 0; font-size: 1.15rem; }
+.normalized-product-heading p { margin: .3rem 0 0; color: #607067; font-size: .85rem; }
+.candidate-warning { margin: 1rem; padding: .8rem 1rem; border-radius: 9px; background: #fff2dd; color: #7b5116; font-size: .88rem; }
+.missing-value { display: inline-flex; padding: .25rem .5rem; border-radius: 999px; background: #fff2dd; color: #85540e; font-size: .75rem; font-weight: 800; white-space: nowrap; }
 
 @media (max-width: 800px) {
   .login-page { grid-template-columns: 1fr; }

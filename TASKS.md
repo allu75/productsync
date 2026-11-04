@@ -137,6 +137,7 @@
 - [x] Montér og verificér en sessionsbeskyttet API til læsning, oprettelse og versionssikker opdatering af leverandørprofiler.
 - [x] Lad brugeren navngive og gemme servervaliderede feltforbindelser som leverandørprofil version 1 uden at starte import.
 - [x] Genbrug en eksisterende leverandørprofil i importflowet og kræv ny skrivefri kontrol af forbindelserne.
+- [x] Vis skrivefri, normaliserede produktgrupper og varianter før produktmatch.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering
@@ -149,6 +150,7 @@
 - [x] Afgræns understøttede CSV- og XML-strukturer for MVP'en.
 - [x] Design leverandørprofil, mappingvalidering og forhåndsvisning.
 - [ ] Vis forståelige valideringsfejl med række/element og felt.
+- [ ] Fastlæg datakvalitetsregler for mistænkelige nulværdier som vægt `0`.
 
 ### PrestaShop-adapter
 

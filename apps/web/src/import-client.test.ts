@@ -73,7 +73,17 @@ describe('requestMappingPreview', () => {
     };
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(JSON.stringify({
-        mappingPreview: { success: true, records: [], profileDocument },
+        mappingPreview: {
+          success: true,
+          records: [],
+          profileDocument,
+          normalizedPreview: {
+            candidateCount: 1,
+            issueCount: 0,
+            truncated: false,
+            candidates: [],
+          },
+        },
       }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
@@ -107,5 +117,6 @@ describe('requestMappingPreview', () => {
     );
     expect(fetchMock.mock.calls[0]?.[1]?.body).toContain('stockStatusRules');
     expect(result.profileDocument).toEqual(profileDocument);
+    expect(result.normalizedPreview?.candidateCount).toBe(1);
   });
 });

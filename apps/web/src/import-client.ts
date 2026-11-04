@@ -36,6 +36,7 @@ export type MappingPreview = {
   fieldErrorCount?: number;
   profileIssues?: { message: string }[];
   profileDocument?: SupplierMappingProfileDocument;
+  normalizedPreview?: NormalizedPreview;
   records?: Array<{
     sourceRecordIndex: number;
     status: 'ready' | 'has-errors';
@@ -46,6 +47,37 @@ export type MappingPreview = {
         | { success: true; value: string | number | null }
         | { success: false; error: { message: string } };
     }>;
+  }>;
+};
+
+export type NormalizedPreview = {
+  candidateCount: number;
+  issueCount: number;
+  truncated: boolean;
+  candidates: Array<{
+    candidateKey: string;
+    requiresManualGrouping: boolean;
+    issues: Array<{ code: string; message: string }>;
+    product: {
+      externalGroupReference: string | null;
+      name: string | null;
+      variants: Array<{
+        sourceRecordIndex: number;
+        supplierSku: string | null;
+        ean: string | null;
+        name: string | null;
+        attributes: Array<{ name: string; value: string; unit: string | null }>;
+        dimensions: { weightGrams: number | null };
+        purchasePrice: {
+          decimalAmount: string;
+          currency: string;
+          taxBasis: 'unknown' | 'exclusive' | 'inclusive';
+        } | null;
+        supplierStock: {
+          status: 'unavailable' | 'limited' | 'available' | 'unknown';
+        } | null;
+      }>;
+    };
   }>;
 };
 

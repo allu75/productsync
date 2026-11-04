@@ -149,6 +149,35 @@ describe('import preview HTTP API', () => {
             }),
           ]),
         },
+        normalizedPreview: {
+          candidateCount: 1,
+          issueCount: 0,
+          truncated: false,
+          candidates: [
+            {
+              candidateKey: 'group:FAMILY-1',
+              requiresManualGrouping: false,
+              product: {
+                externalGroupReference: 'FAMILY-1',
+                variants: [
+                  {
+                    supplierSku: 'ITEM-1',
+                    attributes: [
+                      { name: 'Farve', value: 'Blue', unit: null },
+                      { name: 'Størrelse', value: 'M', unit: null },
+                    ],
+                    purchasePrice: {
+                      decimalAmount: '249.95',
+                      currency: 'DKK',
+                      taxBasis: 'unknown',
+                    },
+                    supplierStock: expect.objectContaining({ status: 'limited' }),
+                  },
+                ],
+              },
+            },
+          ],
+        },
         records: [
           {
             fields: [

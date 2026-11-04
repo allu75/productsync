@@ -175,6 +175,50 @@ test('previews a CSV file without importing it', async ({ page }) => {
               },
             ],
           },
+          normalizedPreview: {
+            candidateCount: 1,
+            issueCount: 0,
+            truncated: false,
+            candidates: [
+              {
+                candidateKey: 'group:FAMILY-10',
+                requiresManualGrouping: false,
+                issues: [],
+                product: {
+                  externalGroupReference: 'FAMILY-10',
+                  name: null,
+                  variants: [
+                    {
+                      sourceRecordIndex: 0,
+                      supplierSku: 'ITEM-10-BLUE',
+                      ean: '5701234567898',
+                      name: 'Protective gear, blue',
+                      attributes: [
+                        { name: 'Farve', value: 'Blue', unit: null },
+                        { name: 'Størrelse', value: 'M', unit: null },
+                      ],
+                      dimensions: { weightGrams: 780 },
+                      purchasePrice: { decimalAmount: '249.95', currency: 'DKK', taxBasis: 'unknown' },
+                      supplierStock: { status: 'available' },
+                    },
+                    {
+                      sourceRecordIndex: 1,
+                      supplierSku: 'ITEM-10-RED',
+                      ean: null,
+                      name: 'Protective gear, red',
+                      attributes: [
+                        { name: 'Farve', value: 'Red', unit: null },
+                        { name: 'Størrelse', value: 'L', unit: null },
+                      ],
+                      dimensions: { weightGrams: 0 },
+                      purchasePrice: { decimalAmount: '249.95', currency: 'DKK', taxBasis: 'unknown' },
+                      supplierStock: { status: 'limited' },
+                    },
+                  ],
+                },
+              },
+            ],
+          },
           records: [
             {
               sourceRecordIndex: 0,
@@ -322,6 +366,15 @@ test('previews a CSV file without importing it', async ({ page }) => {
     page.getByRole('heading', { name: 'Felterne kan forbindes' }),
   ).toBeVisible();
   await expect(page.getByText('Klar til næste trin')).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Sådan bliver produkterne forstået' }),
+  ).toBeVisible();
+  await expect(page.getByText('Reference: FAMILY-10')).toBeVisible();
+  await expect(page.getByText('2 varianter')).toBeVisible();
+  await expect(page.getByText('Mangler EAN')).toBeVisible();
+  await expect(
+    page.getByText('Produktgrupperne er ikke gemt, matchet eller sendt til PrestaShop.'),
+  ).toBeVisible();
   await expect(
     page.getByText('Forbindelserne er kun forhåndsvist og er endnu ikke gemt.'),
   ).toBeVisible();

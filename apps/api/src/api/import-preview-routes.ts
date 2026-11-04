@@ -4,6 +4,7 @@ import type { AuthenticatedUser } from '../auth/auth-service.js';
 import { CsvSourceError, parseCsvSource } from '../importing/csv-parser.js';
 import { XmlSourceError, parseXmlSource } from '../importing/xml-parser.js';
 import { createMappingPreview } from '../importing/mapping-preview.js';
+import { buildNormalizedProductCandidates } from '../importing/normalized-candidate-builder.js';
 import type {
   FieldMapping,
   MappingTarget,
@@ -256,6 +257,13 @@ export function createImportPreviewRouter(): Router {
         ),
       };
       const result = createMappingPreview(document, temporaryProfile);
+      const normalizedPreview = result.success
+        ? buildNormalizedProductCandidates(
+            result,
+            temporaryProfile,
+            'temporary-preview',
+          )
+        : null;
 
       response.json({
         mappingPreview:
@@ -267,6 +275,12 @@ export function createImportPreviewRouter(): Router {
                   source: temporaryProfile.source,
                   groupingSourceField: temporaryProfile.groupingSourceField,
                   mappings: temporaryProfile.mappings,
+                },
+                normalizedPreview: normalizedPreview && {
+                  candidateCount: normalizedPreview.candidateCount,
+                  issueCount: normalizedPreview.issueCount,
+                  candidates: normalizedPreview.candidates.slice(0, 20),
+                  truncated: normalizedPreview.candidateCount > 20,
                 },
               }
             : result,

@@ -144,6 +144,20 @@ function suggestedStockStatus(value: string): StockStatus | '' {
   }
 }
 
+function stockStatusLabel(status: StockStatus | undefined) {
+  return stockStatusOptions.find((option) => option.value === status)?.label ?? 'Ikke oplyst';
+}
+
+function attributeLabel(
+  attributes: Array<{ name: string; value: string; unit: string | null }>,
+) {
+  return attributes.length === 0
+    ? '—'
+    : attributes
+        .map((attribute) => `${attribute.name}: ${attribute.value}${attribute.unit ? ` ${attribute.unit}` : ''}`)
+        .join(' · ');
+}
+
 function mappingChoiceForTarget(
   target: Record<string, unknown>,
 ): MappingChoice | '' {
@@ -608,6 +622,95 @@ onMounted(loadProfiles);
     </section>
 
     <section
+      v-if="mappingPreview?.success && mappingPreview.normalizedPreview"
+      class="normalized-preview-card"
+      aria-labelledby="normalized-preview-heading"
+    >
+      <div class="preview-summary">
+        <div>
+          <p class="eyebrow">
+            Trin 3 · Produktforhåndsvisning
+          </p>
+          <h2 id="normalized-preview-heading">
+            Sådan bliver produkterne forstået
+          </h2>
+          <p>
+            {{ mappingPreview.normalizedPreview.candidateCount }} produktgruppe ·
+            {{ mappingPreview.normalizedPreview.issueCount }} grupperingsfejl
+          </p>
+        </div>
+        <span class="safety-badge">Kun forhåndsvisning</span>
+      </div>
+
+      <article
+        v-for="candidate in mappingPreview.normalizedPreview.candidates"
+        :key="candidate.candidateKey"
+        class="normalized-product"
+      >
+        <div class="normalized-product-heading">
+          <div>
+            <span>Produktgruppe</span>
+            <h3>{{ candidate.product.name ?? candidate.product.externalGroupReference ?? 'Uden produktnavn' }}</h3>
+            <p v-if="candidate.product.externalGroupReference">
+              Reference: {{ candidate.product.externalGroupReference }}
+            </p>
+          </div>
+          <span class="count-badge">{{ candidate.product.variants.length }} varianter</span>
+        </div>
+
+        <div
+          v-if="candidate.requiresManualGrouping || candidate.issues.length > 0"
+          class="candidate-warning"
+        >
+          {{ candidate.issues[0]?.message ?? 'Produktet kræver manuel gruppering.' }}
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Variant</th><th>SKU</th><th>EAN</th><th>Egenskaber</th>
+                <th>Indkøbspris</th><th>Vægt</th><th>Leverandørlager</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="variant in candidate.product.variants"
+                :key="variant.sourceRecordIndex"
+              >
+                <td>{{ variant.name ?? '—' }}</td>
+                <td>{{ variant.supplierSku ?? '—' }}</td>
+                <td>
+                  <span v-if="variant.ean">{{ variant.ean }}</span>
+                  <span
+                    v-else
+                    class="missing-value"
+                  >Mangler EAN</span>
+                </td>
+                <td>{{ attributeLabel(variant.attributes) }}</td>
+                <td>
+                  {{ variant.purchasePrice ? `${variant.purchasePrice.decimalAmount} ${variant.purchasePrice.currency}` : '—' }}
+                </td>
+                <td>{{ variant.dimensions.weightGrams === null ? '—' : `${variant.dimensions.weightGrams} g` }}</td>
+                <td>{{ stockStatusLabel(variant.supplierStock?.status) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <p
+        v-if="mappingPreview.normalizedPreview.truncated"
+        class="preview-note"
+      >
+        Kun de første 20 produktgrupper vises.
+      </p>
+      <p class="preview-note">
+        Produktgrupperne er ikke gemt, matchet eller sendt til PrestaShop.
+      </p>
+    </section>
+
+    <section
       v-if="mappingPreview?.success"
       class="mapping-result"
       aria-labelledby="mapping-result-heading"
@@ -660,7 +763,7 @@ onMounted(loadProfiles);
       <div class="form-heading">
         <div>
           <p class="eyebrow">
-            Trin 3
+            Trin 4
           </p>
           <h2 id="profile-save-heading">
             Gem forbindelserne
