@@ -22,7 +22,9 @@ export type MappingChoice =
   | 'variant.ean'
   | 'variant.name'
   | 'variant.purchasePriceDkk'
-  | 'variant.weightGrams';
+  | 'variant.weightGrams'
+  | 'variant.attributeColour'
+  | 'variant.attributeSize';
 
 export type MappingPreview = {
   success: boolean;

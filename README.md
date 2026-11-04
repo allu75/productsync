@@ -73,6 +73,8 @@ Import-siden kan forhåndsvise en lokal CSV- eller XML-fil på højst 1 MB. CSV 
 
 Efter filkontrollen kan brugeren under **Forbind felter** vælge betydningen af leverandørens felter eller fravælge dem. ProductSync foreslår almindelige forbindelser og viser oprindelige samt fortolkede værdier gennem den eksisterende mappingmotor. Forbindelserne er stadig midlertidige og gemmes ikke i dette trin.
 
+Farve og størrelse behandles som fleksible variantegenskaber med navnene `Farve` og `Størrelse`. Det samme mønster kan senere udvides med andre leverandørafhængige egenskaber uden nye faste felter i kernemodellen.
+
 Login-, sessions-, brugeradministrations- og synkroniseringsruterne er monteret med den lokale MySQL-database. Synkroniseringsruterne kræver en valideret session, og udførelse kræver administratorrollen samt eksplicit bekræftelse. Adgangskoder og sessionstokens må ikke kopieres til dokumentation eller logs.
 
 Med API-serveren kørende kan det lokale autentificeringsflow verificeres uden at vise adgangskode eller cookie:

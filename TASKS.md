@@ -131,6 +131,7 @@
 - [x] Implementér en sessionsbeskyttet, skrivefri CSV/XML-forhåndsvisning med filstørrelsesgrænse.
 - [x] Implementér første Vue-importtrin med filvalg, formatindstillinger, fundne felter og højst fem eksempelposter.
 - [x] Implementér og verificér skrivefri feltforbindelse med forslag, eksplicit fravalg og transformerede eksempelværdier.
+- [x] Forbind og verificér farve og størrelse som fleksible, navngivne variantegenskaber.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering

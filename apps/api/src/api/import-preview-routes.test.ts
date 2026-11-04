@@ -109,11 +109,13 @@ describe('import preview HTTP API', () => {
         sourceName: 'supplier.csv',
         format: 'csv',
         delimiter: 'semicolon',
-        content: 'parent;sku;cost\nFAMILY-1; ITEM-1 ;249,95',
+        content: 'parent;sku;cost;colour;size\nFAMILY-1; ITEM-1 ;249,95;Blue;M',
         mappings: [
           { sourceField: 'parent', target: 'group.externalGroupReference' },
           { sourceField: 'sku', target: 'variant.supplierSku' },
           { sourceField: 'cost', target: 'variant.purchasePriceDkk' },
+          { sourceField: 'colour', target: 'variant.attributeColour' },
+          { sourceField: 'size', target: 'variant.attributeSize' },
         ],
       }),
     });
@@ -129,6 +131,24 @@ describe('import preview HTTP API', () => {
               { result: { success: true, value: 'FAMILY-1' } },
               { result: { success: true, value: 'ITEM-1' } },
               { result: { success: true, value: '249.95' } },
+              {
+                target: {
+                  kind: 'named-value',
+                  field: 'variant.attribute',
+                  name: 'Farve',
+                  unit: null,
+                },
+                result: { success: true, value: 'Blue' },
+              },
+              {
+                target: {
+                  kind: 'named-value',
+                  field: 'variant.attribute',
+                  name: 'Størrelse',
+                  unit: null,
+                },
+                result: { success: true, value: 'M' },
+              },
             ],
           },
         ],

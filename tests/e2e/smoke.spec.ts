@@ -128,18 +128,18 @@ test('previews a CSV file without importing it', async ({ page }) => {
         preview: {
           sourceName: 'supplier.csv',
           format: 'csv',
-          discoveredFields: ['sku', 'name'],
+          discoveredFields: ['sku', 'name', 'colour', 'size'],
           recordCount: 2,
           records: [
             {
               recordIndex: 0,
               location: { kind: 'csv-row', rowNumber: 2 },
-              values: { sku: 'A-1', name: 'Hjul' },
+              values: { sku: 'A-1', name: 'Hjul', colour: 'Blue', size: 'M' },
             },
             {
               recordIndex: 1,
               location: { kind: 'csv-row', rowNumber: 3 },
-              values: { sku: 'A-2', name: 'Deck' },
+              values: { sku: 'A-2', name: 'Deck', colour: 'Red', size: 'L' },
             },
           ],
           truncated: false,
@@ -189,11 +189,15 @@ test('previews a CSV file without importing it', async ({ page }) => {
   });
   await page.getByRole('button', { name: 'Vis filens indhold' }).click();
   await expect(page.getByRole('heading', { name: 'supplier.csv' })).toBeVisible();
-  await expect(page.getByText('2 poster · 2 fundne felter')).toBeVisible();
+  await expect(page.getByText('2 poster · 4 fundne felter')).toBeVisible();
   await expect(page.getByText('Hjul')).toBeVisible();
   await expect(
     page.getByText('Der er ikke gemt data eller foretaget ændringer i PrestaShop.'),
   ).toBeVisible();
+  await expect(page.getByLabel('colour')).toHaveValue(
+    'variant.attributeColour',
+  );
+  await expect(page.getByLabel('size')).toHaveValue('variant.attributeSize');
   await page.getByRole('button', { name: 'Kontrollér forbindelser' }).click();
   await expect(
     page.getByRole('heading', { name: 'Felterne kan forbindes' }),

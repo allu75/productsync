@@ -521,10 +521,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Automatisk mapping uden bekræftelse blev fravalgt som for risikabelt. Farve, størrelse og lagerstatus blev ikke presset ind i simple felter, fordi de kræver navngivne variantegenskaber og leverandørspecifikke oversættelsesregler.
 - **Konsekvens:** Midlertidige forbindelser gemmes endnu ikke. Dublette målfelter afvises. Pris fortolkes foreløbigt som DKK med decimalkomma og ukendt momsgrundlag; dette skal kunne konfigureres i leverandørprofilen senere.
 
+## D-058 — Farve og størrelse modelleres som fleksible variantegenskaber
+
+- **Dato:** 2026-11-03
+- **Status:** Accepteret
+- **Beslutning:** Leverandørfelter for farve og størrelse forbindes til navngivne egenskaber på varianten med navnene `Farve` og `Størrelse`, ikke til nye faste felter i den normaliserede variantmodel.
+- **Begrundelse:** Leverandører kan have mange forskellige variantdimensioner. En fælles navngiven egenskabsstruktur understøtter både farve, størrelse og senere værdier som materiale eller diameter uden at udvide kernemodellen for hver leverandør.
+- **Alternativer:** Faste topniveau-felter for farve og størrelse blev fravalgt som mindre generiske. At ignorere felterne blev fravalgt, fordi de er centrale for at skelne varianter og senere oprette PrestaShop-kombinationer.
+- **Konsekvens:** Mappingforslag genkender foreløbigt almindelige engelske feltnavne. Egenskabsnavne og værdier skal senere kobles kontrolleret til PrestaShops attributgrupper og attributværdier.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-058 — Kort titel
+## D-059 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

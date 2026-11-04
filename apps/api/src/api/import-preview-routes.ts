@@ -45,6 +45,8 @@ const mappingChoiceSchema = z.enum([
   'variant.name',
   'variant.purchasePriceDkk',
   'variant.weightGrams',
+  'variant.attributeColour',
+  'variant.attributeSize',
 ]);
 
 const mappingPreviewRequestSchema = previewRequestSchema.and(
@@ -95,6 +97,16 @@ function mappingForChoice(
       { kind: 'parse-decimal', decimalSeparator: 'comma' },
       { kind: 'weight-to-grams', sourceUnit: 'gram' },
     ];
+  } else if (
+    choice === 'variant.attributeColour' ||
+    choice === 'variant.attributeSize'
+  ) {
+    target = {
+      kind: 'named-value',
+      field: 'variant.attribute',
+      name: choice === 'variant.attributeColour' ? 'Farve' : 'Størrelse',
+      unit: null,
+    };
   } else {
     target = { kind: 'field', field: choice };
   }

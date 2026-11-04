@@ -944,3 +944,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - API-testsuiten bestod 50 testfiler og 282 tests; webklienten bestod 4 testfiler og 19 tests. Alle tre Playwright-scenarier bestod efter udvidelsen med feltforbindelser.
 - Brugeren verificerede live `alternate-supplier.csv`: de foreslåede kernefelter gav 2 poster og 0 feltfejl, `249,95` blev fortolket som `249.95`, og manglende EAN forblev tom. UI'et bekræftede, at forbindelserne ikke var gemt.
 
+## Fleksible variantegenskaber for farve og størrelse
+
+- Mappinggrænsen understøtter nu to sikre valg, som omsættes til normaliserede, navngivne variantegenskaber: `Farve` og `Størrelse`.
+- Forslagslogikken genkender `colour`/`color` og `size`, mens brugeren fortsat kan ændre eller fravælge forbindelsen.
+- API-testsuiten bestod fortsat 50 testfiler og 282 tests; webklienten bestod 4 testfiler og 19 tests. Browsertesten blev udvidet med præcise kontroller af begge forslag og bestod 3 af 3 scenarier.
+- Brugeren verificerede live, at `colour` og `size` blev foreslået korrekt, og at `Blue`/`Red` samt `M`/`L` gav 2 poster og 0 feltfejl gennem den rigtige servermotor.
+

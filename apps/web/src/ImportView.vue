@@ -30,6 +30,8 @@ const targetOptions: Array<{ value: MappingChoice; label: string }> = [
   { value: 'variant.name', label: 'Variantnavn' },
   { value: 'variant.purchasePriceDkk', label: 'Indkøbspris i DKK' },
   { value: 'variant.weightGrams', label: 'Vægt i gram' },
+  { value: 'variant.attributeColour', label: 'Variantens farve' },
+  { value: 'variant.attributeSize', label: 'Variantens størrelse' },
 ];
 
 const fileDescription = computed(() => {
@@ -62,6 +64,8 @@ function suggestedTarget(field: string): MappingChoice | '' {
   if (normalized.includes('title') || normalized.includes('name')) return 'variant.name';
   if (normalized.includes('cost') || normalized.includes('purchase')) return 'variant.purchasePriceDkk';
   if (normalized.includes('weight')) return 'variant.weightGrams';
+  if (normalized.includes('colour') || normalized.includes('color')) return 'variant.attributeColour';
+  if (normalized === 'size' || normalized.includes('størrelse')) return 'variant.attributeSize';
   return '';
 }
 
