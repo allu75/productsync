@@ -16,9 +16,26 @@ afterEach(async () => {
   );
 });
 
-async function startApi(authenticated: boolean) {
+async function startApi(authenticated: boolean, withMatchTargets = false) {
   const app = createApp({
-    importPreview: true,
+    importPreview: withMatchTargets
+      ? {
+          loadMatchTargets: vi.fn().mockResolvedValue({
+            productsScanned: 2,
+            destinations: [
+              {
+                productId: 20,
+                variantId: 31,
+                ean: null,
+                sku: 'ITEM-1',
+                productName: 'Protective gear',
+                variantLabel: 'Farve: Blue',
+                active: false,
+              },
+            ],
+          }),
+        }
+      : true,
     authenticationApi: {
       login: vi.fn(),
       logout: vi.fn(),
@@ -99,7 +116,7 @@ describe('import preview HTTP API', () => {
   });
 
   it('previews field connections through the mapping engine', async () => {
-    const baseUrl = await startApi(true);
+    const baseUrl = await startApi(true, true);
     const response = await fetch(`${baseUrl}/api/import/mapping-preview`, {
       method: 'POST',
       headers: {
@@ -176,6 +193,21 @@ describe('import preview HTTP API', () => {
                 ],
               },
             },
+          ],
+        },
+        matchingPreview: {
+          status: 'ready',
+          productsScanned: 2,
+          variants: [
+            expect.objectContaining({
+              candidateKey: 'group:FAMILY-1',
+              status: 'safe-sku',
+              reason: 'SKU_UNIQUE',
+              destination: expect.objectContaining({
+                productId: 20,
+                variantId: 31,
+              }),
+            }),
           ],
         },
         records: [

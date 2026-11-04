@@ -24,6 +24,7 @@ import {
   listSupplierMappingProfiles,
   updateSupplierMappingProfile,
 } from './db/supplier-mapping-profile-repository.js';
+import { buildPrestaShopMatchTargetIndex } from './adapters/prestashop/match-target-index.js';
 
 const environment = loadEnvironment();
 const prestaShopEnvironment = loadPrestaShopWriteEnvironment();
@@ -33,8 +34,16 @@ const prestaShopConnection = {
   apiKey: prestaShopEnvironment.PRESTASHOP_WRITE_API_KEY,
   languageId: prestaShopEnvironment.PRESTASHOP_LANGUAGE_ID,
 };
+const prestaShopReadConnection = {
+  baseUrl: prestaShopEnvironment.PRESTASHOP_BASE_URL,
+  apiKey: prestaShopEnvironment.PRESTASHOP_API_KEY,
+  languageId: prestaShopEnvironment.PRESTASHOP_LANGUAGE_ID,
+};
 const app = createApp({
-  importPreview: true,
+  importPreview: {
+    loadMatchTargets: () =>
+      buildPrestaShopMatchTargetIndex(prestaShopReadConnection),
+  },
   supplierMappingProfiles: {
     listProfiles: () => listSupplierMappingProfiles(database),
     findProfile: (profileId) =>

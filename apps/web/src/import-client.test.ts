@@ -83,6 +83,11 @@ describe('requestMappingPreview', () => {
             truncated: false,
             candidates: [],
           },
+          matchingPreview: {
+            status: 'ready',
+            productsScanned: 21,
+            variants: [],
+          },
         },
       }), {
         status: 200,
@@ -118,5 +123,9 @@ describe('requestMappingPreview', () => {
     expect(fetchMock.mock.calls[0]?.[1]?.body).toContain('stockStatusRules');
     expect(result.profileDocument).toEqual(profileDocument);
     expect(result.normalizedPreview?.candidateCount).toBe(1);
+    expect(result.matchingPreview).toMatchObject({
+      status: 'ready',
+      productsScanned: 21,
+    });
   });
 });

@@ -8,6 +8,7 @@ import {
   type MappingChoice,
   type MappingPreview,
   type StockStatus,
+  type VariantMatchPreview,
 } from './import-client.js';
 import {
   createSupplierMappingProfile,
@@ -156,6 +157,39 @@ function attributeLabel(
     : attributes
         .map((attribute) => `${attribute.name}: ${attribute.value}${attribute.unit ? ` ${attribute.unit}` : ''}`)
         .join(' · ');
+}
+
+function variantMatch(
+  candidateKey: string,
+  sourceVariantIndex: number,
+): VariantMatchPreview | undefined {
+  const matching = mappingPreview.value?.matchingPreview;
+  if (!matching || matching.status !== 'ready') return undefined;
+  return matching.variants.find(
+    (match) =>
+      match.candidateKey === candidateKey &&
+      match.sourceVariantIndex === sourceVariantIndex,
+  );
+}
+
+function matchStatusLabel(match: VariantMatchPreview) {
+  if (match.status === 'safe-ean') return 'Sikkert match via EAN';
+  if (match.status === 'safe-sku') return 'Sikkert match via SKU';
+  if (match.status === 'ambiguous') return 'Kræver manuel vurdering';
+  return 'Intet match';
+}
+
+function matchDestinationLabel(match: VariantMatchPreview | undefined) {
+  if (!match) return 'Afventer';
+  if (!match.destination) {
+    return match.candidates.length > 0
+      ? `${match.candidates.length} mulige produkter`
+      : 'Opret som ny';
+  }
+  const product = match.destination.productName ?? `Produkt ${match.destination.productId}`;
+  return match.destination.variantLabel
+    ? `${product} · ${match.destination.variantLabel}`
+    : product;
 }
 
 function mappingChoiceForTarget(
@@ -526,6 +560,74 @@ onMounted(loadProfiles);
     </section>
 
     <section
+      v-if="mappingPreview?.success && mappingPreview.matchingPreview"
+      class="matching-preview-card"
+      aria-labelledby="matching-preview-heading"
+    >
+      <div class="preview-summary">
+        <div>
+          <p class="eyebrow">
+            Trin 4 · Produktmatch
+          </p>
+          <h2 id="matching-preview-heading">
+            Sammenligning med PrestaShop
+          </h2>
+          <p v-if="mappingPreview.matchingPreview.status === 'ready'">
+            {{ mappingPreview.matchingPreview.productsScanned }} produkter i PrestaShop blev undersøgt.
+          </p>
+          <p v-else>
+            PrestaShop kunne ikke læses lige nu. Feltforbindelserne kan stadig kontrolleres.
+          </p>
+        </div>
+        <span class="safety-badge">Kun forhåndsvisning</span>
+      </div>
+
+      <div
+        v-if="mappingPreview.matchingPreview.status === 'ready'"
+        class="table-scroll"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th>Leverandørvariant</th><th>EAN</th><th>SKU</th>
+              <th>Matchresultat</th><th>PrestaShop</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template
+              v-for="candidate in mappingPreview.normalizedPreview?.candidates ?? []"
+              :key="candidate.candidateKey"
+            >
+              <tr
+                v-for="(variant, variantIndex) in candidate.product.variants"
+                :key="`${candidate.candidateKey}-${variant.sourceRecordIndex}`"
+              >
+                <td>{{ variant.name ?? variant.supplierSku ?? 'Unavngiven variant' }}</td>
+                <td>{{ variant.ean ?? 'Mangler EAN' }}</td>
+                <td>{{ variant.supplierSku ?? 'Mangler SKU' }}</td>
+                <td>
+                  <span
+                    v-if="variantMatch(candidate.candidateKey, variantIndex)"
+                    class="match-status"
+                    :class="`is-${variantMatch(candidate.candidateKey, variantIndex)!.status}`"
+                  >
+                    {{ matchStatusLabel(variantMatch(candidate.candidateKey, variantIndex)!) }}
+                  </span>
+                </td>
+                <td>
+                  {{ matchDestinationLabel(variantMatch(candidate.candidateKey, variantIndex)!) }}
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+      <p class="preview-note">
+        Matchene er ikke gemt eller godkendt, og PrestaShop er ikke ændret.
+      </p>
+    </section>
+
+    <section
       v-if="preview"
       class="mapping-card"
       aria-labelledby="mapping-heading"
@@ -763,7 +865,7 @@ onMounted(loadProfiles);
       <div class="form-heading">
         <div>
           <p class="eyebrow">
-            Trin 4
+            Trin 5
           </p>
           <h2 id="profile-save-heading">
             Gem forbindelserne

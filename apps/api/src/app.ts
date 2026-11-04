@@ -13,7 +13,10 @@ import {
   createUserAdministrationRouter,
   type UserAdministrationHttpDependencies,
 } from './auth/user-administration-http.js';
-import { createImportPreviewRouter } from './api/import-preview-routes.js';
+import {
+  createImportPreviewRouter,
+  type ImportPreviewApiDependencies,
+} from './api/import-preview-routes.js';
 import {
   createSupplierMappingProfileRouter,
   type SupplierMappingProfileApiDependencies,
@@ -25,7 +28,7 @@ export function createApp(
     authentication?: RequestHandler;
     authenticationApi?: AuthenticationHttpDependencies;
     userAdministration?: UserAdministrationHttpDependencies;
-    importPreview?: boolean;
+    importPreview?: boolean | ImportPreviewApiDependencies;
     supplierMappingProfiles?: SupplierMappingProfileApiDependencies;
   } = {},
 ) {
@@ -56,7 +59,14 @@ export function createApp(
     if (!options.authenticationApi) {
       throw new Error('Importforhåndsvisning kræver sessionautentificering.');
     }
-    app.use('/api', createImportPreviewRouter());
+    app.use(
+      '/api',
+      createImportPreviewRouter(
+        typeof options.importPreview === 'object'
+          ? options.importPreview
+          : undefined,
+      ),
+    );
   }
   if (options.supplierMappingProfiles) {
     if (!options.authenticationApi) {

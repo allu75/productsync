@@ -219,6 +219,36 @@ test('previews a CSV file without importing it', async ({ page }) => {
               },
             ],
           },
+          matchingPreview: {
+            status: 'ready',
+            productsScanned: 21,
+            variants: [
+              {
+                candidateKey: 'group:FAMILY-10',
+                sourceVariantIndex: 0,
+                sourceRecordIndex: 0,
+                status: 'safe-ean',
+                reason: 'EAN_UNIQUE',
+                destination: {
+                  productId: 20,
+                  variantId: 31,
+                  productName: 'Protective gear',
+                  variantLabel: 'Farve: Blue, Størrelse: M',
+                  active: false,
+                },
+                candidates: [{ productId: 20, variantId: 31 }],
+              },
+              {
+                candidateKey: 'group:FAMILY-10',
+                sourceVariantIndex: 1,
+                sourceRecordIndex: 1,
+                status: 'unmatched',
+                reason: 'NO_IDENTIFIER_MATCH',
+                destination: null,
+                candidates: [],
+              },
+            ],
+          },
           records: [
             {
               sourceRecordIndex: 0,
@@ -371,7 +401,15 @@ test('previews a CSV file without importing it', async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText('Reference: FAMILY-10')).toBeVisible();
   await expect(page.getByText('2 varianter')).toBeVisible();
-  await expect(page.getByText('Mangler EAN')).toBeVisible();
+  await expect(
+    page.getByRole('article').getByText('Mangler EAN', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Sammenligning med PrestaShop' }),
+  ).toBeVisible();
+  await expect(page.getByText('Sikkert match via EAN')).toBeVisible();
+  await expect(page.getByText('Intet match')).toBeVisible();
+  await expect(page.getByText('Opret som ny')).toBeVisible();
   await expect(
     page.getByText('Produktgrupperne er ikke gemt, matchet eller sendt til PrestaShop.'),
   ).toBeVisible();

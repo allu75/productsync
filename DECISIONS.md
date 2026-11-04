@@ -584,10 +584,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At gå direkte fra feltforbindelser til automatisk match blev fravalgt, fordi grupperings- og normaliseringsfejl ellers bliver sværere at opdage. At bygge en separat normaliseringslogik i Vue blev fravalgt; serverens eksisterende motor er autoritativ.
 - **Konsekvens:** Serveren returnerer højst 20 produktgrupper til visningen, men oplyser samlet antal og fejlantal. Produktdata gemmes, matches eller sendes ikke til PrestaShop. Værdier som vægt `0` skal senere indgå i en eksplicit datakvalitetspolitik.
 
+## D-065 — Produktmatch forhåndsvises skrivefrit med EAN før SKU
+
+- **Dato:** 2026-11-04
+- **Status:** Accepteret
+- **Beslutning:** Efter normaliseringen sammenligner ProductSync hver leverandørvariant med et aktuelt, read-only indeks fra PrestaShop. En unik EAN giver førsteprioritet, en unik SKU bruges som fallback, og dubletter eller modstridende identifikatorer kræver manuel vurdering. Intet match vises som kandidat til et nyt produkt.
+- **Begrundelse:** Matchresultatet skal være synligt og forståeligt, før brugeren træffer beslutninger eller godkender ændringer. Den aftalte prioritet beskytter mod svagere SKU-match, når en entydig EAN findes, og bevarer en praktisk fallback for varianter uden EAN.
+- **Alternativer:** Automatisk lagring af match blev fravalgt, fordi tvetydige resultater kræver en personlig, auditérbar beslutning. Match kun på SKU blev fravalgt som mindre pålideligt. At blokere hele feltkontrollen ved en utilgængelig PrestaShop blev fravalgt; normaliseringen kan stadig forhåndsvises.
+- **Konsekvens:** Matchvisningen er read-only og viser matchmetode samt destination. Den gemmer ingen beslutning, opretter ingen ændringsplan og skriver ikke til PrestaShop. PrestaShop-fejl vises som en utilgængelig matchforhåndsvisning uden at kassere den allerede validerede filfortolkning.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-065 — Kort titel
+## D-066 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

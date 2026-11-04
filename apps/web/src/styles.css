@@ -136,6 +136,11 @@ td strong, .muted-id { display: block; }
 .normalized-product-heading h3 { margin: .2rem 0 0; font-size: 1.15rem; }
 .normalized-product-heading p { margin: .3rem 0 0; color: #607067; font-size: .85rem; }
 .candidate-warning { margin: 1rem; padding: .8rem 1rem; border-radius: 9px; background: #fff2dd; color: #7b5116; font-size: .88rem; }
+.matching-preview-card { margin-bottom: 1.25rem; padding: 1.5rem; display: grid; gap: 1.25rem; border: 1px solid #cbd8d0; border-radius: 16px; background: #fff; }
+.match-status { display: inline-flex; padding: .3rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 800; white-space: nowrap; }
+.match-status.is-safe-ean, .match-status.is-safe-sku { background: #dff3e9; color: #176443; }
+.match-status.is-ambiguous { background: #fff2dd; color: #7b5116; }
+.match-status.is-unmatched { background: #eef1ef; color: #4f5e56; }
 .missing-value { display: inline-flex; padding: .25rem .5rem; border-radius: 999px; background: #fff2dd; color: #85540e; font-size: .75rem; font-weight: 800; white-space: nowrap; }
 
 @media (max-width: 800px) {

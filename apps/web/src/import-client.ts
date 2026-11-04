@@ -37,6 +37,7 @@ export type MappingPreview = {
   profileIssues?: { message: string }[];
   profileDocument?: SupplierMappingProfileDocument;
   normalizedPreview?: NormalizedPreview;
+  matchingPreview?: MatchingPreview;
   records?: Array<{
     sourceRecordIndex: number;
     status: 'ready' | 'has-errors';
@@ -49,6 +50,37 @@ export type MappingPreview = {
     }>;
   }>;
 };
+
+export type VariantMatchPreview = {
+  candidateKey: string;
+  sourceVariantIndex: number;
+  sourceRecordIndex: number;
+  status: 'safe-ean' | 'safe-sku' | 'ambiguous' | 'unmatched';
+  reason:
+    | 'EAN_UNIQUE'
+    | 'SKU_UNIQUE'
+    | 'EAN_INVALID'
+    | 'EAN_DUPLICATE'
+    | 'SKU_DUPLICATE'
+    | 'IDENTIFIERS_CONFLICT'
+    | 'NO_IDENTIFIER_MATCH';
+  destination: null | {
+    productId: number;
+    variantId: number | null;
+    productName?: string;
+    variantLabel?: string | null;
+    active?: boolean;
+  };
+  candidates: Array<{ productId: number; variantId: number | null }>;
+};
+
+export type MatchingPreview =
+  | {
+      status: 'ready';
+      productsScanned: number;
+      variants: VariantMatchPreview[];
+    }
+  | { status: 'unavailable' };
 
 export type NormalizedPreview = {
   candidateCount: number;

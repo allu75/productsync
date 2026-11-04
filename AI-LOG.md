@@ -1001,3 +1001,13 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Typekontrol og lint bestod. Brugeren kørte testsuiterne: API 52 testfiler og 294 tests, web 5 testfiler og 24 tests samt kontrakter 2 testfiler og 2 tests. Alle tre Playwright-scenarier bestod.
 - Ved manuel kontrol blev `FAMILY-10` vist som én produktgruppe med to varianter. Farve, størrelse, pris, vægt og lagerstatus blev vist korrekt, og varianten `ITEM-10-RED` blev markeret med manglende EAN. Vægten `0 g` blev identificeret som en senere datakvalitetsregel.
 
+## Skrivefri matchforhåndsvisning mod PrestaShop
+
+- Feltkontrollen kan nu hente et aktuelt read-only matchindeks fra PrestaShop og genbruge den eksisterende matchmotor på de normaliserede varianter.
+- Resultatet viser sikkert EAN-match, sikkert SKU-match, manuel vurdering eller intet match samt den fundne PrestaShop-destination. En variant uden EAN kan derfor fortsat matches kontrolleret på en unik SKU.
+- En fejl ved læsning af PrestaShop kasserer ikke fil- og normaliseringsresultatet; matchtrinnet markeres i stedet som midlertidigt utilgængeligt.
+- Der gemmes ingen matchbeslutning, oprettes ingen ændringsplan og udføres ingen PrestaShop-skrivning.
+- Typekontrol og lint bestod. Vitest kunne ikke startes i Codex-miljøet på grund af den kendte Windows-fejl `spawn EPERM`; tests skal derfor køres i brugerens PowerShell.
+- Brugeren kørte alle testsuiter: API 52 testfiler og 294 tests, web 5 testfiler og 24 tests samt kontrakter 2 testfiler og 2 tests. Alle tre Playwright-scenarier bestod efter præcisering af en locator, fordi teksten "Mangler EAN" nu vises i to relevante tabeller.
+- Ved manuel kontrol læste ProductSync 21 produkter fra den lokale PrestaShop. Begge varianter i `alternate-supplier.csv` gav korrekt **Intet match** og **Opret som ny**; resultatet blev kun forhåndsvist, og PrestaShop blev ikke ændret.
+

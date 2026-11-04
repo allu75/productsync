@@ -5,6 +5,10 @@ import { CsvSourceError, parseCsvSource } from '../importing/csv-parser.js';
 import { XmlSourceError, parseXmlSource } from '../importing/xml-parser.js';
 import { createMappingPreview } from '../importing/mapping-preview.js';
 import { buildNormalizedProductCandidates } from '../importing/normalized-candidate-builder.js';
+import {
+  matchCandidateVariants,
+  type MatchTargetVariant,
+} from '../matching/variant-matcher.js';
 import type {
   FieldMapping,
   MappingTarget,
@@ -154,7 +158,16 @@ function authenticatedUser(response: Response) {
   return response.locals.authenticatedUser as AuthenticatedUser | undefined;
 }
 
-export function createImportPreviewRouter(): Router {
+export type ImportPreviewApiDependencies = {
+  loadMatchTargets?: () => Promise<{
+    productsScanned: number;
+    destinations: MatchTargetVariant[];
+  }>;
+};
+
+export function createImportPreviewRouter(
+  dependencies: ImportPreviewApiDependencies = {},
+): Router {
   const router = Router();
 
   router.post('/import/preview', (request, response) => {
@@ -212,7 +225,7 @@ export function createImportPreviewRouter(): Router {
     }
   });
 
-  router.post('/import/mapping-preview', (request, response) => {
+  router.post('/import/mapping-preview', async (request, response) => {
     if (!authenticatedUser(response)) {
       response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
       return;
@@ -264,6 +277,29 @@ export function createImportPreviewRouter(): Router {
             'temporary-preview',
           )
         : null;
+      let matchingPreview:
+        | {
+            status: 'ready';
+            productsScanned: number;
+            variants: ReturnType<typeof matchCandidateVariants>;
+          }
+        | { status: 'unavailable' }
+        | undefined;
+
+      if (normalizedPreview && dependencies.loadMatchTargets) {
+        try {
+          const targetIndex = await dependencies.loadMatchTargets();
+          matchingPreview = {
+            status: 'ready',
+            productsScanned: targetIndex.productsScanned,
+            variants: normalizedPreview.candidates.flatMap((candidate) =>
+              matchCandidateVariants(candidate, targetIndex.destinations),
+            ),
+          };
+        } catch {
+          matchingPreview = { status: 'unavailable' };
+        }
+      }
 
       response.json({
         mappingPreview:
@@ -282,6 +318,7 @@ export function createImportPreviewRouter(): Router {
                   candidates: normalizedPreview.candidates.slice(0, 20),
                   truncated: normalizedPreview.candidateCount > 20,
                 },
+                matchingPreview,
               }
             : result,
       });

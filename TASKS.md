@@ -138,6 +138,7 @@
 - [x] Lad brugeren navngive og gemme servervaliderede feltforbindelser som leverandørprofil version 1 uden at starte import.
 - [x] Genbrug en eksisterende leverandørprofil i importflowet og kræv ny skrivefri kontrol af forbindelserne.
 - [x] Vis skrivefri, normaliserede produktgrupper og varianter før produktmatch.
+- [x] Vis skrivefri variantmatch mod PrestaShop med EAN-prioritet, SKU-fallback og tydelige tvetydige eller manglende resultater.
 - [ ] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering
