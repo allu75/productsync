@@ -198,6 +198,7 @@
 - [x] Tilføj sessionsbeskyttet og idempotent API til lagring af manuelle matchbeslutninger.
 - [x] Kobl matchforhåndsvisningens eksplicitte gemmehandling til den auditérbare beslutnings-API.
 - [x] Gør den aktuelle brugers seneste gemte matchvalg tilgængelige som skrivefrit konfliktgrundlag.
+- [x] Definér en skrivefri konfliktforhåndsvisning for gemte matchvalg og aktuelle destinationssnapshots.
 - [ ] Design behandling af mange konflikter uden at miste overblik.
 - [ ] Gennemfør en tidlig brugertest og registrér fund.
 - [ ] Iterér og evaluer den sammenhængende løsning.

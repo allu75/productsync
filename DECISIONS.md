@@ -638,10 +638,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At overskrive tidligere beslutninger blev fravalgt, fordi historikken skal bevares. At returnere alle medarbejderes valg for samme importreference blev fravalgt, fordi det blander personlige arbejdsgange og svækker adgangsgrænsen.
 - **Konsekvens:** Læsningen starter ingen import, opretter ingen ændringsplan og skriver ikke til PrestaShop. En senere konfliktsammenligning skal fortsat genlæse aktuelle destinationsdata og må ikke behandle matchøjebliksbilledet som en skriveinstruktion.
 
+## D-071 — Konflikter kræver gemt match og et aktuelt destinationssnapshot
+
+- **Dato:** 2026-11-05
+- **Status:** Accepteret
+- **Beslutning:** Første konfliktforhåndsvisning sammenligner EAN, indkøbspris og vægt for manuelt valgte eksisterende destinationer. Leverandørlager vises informativt. Oprettelse som ny og ignorering behandles uden for eksisterende produktkonflikter.
+- **Begrundelse:** En konflikt kan kun vurderes meningsfuldt, når både leverandørvarianten, medarbejderens auditérbare matchvalg og destinationens aktuelle værdier er kendt. Det forhindrer, at et gammelt matchøjebliksbillede bliver behandlet som aktuelle PrestaShop-data.
+- **Alternativer:** At sammenligne direkte mod det gemte matchøjebliksbillede blev fravalgt, fordi det kun indeholder beslutningsgrundlaget og kan være forældet. At blande nye produkter og eksisterende produktkonflikter blev fravalgt, fordi de kræver forskellige sikkerhedsregler.
+- **Konsekvens:** En manglende destination blokerer forhåndsvisningen for den pågældende variant. Decimalværdier normaliseres før sammenligning. Trinnet gemmer ingen konfliktbeslutning, opretter ingen ændringsplan og skriver ikke til PrestaShop.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-071 — Kort titel
+## D-072 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

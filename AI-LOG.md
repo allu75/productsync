@@ -1055,3 +1055,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Resultatet er alene et skrivefrit grundlag for den kommende konfliktsammenligning. Det starter ingen import, opretter ingen ændringsplan og skriver ikke til PrestaShop.
 - API-TypeScript-kontrollen bestod. Den målrettede Vitest-kørsel udføres i brugerens PowerShell.
 
+## Domænegrundlag for konfliktforhåndsvisning
+
+- En ny skrivefri konfliktbygger forbinder normaliserede leverandørvarianter, seneste gemte matchvalg og aktuelle destinationssnapshots.
+- Første version anvender den centrale feltpolitik på EAN, indkøbspris og vægt og holder leverandørlager informativt. Ækvivalente decimaltekster normaliseres før sammenligning.
+- `create-new` og `ignore` holdes uden for eksisterende produktkonflikter. En manuelt valgt destination, der ikke kan genlæses, markeres blokeret.
+- Der oprettes ingen konfliktbeslutning eller ændringsplan, og PrestaShop ændres ikke. API-TypeScript, lint og målrettede tests kontrolleres efter implementeringen.
+
