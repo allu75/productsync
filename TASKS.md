@@ -202,6 +202,8 @@
 - [x] Kobl leverandørfil, personlige matchvalg og friske PrestaShop-snapshots i et beskyttet skrivefrit endpoint.
 - [x] Vis skrivefrie feltkonflikter i importflowet efter eksplicit gemte matchvalg.
 - [x] Tilføj lokale konfliktvalg med **Behold eksisterende** som sikker standard og domænestyrede handlinger.
+- [x] Persistér konfliktbeslutninger append-only med bruger, tidspunkt, valgt værdi og konfliktsnapshot.
+- [ ] Tilføj sessionsbeskyttet API, der genopbygger konfliktgrundlaget før lagring af feltvalg.
 - [ ] Design behandling af mange konflikter uden at miste overblik.
 - [ ] Gennemfør en tidlig brugertest og registrér fund.
 - [ ] Iterér og evaluer den sammenhængende løsning.

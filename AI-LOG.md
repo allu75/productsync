@@ -1090,3 +1090,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Valgene gemmes eller godkendes ikke, der oprettes ingen ændringsplan, og PrestaShop ændres ikke.
 - Den samlede Vitest-kørsel bestod 56 API-testfiler med 318 tests, 6 webtestfiler med 29 tests og 2 kontrakttests. Alle 3 Playwright-flows bestod, inklusive valg af leverandørværdi i konfliktvisningen.
 
+## Append-only lagring af konfliktbeslutninger
+
+- Konfliktbeslutninger har fået en særskilt databasekontrakt med bruger, servertidspunkt, destination, felt, handling, valgt værdi og det fulde sammenligningssnapshot.
+- Repositoryet tillader et identisk genforsøg, men afviser samme beslutnings-id med andet indhold. Ved genlæsning valideres, at felt, handling og valgt værdi stemmer med snapshottet.
+- En reproducerbar databasekontrol er tilføjet. Etapen opretter ingen ændringsplan og skriver ikke til PrestaShop.
+- API-TypeScript-kontrollen bestod. Vitest skal køres i brugerens PowerShell, fordi Codex-miljøet ramte den kendte Windows-fejl `spawn EPERM` under teststarteren.
+

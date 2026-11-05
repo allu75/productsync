@@ -40,6 +40,22 @@ export interface ChangePlans {
   status: string;
 }
 
+export interface ConflictDecisions {
+  action: string;
+  actor_user_id: string;
+  candidate_key: string;
+  comparison_snapshot_json: Json;
+  decided_at: Date;
+  destination_product_id: number;
+  destination_variant_id: number | null;
+  field_name: string;
+  id: string;
+  import_run_id: string;
+  note: string | null;
+  selected_value_json: Json;
+  source_variant_index: number;
+}
+
 export interface ManualMatchDecisions {
   action: string;
   actor_user_id: string;
@@ -141,6 +157,7 @@ export interface UserSessions {
 export interface DB {
   change_plan_approvals: ChangePlanApprovals;
   change_plans: ChangePlans;
+  conflict_decisions: ConflictDecisions;
   manual_match_decisions: ManualMatchDecisions;
   supplier_mapping_profile_events: SupplierMappingProfileEvents;
   supplier_mapping_profiles: SupplierMappingProfiles;

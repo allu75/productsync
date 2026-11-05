@@ -683,6 +683,15 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At forvælge leverandørværdien blev fravalgt som usikkert. At vise begge handlinger for alle felter blev fravalgt, fordi brugerfladen da kunne antyde en handling, som serveren korrekt ville afvise.
 - **Konsekvens:** Midlertidige leverandørvalg tælles synligt og forsvinder ved en ny konfliktkontrol. Der oprettes ingen konfliktbeslutning eller ændringsplan, og PrestaShop ændres ikke. Næste trin skal gøre en eventuel gemme- eller godkendelseshandling eksplicit og auditérbar.
 
+## D-076 — Konfliktbeslutninger gemmes append-only
+
+- **Dato:** 2026-11-05
+- **Status:** Accepteret
+- **Beslutning:** Et eksplicit feltvalg gemmes som en ny, uforanderlig konfliktbeslutning med bruger, servertidspunkt, destination, valgt værdi og hele det feltvise konfliktsnapshot. Et identisk genforsøg er tilladt, mens genbrug af samme id med andet indhold afvises.
+- **Begrundelse:** Det skal kunne forklares præcist, hvem der valgte hvad og på hvilket sammenligningsgrundlag. Snapshottet beskytter auditsporet mod senere ændringer i leverandørdata eller PrestaShop.
+- **Alternativer:** At opdatere én aktuel række blev fravalgt, fordi historikken dermed forsvinder. At gemme browserens valg uden servervalidering blev fravalgt, fordi klientdata ikke er autoritative.
+- **Konsekvens:** Repositoryet er append-only og validerer handling, valgt værdi og snapshot ved genlæsning. Denne etape opretter ingen ændringsplan og skriver ikke til PrestaShop; næste etape skal tilføje en sessionsbeskyttet API, som genopbygger konfliktgrundlaget på serveren.
+
 ## Skabelon til næste beslutning
 
 ```markdown

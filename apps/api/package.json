@@ -35,6 +35,7 @@
     "db:description-run-check": "tsx --env-file=.env src/db/description-run-orchestrator-check.ts",
     "db:mapping-profiles-check": "tsx --env-file=.env src/db/supplier-mapping-profile-repository-check.ts",
     "db:match-decisions-check": "tsx --env-file=.env src/db/manual-match-decision-repository-check.ts",
+    "db:conflict-decisions-check": "tsx --env-file=.env src/db/conflict-decision-repository-check.ts",
     "mapping-profiles:http-check": "tsx --env-file=.env src/api/supplier-mapping-profile-http-check.ts",
     "db:migrate": "tsx --env-file=.env src/db/migrate.ts",
     "db:codegen": "kysely-codegen --config-file src/db/codegen.config.ts"
