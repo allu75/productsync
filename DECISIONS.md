@@ -674,10 +674,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Automatisk konfliktindlæsning ved hvert lokalt matchvalg blev fravalgt, fordi ugemte valg ikke er et autoritativt grundlag. At vise leverandørværdien som valgt standard blev fravalgt, fordi det kan true eksisterende produktdata.
 - **Konsekvens:** Brugerfladen viser sammenligninger, vurderingsbehov og blokeringer pr. variant. Nye og ignorerede varianter forklares særskilt, mens manglende destinationer blokeres. Der gemmes ingen konfliktbeslutning, oprettes ingen ændringsplan og skrives ikke til PrestaShop.
 
+## D-075 — Feltvalg starter lokalt med sikker standard
+
+- **Dato:** 2026-11-05
+- **Status:** Accepteret
+- **Beslutning:** Konfliktvisningen forvælger **Behold eksisterende** for alle felter. Kun felter, hvor domænereglen tillader `use-supplier`, kan lokalt ændres til **Brug leverandørværdi**. Valgene gemmes eller godkendes endnu ikke.
+- **Begrundelse:** Brugeren skal kunne gennemgå konsekvenserne før en auditérbar godkendelse, mens beskyttede og informative felter fortsat håndhæves af den samme centrale feltpolitik.
+- **Alternativer:** At forvælge leverandørværdien blev fravalgt som usikkert. At vise begge handlinger for alle felter blev fravalgt, fordi brugerfladen da kunne antyde en handling, som serveren korrekt ville afvise.
+- **Konsekvens:** Midlertidige leverandørvalg tælles synligt og forsvinder ved en ny konfliktkontrol. Der oprettes ingen konfliktbeslutning eller ændringsplan, og PrestaShop ændres ikke. Næste trin skal gøre en eventuel gemme- eller godkendelseshandling eksplicit og auditérbar.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-075 — Kort titel
+## D-076 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

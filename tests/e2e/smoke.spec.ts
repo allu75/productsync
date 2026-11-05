@@ -622,8 +622,20 @@ test('previews a CSV file without importing it', async ({ page }) => {
   ).toBeVisible();
   await expect(conflictRegion.getByText('Begrænset lager')).toBeVisible();
   await expect(
+    conflictRegion.getByText('0 midlertidige leverandørvalg'),
+  ).toBeVisible();
+  await expect(
+    conflictRegion.getByLabel('Protective gear, red – Indkøbspris'),
+  ).toHaveValue('keep-existing');
+  await conflictRegion
+    .getByLabel('Protective gear, red – Indkøbspris')
+    .selectOption('use-supplier');
+  await expect(
+    conflictRegion.getByText('1 midlertidigt leverandørvalg'),
+  ).toBeVisible();
+  await expect(
     conflictRegion.getByText(
-      'Der er endnu ikke valgt feltværdier eller godkendt ændringer. Denne visning skriver ikke til PrestaShop.',
+      'Der er endnu ikke godkendt ændringer. Denne visning skriver ikke til PrestaShop.',
     ),
   ).toBeVisible();
   await expect(

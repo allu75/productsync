@@ -167,6 +167,9 @@ td strong, .muted-id { display: block; }
 .conflict-outcome.is-unchanged, .conflict-outcome.is-informational { background: #edf1ee; color: #526159; }
 .conflict-outcome.is-review, .conflict-outcome.is-explicit-approval { background: #fff2dd; color: #7b5116; }
 .conflict-outcome.is-protected, .conflict-outcome.is-blocked { background: #fff0ef; color: #9c2922; }
+.conflict-choice { min-width: 12rem; padding: .55rem .65rem; border: 1px solid #b8c8be; border-radius: 8px; background: #fff; color: #17241d; font: inherit; }
+.locked-conflict-choice { color: #526159; font-weight: 700; }
+.conflict-choice-summary { padding: .9rem 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; border: 1px solid #dbe3a8; border-radius: 10px; background: #f6f9dc; color: #52600d; }
 
 @media (max-width: 800px) {
   .login-page { grid-template-columns: 1fr; }

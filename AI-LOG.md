@@ -1083,3 +1083,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Nye, ignorerede og manglende destinationer forklares særskilt. Trinnet indeholder ingen godkendelse, opretter ingen ændringsplan og skriver ikke til PrestaShop.
 - Web-TypeScript-kontrollen og lint bestod. Den fulde Vite-pakning skal verificeres i brugerens PowerShell, fordi Codex-miljøet stoppede processtarten med Windows-fejlen `spawn EPERM`.
 
+## Lokale feltvalg i konfliktvisningen
+
+- Konfliktvisningen forvælger nu **Behold eksisterende** og tilbyder kun **Brug leverandørværdi**, når konfliktmotorens tilladte handlinger indeholder valget.
+- Beskyttede og informative felter vises låst til den sikre standard. Midlertidige leverandørvalg tælles og nulstilles ved en ny autoritativ kontrol.
+- Valgene gemmes eller godkendes ikke, der oprettes ingen ændringsplan, og PrestaShop ændres ikke.
+- Den samlede Vitest-kørsel bestod 56 API-testfiler med 318 tests, 6 webtestfiler med 29 tests og 2 kontrakttests. Alle 3 Playwright-flows bestod, inklusive valg af leverandørværdi i konfliktvisningen.
+

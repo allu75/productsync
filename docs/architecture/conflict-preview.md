@@ -24,4 +24,6 @@ Vægtenheden konfigureres med `PRESTASHOP_WEIGHT_UNIT=kg` eller `PRESTASHOP_WEIG
 
 Knappen **Vis datakonflikter** bliver først tilgængelig, når alle aktuelle matchvalg er gemt. Brugeren starter dermed selv den autoritative genlæsning og kan se, om en variant sammenlignes med en eksisterende destination, skal oprettes som ny, ignoreres eller er blokeret af en manglende destination.
 
-For eksisterende destinationer vises PrestaShops aktuelle værdi ved siden af leverandørværdien, konfliktvurderingen og den sikre standard **Behold eksisterende**. Opsummeringen viser antal sammenligninger, felter der kræver vurdering og blokerede forhold. Trinnet indeholder endnu ingen feltvalg eller godkendelseshandling og gentager derfor tydeligt, at PrestaShop ikke ændres.
+For eksisterende destinationer vises PrestaShops aktuelle værdi ved siden af leverandørværdien, konfliktvurderingen og den sikre standard **Behold eksisterende**. Opsummeringen viser antal sammenligninger, felter der kræver vurdering og blokerede forhold. Trinnet indeholder endnu ingen gemte feltvalg eller godkendelseshandling og gentager derfor tydeligt, at PrestaShop ikke ændres.
+
+Feltvalgene starter lokalt i browseren. **Brug leverandørværdi** vises kun, når serverens `allowedActions` tillader handlingen; beskyttede og informative felter forbliver låst til **Behold eksisterende**. Antallet af midlertidige leverandørvalg vises samlet, og alle valg nulstilles ved en ny autoritativ konfliktkontrol. Der er fortsat ingen lagring, godkendelse eller skrivning i dette trin.

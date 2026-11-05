@@ -58,6 +58,7 @@ const matchChoicesError = ref('');
 const conflictPreview = ref<ConflictPreview | null>(null);
 const conflictLoading = ref(false);
 const conflictError = ref('');
+const temporaryConflictChoices = ref<Record<string, 'keep-existing' | 'use-supplier'>>({});
 
 const targetOptions: Array<{ value: MappingChoice; label: string }> = [
   { value: 'group.externalGroupReference', label: 'Produktgruppens reference' },
@@ -135,6 +136,7 @@ function invalidateConnectionPreview() {
   matchFilter.value = 'all';
   conflictPreview.value = null;
   conflictError.value = '';
+  temporaryConflictChoices.value = {};
 }
 
 function locationLabel(record: ImportPreview['records'][number]) {
@@ -317,6 +319,7 @@ function markMatchChoiceChanged(key: string) {
   matchChoicesError.value = '';
   conflictPreview.value = null;
   conflictError.value = '';
+  temporaryConflictChoices.value = {};
 }
 
 function commandFromChoice(choice: string): ManualMatchCommand {
@@ -357,6 +360,7 @@ async function saveMatchChoices() {
       });
       savedMatchChoices.value[key] = choice;
       conflictPreview.value = null;
+      temporaryConflictChoices.value = {};
     } catch (error) {
       failed = true;
       matchChoicesError.value =
@@ -403,8 +407,9 @@ async function loadConflictPreview() {
   conflictLoading.value = true;
   conflictError.value = '';
   conflictPreview.value = null;
+  temporaryConflictChoices.value = {};
   try {
-    conflictPreview.value = await requestConflictPreview({
+    const result = await requestConflictPreview({
       importRunId: importRunId.value,
       sourceName: selectedFile.value.name,
       format: format.value,
@@ -414,6 +419,15 @@ async function loadConflictPreview() {
         ? { delimiter: delimiter.value }
         : { recordPath: recordPath.value }),
     });
+    conflictPreview.value = result;
+    temporaryConflictChoices.value = Object.fromEntries(
+      result.items.flatMap((item) =>
+        item.comparisons.map((comparison) => [
+          conflictChoiceKey(item, comparison),
+          comparison.defaultAction,
+        ]),
+      ),
+    );
   } catch (error) {
     conflictError.value =
       error instanceof ImportPreviewError && error.detail
@@ -422,6 +436,33 @@ async function loadConflictPreview() {
   } finally {
     conflictLoading.value = false;
   }
+}
+
+function conflictChoiceKey(
+  item: ConflictPreview['items'][number],
+  comparison: ConflictPreview['items'][number]['comparisons'][number],
+) {
+  return `${item.decisionId}:${comparison.field}`;
+}
+
+const supplierConflictChoiceCount = computed(
+  () =>
+    Object.values(temporaryConflictChoices.value).filter(
+      (choice) => choice === 'use-supplier',
+    ).length,
+);
+
+function supplierConflictChoiceLabel(count: number) {
+  return count === 1
+    ? '1 midlertidigt leverandørvalg'
+    : `${count} midlertidige leverandørvalg`;
+}
+
+function conflictChoiceLabel(
+  item: ConflictPreview['items'][number],
+  comparison: ConflictPreview['items'][number]['comparisons'][number],
+) {
+  return `${conflictItemLabel(item)} – ${conflictFieldLabels[comparison.field] ?? comparison.field}`;
 }
 
 function conflictVariant(item: ConflictPreview['items'][number]) {
@@ -1155,7 +1196,7 @@ onMounted(loadProfiles);
                 <th>PrestaShop nu</th>
                 <th>Leverandør</th>
                 <th>Vurdering</th>
-                <th>Sikker standard</th>
+                <th>Medarbejderens valg</th>
               </tr>
             </thead>
             <tbody>
@@ -1174,16 +1215,45 @@ onMounted(loadProfiles);
                     {{ conflictOutcomeLabels[comparison.outcome] }}
                   </span>
                 </td>
-                <td>Behold eksisterende</td>
+                <td>
+                  <select
+                    v-if="comparison.allowedActions.includes('use-supplier')"
+                    v-model="temporaryConflictChoices[conflictChoiceKey(item, comparison)]"
+                    :aria-label="conflictChoiceLabel(item, comparison)"
+                    class="conflict-choice"
+                  >
+                    <option value="keep-existing">
+                      Behold eksisterende
+                    </option>
+                    <option value="use-supplier">
+                      Brug leverandørværdi
+                    </option>
+                  </select>
+                  <span
+                    v-else
+                    class="locked-conflict-choice"
+                  >
+                    Behold eksisterende
+                  </span>
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
       </article>
 
+      <div class="conflict-choice-summary">
+        <strong>
+          {{ supplierConflictChoiceLabel(supplierConflictChoiceCount) }}
+        </strong>
+        <span>
+          Valgene er ikke gemt eller godkendt og forsvinder ved en ny kontrol.
+        </span>
+      </div>
+
       <p class="preview-note">
-        Der er endnu ikke valgt feltværdier eller godkendt ændringer. Denne
-        visning skriver ikke til PrestaShop.
+        Der er endnu ikke godkendt ændringer. Denne visning skriver ikke til
+        PrestaShop.
       </p>
     </section>
 
