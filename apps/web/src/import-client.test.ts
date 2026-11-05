@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   ImportPreviewError,
   requestImportPreview,
+  requestConflictPreview,
   requestMappingPreview,
 } from './import-client.js';
 
@@ -60,6 +61,44 @@ describe('requestImportPreview', () => {
         detail: 'CSV-filen mangler overskrifter.',
       }),
     );
+  });
+});
+
+describe('requestConflictPreview', () => {
+  it('requests an authoritative write-free conflict preview', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          conflictPreview: {
+            items: [],
+            comparisonCount: 4,
+            reviewCount: 2,
+            blockedCount: 0,
+          },
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      ),
+    );
+    const result = await requestConflictPreview(
+      {
+        importRunId: 'run-1',
+        sourceName: 'supplier.csv',
+        format: 'csv',
+        delimiter: 'semicolon',
+        content: 'sku\nA-1',
+        mappings: [{ sourceField: 'sku', target: 'variant.supplierSku' }],
+      },
+      fetchMock,
+    );
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/import/conflict-preview',
+      expect.objectContaining({
+        method: 'POST',
+        credentials: 'include',
+        body: expect.stringContaining('run-1'),
+      }),
+    );
+    expect(result).toMatchObject({ comparisonCount: 4, blockedCount: 0 });
   });
 });
 

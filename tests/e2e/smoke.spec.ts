@@ -359,6 +359,70 @@ test('previews a CSV file without importing it', async ({ page }) => {
       }),
     });
   });
+  await page.route('**/api/import/conflict-preview', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        importRunId: 'run-1',
+        decisionCount: 1,
+        conflictPreview: {
+          comparisonCount: 4,
+          reviewCount: 2,
+          blockedCount: 0,
+          items: [
+            {
+              decisionId: 'decision-1',
+              candidateKey: 'group:FAMILY-10',
+              sourceVariantIndex: 1,
+              sourceRecordIndex: 1,
+              action: 'select-existing',
+              destination: { productId: 20, variantId: 31 },
+              status: 'compare-existing',
+              comparisons: [
+                {
+                  field: 'ean',
+                  existingValue: '5701234567898',
+                  supplierValue: null,
+                  outcome: 'unchanged',
+                  reason: 'SUPPLIER_VALUE_MISSING',
+                  defaultAction: 'keep-existing',
+                  allowedActions: ['keep-existing'],
+                },
+                {
+                  field: 'purchasePrice',
+                  existingValue: '199.95',
+                  supplierValue: '249.95',
+                  outcome: 'explicit-approval',
+                  reason: 'SEPARATE_APPROVAL_REQUIRED',
+                  defaultAction: 'keep-existing',
+                  allowedActions: ['keep-existing', 'use-supplier'],
+                },
+                {
+                  field: 'weightGrams',
+                  existingValue: 700,
+                  supplierValue: 0,
+                  outcome: 'review',
+                  reason: 'REGULAR_REVIEW_REQUIRED',
+                  defaultAction: 'keep-existing',
+                  allowedActions: ['keep-existing', 'use-supplier'],
+                },
+                {
+                  field: 'supplierStock',
+                  existingValue: null,
+                  supplierValue: { status: 'limited', reportedQuantity: null },
+                  outcome: 'informational',
+                  reason: 'SUPPLIER_STOCK_INFORMATION_ONLY',
+                  defaultAction: 'keep-existing',
+                  allowedActions: ['keep-existing'],
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    });
+  });
   await page.route('**/api/supplier-mapping-profiles', async (route) => {
     if (route.request().method() === 'GET') {
       await route.fulfill({
@@ -522,7 +586,7 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Alle 2' })).toBeVisible();
   await page
     .getByLabel('Handling for Protective gear, red')
-    .selectOption('create-new');
+    .selectOption('destination:20:31');
   await expect(
     page.getByText(
       '0 gemte og 1 ikke-gemt matchvalg i denne forhåndsvisning.',
@@ -533,13 +597,35 @@ test('previews a CSV file without importing it', async ({ page }) => {
     page.getByText('1 gemt og 0 ikke-gemte matchvalg i denne forhåndsvisning.'),
   ).toBeVisible();
   expect(savedMatchDecisionRequest).toMatchObject({
-    command: { action: 'create-new', destination: null, note: null },
+    command: {
+      action: 'select-existing',
+      destination: { productId: 20, variantId: 31 },
+      note: null,
+    },
     automaticMatch: {
       candidateKey: 'group:FAMILY-10',
       sourceVariantIndex: 1,
       normalizedIdentifiers: { sku: 'ITEM-10-RED' },
     },
   });
+  await page.getByRole('button', { name: 'Vis datakonflikter' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Kontrollér forskelle før godkendelse' }),
+  ).toBeVisible();
+  const conflictRegion = page.getByRole('region', {
+    name: 'Kontrollér forskelle før godkendelse',
+  });
+  await expect(conflictRegion.getByText('4 sammenligninger')).toBeVisible();
+  await expect(conflictRegion.getByText('2 kræver vurdering')).toBeVisible();
+  await expect(
+    conflictRegion.getByText('Kræver særskilt godkendelse'),
+  ).toBeVisible();
+  await expect(conflictRegion.getByText('Begrænset lager')).toBeVisible();
+  await expect(
+    conflictRegion.getByText(
+      'Der er endnu ikke valgt feltværdier eller godkendt ændringer. Denne visning skriver ikke til PrestaShop.',
+    ),
+  ).toBeVisible();
   await expect(
     page.getByText(
       'Produktgrupperne er ikke gemt, matchet eller sendt til PrestaShop.',

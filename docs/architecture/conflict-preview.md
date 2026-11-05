@@ -19,3 +19,9 @@ Forhåndsvisningen gemmer ingen konfliktbeslutninger, opretter ingen ændringspl
 Serveren henter derefter kun den validerede brugers seneste matchvalg for importreferencen. Valgte eksisterende destinationer deduplikeres og genlæses fra PrestaShop, før konfliktmotoren sammenligner felterne. Hvis filen, forbindelserne eller de gemte valg ikke længere passer sammen, returneres et forældet konfliktgrundlag i stedet for en delvis eller usikker sammenligning.
 
 Vægtenheden konfigureres med `PRESTASHOP_WEIGHT_UNIT=kg` eller `PRESTASHOP_WEIGHT_UNIT=g`. Dermed er omregningen synlig i installationen og ikke et skjult butiksspecifikt gæt.
+
+## Brugerflade
+
+Knappen **Vis datakonflikter** bliver først tilgængelig, når alle aktuelle matchvalg er gemt. Brugeren starter dermed selv den autoritative genlæsning og kan se, om en variant sammenlignes med en eksisterende destination, skal oprettes som ny, ignoreres eller er blokeret af en manglende destination.
+
+For eksisterende destinationer vises PrestaShops aktuelle værdi ved siden af leverandørværdien, konfliktvurderingen og den sikre standard **Behold eksisterende**. Opsummeringen viser antal sammenligninger, felter der kræver vurdering og blokerede forhold. Trinnet indeholder endnu ingen feltvalg eller godkendelseshandling og gentager derfor tydeligt, at PrestaShop ikke ændres.

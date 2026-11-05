@@ -200,6 +200,7 @@
 - [x] Gør den aktuelle brugers seneste gemte matchvalg tilgængelige som skrivefrit konfliktgrundlag.
 - [x] Definér en skrivefri konfliktforhåndsvisning for gemte matchvalg og aktuelle destinationssnapshots.
 - [x] Kobl leverandørfil, personlige matchvalg og friske PrestaShop-snapshots i et beskyttet skrivefrit endpoint.
+- [x] Vis skrivefrie feltkonflikter i importflowet efter eksplicit gemte matchvalg.
 - [ ] Design behandling af mange konflikter uden at miste overblik.
 - [ ] Gennemfør en tidlig brugertest og registrér fund.
 - [ ] Iterér og evaluer den sammenhængende løsning.

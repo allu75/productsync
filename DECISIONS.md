@@ -665,10 +665,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At sende færdige kandidater og destinationsværdier fra browseren blev fravalgt, fordi de ikke er autoritative. At sammenligne mod det oprindelige matchøjebliksbillede blev fravalgt, fordi det kan være forældet.
 - **Konsekvens:** Endpointet er sessionsbeskyttet, afgrænser valg til bruger og importreference og returnerer kun en skrivefri forhåndsvisning. Uoverensstemmende eller forældede grundlag afvises, og der oprettes hverken konfliktbeslutning, ændringsplan eller PrestaShop-skrivning.
 
+## D-074 — Konflikter vises først efter gemte matchvalg
+
+- **Dato:** 2026-11-05
+- **Status:** Accepteret
+- **Beslutning:** Brugeren kan først åbne konfliktforhåndsvisningen, når alle aktuelle matchvalg er gemt. Visningen startes eksplicit, genlæser aktuelle PrestaShop-værdier og viser den sikre standard **Behold eksisterende** uden at godkende eller udføre ændringer.
+- **Begrundelse:** Konflikter skal bygge på auditérbare matchvalg og friske destinationsdata. En særskilt brugerhandling gør det tydeligt, at match og feltkonflikter er forskellige trin, og at visningen fortsat er skrivefri.
+- **Alternativer:** Automatisk konfliktindlæsning ved hvert lokalt matchvalg blev fravalgt, fordi ugemte valg ikke er et autoritativt grundlag. At vise leverandørværdien som valgt standard blev fravalgt, fordi det kan true eksisterende produktdata.
+- **Konsekvens:** Brugerfladen viser sammenligninger, vurderingsbehov og blokeringer pr. variant. Nye og ignorerede varianter forklares særskilt, mens manglende destinationer blokeres. Der gemmes ingen konfliktbeslutning, oprettes ingen ændringsplan og skrives ikke til PrestaShop.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-074 — Kort titel
+## D-075 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

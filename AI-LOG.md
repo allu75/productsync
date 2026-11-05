@@ -1076,3 +1076,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den eksplicitte PrestaShop-vægtenhed er føjet til miljøkontrakten. Forhåndsvisningen gemmer intet, opretter ingen ændringsplan og skriver ikke til PrestaShop.
 - TypeScript-build og lint bestod. Den samlede API-suite bestod 56 testfiler og 318 tests; testen fangede først et manglende lagerfelt i fixturet, som derefter blev gjort eksplicit.
 
+## Skrivefri konfliktvisning i importflowet
+
+- Webflowet kan nu hente den autoritative konfliktforhåndsvisning efter eksplicit gemte matchvalg.
+- Visningen sammenholder aktuelle PrestaShop-værdier med leverandørværdier og viser vurderingsbehov, blokeringer samt den sikre standard **Behold eksisterende**.
+- Nye, ignorerede og manglende destinationer forklares særskilt. Trinnet indeholder ingen godkendelse, opretter ingen ændringsplan og skriver ikke til PrestaShop.
+- Web-TypeScript-kontrollen og lint bestod. Den fulde Vite-pakning skal verificeres i brugerens PowerShell, fordi Codex-miljøet stoppede processtarten med Windows-fejlen `spawn EPERM`.
+

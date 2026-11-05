@@ -149,6 +149,58 @@ export type SupplierMappingProfileDocument = {
   }>;
 };
 
+export type ConflictComparison = {
+  field: string;
+  existingValue: unknown;
+  supplierValue: unknown;
+  outcome:
+    | 'unchanged'
+    | 'review'
+    | 'explicit-approval'
+    | 'protected'
+    | 'informational'
+    | 'blocked';
+  reason: string;
+  defaultAction: 'keep-existing';
+  allowedActions: Array<'keep-existing' | 'use-supplier'>;
+};
+
+export type ConflictPreview = {
+  items: Array<{
+    decisionId: string;
+    candidateKey: string;
+    sourceVariantIndex: number;
+    sourceRecordIndex: number;
+    action: 'select-existing' | 'create-new' | 'ignore';
+    destination: { productId: number; variantId: number | null } | null;
+    status:
+      | 'compare-existing'
+      | 'create-new'
+      | 'ignored'
+      | 'destination-missing';
+    comparisons: ConflictComparison[];
+  }>;
+  comparisonCount: number;
+  reviewCount: number;
+  blockedCount: number;
+};
+
+export type MappingPreviewRequest = {
+  sourceName: string;
+  format: 'csv' | 'xml';
+  content: string;
+  delimiter?: 'comma' | 'semicolon';
+  recordPath?: string;
+  mappings: Array<{
+    sourceField: string;
+    target: MappingChoice;
+    stockStatusRules?: Array<{
+      sourceValue: string;
+      targetStatus: StockStatus;
+    }>;
+  }>;
+};
+
 export class ImportPreviewError extends Error {
   constructor(
     readonly code: 'INVALID_FILE' | 'INVALID_RESPONSE' | 'REQUEST_FAILED',
@@ -208,21 +260,7 @@ export async function requestImportPreview(
 }
 
 export async function requestMappingPreview(
-  input: {
-    sourceName: string;
-    format: 'csv' | 'xml';
-    content: string;
-    delimiter?: 'comma' | 'semicolon';
-    recordPath?: string;
-    mappings: Array<{
-      sourceField: string;
-      target: MappingChoice;
-      stockStatusRules?: Array<{
-        sourceValue: string;
-        targetStatus: StockStatus;
-      }>;
-    }>;
-  },
+  input: MappingPreviewRequest,
   fetchImplementation: typeof fetch = fetch,
 ): Promise<MappingPreview> {
   const response = await fetchImplementation('/api/import/mapping-preview', {
@@ -244,4 +282,29 @@ export async function requestMappingPreview(
     throw new ImportPreviewError('INVALID_RESPONSE');
   }
   return body.mappingPreview as MappingPreview;
+}
+
+export async function requestConflictPreview(
+  input: MappingPreviewRequest & { importRunId: string },
+  fetchImplementation: typeof fetch = fetch,
+): Promise<ConflictPreview> {
+  const response = await fetchImplementation('/api/import/conflict-preview', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  });
+  if (response.status === 409 || response.status === 422) {
+    const body = (await response.json()) as { message?: unknown };
+    throw new ImportPreviewError(
+      'INVALID_FILE',
+      typeof body.message === 'string' ? body.message : undefined,
+    );
+  }
+  if (!response.ok) throw new ImportPreviewError('REQUEST_FAILED');
+  const body = (await response.json()) as { conflictPreview?: unknown };
+  if (!body.conflictPreview || typeof body.conflictPreview !== 'object') {
+    throw new ImportPreviewError('INVALID_RESPONSE');
+  }
+  return body.conflictPreview as ConflictPreview;
 }

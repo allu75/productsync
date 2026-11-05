@@ -2,8 +2,10 @@
 import { computed, onMounted, ref } from 'vue';
 import {
   ImportPreviewError,
+  requestConflictPreview,
   requestImportPreview,
   requestMappingPreview,
+  type ConflictPreview,
   type ImportPreview,
   type MappingChoice,
   type MappingPreview,
@@ -53,6 +55,9 @@ const matchDecisionIds = ref<Record<string, string>>({});
 const savedMatchChoices = ref<Record<string, string>>({});
 const matchChoicesSaving = ref(false);
 const matchChoicesError = ref('');
+const conflictPreview = ref<ConflictPreview | null>(null);
+const conflictLoading = ref(false);
+const conflictError = ref('');
 
 const targetOptions: Array<{ value: MappingChoice; label: string }> = [
   { value: 'group.externalGroupReference', label: 'Produktgruppens reference' },
@@ -128,6 +133,8 @@ function invalidateConnectionPreview() {
   savedMatchChoices.value = {};
   matchChoicesError.value = '';
   matchFilter.value = 'all';
+  conflictPreview.value = null;
+  conflictError.value = '';
 }
 
 function locationLabel(record: ImportPreview['records'][number]) {
@@ -308,6 +315,8 @@ function markMatchChoiceChanged(key: string) {
   if (savedMatchChoices.value[key] === temporaryMatchChoices.value[key]) return;
   delete matchDecisionIds.value[key];
   matchChoicesError.value = '';
+  conflictPreview.value = null;
+  conflictError.value = '';
 }
 
 function commandFromChoice(choice: string): ManualMatchCommand {
@@ -347,6 +356,7 @@ async function saveMatchChoices() {
         command: commandFromChoice(choice),
       });
       savedMatchChoices.value[key] = choice;
+      conflictPreview.value = null;
     } catch (error) {
       failed = true;
       matchChoicesError.value =
@@ -358,6 +368,102 @@ async function saveMatchChoices() {
   }
   matchChoicesSaving.value = false;
   if (!failed) matchChoicesError.value = '';
+}
+
+const conflictPreviewReady = computed(
+  () => savedMatchChoiceCount.value > 0 && unsavedMatchChoiceCount.value === 0,
+);
+
+function selectedMappings() {
+  return Object.entries(mappingSelections.value)
+    .filter((entry): entry is [string, MappingChoice] => entry[1] !== '')
+    .map(([sourceField, target]) => ({
+      sourceField,
+      target,
+      ...(target === 'variant.supplierStockStatus'
+        ? {
+            stockStatusRules: Object.entries(
+              stockStatusSelections.value[sourceField] ?? {},
+            )
+              .filter(
+                (entry): entry is [string, StockStatus] => entry[1] !== '',
+              )
+              .map(([sourceValue, targetStatus]) => ({
+                sourceValue,
+                targetStatus,
+              })),
+          }
+        : {}),
+    }));
+}
+
+async function loadConflictPreview() {
+  if (!selectedFile.value || !importRunId.value || !conflictPreviewReady.value)
+    return;
+  conflictLoading.value = true;
+  conflictError.value = '';
+  conflictPreview.value = null;
+  try {
+    conflictPreview.value = await requestConflictPreview({
+      importRunId: importRunId.value,
+      sourceName: selectedFile.value.name,
+      format: format.value,
+      content: await selectedFile.value.text(),
+      mappings: selectedMappings(),
+      ...(format.value === 'csv'
+        ? { delimiter: delimiter.value }
+        : { recordPath: recordPath.value }),
+    });
+  } catch (error) {
+    conflictError.value =
+      error instanceof ImportPreviewError && error.detail
+        ? error.detail
+        : 'Datakonflikterne kunne ikke genopbygges. Kontrollér fil, feltforbindelser og gemte matchvalg igen.';
+  } finally {
+    conflictLoading.value = false;
+  }
+}
+
+function conflictVariant(item: ConflictPreview['items'][number]) {
+  const candidate = mappingPreview.value?.normalizedPreview?.candidates.find(
+    (entry) => entry.candidateKey === item.candidateKey,
+  );
+  return candidate?.product.variants[item.sourceVariantIndex];
+}
+
+function conflictItemLabel(item: ConflictPreview['items'][number]) {
+  const variant = conflictVariant(item);
+  return variant?.name ?? variant?.supplierSku ?? `Post ${item.sourceRecordIndex + 1}`;
+}
+
+const conflictFieldLabels: Record<string, string> = {
+  ean: 'EAN',
+  purchasePrice: 'Indkøbspris',
+  weightGrams: 'Vægt',
+  supplierStock: 'Leverandørlager',
+};
+
+const conflictOutcomeLabels: Record<string, string> = {
+  unchanged: 'Ingen ændring',
+  review: 'Skal vurderes',
+  'explicit-approval': 'Kræver særskilt godkendelse',
+  protected: 'Beskyttet',
+  informational: 'Kun information',
+  blocked: 'Blokeret',
+};
+
+function displayConflictValue(value: unknown): string {
+  if (value === null || value === undefined || value === '') return 'Ikke udfyldt';
+  if (Array.isArray(value)) return value.length ? value.join(', ') : 'Ikke udfyldt';
+  if (typeof value === 'object') {
+    const stock = value as { status?: string; reportedQuantity?: number | null };
+    if (stock.status) {
+      const quantity = stock.reportedQuantity;
+      return `${stockStatusLabel(stock.status as StockStatus)}${quantity == null ? '' : ` · ${quantity} stk.`}`;
+    }
+    return JSON.stringify(value);
+  }
+  return String(value);
 }
 
 function mappingChoiceForTarget(
@@ -521,26 +627,7 @@ async function previewConnections() {
   mappingPreview.value = null;
   profileError.value = '';
   savedProfile.value = null;
-  const mappings = Object.entries(mappingSelections.value)
-    .filter((entry): entry is [string, MappingChoice] => entry[1] !== '')
-    .map(([sourceField, target]) => ({
-      sourceField,
-      target,
-      ...(target === 'variant.supplierStockStatus'
-        ? {
-            stockStatusRules: Object.entries(
-              stockStatusSelections.value[sourceField] ?? {},
-            )
-              .filter(
-                (entry): entry is [string, StockStatus] => entry[1] !== '',
-              )
-              .map(([sourceValue, targetStatus]) => ({
-                sourceValue,
-                targetStatus,
-              })),
-          }
-        : {}),
-    }));
+  const mappings = selectedMappings();
   if (mappings.length === 0) {
     mappingError.value = 'Forbind mindst ét leverandørfelt for at fortsætte.';
     return;
@@ -578,6 +665,8 @@ async function previewConnections() {
     savedMatchChoices.value = {};
     temporaryMatchChoices.value = {};
     matchChoicesError.value = '';
+    conflictPreview.value = null;
+    conflictError.value = '';
     if (!mappingPreview.value.success) {
       mappingError.value =
         mappingPreview.value.profileIssues
@@ -943,7 +1032,26 @@ onMounted(loadProfiles);
           >
             {{ matchChoicesSaving ? 'Gemmer matchvalg…' : 'Gem matchvalg' }}
           </button>
+          <button
+            class="primary-button"
+            type="button"
+            :disabled="!conflictPreviewReady || conflictLoading"
+            @click="loadConflictPreview"
+          >
+            {{
+              conflictLoading
+                ? 'Henter aktuelle værdier…'
+                : 'Vis datakonflikter'
+            }}
+          </button>
         </div>
+        <p
+          v-if="conflictError"
+          class="error-message"
+          role="alert"
+        >
+          {{ conflictError }}
+        </p>
         <p
           v-if="mappingPreview.matchingPreview.destinationsTruncated"
           class="preview-note"
@@ -955,6 +1063,127 @@ onMounted(loadProfiles);
       <p class="preview-note">
         Gemte matchvalg er auditspor, men er ikke godkendt som ændringer.
         PrestaShop er ikke ændret.
+      </p>
+    </section>
+
+    <section
+      v-if="conflictPreview"
+      class="conflict-preview-card"
+      aria-labelledby="conflict-preview-heading"
+    >
+      <div class="preview-summary">
+        <div>
+          <p class="eyebrow">
+            Trin 5 · Datakonflikter
+          </p>
+          <h2 id="conflict-preview-heading">
+            Kontrollér forskelle før godkendelse
+          </h2>
+          <p>
+            De aktuelle værdier er genlæst direkte fra PrestaShop.
+          </p>
+        </div>
+        <span class="safety-badge">Kun forhåndsvisning</span>
+      </div>
+
+      <div
+        class="conflict-summary"
+        aria-label="Opsummering af datakonflikter"
+      >
+        <span>{{ conflictPreview.comparisonCount }} sammenligninger</span>
+        <span>{{ conflictPreview.reviewCount }} kræver vurdering</span>
+        <span :class="{ blocked: conflictPreview.blockedCount > 0 }">
+          {{ conflictPreview.blockedCount }} blokerede
+        </span>
+      </div>
+
+      <article
+        v-for="item in conflictPreview.items"
+        :key="item.decisionId"
+        class="conflict-item"
+      >
+        <div class="conflict-item-heading">
+          <div>
+            <span>Leverandørvariant</span>
+            <h3>{{ conflictItemLabel(item) }}</h3>
+          </div>
+          <span
+            class="status-badge"
+            :class="`is-${item.status}`"
+          >
+            {{
+              item.status === 'compare-existing'
+                ? 'Sammenlignes med eksisterende'
+                : item.status === 'create-new'
+                  ? 'Oprettes som ny'
+                  : item.status === 'ignored'
+                    ? 'Ignoreres'
+                    : 'Destination mangler'
+            }}
+          </span>
+        </div>
+
+        <p
+          v-if="item.status === 'create-new'"
+          class="preview-note"
+        >
+          Varianten har ingen eksisterende destination og indeholder derfor
+          ingen datakonflikter endnu.
+        </p>
+        <p
+          v-else-if="item.status === 'ignored'"
+          class="preview-note"
+        >
+          Varianten er udeladt efter medarbejderens gemte valg.
+        </p>
+        <p
+          v-else-if="item.status === 'destination-missing'"
+          class="error-message"
+        >
+          Den valgte PrestaShop-destination kunne ikke længere genlæses. Vælg
+          match igen før næste trin.
+        </p>
+
+        <div
+          v-else
+          class="table-scroll"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Felt</th>
+                <th>PrestaShop nu</th>
+                <th>Leverandør</th>
+                <th>Vurdering</th>
+                <th>Sikker standard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="comparison in item.comparisons"
+                :key="comparison.field"
+              >
+                <td>{{ conflictFieldLabels[comparison.field] ?? comparison.field }}</td>
+                <td>{{ displayConflictValue(comparison.existingValue) }}</td>
+                <td>{{ displayConflictValue(comparison.supplierValue) }}</td>
+                <td>
+                  <span
+                    class="conflict-outcome"
+                    :class="`is-${comparison.outcome}`"
+                  >
+                    {{ conflictOutcomeLabels[comparison.outcome] }}
+                  </span>
+                </td>
+                <td>Behold eksisterende</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <p class="preview-note">
+        Der er endnu ikke valgt feltværdier eller godkendt ændringer. Denne
+        visning skriver ikke til PrestaShop.
       </p>
     </section>
 
