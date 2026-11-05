@@ -9,6 +9,10 @@ import {
   buildConflictPreview,
   type ConflictDestinationSnapshot,
 } from '../conflicts/conflict-preview.js';
+import {
+  recordConflictDecision,
+  type ConflictDecision,
+} from '../conflicts/conflict-decision.js';
 import type { ManualMatchDecision } from '../matching/manual-match-decision.js';
 import {
   matchCandidateVariants,
@@ -103,6 +107,34 @@ const mappingPreviewRequestSchema = previewRequestSchema.and(
 
 const conflictPreviewRequestSchema = mappingPreviewRequestSchema.and(
   z.object({ importRunId: z.string().trim().min(1).max(255) }),
+);
+
+const conflictDecisionRequestSchema = conflictPreviewRequestSchema.and(
+  z.object({
+    decision: z
+      .object({
+        decisionId: z.string().trim().min(1).max(128),
+        candidateKey: z.string().trim().min(1).max(512),
+        sourceVariantIndex: z.number().int().nonnegative(),
+        field: z.enum([
+          'description',
+          'purchasePrice',
+          'specification',
+          'depthMillimeters',
+          'widthMillimeters',
+          'heightMillimeters',
+          'weightGrams',
+          'ean',
+          'images',
+          'salePrice',
+          'categories',
+          'supplierStock',
+        ]),
+        action: z.enum(['keep-existing', 'use-supplier']),
+        note: z.string().trim().min(1).max(1000).nullable(),
+      })
+      .strict(),
+  }),
 );
 
 type MappingChoice = z.infer<typeof mappingChoiceSchema>;
@@ -231,7 +263,54 @@ export type ImportPreviewApiDependencies = {
   loadConflictDestinationSnapshots?: (
     destinations: Array<{ productId: number; variantId: number | null }>,
   ) => Promise<ConflictDestinationSnapshot[]>;
+  saveConflictDecision?: (
+    decision: ConflictDecision,
+  ) => Promise<ConflictDecision>;
 };
+
+async function authoritativeConflictPreview(
+  input: z.infer<typeof conflictPreviewRequestSchema>,
+  actorUserId: string,
+  dependencies: ImportPreviewApiDependencies,
+) {
+  if (
+    !dependencies.listLatestMatchDecisions ||
+    !dependencies.loadConflictDestinationSnapshots
+  ) {
+    throw new Error('CONFLICT_PREVIEW_UNAVAILABLE');
+  }
+  const { result, normalizedPreview } = createMappedImport(input);
+  if (!result.success || !normalizedPreview) {
+    throw new Error('CONFLICT_PREVIEW_SOURCE_INVALID');
+  }
+  const decisions = await dependencies.listLatestMatchDecisions(
+    input.importRunId,
+    actorUserId,
+  );
+  const selectedDestinations = new Map<
+    string,
+    { productId: number; variantId: number | null }
+  >();
+  for (const decision of decisions) {
+    if (decision.action === 'select-existing' && decision.destination) {
+      selectedDestinations.set(
+        `${decision.destination.productId}:${decision.destination.variantId ?? 'product'}`,
+        decision.destination,
+      );
+    }
+  }
+  const destinations = await dependencies.loadConflictDestinationSnapshots([
+    ...selectedDestinations.values(),
+  ]);
+  return {
+    decisions,
+    preview: buildConflictPreview({
+      candidates: normalizedPreview.candidates,
+      decisions,
+      destinations,
+    }),
+  };
+}
 
 export function createImportPreviewRouter(
   dependencies: ImportPreviewApiDependencies = {},
@@ -392,39 +471,11 @@ export function createImportPreviewRouter(
     }
 
     try {
-      const { result, normalizedPreview } = createMappedImport(input.data);
-      if (!result.success || !normalizedPreview) {
-        response.status(422).json({
-          code: 'CONFLICT_PREVIEW_SOURCE_INVALID',
-          mappingPreview: result,
-        });
-        return;
-      }
-
-      const decisions = await dependencies.listLatestMatchDecisions(
-        input.data.importRunId,
+      const { decisions, preview } = await authoritativeConflictPreview(
+        input.data,
         actor.userId,
+        dependencies,
       );
-      const selectedDestinations = new Map<
-        string,
-        { productId: number; variantId: number | null }
-      >();
-      for (const decision of decisions) {
-        if (decision.action === 'select-existing' && decision.destination) {
-          selectedDestinations.set(
-            `${decision.destination.productId}:${decision.destination.variantId ?? 'product'}`,
-            decision.destination,
-          );
-        }
-      }
-      const destinations = await dependencies.loadConflictDestinationSnapshots(
-        [...selectedDestinations.values()],
-      );
-      const preview = buildConflictPreview({
-        candidates: normalizedPreview.candidates,
-        decisions,
-        destinations,
-      });
 
       response.json({
         conflictPreview: preview,
@@ -440,6 +491,84 @@ export function createImportPreviewRouter(
         code: 'CONFLICT_PREVIEW_OUTDATED',
         message:
           'Konfliktgrundlaget kunne ikke genopbygges. Kontrollér fil, forbindelser og gemte matchvalg igen.',
+      });
+    }
+  });
+
+  router.post('/import/conflict-decisions', async (request, response) => {
+    const actor = authenticatedUser(response);
+    if (!actor) {
+      response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
+      return;
+    }
+    if (!dependencies.saveConflictDecision) {
+      response.status(503).json({ code: 'CONFLICT_DECISIONS_UNAVAILABLE' });
+      return;
+    }
+    if (
+      !dependencies.listLatestMatchDecisions ||
+      !dependencies.loadConflictDestinationSnapshots
+    ) {
+      response.status(503).json({ code: 'CONFLICT_PREVIEW_UNAVAILABLE' });
+      return;
+    }
+    const input = conflictDecisionRequestSchema.safeParse(request.body);
+    if (!input.success) {
+      response.status(422).json({ code: 'INVALID_CONFLICT_DECISION_REQUEST' });
+      return;
+    }
+
+    try {
+      const { preview } = await authoritativeConflictPreview(
+        input.data,
+        actor.userId,
+        dependencies,
+      );
+      const item = preview.items.find(
+        (candidate) =>
+          candidate.candidateKey === input.data.decision.candidateKey &&
+          candidate.sourceVariantIndex ===
+            input.data.decision.sourceVariantIndex,
+      );
+      const comparison = item?.comparisons.find(
+        (candidate) => candidate.field === input.data.decision.field,
+      );
+      if (
+        !item ||
+        item.status !== 'compare-existing' ||
+        !item.destination ||
+        !comparison
+      ) {
+        response.status(409).json({ code: 'CONFLICT_DECISION_OUTDATED' });
+        return;
+      }
+      const decision = recordConflictDecision(
+        comparison,
+        {
+          action: input.data.decision.action,
+          note: input.data.decision.note,
+        },
+        {
+          decisionId: input.data.decision.decisionId,
+          importRunId: input.data.importRunId,
+          candidateKey: item.candidateKey,
+          sourceVariantIndex: item.sourceVariantIndex,
+          destination: item.destination,
+          actorUserId: actor.userId,
+          decidedAt: new Date().toISOString(),
+        },
+      );
+      const saved = await dependencies.saveConflictDecision(decision);
+      response.status(201).json({ decision: saved });
+    } catch (error) {
+      if (error instanceof CsvSourceError || error instanceof XmlSourceError) {
+        response.status(422).json({ code: error.code, message: error.message });
+        return;
+      }
+      response.status(409).json({
+        code: 'CONFLICT_DECISION_REJECTED',
+        message:
+          'Konfliktvalget kunne ikke gemmes mod det aktuelle grundlag. Kontrollér konflikterne igen.',
       });
     }
   });

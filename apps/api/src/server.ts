@@ -31,6 +31,7 @@ import {
   listLatestManualMatchDecisions,
   saveManualMatchDecision,
 } from './db/manual-match-decision-repository.js';
+import { saveConflictDecision } from './db/conflict-decision-repository.js';
 
 const environment = loadEnvironment();
 const prestaShopEnvironment = loadPrestaShopWriteEnvironment();
@@ -60,6 +61,8 @@ const app = createApp({
         destinations,
         prestaShopEnvironment.PRESTASHOP_WEIGHT_UNIT,
       ),
+    saveConflictDecision: (decision) =>
+      saveConflictDecision(database, decision),
   },
   supplierMappingProfiles: {
     listProfiles: () => listSupplierMappingProfiles(database),

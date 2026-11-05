@@ -1097,3 +1097,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - En reproducerbar databasekontrol er tilføjet. Etapen opretter ingen ændringsplan og skriver ikke til PrestaShop.
 - API-TypeScript-kontrollen bestod. Vitest skal køres i brugerens PowerShell, fordi Codex-miljøet ramte den kendte Windows-fejl `spawn EPERM` under teststarteren.
 
+## Beskyttet lagring af konfliktvalg
+
+- Import-API'et har fået et sessionsbeskyttet endpoint, der gemmer ét feltvalg ad gangen med et stabilt beslutnings-id.
+- Før lagring genopbygger serveren leverandørgrundlaget, henter brugerens seneste matchvalg og genlæser det aktuelle destinationssnapshot fra PrestaShop. Browserens snapshot og valgte værdi betragtes ikke som autoritative.
+- Feltpolitikken afgør fortsat, om **Brug leverandørværdi** er tilladt. Forældede grundlag og forbudte handlinger afvises, mens **Behold eksisterende** forbliver den sikre standard.
+- TypeScript-buildet bestod. Den målrettede Vitest-kørsel kunne ikke starte i Codex-miljøet på grund af den kendte Windows-fejl `spawn EPERM` og skal derfor køres i brugerens PowerShell.
+

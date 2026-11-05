@@ -692,10 +692,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At opdatere én aktuel række blev fravalgt, fordi historikken dermed forsvinder. At gemme browserens valg uden servervalidering blev fravalgt, fordi klientdata ikke er autoritative.
 - **Konsekvens:** Repositoryet er append-only og validerer handling, valgt værdi og snapshot ved genlæsning. Denne etape opretter ingen ændringsplan og skriver ikke til PrestaShop; næste etape skal tilføje en sessionsbeskyttet API, som genopbygger konfliktgrundlaget på serveren.
 
+## D-077 — Konfliktvalg genvalideres mod et frisk servergrundlag
+
+- **Dato:** 2026-11-05
+- **Status:** Accepteret
+- **Beslutning:** Ét feltvalg gemmes ad gangen gennem en sessionsbeskyttet API. Serveren genfortolker leverandørdata, henter brugerens seneste matchvalg og genlæser destinationen fra PrestaShop, før feltpolitikken validerer og gemmer beslutningen.
+- **Begrundelse:** Browserens viste sammenligning kan være forældet eller manipuleret. Et frisk, autoritativt grundlag sikrer, at kun en handling, som stadig er tilladt for det konkrete felt, bliver en auditbeslutning.
+- **Alternativer:** Samlet lagring af alle browserens feltsnapshots blev fravalgt, fordi ét forældet eller ugyldigt felt gør fejlhåndtering og sikre genforsøg uklare. At stole på browserens valgte værdi blev fravalgt, fordi serveren selv skal udlede værdien af handlingen.
+- **Konsekvens:** Forældede destinationer og forbudte handlinger afvises. Et stabilt beslutnings-id gør genforsøg idempotente. Endpointet opretter ingen ændringsplan og skriver ikke til PrestaShop.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-076 — Kort titel
+## D-078 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

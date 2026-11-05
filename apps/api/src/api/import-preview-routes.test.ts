@@ -82,6 +82,7 @@ async function startApi(
                       weightGrams: 700,
                     },
                   ]),
+                saveConflictDecision: vi.fn(async (decision) => decision),
               }
             : {}),
           }
@@ -380,6 +381,113 @@ describe('import preview HTTP API', () => {
           },
         ],
       },
+    });
+  });
+
+  it('stores an allowed conflict choice against the authoritative snapshot', async () => {
+    const baseUrl = await startApi(true, false, true);
+    const response = await fetch(`${baseUrl}/api/import/conflict-decisions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Cookie: `productsync_session=${'a'.repeat(43)}`,
+      },
+      body: JSON.stringify({
+        importRunId: 'import-1',
+        sourceName: 'supplier.csv',
+        format: 'csv',
+        delimiter: 'semicolon',
+        content:
+          'parent;sku;ean;cost;weight;stock\nFAMILY-1;ITEM-1;5701234567898;249,95;780;available',
+        mappings: [
+          { sourceField: 'parent', target: 'group.externalGroupReference' },
+          { sourceField: 'sku', target: 'variant.supplierSku' },
+          { sourceField: 'ean', target: 'variant.ean' },
+          { sourceField: 'cost', target: 'variant.purchasePriceDkk' },
+          { sourceField: 'weight', target: 'variant.weightGrams' },
+          {
+            sourceField: 'stock',
+            target: 'variant.supplierStockStatus',
+            stockStatusRules: [
+              { sourceValue: 'available', targetStatus: 'available' },
+            ],
+          },
+        ],
+        decision: {
+          decisionId: 'conflict-choice-1',
+          candidateKey: 'group:FAMILY-1',
+          sourceVariantIndex: 0,
+          field: 'weightGrams',
+          action: 'use-supplier',
+          note: 'Leverandørens nye vægt er kontrolleret.',
+        },
+      }),
+    });
+
+    expect(response.status).toBe(201);
+    await expect(response.json()).resolves.toMatchObject({
+      decision: {
+        decisionId: 'conflict-choice-1',
+        importRunId: 'import-1',
+        candidateKey: 'group:FAMILY-1',
+        sourceVariantIndex: 0,
+        destination: { productId: 20, variantId: 31 },
+        actorUserId: 'operator-1',
+        field: 'weightGrams',
+        action: 'use-supplier',
+        selectedValue: 780,
+        comparisonSnapshot: {
+          existingValue: 700,
+          supplierValue: 780,
+          outcome: 'review',
+        },
+      },
+    });
+  });
+
+  it('rejects a supplier action that the fresh field policy forbids', async () => {
+    const baseUrl = await startApi(true, false, true);
+    const response = await fetch(`${baseUrl}/api/import/conflict-decisions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Cookie: `productsync_session=${'a'.repeat(43)}`,
+      },
+      body: JSON.stringify({
+        importRunId: 'import-1',
+        sourceName: 'supplier.csv',
+        format: 'csv',
+        delimiter: 'semicolon',
+        content:
+          'parent;sku;ean;cost;weight;stock\nFAMILY-1;ITEM-1;5701234567898;249,95;780;available',
+        mappings: [
+          { sourceField: 'parent', target: 'group.externalGroupReference' },
+          { sourceField: 'sku', target: 'variant.supplierSku' },
+          { sourceField: 'ean', target: 'variant.ean' },
+          { sourceField: 'cost', target: 'variant.purchasePriceDkk' },
+          { sourceField: 'weight', target: 'variant.weightGrams' },
+          {
+            sourceField: 'stock',
+            target: 'variant.supplierStockStatus',
+            stockStatusRules: [
+              { sourceValue: 'available', targetStatus: 'available' },
+            ],
+          },
+        ],
+        decision: {
+          decisionId: 'conflict-choice-2',
+          candidateKey: 'group:FAMILY-1',
+          sourceVariantIndex: 0,
+          field: 'supplierStock',
+          action: 'use-supplier',
+          note: null,
+        },
+      }),
+    });
+
+    expect(response.status).toBe(409);
+    await expect(response.json()).resolves.toMatchObject({
+      code: 'CONFLICT_DECISION_REJECTED',
     });
   });
 });
