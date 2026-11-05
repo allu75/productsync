@@ -11,3 +11,11 @@ Første afgrænsede version sammenligner EAN, indkøbspris og vægt. Leverandør
 `select-existing` kan give feltkonflikter efter den centrale feltpolitik. `create-new` sendes senere til et særskilt oprettelsesflow, mens `ignore` ikke behandles videre. Hvis den valgte destination ikke længere kan genlæses, blokeres elementet i stedet for at stole på det gamle matchøjebliksbillede.
 
 Forhåndsvisningen gemmer ingen konfliktbeslutninger, opretter ingen ændringsplan og skriver ikke til PrestaShop.
+
+## Beskyttet API-grænse
+
+`POST /api/import/conflict-preview` modtager importreferencen samt samme afgrænsede fil- og feltforbindelser som den tidligere forhåndsvisning. Serveren parser filen igen og genopbygger kandidaterne; browseren kan derfor ikke levere egne normaliserede produkter eller aktuelle PrestaShop-værdier.
+
+Serveren henter derefter kun den validerede brugers seneste matchvalg for importreferencen. Valgte eksisterende destinationer deduplikeres og genlæses fra PrestaShop, før konfliktmotoren sammenligner felterne. Hvis filen, forbindelserne eller de gemte valg ikke længere passer sammen, returneres et forældet konfliktgrundlag i stedet for en delvis eller usikker sammenligning.
+
+Vægtenheden konfigureres med `PRESTASHOP_WEIGHT_UNIT=kg` eller `PRESTASHOP_WEIGHT_UNIT=g`. Dermed er omregningen synlig i installationen og ikke et skjult butiksspecifikt gæt.

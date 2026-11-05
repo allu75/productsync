@@ -1069,3 +1069,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Læsningen er afgrænset til 200 destinationer og afviser manglende eller uoverensstemmende svar. Den gemmer intet og skriver ikke til PrestaShop.
 - API-testsuiten bestod 56 testfiler og 317 tests. En flydende decimalafvigelse i vægtberegningen blev fundet af testen og rettet med kontrolleret gramafrunding.
 
+## Beskyttet konfliktforhåndsvisning
+
+- Import-API'et kan nu reproducere leverandørgrundlaget på serveren og forbinde det med den aktuelle brugers seneste gemte matchvalg.
+- Kun deduplikerede, manuelt valgte eksisterende destinationer genlæses fra PrestaShop. Browseren leverer hverken aktuelle destinationsværdier eller færdige normaliserede produkter.
+- Den eksplicitte PrestaShop-vægtenhed er føjet til miljøkontrakten. Forhåndsvisningen gemmer intet, opretter ingen ændringsplan og skriver ikke til PrestaShop.
+- TypeScript-build og lint bestod. Den samlede API-suite bestod 56 testfiler og 318 tests; testen fangede først et manglende lagerfelt i fixturet, som derefter blev gjort eksplicit.
+

@@ -4,6 +4,7 @@ const prestaShopEnvironmentSchema = z.object({
   PRESTASHOP_BASE_URL: z.string().url(),
   PRESTASHOP_API_KEY: z.string().length(32),
   PRESTASHOP_LANGUAGE_ID: z.coerce.number().int().positive(),
+  PRESTASHOP_WEIGHT_UNIT: z.enum(['kg', 'g']),
 });
 
 const prestaShopWriteEnvironmentSchema = prestaShopEnvironmentSchema.extend({

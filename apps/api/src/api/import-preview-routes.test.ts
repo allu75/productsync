@@ -18,10 +18,29 @@ afterEach(async () => {
   );
 });
 
-async function startApi(authenticated: boolean, withMatchTargets = false) {
+async function startApi(
+  authenticated: boolean,
+  withMatchTargets = false,
+  withConflictPreview = false,
+) {
+  const automaticMatchSnapshot = {
+    candidateKey: 'group:FAMILY-1',
+    sourceVariantIndex: 0,
+    sourceRecordIndex: 0,
+    status: 'unmatched' as const,
+    reason: 'NO_IDENTIFIER_MATCH' as const,
+    destination: null,
+    candidates: [],
+    normalizedIdentifiers: {
+      ean: '5701234567898',
+      sku: 'ITEM-1',
+      eanValidation: 'valid' as const,
+    },
+  };
   const app = createApp({
-    importPreview: withMatchTargets
-      ? {
+    importPreview:
+      withMatchTargets || withConflictPreview
+        ? {
           loadMatchTargets: vi.fn().mockResolvedValue({
             productsScanned: 2,
             destinations: [
@@ -36,8 +55,37 @@ async function startApi(authenticated: boolean, withMatchTargets = false) {
               },
             ],
           }),
-        }
-      : true,
+          ...(withConflictPreview
+            ? {
+                listLatestMatchDecisions: vi.fn().mockResolvedValue([
+                  {
+                    decisionId: 'decision-1',
+                    importRunId: 'import-1',
+                    candidateKey: 'group:FAMILY-1',
+                    sourceVariantIndex: 0,
+                    sourceRecordIndex: 0,
+                    actorUserId: 'operator-1',
+                    decidedAt: '2026-11-05T19:00:00.000Z',
+                    action: 'select-existing' as const,
+                    destination: { productId: 20, variantId: 31 },
+                    note: null,
+                    automaticMatchSnapshot,
+                  },
+                ]),
+                loadConflictDestinationSnapshots: vi
+                  .fn()
+                  .mockResolvedValue([
+                    {
+                      destination: { productId: 20, variantId: 31 },
+                      ean: null,
+                      purchasePrice: '249.950000',
+                      weightGrams: 700,
+                    },
+                  ]),
+              }
+            : {}),
+          }
+        : true,
     authenticationApi: {
       login: vi.fn(),
       logout: vi.fn(),
@@ -260,6 +308,74 @@ describe('import preview HTTP API', () => {
                 },
                 result: { success: true, value: 'limited' },
               },
+            ],
+          },
+        ],
+      },
+    });
+  });
+
+  it('builds a write-free conflict preview from stored choices and fresh snapshots', async () => {
+    const baseUrl = await startApi(true, false, true);
+    const response = await fetch(`${baseUrl}/api/import/conflict-preview`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Cookie: `productsync_session=${'a'.repeat(43)}`,
+      },
+      body: JSON.stringify({
+        importRunId: 'import-1',
+        sourceName: 'supplier.csv',
+        format: 'csv',
+        delimiter: 'semicolon',
+        content:
+          'parent;sku;ean;cost;weight;stock\nFAMILY-1;ITEM-1;5701234567898;249,95;780;available',
+        mappings: [
+          { sourceField: 'parent', target: 'group.externalGroupReference' },
+          { sourceField: 'sku', target: 'variant.supplierSku' },
+          { sourceField: 'ean', target: 'variant.ean' },
+          { sourceField: 'cost', target: 'variant.purchasePriceDkk' },
+          { sourceField: 'weight', target: 'variant.weightGrams' },
+          {
+            sourceField: 'stock',
+            target: 'variant.supplierStockStatus',
+            stockStatusRules: [
+              { sourceValue: 'available', targetStatus: 'available' },
+            ],
+          },
+        ],
+      }),
+    });
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({
+      importRunId: 'import-1',
+      decisionCount: 1,
+      conflictPreview: {
+        comparisonCount: 4,
+        reviewCount: 2,
+        blockedCount: 0,
+        items: [
+          {
+            decisionId: 'decision-1',
+            status: 'compare-existing',
+            comparisons: [
+              expect.objectContaining({
+                field: 'ean',
+                outcome: 'explicit-approval',
+              }),
+              expect.objectContaining({
+                field: 'purchasePrice',
+                outcome: 'unchanged',
+              }),
+              expect.objectContaining({
+                field: 'weightGrams',
+                outcome: 'review',
+              }),
+              expect.objectContaining({
+                field: 'supplierStock',
+                outcome: 'informational',
+              }),
             ],
           },
         ],

@@ -6,6 +6,11 @@ import { XmlSourceError, parseXmlSource } from '../importing/xml-parser.js';
 import { createMappingPreview } from '../importing/mapping-preview.js';
 import { buildNormalizedProductCandidates } from '../importing/normalized-candidate-builder.js';
 import {
+  buildConflictPreview,
+  type ConflictDestinationSnapshot,
+} from '../conflicts/conflict-preview.js';
+import type { ManualMatchDecision } from '../matching/manual-match-decision.js';
+import {
   matchCandidateVariants,
   type MatchTargetVariant,
 } from '../matching/variant-matcher.js';
@@ -96,6 +101,10 @@ const mappingPreviewRequestSchema = previewRequestSchema.and(
     }),
 );
 
+const conflictPreviewRequestSchema = mappingPreviewRequestSchema.and(
+  z.object({ importRunId: z.string().trim().min(1).max(255) }),
+);
+
 type MappingChoice = z.infer<typeof mappingChoiceSchema>;
 
 function mappingForChoice(
@@ -165,11 +174,63 @@ function authenticatedUser(response: Response) {
   return response.locals.authenticatedUser as AuthenticatedUser | undefined;
 }
 
+type MappingPreviewInput = z.infer<typeof mappingPreviewRequestSchema>;
+
+function createMappedImport(input: MappingPreviewInput) {
+  const document =
+    input.format === 'csv'
+      ? parseCsvSource({
+          sourceName: input.sourceName,
+          content: input.content,
+          delimiter: input.delimiter!,
+        })
+      : parseXmlSource({
+          sourceName: input.sourceName,
+          content: input.content,
+          recordPath: input.recordPath!,
+        });
+  const groupingMapping = input.mappings.find(
+    (mapping) => mapping.target === 'group.externalGroupReference',
+  );
+  const temporaryProfile: SupplierMappingProfile = {
+    profileId: 'temporary-preview',
+    name: 'Midlertidig forhåndsvisning',
+    source:
+      input.format === 'csv'
+        ? { format: 'csv', delimiter: input.delimiter! }
+        : { format: 'xml', recordPath: input.recordPath! },
+    groupingSourceField: groupingMapping?.sourceField ?? null,
+    mappings: input.mappings.map((mapping) =>
+      mappingForChoice(
+        mapping.sourceField,
+        mapping.target,
+        mapping.stockStatusRules,
+      ),
+    ),
+  };
+  const result = createMappingPreview(document, temporaryProfile);
+  const normalizedPreview = result.success
+    ? buildNormalizedProductCandidates(
+        result,
+        temporaryProfile,
+        'temporary-preview',
+      )
+    : null;
+  return { result, normalizedPreview, temporaryProfile };
+}
+
 export type ImportPreviewApiDependencies = {
   loadMatchTargets?: () => Promise<{
     productsScanned: number;
     destinations: MatchTargetVariant[];
   }>;
+  listLatestMatchDecisions?: (
+    importRunId: string,
+    actorUserId: string,
+  ) => Promise<ManualMatchDecision[]>;
+  loadConflictDestinationSnapshots?: (
+    destinations: Array<{ productId: number; variantId: number | null }>,
+  ) => Promise<ConflictDestinationSnapshot[]>;
 };
 
 export function createImportPreviewRouter(
@@ -247,45 +308,8 @@ export function createImportPreviewRouter(
     }
 
     try {
-      const document =
-        input.data.format === 'csv'
-          ? parseCsvSource({
-              sourceName: input.data.sourceName,
-              content: input.data.content,
-              delimiter: input.data.delimiter!,
-            })
-          : parseXmlSource({
-              sourceName: input.data.sourceName,
-              content: input.data.content,
-              recordPath: input.data.recordPath!,
-            });
-      const groupingMapping = input.data.mappings.find(
-        (mapping) => mapping.target === 'group.externalGroupReference',
-      );
-      const temporaryProfile: SupplierMappingProfile = {
-        profileId: 'temporary-preview',
-        name: 'Midlertidig forhåndsvisning',
-        source:
-          input.data.format === 'csv'
-            ? { format: 'csv', delimiter: input.data.delimiter! }
-            : { format: 'xml', recordPath: input.data.recordPath! },
-        groupingSourceField: groupingMapping?.sourceField ?? null,
-        mappings: input.data.mappings.map((mapping) =>
-          mappingForChoice(
-            mapping.sourceField,
-            mapping.target,
-            mapping.stockStatusRules,
-          ),
-        ),
-      };
-      const result = createMappingPreview(document, temporaryProfile);
-      const normalizedPreview = result.success
-        ? buildNormalizedProductCandidates(
-            result,
-            temporaryProfile,
-            'temporary-preview',
-          )
-        : null;
+      const { result, normalizedPreview, temporaryProfile } =
+        createMappedImport(input.data);
       let matchingPreview:
         | {
             status: 'ready';
@@ -344,6 +368,79 @@ export function createImportPreviewRouter(
         return;
       }
       throw error;
+    }
+  });
+
+  router.post('/import/conflict-preview', async (request, response) => {
+    const actor = authenticatedUser(response);
+    if (!actor) {
+      response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
+      return;
+    }
+    if (
+      !dependencies.listLatestMatchDecisions ||
+      !dependencies.loadConflictDestinationSnapshots
+    ) {
+      response.status(503).json({ code: 'CONFLICT_PREVIEW_UNAVAILABLE' });
+      return;
+    }
+
+    const input = conflictPreviewRequestSchema.safeParse(request.body);
+    if (!input.success) {
+      response.status(422).json({ code: 'INVALID_CONFLICT_PREVIEW_REQUEST' });
+      return;
+    }
+
+    try {
+      const { result, normalizedPreview } = createMappedImport(input.data);
+      if (!result.success || !normalizedPreview) {
+        response.status(422).json({
+          code: 'CONFLICT_PREVIEW_SOURCE_INVALID',
+          mappingPreview: result,
+        });
+        return;
+      }
+
+      const decisions = await dependencies.listLatestMatchDecisions(
+        input.data.importRunId,
+        actor.userId,
+      );
+      const selectedDestinations = new Map<
+        string,
+        { productId: number; variantId: number | null }
+      >();
+      for (const decision of decisions) {
+        if (decision.action === 'select-existing' && decision.destination) {
+          selectedDestinations.set(
+            `${decision.destination.productId}:${decision.destination.variantId ?? 'product'}`,
+            decision.destination,
+          );
+        }
+      }
+      const destinations = await dependencies.loadConflictDestinationSnapshots(
+        [...selectedDestinations.values()],
+      );
+      const preview = buildConflictPreview({
+        candidates: normalizedPreview.candidates,
+        decisions,
+        destinations,
+      });
+
+      response.json({
+        conflictPreview: preview,
+        importRunId: input.data.importRunId,
+        decisionCount: decisions.length,
+      });
+    } catch (error) {
+      if (error instanceof CsvSourceError || error instanceof XmlSourceError) {
+        response.status(422).json({ code: error.code, message: error.message });
+        return;
+      }
+      response.status(409).json({
+        code: 'CONFLICT_PREVIEW_OUTDATED',
+        message:
+          'Konfliktgrundlaget kunne ikke genopbygges. Kontrollér fil, forbindelser og gemte matchvalg igen.',
+      });
     }
   });
 

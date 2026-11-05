@@ -25,6 +25,7 @@ import {
   updateSupplierMappingProfile,
 } from './db/supplier-mapping-profile-repository.js';
 import { buildPrestaShopMatchTargetIndex } from './adapters/prestashop/match-target-index.js';
+import { readConflictDestinationSnapshots } from './adapters/prestashop/conflict-destination-snapshots.js';
 import {
   findManualMatchDecision,
   listLatestManualMatchDecisions,
@@ -48,6 +49,17 @@ const app = createApp({
   importPreview: {
     loadMatchTargets: () =>
       buildPrestaShopMatchTargetIndex(prestaShopReadConnection),
+    listLatestMatchDecisions: (importRunId, actorUserId) =>
+      listLatestManualMatchDecisions(database, {
+        importRunId,
+        actorUserId,
+      }),
+    loadConflictDestinationSnapshots: (destinations) =>
+      readConflictDestinationSnapshots(
+        prestaShopReadConnection,
+        destinations,
+        prestaShopEnvironment.PRESTASHOP_WEIGHT_UNIT,
+      ),
   },
   supplierMappingProfiles: {
     listProfiles: () => listSupplierMappingProfiles(database),

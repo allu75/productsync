@@ -199,6 +199,7 @@
 - [x] Kobl matchforhåndsvisningens eksplicitte gemmehandling til den auditérbare beslutnings-API.
 - [x] Gør den aktuelle brugers seneste gemte matchvalg tilgængelige som skrivefrit konfliktgrundlag.
 - [x] Definér en skrivefri konfliktforhåndsvisning for gemte matchvalg og aktuelle destinationssnapshots.
+- [x] Kobl leverandørfil, personlige matchvalg og friske PrestaShop-snapshots i et beskyttet skrivefrit endpoint.
 - [ ] Design behandling af mange konflikter uden at miste overblik.
 - [ ] Gennemfør en tidlig brugertest og registrér fund.
 - [ ] Iterér og evaluer den sammenhængende løsning.

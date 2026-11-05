@@ -656,10 +656,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Altid at antage kilogram blev fravalgt, fordi systemet skal være generisk. At bruge produktets indkøbspris for alle kombinationer blev fravalgt, fordi kombinationen har sit eget felt. At bruge kombinationsvægten alene blev fravalgt, fordi feltet er et tillæg.
 - **Konsekvens:** Ugyldige eller uoverensstemmende snapshots afvises. Læsningen er afgrænset til højst 200 destinationer og udfører ingen lagring, godkendelse eller PrestaShop-skrivning.
 
+## D-073 — Konfliktgrundlaget genopbygges på serveren
+
+- **Dato:** 2026-11-05
+- **Status:** Accepteret
+- **Beslutning:** Konfliktforhåndsvisningen genfortolker leverandørfilen og feltforbindelserne på serveren, henter den indloggede brugers seneste gemte matchvalg og genlæser kun de valgte PrestaShop-destinationer. Butikkens vægtenhed angives eksplicit i miljøopsætningen.
+- **Begrundelse:** Browseren må ikke kunne indsende opdigtede aktuelle PrestaShop-værdier eller en ændret normaliseret kandidat. Samme serverlogik skal derfor reproducere leverandørgrundlaget og forbinde det med auditvalg og friske destinationsdata.
+- **Alternativer:** At sende færdige kandidater og destinationsværdier fra browseren blev fravalgt, fordi de ikke er autoritative. At sammenligne mod det oprindelige matchøjebliksbillede blev fravalgt, fordi det kan være forældet.
+- **Konsekvens:** Endpointet er sessionsbeskyttet, afgrænser valg til bruger og importreference og returnerer kun en skrivefri forhåndsvisning. Uoverensstemmende eller forældede grundlag afvises, og der oprettes hverken konfliktbeslutning, ændringsplan eller PrestaShop-skrivning.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-073 — Kort titel
+## D-074 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist
