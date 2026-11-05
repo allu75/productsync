@@ -647,10 +647,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At sammenligne direkte mod det gemte matchøjebliksbillede blev fravalgt, fordi det kun indeholder beslutningsgrundlaget og kan være forældet. At blande nye produkter og eksisterende produktkonflikter blev fravalgt, fordi de kræver forskellige sikkerhedsregler.
 - **Konsekvens:** En manglende destination blokerer forhåndsvisningen for den pågældende variant. Decimalværdier normaliseres før sammenligning. Trinnet gemmer ingen konfliktbeslutning, opretter ingen ændringsplan og skriver ikke til PrestaShop.
 
+## D-072 — PrestaShop-vægt fortolkes med eksplicit butiksenhed
+
+- **Dato:** 2026-11-05
+- **Status:** Accepteret
+- **Beslutning:** Aktuelle konfliktsnapshots genlæser EAN, indkøbspris og vægt fra de valgte PrestaShop-destinationer. Butikkens vægtenhed skal angives eksplicit som kilogram eller gram. For kombinationer er indkøbsprisen kombinationens egen værdi, mens den endelige vægt er produktets grundvægt plus kombinationens vægttillæg.
+- **Begrundelse:** PrestaShop lagrer vægt i butikkens valgte enhed og kombinationsvægten som en påvirkning. Et skjult kilogramgæt eller brug af vægttillægget som slutvægt kan derfor skabe falske konflikter og forkerte ændringsforslag.
+- **Alternativer:** Altid at antage kilogram blev fravalgt, fordi systemet skal være generisk. At bruge produktets indkøbspris for alle kombinationer blev fravalgt, fordi kombinationen har sit eget felt. At bruge kombinationsvægten alene blev fravalgt, fordi feltet er et tillæg.
+- **Konsekvens:** Ugyldige eller uoverensstemmende snapshots afvises. Læsningen er afgrænset til højst 200 destinationer og udfører ingen lagring, godkendelse eller PrestaShop-skrivning.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-072 — Kort titel
+## D-073 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

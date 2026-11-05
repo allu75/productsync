@@ -1062,3 +1062,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - `create-new` og `ignore` holdes uden for eksisterende produktkonflikter. En manuelt valgt destination, der ikke kan genlæses, markeres blokeret.
 - Der oprettes ingen konfliktbeslutning eller ændringsplan, og PrestaShop ændres ikke. API-TypeScript, lint og målrettede tests kontrolleres efter implementeringen.
 
+## Aktuelle PrestaShop-snapshots til konfliktforhåndsvisning
+
+- En ny læseadapter genlæser kun de valgte produkt- og variantdestinationers EAN, indkøbspris og vægt.
+- Butikkens vægtenhed angives eksplicit. Kombinationens vægttillæg lægges til produktets grundvægt, mens kombinationens egen indkøbspris anvendes direkte.
+- Læsningen er afgrænset til 200 destinationer og afviser manglende eller uoverensstemmende svar. Den gemmer intet og skriver ikke til PrestaShop.
+- API-testsuiten bestod 56 testfiler og 317 tests. En flydende decimalafvigelse i vægtberegningen blev fundet af testen og rettet med kontrolleret gramafrunding.
+
