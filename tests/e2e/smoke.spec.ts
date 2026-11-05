@@ -275,11 +275,25 @@ test('previews a CSV file without importing it', async ({ page }) => {
                 destination: {
                   productId: 20,
                   variantId: 31,
+                  ean: '5701234567898',
+                  sku: 'ITEM-10-BLUE',
                   productName: 'Protective gear',
                   variantLabel: 'Farve: Blue, Størrelse: M',
                   active: false,
                 },
-                candidates: [{ productId: 20, variantId: 31 }],
+                candidates: [
+                  {
+                    productId: 20,
+                    variantId: 31,
+                    ean: '5701234567898',
+                    sku: 'ITEM-10-BLUE',
+                  },
+                ],
+                normalizedIdentifiers: {
+                  ean: '5701234567898',
+                  sku: 'ITEM-10-BLUE',
+                  eanValidation: 'valid',
+                },
               },
               {
                 candidateKey: 'group:FAMILY-10',
@@ -289,6 +303,11 @@ test('previews a CSV file without importing it', async ({ page }) => {
                 reason: 'NO_IDENTIFIER_MATCH',
                 destination: null,
                 candidates: [],
+                normalizedIdentifiers: {
+                  ean: null,
+                  sku: 'ITEM-10-RED',
+                  eanValidation: 'missing',
+                },
               },
             ],
           },
@@ -315,6 +334,31 @@ test('previews a CSV file without importing it', async ({ page }) => {
     });
   });
   let savedProfileRequest: Record<string, unknown> | undefined;
+  let savedMatchDecisionRequest: Record<string, unknown> | undefined;
+  await page.route('**/api/manual-match-decisions', async (route) => {
+    savedMatchDecisionRequest = route.request().postDataJSON() as Record<
+      string,
+      unknown
+    >;
+    const automaticMatch = savedMatchDecisionRequest.automaticMatch as Record<
+      string,
+      unknown
+    >;
+    const command = savedMatchDecisionRequest.command as Record<string, unknown>;
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        decision: {
+          decisionId: savedMatchDecisionRequest.decisionId,
+          importRunId: savedMatchDecisionRequest.importRunId,
+          candidateKey: automaticMatch.candidateKey,
+          sourceVariantIndex: automaticMatch.sourceVariantIndex,
+          action: command.action,
+        },
+      }),
+    });
+  });
   await page.route('**/api/supplier-mapping-profiles', async (route) => {
     if (route.request().method() === 'GET') {
       await route.fulfill({
@@ -481,9 +525,21 @@ test('previews a CSV file without importing it', async ({ page }) => {
     .selectOption('create-new');
   await expect(
     page.getByText(
-      '1 midlertidige valg er registreret i denne forhåndsvisning.',
+      '0 gemte og 1 ikke-gemt matchvalg i denne forhåndsvisning.',
     ),
   ).toBeVisible();
+  await page.getByRole('button', { name: 'Gem matchvalg' }).click();
+  await expect(
+    page.getByText('1 gemt og 0 ikke-gemte matchvalg i denne forhåndsvisning.'),
+  ).toBeVisible();
+  expect(savedMatchDecisionRequest).toMatchObject({
+    command: { action: 'create-new', destination: null, note: null },
+    automaticMatch: {
+      candidateKey: 'group:FAMILY-10',
+      sourceVariantIndex: 1,
+      normalizedIdentifiers: { sku: 'ITEM-10-RED' },
+    },
+  });
   await expect(
     page.getByText(
       'Produktgrupperne er ikke gemt, matchet eller sendt til PrestaShop.',

@@ -196,6 +196,7 @@
 - [x] Tilføj skrivefri filtrering og midlertidige medarbejdervalg til matchforhåndsvisningen.
 - [x] Persistér manuelle matchbeslutninger append-only med bruger, tidspunkt og automatisk matchøjebliksbillede.
 - [x] Tilføj sessionsbeskyttet og idempotent API til lagring af manuelle matchbeslutninger.
+- [x] Kobl matchforhåndsvisningens eksplicitte gemmehandling til den auditérbare beslutnings-API.
 - [ ] Design behandling af mange konflikter uden at miste overblik.
 - [ ] Gennemfør en tidlig brugertest og registrér fund.
 - [ ] Iterér og evaluer den sammenhængende løsning.

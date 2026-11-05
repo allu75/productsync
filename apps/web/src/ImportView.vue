@@ -16,6 +16,11 @@ import {
   SupplierMappingProfileRequestError,
   type StoredSupplierMappingProfile,
 } from './supplier-mapping-profile-client.js';
+import {
+  ManualMatchDecisionRequestError,
+  saveManualMatchDecision,
+  type ManualMatchCommand,
+} from './manual-match-decision-client.js';
 
 const MAX_FILE_SIZE = 1_000_000;
 const selectedFile = ref<File | null>(null);
@@ -43,6 +48,11 @@ const profilesError = ref('');
 const profileApplicationMessage = ref('');
 const matchFilter = ref<'all' | 'safe' | 'review' | 'unmatched'>('all');
 const temporaryMatchChoices = ref<Record<string, string>>({});
+const importRunId = ref('');
+const matchDecisionIds = ref<Record<string, string>>({});
+const savedMatchChoices = ref<Record<string, string>>({});
+const matchChoicesSaving = ref(false);
+const matchChoicesError = ref('');
 
 const targetOptions: Array<{ value: MappingChoice; label: string }> = [
   { value: 'group.externalGroupReference', label: 'Produktgruppens reference' },
@@ -113,6 +123,10 @@ function invalidateConnectionPreview() {
   profileError.value = '';
   savedProfile.value = null;
   temporaryMatchChoices.value = {};
+  importRunId.value = '';
+  matchDecisionIds.value = {};
+  savedMatchChoices.value = {};
+  matchChoicesError.value = '';
   matchFilter.value = 'all';
 }
 
@@ -267,6 +281,84 @@ const matchCounts = computed(() => {
 const temporaryMatchChoiceCount = computed(
   () => Object.values(temporaryMatchChoices.value).filter(Boolean).length,
 );
+
+const unsavedMatchChoiceCount = computed(() =>
+  Object.entries(temporaryMatchChoices.value).filter(
+    ([key, choice]) => choice && savedMatchChoices.value[key] !== choice,
+  ).length,
+);
+
+const savedMatchChoiceCount = computed(
+  () =>
+    Object.entries(savedMatchChoices.value).filter(
+      ([key, choice]) => temporaryMatchChoices.value[key] === choice,
+    ).length,
+);
+
+function matchChoiceCountLabel(count: number, saved: boolean) {
+  if (count === 1) return saved ? '1 gemt' : '1 ikke-gemt';
+  return `${count} ${saved ? 'gemte' : 'ikke-gemte'}`;
+}
+
+function createId() {
+  return crypto.randomUUID();
+}
+
+function markMatchChoiceChanged(key: string) {
+  if (savedMatchChoices.value[key] === temporaryMatchChoices.value[key]) return;
+  delete matchDecisionIds.value[key];
+  matchChoicesError.value = '';
+}
+
+function commandFromChoice(choice: string): ManualMatchCommand {
+  if (choice === 'create-new' || choice === 'ignore') {
+    return { action: choice, destination: null, note: null };
+  }
+  const [, productId, variantId] = choice.split(':');
+  return {
+    action: 'select-existing',
+    destination: {
+      productId: Number(productId),
+      variantId: Number(variantId) === 0 ? null : Number(variantId),
+    },
+    note: null,
+  };
+}
+
+async function saveMatchChoices() {
+  if (!importRunId.value) return;
+  matchChoicesSaving.value = true;
+  matchChoicesError.value = '';
+  let failed = false;
+  for (const [key, choice] of Object.entries(temporaryMatchChoices.value)) {
+    if (!choice || savedMatchChoices.value[key] === choice) continue;
+    const separatorIndex = key.lastIndexOf(':');
+    const candidateKey = key.slice(0, separatorIndex);
+    const variantIndexText = key.slice(separatorIndex + 1);
+    const match = variantMatch(candidateKey, Number(variantIndexText));
+    if (!match) continue;
+    const decisionId = matchDecisionIds.value[key] ?? createId();
+    matchDecisionIds.value[key] = decisionId;
+    try {
+      await saveManualMatchDecision({
+        decisionId,
+        importRunId: importRunId.value,
+        automaticMatch: match,
+        command: commandFromChoice(choice),
+      });
+      savedMatchChoices.value[key] = choice;
+    } catch (error) {
+      failed = true;
+      matchChoicesError.value =
+        error instanceof ManualMatchDecisionRequestError &&
+        error.code === 'CONFLICT'
+          ? 'Et beslutnings-id var allerede brugt. Vælg handlingen igen og prøv på ny.'
+          : 'Et eller flere matchvalg kunne ikke gemmes. Prøv igen.';
+    }
+  }
+  matchChoicesSaving.value = false;
+  if (!failed) matchChoicesError.value = '';
+}
 
 function mappingChoiceForTarget(
   target: Record<string, unknown>,
@@ -481,6 +573,11 @@ async function previewConnections() {
         ? { delimiter: delimiter.value }
         : { recordPath: recordPath.value }),
     });
+    importRunId.value = createId();
+    matchDecisionIds.value = {};
+    savedMatchChoices.value = {};
+    temporaryMatchChoices.value = {};
+    matchChoicesError.value = '';
     if (!mappingPreview.value.success) {
       mappingError.value =
         mappingPreview.value.profileIssues
@@ -791,6 +888,9 @@ onMounted(loadProfiles);
                       "
                       :aria-label="`Handling for ${variant.name ?? variant.supplierSku ?? 'variant'}`"
                       class="match-choice-select"
+                      @change="markMatchChoiceChanged(
+                        matchChoiceKey(candidate.candidateKey, variantIndex),
+                      )"
                     >
                       <option value="">
                         Vælg handling
@@ -823,9 +923,27 @@ onMounted(loadProfiles);
           v-if="temporaryMatchChoiceCount > 0"
           class="temporary-choice-note"
         >
-          {{ temporaryMatchChoiceCount }} midlertidige valg er registreret i
-          denne forhåndsvisning.
+          {{ matchChoiceCountLabel(savedMatchChoiceCount, true) }} og
+          {{ matchChoiceCountLabel(unsavedMatchChoiceCount, false) }} matchvalg
+          i denne forhåndsvisning.
         </p>
+        <p
+          v-if="matchChoicesError"
+          class="error-message"
+          role="alert"
+        >
+          {{ matchChoicesError }}
+        </p>
+        <div class="form-submit match-save-actions">
+          <button
+            class="primary-button"
+            type="button"
+            :disabled="unsavedMatchChoiceCount === 0 || matchChoicesSaving"
+            @click="saveMatchChoices"
+          >
+            {{ matchChoicesSaving ? 'Gemmer matchvalg…' : 'Gem matchvalg' }}
+          </button>
+        </div>
         <p
           v-if="mappingPreview.matchingPreview.destinationsTruncated"
           class="preview-note"
@@ -835,8 +953,8 @@ onMounted(loadProfiles);
         </p>
       </div>
       <p class="preview-note">
-        Match og medarbejdervalg er ikke gemt eller godkendt, og PrestaShop er
-        ikke ændret.
+        Gemte matchvalg er auditspor, men er ikke godkendt som ændringer.
+        PrestaShop er ikke ændret.
       </p>
     </section>
 

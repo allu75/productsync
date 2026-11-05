@@ -1040,3 +1040,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - API'et er monteret med det eksisterende repository. Det opretter ingen ændringsplan og skriver ikke til PrestaShop.
 - API-typekontrollen bestod. Den målrettede Vitest-kørsel kunne ikke starte i Codex-miljøet på grund af Windows-fejlen `spawn EPERM`; testen skal køres i brugerens PowerShell.
 
+## Gem matchvalg fra forhåndsvisningen
+
+- Matchforhåndsvisningen har fået en eksplicit **Gem matchvalg**-handling med synligt antal gemte og ikke-gemte valg.
+- Hver beslutning bruger et stabilt id til idempotente genforsøg. Ændres et allerede gemt valg, får det næste auditøjebliksbillede et nyt id i overensstemmelse med append-only-princippet.
+- Webklienten sender kun den strengt validerede matchkontrakt til API'et; visningsfelter som produktnavn og aktiv-status fjernes fra auditrequesten.
+- UI'et gemmer kun matchbeslutningen. Der oprettes ingen ændringsplan, ingen produktændring godkendes, og PrestaShop ændres ikke.
+- Web-TypeScript-kontrollen bestod. Vite/Vitest kunne ikke startes i Codex-miljøet på grund af Windows-fejlen `spawn EPERM`; de relevante testkommandoer skal køres i brugerens PowerShell.
+

@@ -67,11 +67,23 @@ export type VariantMatchPreview = {
   destination: null | {
     productId: number;
     variantId: number | null;
+    ean: string | null;
+    sku: string | null;
     productName?: string;
     variantLabel?: string | null;
     active?: boolean;
   };
-  candidates: Array<{ productId: number; variantId: number | null }>;
+  candidates: Array<{
+    productId: number;
+    variantId: number | null;
+    ean: string | null;
+    sku: string | null;
+  }>;
+  normalizedIdentifiers: {
+    ean: string | null;
+    sku: string | null;
+    eanValidation: 'valid' | 'missing' | 'invalid-format' | 'invalid-check-digit';
+  };
 };
 
 export type MatchDestinationPreview = {

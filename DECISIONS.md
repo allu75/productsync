@@ -620,10 +620,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Bruger-id og tidspunkt fra browseren blev fravalgt som utroværdige auditdata. Automatisk godkendelse eller oprettelse af en ændringsplan blev fravalgt, fordi et gemt matchvalg fortsat skal være adskilt fra en senere godkendelse og skrivning.
 - **Konsekvens:** En identisk gentagelse returnerer den eksisterende beslutning, mens samme id med ændret indhold afvises. API'et starter ingen import, opretter ingen ændringsplan og skriver ikke til PrestaShop. Matchøjebliksbilledet er dokumentation for det viste grundlag og bliver ikke i sig selv en autoritativ skriveinstruktion.
 
+## D-069 — Matchvalg gemmes eksplicit fra forhåndsvisningen
+
+- **Dato:** 2026-11-05
+- **Status:** Accepteret
+- **Beslutning:** Medarbejderen vælger først handlinger lokalt og gemmer dem derefter samlet med knappen **Gem matchvalg**. Hvert nyt eller ændret valg får et stabilt beslutnings-id til sikre genforsøg, mens importreferencen oprettes for den aktuelle, kontrollerede forhåndsvisning.
+- **Begrundelse:** En særskilt gemmehandling gør forskellen mellem afprøvning og auditlagring tydelig. Stabilt beslutnings-id beskytter mod dubletter ved afbrudte svar, og serveren er fortsat autoritativ for bruger og tidspunkt.
+- **Alternativer:** Automatisk lagring ved hvert dropdown-skift blev fravalgt, fordi fejlklik ellers straks bliver auditbeslutninger. At sende visningsfelter som produktnavne i matchøjebliksbilledet blev fravalgt; kun den strengt validerede matchkontrakt gemmes.
+- **Konsekvens:** UI'et viser antal gemte og ikke-gemte valg og kan genforsøge en afbrudt lagring. En ændring efter lagring bliver en ny append-only beslutning. Gemning opretter ingen ændringsplan, godkender ingen produktændring og skriver ikke til PrestaShop.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-069 — Kort titel
+## D-070 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist
