@@ -128,6 +128,47 @@ export async function listManualMatchDecisionHistory(
   return rows.map(decodeManualMatchDecisionRow);
 }
 
+export function selectLatestManualMatchDecisions(
+  decisions: ManualMatchDecision[],
+): ManualMatchDecision[] {
+  const latest = new Map<string, ManualMatchDecision>();
+  for (const decision of decisions) {
+    const key = `${decision.candidateKey}\u0000${decision.sourceVariantIndex}`;
+    const existing = latest.get(key);
+    if (
+      !existing ||
+      decision.decidedAt > existing.decidedAt ||
+      (decision.decidedAt === existing.decidedAt &&
+        decision.decisionId > existing.decisionId)
+    ) {
+      latest.set(key, decision);
+    }
+  }
+  return [...latest.values()].sort(
+    (left, right) =>
+      left.sourceRecordIndex - right.sourceRecordIndex ||
+      left.sourceVariantIndex - right.sourceVariantIndex ||
+      left.candidateKey.localeCompare(right.candidateKey),
+  );
+}
+
+export async function listLatestManualMatchDecisions(
+  database: Kysely<DB>,
+  input: { importRunId: string; actorUserId: string },
+): Promise<ManualMatchDecision[]> {
+  const rows = await database
+    .selectFrom('manual_match_decisions')
+    .selectAll()
+    .where('import_run_id', '=', input.importRunId)
+    .where('actor_user_id', '=', input.actorUserId)
+    .orderBy('decided_at', 'desc')
+    .orderBy('id', 'desc')
+    .execute();
+  return selectLatestManualMatchDecisions(
+    rows.map(decodeManualMatchDecisionRow),
+  );
+}
+
 export async function saveManualMatchDecision(
   database: Kysely<DB>,
   input: ManualMatchDecision,

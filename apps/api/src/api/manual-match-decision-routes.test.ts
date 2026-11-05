@@ -50,11 +50,13 @@ const actor: AuthenticatedUser = {
 async function startApi(options: {
   actor?: AuthenticatedUser;
   existing?: ManualMatchDecision | null;
+  listed?: ManualMatchDecision[];
 } = {}) {
   const saveDecision = vi.fn(async (decision: ManualMatchDecision) => decision);
   const dependencies: ManualMatchDecisionApiDependencies = {
     findDecision: vi.fn(async () => options.existing ?? null),
     saveDecision,
+    listLatestDecisions: vi.fn(async () => options.listed ?? []),
     now: () => new Date('2026-11-04T12:00:00.000Z'),
   };
   const app = express();
@@ -73,6 +75,12 @@ async function startApi(options: {
   return { baseUrl: `http://127.0.0.1:${port}`, saveDecision };
 }
 
+async function getDecisions(baseUrl: string, importRunId = 'import-1') {
+  return fetch(
+    `${baseUrl}/api/manual-match-decisions?importRunId=${encodeURIComponent(importRunId)}`,
+  );
+}
+
 async function postDecision(baseUrl: string, requestBody: unknown) {
   return fetch(`${baseUrl}/api/manual-match-decisions`, {
     method: 'POST',
@@ -82,6 +90,36 @@ async function postDecision(baseUrl: string, requestBody: unknown) {
 }
 
 describe('manual match decision API', () => {
+  it('requires an authenticated session when decisions are read', async () => {
+    const { baseUrl } = await startApi();
+    const response = await getDecisions(baseUrl);
+    expect(response.status).toBe(401);
+    expect(await response.json()).toEqual({ code: 'AUTHENTICATION_REQUIRED' });
+  });
+
+  it('returns the authenticated user\'s latest decisions for an import', async () => {
+    const stored: ManualMatchDecision = {
+      decisionId: 'decision-1', importRunId: 'import-1',
+      candidateKey: 'FAMILY-10', sourceVariantIndex: 0, sourceRecordIndex: 1,
+      actorUserId: 'user-1', decidedAt: '2026-11-04T11:00:00.000Z',
+      action: 'create-new', destination: null, note: null,
+      automaticMatchSnapshot: automaticMatch,
+    };
+    const { baseUrl } = await startApi({ actor, listed: [stored] });
+    const response = await getDecisions(baseUrl);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ decisions: [stored] });
+  });
+
+  it('rejects a missing import reference', async () => {
+    const { baseUrl } = await startApi({ actor });
+    const response = await fetch(`${baseUrl}/api/manual-match-decisions`);
+    expect(response.status).toBe(422);
+    expect(await response.json()).toEqual({
+      code: 'INVALID_IMPORT_RUN_REFERENCE',
+    });
+  });
+
   it('requires an authenticated session', async () => {
     const { baseUrl, saveDecision } = await startApi();
     const response = await postDecision(baseUrl, body);

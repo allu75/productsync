@@ -1048,3 +1048,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - UI'et gemmer kun matchbeslutningen. Der oprettes ingen ændringsplan, ingen produktændring godkendes, og PrestaShop ændres ikke.
 - Web-TypeScript-kontrollen bestod. Vite/Vitest kunne ikke startes i Codex-miljøet på grund af Windows-fejlen `spawn EPERM`; de relevante testkommandoer skal køres i brugerens PowerShell.
 
+## Genlæsning af seneste personlige matchvalg
+
+- Den sessionsbeskyttede match-API kan nu returnere den aktuelle brugers seneste append-only valg pr. leverandørvariant for en bestemt importforhåndsvisning.
+- Repository-laget afgrænser på både importreference og bruger-id, bevarer hele historikken og udvælger deterministisk det nyeste valg pr. kandidat og variant.
+- Resultatet er alene et skrivefrit grundlag for den kommende konfliktsammenligning. Det starter ingen import, opretter ingen ændringsplan og skriver ikke til PrestaShop.
+- API-TypeScript-kontrollen bestod. Den målrettede Vitest-kørsel udføres i brugerens PowerShell.
+

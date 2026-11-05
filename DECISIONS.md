@@ -629,10 +629,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Automatisk lagring ved hvert dropdown-skift blev fravalgt, fordi fejlklik ellers straks bliver auditbeslutninger. At sende visningsfelter som produktnavne i matchøjebliksbilledet blev fravalgt; kun den strengt validerede matchkontrakt gemmes.
 - **Konsekvens:** UI'et viser antal gemte og ikke-gemte valg og kan genforsøge en afbrudt lagring. En ændring efter lagring bliver en ny append-only beslutning. Gemning opretter ingen ændringsplan, godkender ingen produktændring og skriver ikke til PrestaShop.
 
+## D-070 — Seneste personlige matchvalg danner skrivefrit konfliktgrundlag
+
+- **Dato:** 2026-11-05
+- **Status:** Accepteret
+- **Beslutning:** For en given importforhåndsvisning kan serveren genfinde den aktuelle brugers seneste append-only beslutning for hver leverandørvariant. Ældre valg bevares i auditloggen, men indgår ikke som det aktuelle grundlag for den kommende konfliktsammenligning.
+- **Begrundelse:** Konfliktflowet skal bygge på et eksplicit og auditérbart matchvalg frem for midlertidig browsertilstand. Afgrænsning til den validerede bruger beskytter samtidig en importreference mod at afsløre en anden medarbejders valg.
+- **Alternativer:** At overskrive tidligere beslutninger blev fravalgt, fordi historikken skal bevares. At returnere alle medarbejderes valg for samme importreference blev fravalgt, fordi det blander personlige arbejdsgange og svækker adgangsgrænsen.
+- **Konsekvens:** Læsningen starter ingen import, opretter ingen ændringsplan og skriver ikke til PrestaShop. En senere konfliktsammenligning skal fortsat genlæse aktuelle destinationsdata og må ikke behandle matchøjebliksbilledet som en skriveinstruktion.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-070 — Kort titel
+## D-071 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

@@ -18,12 +18,19 @@ const requestSchema = z
     command: manualMatchCommandSchema,
   })
   .strict();
+const listQuerySchema = z
+  .object({ importRunId: boundedIdSchema })
+  .strict();
 
 export type ManualMatchDecisionApiDependencies = {
   findDecision: (decisionId: string) => Promise<ManualMatchDecision | null>;
   saveDecision: (
     decision: ManualMatchDecision,
   ) => Promise<ManualMatchDecision>;
+  listLatestDecisions: (
+    importRunId: string,
+    actorUserId: string,
+  ) => Promise<ManualMatchDecision[]>;
   now?: () => Date;
 };
 
@@ -49,6 +56,23 @@ export function createManualMatchDecisionRouter(
   dependencies: ManualMatchDecisionApiDependencies,
 ): Router {
   const router = Router();
+
+  router.get('/manual-match-decisions', async (request, response) => {
+    const actor = requireAuthenticatedUser(response);
+    if (!actor) return;
+
+    const query = listQuerySchema.safeParse(request.query);
+    if (!query.success) {
+      response.status(422).json({ code: 'INVALID_IMPORT_RUN_REFERENCE' });
+      return;
+    }
+
+    const decisions = await dependencies.listLatestDecisions(
+      query.data.importRunId,
+      actor.userId,
+    );
+    response.json({ decisions });
+  });
 
   router.post('/manual-match-decisions', async (request, response) => {
     const actor = requireAuthenticatedUser(response);

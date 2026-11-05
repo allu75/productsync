@@ -27,6 +27,7 @@ import {
 import { buildPrestaShopMatchTargetIndex } from './adapters/prestashop/match-target-index.js';
 import {
   findManualMatchDecision,
+  listLatestManualMatchDecisions,
   saveManualMatchDecision,
 } from './db/manual-match-decision-repository.js';
 
@@ -67,6 +68,11 @@ const app = createApp({
       findManualMatchDecision(database, decisionId),
     saveDecision: (decision) =>
       saveManualMatchDecision(database, decision),
+    listLatestDecisions: (importRunId, actorUserId) =>
+      listLatestManualMatchDecisions(database, {
+        importRunId,
+        actorUserId,
+      }),
   },
   authenticationApi: {
     login: (email, password) => loginWithPassword(database, email, password),

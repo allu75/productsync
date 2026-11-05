@@ -6,6 +6,7 @@ import type { ManualMatchDecisions } from './generated.js';
 import {
   decodeManualMatchDecisionRow,
   encodeManualMatchDecisionRow,
+  selectLatestManualMatchDecisions,
   StoredManualMatchDecisionInvalidError,
 } from './manual-match-decision-repository.js';
 
@@ -87,5 +88,38 @@ describe('manual match decision persistence codec', () => {
         action: 'ignore',
       } as Selectable<ManualMatchDecisions>),
     ).toThrow(StoredManualMatchDecisionInvalidError);
+  });
+});
+
+describe('latest manual match decisions', () => {
+  it('keeps only the latest append-only choice per source variant', () => {
+    const older = { ...decision, decisionId: 'decision-a' };
+    const newer = {
+      ...decision,
+      decisionId: 'decision-b',
+      decidedAt: '2026-11-04T15:00:00.000Z',
+      action: 'ignore' as const,
+      destination: null,
+      note: null,
+    };
+    expect(selectLatestManualMatchDecisions([newer, older])).toEqual([newer]);
+  });
+
+  it('does not mix decisions belonging to different source variants', () => {
+    const other = {
+      ...decision,
+      decisionId: 'decision-other',
+      sourceVariantIndex: 2,
+      sourceRecordIndex: 3,
+      automaticMatchSnapshot: {
+        ...automaticMatch,
+        sourceVariantIndex: 2,
+        sourceRecordIndex: 3,
+      },
+    };
+    expect(selectLatestManualMatchDecisions([other, decision])).toEqual([
+      decision,
+      other,
+    ]);
   });
 });
