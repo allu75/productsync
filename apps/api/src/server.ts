@@ -14,9 +14,15 @@ import {
 } from './auth/user-administration.js';
 import {
   findChangePlan,
+  findChangePlanApproval,
   listApprovedChangePlans,
   saveApprovedChangePlan,
 } from './db/change-plan-repository.js';
+import {
+  createPreparedSyncRun,
+  findPreparedSyncRun,
+  SyncRunPersistenceConflictError,
+} from './db/sync-run-repository.js';
 import {
   readStoredSyncRunProgress,
   StoredSyncRunNotFoundError,
@@ -113,6 +119,30 @@ const app = createApp({
     listApprovedPlans: (actorUserId) =>
       listApprovedChangePlans(database, actorUserId),
     findPlan: (planId) => findChangePlan(database, planId),
+    prepareRun: async (planId, actorUserId, requestId) => {
+      const approval = await findChangePlanApproval(database, planId);
+      if (!approval || approval.actorUserId !== actorUserId) return null;
+
+      const existing = await findPreparedSyncRun(database, requestId);
+      if (existing) {
+        if (
+          existing.planId !== planId ||
+          existing.initiatedByUserId !== actorUserId
+        ) {
+          throw new SyncRunPersistenceConflictError(
+            'Kommando-id findes allerede med et andet indhold.',
+          );
+        }
+        return existing;
+      }
+
+      return createPreparedSyncRun(database, planId, {
+        runId: requestId,
+        initiatedByUserId: actorUserId,
+        preparedAt: new Date().toISOString(),
+        retryOfRunId: null,
+      });
+    },
     findRun: async (runId) => {
       try {
         return await readStoredSyncRunProgress(database, runId);

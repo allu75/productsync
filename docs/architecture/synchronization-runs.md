@@ -79,6 +79,8 @@ Den udvidede MySQL-kontrol gennemførte originalens handling med status `succeed
 
 `prepareSyncRun` kontrollerer planens godkendelsesfingeraftryk og danner handlingerne deterministisk: feltændringer først og produktoprettelser derefter. Konteksten med kørsel, bruger, tidspunkt og eventuel retry-relation leveres af backenden. En tom plan kan ikke blive til en kørsel.
 
+HTTP-flowet kræver en særskilt bekræftelse fra godkendelsens ejer. Klienten sender et stabilt request-id, som også bruges som run-id. Gentagelse med samme plan, bruger og request-id returnerer derfor den allerede forberedte kørsel, mens modstridende indhold afvises. Resultatet har kun status `prepared`: ingen handling startes, og PrestaShop ændres ikke.
+
 ## Afgrænsning
 
 Repositorylaget gemmer nu en forberedt kørsel og alle dens handlinger i én transaktion. Det indlæser udelukkende den validerede plan og godkendelse fra databasen; en klientkopi kan derfor ikke bruges som skrivegrundlag. Gentagelse med samme run-id og identisk indhold er idempotent, mens andet indhold afvises. En retry får et nyt run-id og skal referere til en eksisterende kørsel af samme plan.

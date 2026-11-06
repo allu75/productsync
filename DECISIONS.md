@@ -737,10 +737,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** En fælles global planliste blev udskudt, fordi adgangsregler og administrative behov først skal afklares. Automatisk oprettelse eller start af en synkroniseringskørsel ved godkendelse blev fravalgt, fordi godkendelse og udførelse skal være to tydelige handlinger.
 - **Konsekvens:** API'et udleder brugeridentiteten fra sessionen og returnerer kun denne brugers godkendelser. UI'et mærker planerne som godkendte, men tilbyder endnu ingen startknap.
 
+## D-082 — Forberedelse af en kørsel kræver en særskilt bekræftelse
+
+- **Dato:** 2026-11-06
+- **Status:** Accepteret
+- **Beslutning:** Ejeren af en godkendt ændringsplan kan efter en særskilt bekræftelse oprette en kørsel med status `prepared`. Et stabilt request-id gør gentagne klik og genforsøg idempotente. Forberedelsen starter ikke kørslen og skriver ikke til PrestaShop.
+- **Begrundelse:** Godkendelse af ændringer, forberedelse af en kørsel og egentlig udførelse skal være tre tydelige og sporbare handlinger. Det mindsker risikoen for utilsigtede eksterne ændringer.
+- **Alternativer:** Automatisk forberedelse ved godkendelse og direkte udførelse fra planlisten blev fravalgt, fordi begge muligheder udvisker sikkerhedsgrænsen mellem gennemgang og eksekvering.
+- **Konsekvens:** UI'et bruger en totrinsbekræftelse. API'et kontrollerer ejerskab og opretter kun en forberedt kørsel. En senere, separat og administratorbeskyttet handling skal stå for start og PrestaShop-skrivning.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-082 — Kort titel
+## D-083 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

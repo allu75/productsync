@@ -9,10 +9,13 @@ API-grænsen gør den eksisterende domæne- og repositorylogik tilgængelig for 
 Alle endpoints kræver en autentificeret serverkontekst:
 
 - `GET /api/change-plans/:planId` returnerer en gemt og runtime-valideret ændringsplan.
+- `POST /api/change-plans/:planId/prepare` kræver den strikte body `{ "confirm": true, "requestId": "<uuid>" }` og opretter idempotent en kørsel med status `prepared` for godkendelsens ejer.
 - `GET /api/sync-runs/:runId` returnerer kørselsstatus og resultatoptælling.
 - `POST /api/sync-runs/:runId/execute` kræver administratorrollen samt den strikte body `{ "confirm": true }` og starter den afgrænsede beskrivelsesorkestrering.
 
 En operatør kan læse plan og resultat, men kan ikke udføre kørslen. Bruger-id i body eller en vilkårlig HTTP-header anvendes ikke som identitet. Udførelsen modtager kun bruger-id fra autentificeringsmiddleware og kontrollerer, at det stemmer med kørslens serverlagrede initiativtager.
+
+Forberedelses-endpointet udleder ligeledes brugeridentiteten fra sessionen og skjuler planer, som ikke tilhører den aktuelle bruger. Request-id'et bliver kørslens stabile id, så samme bekræftelse kan gentages sikkert. Endpointet starter ikke kørslen og foretager ingen PrestaShop-skrivning.
 
 ## Fejlgrænse
 

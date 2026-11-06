@@ -3,9 +3,16 @@ import { z } from 'zod';
 import type { ChangePlan } from '../planning/change-plan.js';
 import type { StoredSyncRunProgress } from '../db/sync-run-lifecycle-repository.js';
 import type { ApprovedChangePlanSummary } from '../db/change-plan-repository.js';
+import type { PreparedSyncRun } from '../synchronization/sync-run.js';
 
 const identifierSchema = z.string().trim().min(1).max(128);
 const executeCommandSchema = z.object({ confirm: z.literal(true) }).strict();
+const prepareCommandSchema = z
+  .object({
+    confirm: z.literal(true),
+    requestId: z.uuid(),
+  })
+  .strict();
 
 export type AuthenticatedActor = {
   userId: string;
@@ -17,6 +24,11 @@ export type SynchronizationApiDependencies = {
     actorUserId: string,
   ) => Promise<ApprovedChangePlanSummary[]>;
   findPlan: (planId: string) => Promise<ChangePlan | null>;
+  prepareRun: (
+    planId: string,
+    actorUserId: string,
+    requestId: string,
+  ) => Promise<PreparedSyncRun | null>;
   findRun: (runId: string) => Promise<StoredSyncRunProgress | null>;
   executeRun: (
     runId: string,
@@ -59,6 +71,34 @@ export function createSynchronizationRouter(
       return;
     }
     response.json({ plan });
+  });
+
+  router.post('/change-plans/:planId/prepare', async (request, response) => {
+    const actor = actorFrom(response);
+    if (!actor) {
+      response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
+      return;
+    }
+    const parsedId = identifierSchema.safeParse(request.params.planId);
+    if (!parsedId.success) {
+      response.status(400).json({ code: 'INVALID_PLAN_ID' });
+      return;
+    }
+    const command = prepareCommandSchema.safeParse(request.body);
+    if (!command.success) {
+      response.status(422).json({ code: 'PREPARATION_CONFIRMATION_REQUIRED' });
+      return;
+    }
+    const run = await dependencies.prepareRun(
+      parsedId.data,
+      actor.userId,
+      command.data.requestId,
+    );
+    if (!run) {
+      response.status(404).json({ code: 'APPROVED_CHANGE_PLAN_NOT_FOUND' });
+      return;
+    }
+    response.status(201).json({ run });
   });
 
   router.get('/sync-runs/:runId', async (request, response) => {

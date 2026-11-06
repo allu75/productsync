@@ -111,6 +111,7 @@ test('shows the administrator user list', async ({ page }) => {
 test('shows the authenticated users approved change plans', async ({
   page,
 }) => {
+  let executionRequested = false;
   await page.route('**/api/auth/session', async (route) => {
     await route.fulfill({
       status: 200,
@@ -144,6 +145,34 @@ test('shows the authenticated users approved change plans', async ({
       }),
     });
   });
+  await page.route(
+    '**/api/change-plans/plan-approved-1/prepare',
+    async (route) => {
+      const request = route.request();
+      const body = request.postDataJSON() as {
+        confirm: boolean;
+        requestId: string;
+      };
+      expect(body.confirm).toBe(true);
+      expect(body.requestId).toBeTruthy();
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          run: {
+            runId: body.requestId,
+            planId: 'plan-approved-1',
+            status: 'prepared',
+            summary: { totalActions: 2 },
+          },
+        }),
+      });
+    },
+  );
+  await page.route('**/api/sync-runs/*/execute', async (route) => {
+    executionRequested = true;
+    await route.abort();
+  });
 
   await page.goto('/');
   await page.getByRole('button', { name: 'Synkroniseringer' }).click();
@@ -157,6 +186,16 @@ test('shows the authenticated users approved change plans', async ({
       'Oversigten starter ikke en synkronisering og ændrer ikke PrestaShop.',
     ),
   ).toBeVisible();
+  await page.getByRole('button', { name: 'Forbered kørsel' }).click();
+  await expect(
+    page.getByText(
+      'Den bliver kun lagt klar. Den startes ikke, og PrestaShop ændres ikke.',
+    ),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Bekræft og forbered' }).click();
+  await expect(page.getByText('Kørsel forberedt')).toBeVisible();
+  await expect(page.getByText('2 handlinger')).toBeVisible();
+  expect(executionRequested).toBe(false);
 });
 
 test('previews a CSV file without importing it', async ({ page }) => {

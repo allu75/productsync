@@ -9,6 +9,13 @@ export type ApprovedChangePlanSummary = {
   blockers: number;
 };
 
+export type PreparedSynchronization = {
+  runId: string;
+  planId: string;
+  status: 'prepared';
+  totalActions: number;
+};
+
 export class SynchronizationRequestError extends Error {
   constructor(readonly code: 'INVALID_RESPONSE' | 'REQUEST_FAILED') {
     super(code);
@@ -31,6 +38,23 @@ function isSummary(value: unknown): value is ApprovedChangePlanSummary {
   );
 }
 
+function isPreparedSynchronization(
+  value: unknown,
+): value is PreparedSynchronization & {
+  summary: { totalActions: number };
+} {
+  if (!value || typeof value !== 'object') return false;
+  const run = value as Record<string, unknown>;
+  const summary = run.summary as Record<string, unknown> | undefined;
+  return (
+    typeof run.runId === 'string' &&
+    typeof run.planId === 'string' &&
+    run.status === 'prepared' &&
+    !!summary &&
+    typeof summary.totalActions === 'number'
+  );
+}
+
 export async function listApprovedChangePlans(
   fetchImplementation: typeof fetch = fetch,
 ): Promise<ApprovedChangePlanSummary[]> {
@@ -43,4 +67,31 @@ export async function listApprovedChangePlans(
     throw new SynchronizationRequestError('INVALID_RESPONSE');
   }
   return body.plans;
+}
+
+export async function prepareSynchronization(
+  planId: string,
+  requestId: string,
+  fetchImplementation: typeof fetch = fetch,
+): Promise<PreparedSynchronization> {
+  const response = await fetchImplementation(
+    `/api/change-plans/${encodeURIComponent(planId)}/prepare`,
+    {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: true, requestId }),
+    },
+  );
+  if (!response.ok) throw new SynchronizationRequestError('REQUEST_FAILED');
+  const body = (await response.json()) as { run?: unknown };
+  if (!isPreparedSynchronization(body.run)) {
+    throw new SynchronizationRequestError('INVALID_RESPONSE');
+  }
+  return {
+    runId: body.run.runId,
+    planId: body.run.planId,
+    status: body.run.status,
+    totalActions: body.run.summary.totalActions,
+  };
 }

@@ -1134,3 +1134,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Oversigten er bevidst skrivefri: den opretter eller starter ingen synkroniseringskørsel og ændrer ikke PrestaShop.
 - API-build og Vue-TypeScript-kontrol bestod. De samlede Vitest- og Playwright-kørsler udføres i brugerens PowerShell.
 
+## Eksplicit forberedelse af synkroniseringskørsel
+
+- Synkroniseringsoversigten har fået en totrinsbekræftelse, som tydeligt forklarer, at kørslen kun lægges klar.
+- Et sessionsbeskyttet endpoint kontrollerer, at den indloggede bruger ejer godkendelsen, og opretter derefter en kørsel med status `prepared`.
+- Et stabilt request-id gør dobbeltklik og genforsøg idempotente. Forberedelsen starter ingen handlinger og skriver ikke til PrestaShop.
+- API'ets TypeScript-build og webklientens Vue-TypeScript-kontrol bestod. Vitest og Playwright køres i brugerens PowerShell på grund af den kendte Windows-fejl `spawn EPERM` i Codex-miljøet.
+

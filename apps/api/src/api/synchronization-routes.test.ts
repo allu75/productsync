@@ -38,6 +38,12 @@ async function startApi(options: {
       },
     ]),
     findPlan: vi.fn().mockResolvedValue({ planId: 'plan-1' }),
+    prepareRun: vi.fn().mockResolvedValue({
+      runId: '11111111-1111-4111-8111-111111111111',
+      planId: 'plan-1',
+      status: 'prepared',
+      summary: { totalActions: 2 },
+    }),
     findRun: vi.fn().mockResolvedValue({ runId: 'run-1', status: 'prepared' }),
     executeRun: vi.fn().mockResolvedValue({
       runId: 'run-1',
@@ -86,6 +92,54 @@ describe('synchronization HTTP API', () => {
     });
   });
 
+  it('prepares an owned approved plan without executing it', async () => {
+    const { baseUrl, dependencies } = await startApi({
+      actor: { userId: 'operator-1', role: 'operator' },
+    });
+    const requestId = '11111111-1111-4111-8111-111111111111';
+    const response = await fetch(`${baseUrl}/api/change-plans/plan-1/prepare`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: true, requestId }),
+    });
+    expect(response.status).toBe(201);
+    expect(dependencies.prepareRun).toHaveBeenCalledWith(
+      'plan-1',
+      'operator-1',
+      requestId,
+    );
+    expect(dependencies.executeRun).not.toHaveBeenCalled();
+  });
+
+  it('requires explicit confirmation before preparing a run', async () => {
+    const { baseUrl, dependencies } = await startApi({
+      actor: { userId: 'operator-1', role: 'operator' },
+    });
+    const response = await fetch(`${baseUrl}/api/change-plans/plan-1/prepare`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: false, requestId: crypto.randomUUID() }),
+    });
+    expect(response.status).toBe(422);
+    expect(dependencies.prepareRun).not.toHaveBeenCalled();
+  });
+
+  it('hides an unowned approved plan during preparation', async () => {
+    const { baseUrl } = await startApi({
+      dependencies: { prepareRun: vi.fn().mockResolvedValue(null) },
+      actor: { userId: 'operator-1', role: 'operator' },
+    });
+    const response = await fetch(`${baseUrl}/api/change-plans/plan-2/prepare`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        confirm: true,
+        requestId: crypto.randomUUID(),
+      }),
+    });
+    expect(response.status).toBe(404);
+  });
+
   it('returns 404 for a missing run', async () => {
     const { baseUrl } = await startApi({
       dependencies: { findRun: vi.fn().mockResolvedValue(null) },
@@ -100,14 +154,24 @@ describe('synchronization HTTP API', () => {
 
   it('protects plan and run reads without authenticated context', async () => {
     const { baseUrl, dependencies } = await startApi({});
-    const [planResponse, runResponse] = await Promise.all([
+    const [planResponse, runResponse, prepareResponse] = await Promise.all([
       fetch(`${baseUrl}/api/change-plans/plan-1`),
       fetch(`${baseUrl}/api/sync-runs/run-1`),
+      fetch(`${baseUrl}/api/change-plans/plan-1/prepare`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          confirm: true,
+          requestId: crypto.randomUUID(),
+        }),
+      }),
     ]);
     expect(planResponse.status).toBe(401);
     expect(runResponse.status).toBe(401);
+    expect(prepareResponse.status).toBe(401);
     expect(dependencies.findPlan).not.toHaveBeenCalled();
     expect(dependencies.findRun).not.toHaveBeenCalled();
+    expect(dependencies.prepareRun).not.toHaveBeenCalled();
 
     const listResponse = await fetch(`${baseUrl}/api/change-plans`);
     expect(listResponse.status).toBe(401);
