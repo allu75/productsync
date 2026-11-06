@@ -121,6 +121,9 @@ async function startApi(
                       },
                     ),
                   ]),
+                  saveApprovedChangePlan: vi.fn(
+                    async (_plan, approval) => approval,
+                  ),
                 }
               : {}),
           }
@@ -516,6 +519,7 @@ describe('import preview HTTP API', () => {
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toMatchObject({
       excludedNewVariantCount: 0,
+      approvalBasisFingerprint: expect.stringMatching(/^[0-9a-f]{64}$/),
       changePlanPreview: {
         status: 'ready-for-approval',
         updates: [
@@ -533,6 +537,78 @@ describe('import preview HTTP API', () => {
           informationalFields: 1,
         },
         blockers: [],
+      },
+    });
+  });
+
+  it('rebuilds and stores an explicitly approved plan without execution', async () => {
+    const baseUrl = await startApi(true, false, true);
+    const source = {
+      importRunId: 'import-1',
+      sourceName: 'supplier.csv',
+      format: 'csv',
+      delimiter: 'semicolon',
+      content:
+        'parent;sku;ean;cost;weight;stock\nFAMILY-1;ITEM-1;5701234567898;249,95;780;available',
+      mappings: [
+        { sourceField: 'parent', target: 'group.externalGroupReference' },
+        { sourceField: 'sku', target: 'variant.supplierSku' },
+        { sourceField: 'ean', target: 'variant.ean' },
+        { sourceField: 'cost', target: 'variant.purchasePriceDkk' },
+        { sourceField: 'weight', target: 'variant.weightGrams' },
+        {
+          sourceField: 'stock',
+          target: 'variant.supplierStockStatus',
+          stockStatusRules: [
+            { sourceValue: 'available', targetStatus: 'available' },
+          ],
+        },
+      ],
+    };
+    const previewResponse = await fetch(
+      `${baseUrl}/api/import/change-plan-preview`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Cookie: `productsync_session=${'a'.repeat(43)}`,
+        },
+        body: JSON.stringify(source),
+      },
+    );
+    const previewBody = (await previewResponse.json()) as {
+      approvalBasisFingerprint: string;
+    };
+
+    const response = await fetch(
+      `${baseUrl}/api/import/change-plan-approvals`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Cookie: `productsync_session=${'a'.repeat(43)}`,
+        },
+        body: JSON.stringify({
+          ...source,
+          expectedApprovalBasisFingerprint:
+            previewBody.approvalBasisFingerprint,
+          approval: {
+            approvalId: 'approval-1',
+            confirmed: true,
+            note: 'Kontrolleret af medarbejderen.',
+          },
+        }),
+      },
+    );
+
+    expect(response.status).toBe(201);
+    await expect(response.json()).resolves.toMatchObject({
+      approval: {
+        approvalId: 'approval-1',
+        actorUserId: 'operator-1',
+        importRunId: 'import-1',
+        note: 'Kontrolleret af medarbejderen.',
+        planSnapshot: { status: 'ready-for-approval' },
       },
     });
   });

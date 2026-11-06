@@ -29,7 +29,7 @@ I importflowets første ændringsplanforhåndsvisning holdes nye varianter helt 
 
 Det sessionsbeskyttede endpoint `POST /api/import/change-plan-preview` genopbygger leverandørgrundlaget og konfliktforhåndsvisningen på serveren. Derefter indlæses den aktuelle brugers seneste gemte konfliktbeslutninger, og den centrale planbygger danner resultatet.
 
-Browseren indsender ikke en færdig plan eller aktuelle PrestaShop-værdier. Endpointet gemmer eller godkender heller ikke planen og udfører ingen PrestaShop-skrivning. Hvis grundlaget er forældet, mangler beslutninger eller indeholder overflødige beslutninger, returneres planen som blokeret.
+Browseren indsender ikke en færdig plan eller aktuelle PrestaShop-værdier. Preview-endpointet gemmer eller godkender ikke planen og udfører ingen PrestaShop-skrivning. Hvis grundlaget er forældet, mangler beslutninger eller indeholder overflødige beslutninger, returneres planen som blokeret.
 
 ## Opsummering
 
@@ -37,7 +37,7 @@ Opsummeringen indeholder antal nye og opdaterede produkter, berørte varianter, 
 
 ## Afgrænsning
 
-Dette trin danner kun planen. Persistens, brugerens endelige plangodkendelse, kontrol mod nyere PrestaShop-værdier, udførelse, delresultater og genforsøg implementeres i senere trin.
+Preview-trinnet danner kun planen. En efterfølgende, særskilt handling kan gemme planen og dens godkendelse, men starter fortsat ikke udførelse. Kontrol umiddelbart før hver skrivning, delresultater og genforsøg behandles af synkroniseringsflowet.
 
 ## Eksplicit godkendelse
 
@@ -45,7 +45,9 @@ Dette trin danner kun planen. Persistens, brugerens endelige plangodkendelse, ko
 
 Godkendelsen indeholder et uafhængigt øjebliksbillede af planen og et deterministisk SHA-256-fingeraftryk. Før senere udførelse skal både den aktuelle plan og det gemte øjebliksbillede fortsat passe til fingeraftrykket. En ændret plan kræver derfor en ny godkendelse.
 
-Godkendelsen udfører ikke selv planen og er endnu ikke persisteret. Databasepersistens og transaktionel sammenkobling med en synkroniseringskørsel følger senere.
+Det sessionsbeskyttede endpoint `POST /api/import/change-plan-approvals` modtager ikke en færdig plan. Det genopbygger samme autoritative grundlag som forhåndsvisningen og sammenligner et særligt godkendelsesgrundlagsfingeraftryk, som udelader de flygtige felter `planId` og `createdAt`. Alle forretningsmæssige felter, handlinger, blokeringer og opsummeringer indgår fortsat.
+
+Hvis grundlaget er uændret og planen er klar, fastsætter serveren bruger-id og tidspunkt og gemmer plan samt godkendelse transaktionelt. Et ændret grundlag afvises med konflikt, så brugeren skal hente og gennemgå en ny forhåndsvisning. Godkendelsen opretter ingen synkroniseringskørsel og skriver ikke til PrestaShop.
 
 ## Friskhedskontrol før skrivning
 

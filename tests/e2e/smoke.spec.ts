@@ -335,6 +335,7 @@ test('previews a CSV file without importing it', async ({ page }) => {
   });
   let savedProfileRequest: Record<string, unknown> | undefined;
   let savedMatchDecisionRequest: Record<string, unknown> | undefined;
+  let savedPlanApprovalRequest: Record<string, unknown> | undefined;
   const savedConflictDecisionRequests: Record<string, unknown>[] = [];
   await page.route('**/api/manual-match-decisions', async (route) => {
     savedMatchDecisionRequest = route.request().postDataJSON() as Record<
@@ -438,6 +439,71 @@ test('previews a CSV file without importing it', async ({ page }) => {
         decision: {
           ...decision,
           importRunId: body.importRunId,
+        },
+      }),
+    });
+  });
+  await page.route('**/api/import/change-plan-preview', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        excludedNewVariantCount: 1,
+        approvalBasisFingerprint: 'a'.repeat(64),
+        changePlanPreview: {
+          planId: 'preview-plan-1',
+          importRunId: 'run-1',
+          createdAt: '2026-11-06T12:00:00.000Z',
+          status: 'ready-for-approval',
+          updates: [
+            {
+              decisionId: 'conflict-decision-1',
+              candidateKey: 'group:FAMILY-10',
+              sourceVariantIndex: 1,
+              destination: { productId: 20, variantId: 31 },
+              field: 'purchasePrice',
+              expectedExistingValue: 199.95,
+              newValue: 249.95,
+            },
+          ],
+          creations: [],
+          blockers: [],
+          summary: {
+            newProducts: 0,
+            updatedProducts: 1,
+            affectedVariants: 1,
+            fieldChanges: 1,
+            keptExisting: 3,
+            protectedFields: 0,
+            informationalFields: 0,
+            unchangedFields: 0,
+            ignoredVariants: 1,
+            unresolvedConflicts: 0,
+          },
+        },
+      }),
+    });
+  });
+  await page.route('**/api/import/change-plan-approvals', async (route) => {
+    savedPlanApprovalRequest = route.request().postDataJSON() as Record<
+      string,
+      unknown
+    >;
+    const approval = savedPlanApprovalRequest.approval as Record<
+      string,
+      unknown
+    >;
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        approval: {
+          approvalId: approval.approvalId,
+          planId: 'authoritative-plan-1',
+          importRunId: savedPlanApprovalRequest.importRunId,
+          actorUserId: 'operator-1',
+          approvedAt: '2026-11-06T12:01:00.000Z',
+          note: approval.note,
         },
       }),
     });
@@ -679,6 +745,36 @@ test('previews a CSV file without importing it', async ({ page }) => {
       }),
     ]),
   );
+  await conflictRegion
+    .getByRole('button', { name: 'Vis ændringsplan' })
+    .click();
+  const changePlanRegion = page.getByRole('region', {
+    name: 'Dette vil en senere godkendelse ændre',
+  });
+  await expect(changePlanRegion.getByText('1 feltændringer')).toBeVisible();
+  await expect(
+    changePlanRegion.getByRole('button', { name: 'Godkend planen' }),
+  ).toBeDisabled();
+  await changePlanRegion
+    .getByLabel('Jeg har gennemgået planen og godkender de viste ændringer.')
+    .check();
+  await changePlanRegion
+    .getByLabel('Bemærkning (valgfri)')
+    .fill('Kontrolleret i browsertesten.');
+  await changePlanRegion
+    .getByRole('button', { name: 'Godkend planen' })
+    .click();
+  await expect(
+    changePlanRegion.getByText('Ændringsplanen er godkendt'),
+  ).toBeVisible();
+  expect(savedPlanApprovalRequest).toMatchObject({
+    importRunId: expect.any(String),
+    expectedApprovalBasisFingerprint: 'a'.repeat(64),
+    approval: {
+      confirmed: true,
+      note: 'Kontrolleret i browsertesten.',
+    },
+  });
   await expect(
     conflictRegion.getByText(
       'Gemte konfliktvalg er auditspor, men der er endnu ikke godkendt ændringer. Denne visning skriver ikke til PrestaShop.',

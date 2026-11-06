@@ -29,7 +29,9 @@ import {
 } from './conflict-decision-client.js';
 import {
   ChangePlanPreviewRequestError,
+  approveChangePlan,
   requestChangePlanPreview,
+  type ChangePlanApproval,
   type ChangePlanPreview,
 } from './change-plan-preview-client.js';
 
@@ -80,6 +82,13 @@ const changePlanPreview = ref<ChangePlanPreview | null>(null);
 const excludedNewVariantCount = ref(0);
 const changePlanLoading = ref(false);
 const changePlanError = ref('');
+const approvalBasisFingerprint = ref('');
+const approvalConfirmed = ref(false);
+const approvalNote = ref('');
+const approvalId = ref('');
+const planApproval = ref<ChangePlanApproval | null>(null);
+const approvalSaving = ref(false);
+const approvalError = ref('');
 
 const targetOptions: Array<{ value: MappingChoice; label: string }> = [
   { value: 'group.externalGroupReference', label: 'Produktgruppens reference' },
@@ -161,6 +170,12 @@ function invalidateConnectionPreview() {
   conflictDecisionIds.value = {};
   changePlanPreview.value = null;
   changePlanError.value = '';
+  approvalBasisFingerprint.value = '';
+  approvalConfirmed.value = false;
+  approvalNote.value = '';
+  approvalId.value = '';
+  planApproval.value = null;
+  approvalError.value = '';
   excludedNewVariantCount.value = 0;
   savedConflictChoices.value = {};
   conflictChoicesError.value = '';
@@ -349,6 +364,9 @@ function markMatchChoiceChanged(key: string) {
   conflictError.value = '';
   temporaryConflictChoices.value = {};
   changePlanPreview.value = null;
+  planApproval.value = null;
+  approvalConfirmed.value = false;
+  approvalError.value = '';
   changePlanError.value = '';
   excludedNewVariantCount.value = 0;
 }
@@ -578,6 +596,12 @@ async function loadChangePlanPreview() {
   changePlanLoading.value = true;
   changePlanError.value = '';
   changePlanPreview.value = null;
+  approvalBasisFingerprint.value = '';
+  approvalConfirmed.value = false;
+  approvalNote.value = '';
+  approvalId.value = '';
+  planApproval.value = null;
+  approvalError.value = '';
   try {
     const result = await requestChangePlanPreview({
       importRunId: importRunId.value,
@@ -590,6 +614,7 @@ async function loadChangePlanPreview() {
         : { recordPath: recordPath.value }),
     });
     changePlanPreview.value = result.plan;
+    approvalBasisFingerprint.value = result.approvalBasisFingerprint;
     excludedNewVariantCount.value = result.excludedNewVariantCount;
   } catch (error) {
     changePlanError.value =
@@ -599,6 +624,46 @@ async function loadChangePlanPreview() {
         : 'Den skrivefri ændringsplan kunne ikke indlæses. Prøv igen.';
   } finally {
     changePlanLoading.value = false;
+  }
+}
+
+async function saveChangePlanApproval() {
+  if (
+    !selectedFile.value ||
+    !importRunId.value ||
+    !changePlanPreview.value ||
+    !approvalBasisFingerprint.value ||
+    !approvalConfirmed.value
+  )
+    return;
+  approvalSaving.value = true;
+  approvalError.value = '';
+  approvalId.value ||= createId();
+  try {
+    planApproval.value = await approveChangePlan({
+      importRunId: importRunId.value,
+      sourceName: selectedFile.value.name,
+      format: format.value,
+      content: await selectedFile.value.text(),
+      mappings: selectedMappings(),
+      ...(format.value === 'csv'
+        ? { delimiter: delimiter.value }
+        : { recordPath: recordPath.value }),
+      expectedApprovalBasisFingerprint: approvalBasisFingerprint.value,
+      approval: {
+        approvalId: approvalId.value,
+        confirmed: true,
+        note: approvalNote.value.trim() || null,
+      },
+    });
+  } catch (error) {
+    approvalError.value =
+      error instanceof ChangePlanPreviewRequestError &&
+      error.code === 'CONFLICT'
+        ? 'Ændringsgrundlaget er ændret. Vis ændringsplanen igen før godkendelse.'
+        : 'Ændringsplanen kunne ikke godkendes. Prøv igen.';
+  } finally {
+    approvalSaving.value = false;
   }
 }
 
@@ -1470,8 +1535,59 @@ onMounted(loadProfiles);
         behandles i et senere, særskilt oprettelsestrin.
       </p>
       <p class="preview-note">
-        Planen er ikke gemt eller godkendt, og der er ikke skrevet til
-        PrestaShop.
+        <template v-if="planApproval">
+          Planen og godkendelsen er gemt som auditspor. Der er stadig ikke
+          startet en synkronisering eller skrevet til PrestaShop.
+        </template>
+        <template v-else>
+          Planen er ikke gemt eller godkendt, og der er ikke skrevet til
+          PrestaShop.
+        </template>
+      </p>
+
+      <div v-if="!planApproval" class="approval-panel">
+        <h3>Godkend ændringsplanen</h3>
+        <p class="form-help">
+          Serveren kontrollerer alle værdier igen, før godkendelsen gemmes.
+          Godkendelsen starter ikke synkroniseringen.
+        </p>
+        <label class="approval-confirmation">
+          <input v-model="approvalConfirmed" type="checkbox" />
+          <span
+            >Jeg har gennemgået planen og godkender de viste ændringer.</span
+          >
+        </label>
+        <label for="change-plan-approval-note">Bemærkning (valgfri)</label>
+        <textarea
+          id="change-plan-approval-note"
+          v-model="approvalNote"
+          maxlength="1000"
+          rows="3"
+        />
+        <div class="form-submit">
+          <button
+            type="button"
+            class="primary-button"
+            :disabled="
+              !approvalConfirmed ||
+              approvalSaving ||
+              changePlanPreview.status !== 'ready-for-approval'
+            "
+            @click="saveChangePlanApproval"
+          >
+            {{ approvalSaving ? 'Kontrollerer og gemmer…' : 'Godkend planen' }}
+          </button>
+        </div>
+      </div>
+      <div v-else class="success-message" role="status">
+        <strong>Ændringsplanen er godkendt</strong>
+        <span>
+          Godkendelsen blev gemt
+          {{ new Date(planApproval.approvedAt).toLocaleString('da-DK') }}.
+        </span>
+      </div>
+      <p v-if="approvalError" class="error-message" role="alert">
+        {{ approvalError }}
       </p>
     </section>
 

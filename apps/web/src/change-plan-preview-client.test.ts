@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   ChangePlanPreviewRequestError,
+  approveChangePlan,
   requestChangePlanPreview,
 } from './change-plan-preview-client.js';
 
@@ -22,6 +23,7 @@ describe('requestChangePlanPreview', () => {
       new Response(
         JSON.stringify({
           excludedNewVariantCount: 0,
+          approvalBasisFingerprint: 'a'.repeat(64),
           changePlanPreview: {
             planId: 'preview-1',
             importRunId: 'run-1',
@@ -39,8 +41,45 @@ describe('requestChangePlanPreview', () => {
       requestChangePlanPreview(request, fetchMock),
     ).resolves.toMatchObject({
       plan: { status: 'ready-for-approval' },
+      approvalBasisFingerprint: 'a'.repeat(64),
       excludedNewVariantCount: 0,
     });
+  });
+
+  it('submits explicit approval separately from preview', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          approval: {
+            approvalId: 'approval-1',
+            planId: 'plan-1',
+            actorUserId: 'user-1',
+            approvedAt: '2026-11-06T12:00:00.000Z',
+            note: null,
+          },
+        }),
+        { status: 201, headers: { 'Content-Type': 'application/json' } },
+      ),
+    );
+
+    await expect(
+      approveChangePlan(
+        {
+          ...request,
+          expectedApprovalBasisFingerprint: 'a'.repeat(64),
+          approval: {
+            approvalId: 'approval-1',
+            confirmed: true,
+            note: null,
+          },
+        },
+        fetchMock,
+      ),
+    ).resolves.toMatchObject({ planId: 'plan-1', actorUserId: 'user-1' });
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/import/change-plan-approvals',
+      expect.objectContaining({ method: 'POST', credentials: 'include' }),
+    );
   });
 
   it('reports stale decisions as a conflict', async () => {

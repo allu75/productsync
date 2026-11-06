@@ -1120,3 +1120,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Forhåndsvisningen gemmer eller godkender ikke planen og skriver ikke til PrestaShop. En vist plan nulstilles, når dens fil-, mapping-, match- eller konfliktgrundlag ændres.
 - API-TypeScript-kontrollen og webens Vue-TypeScript-kontrol bestod. Vite/Vitest-processerne kunne ikke startes i Codex-miljøet på grund af Windows-fejlen `spawn EPERM`; de fulde kontroller udføres derfor i brugerens PowerShell.
 
+## Eksplicit og auditérbar godkendelse af ændringsplan
+
+- Ændringsplanens UI har fået en særskilt bekræftelse, valgfri bemærkning og handlingen **Godkend planen**. Knappen er utilgængelig, indtil brugeren aktivt har bekræftet gennemgangen, og en blokeret plan kan ikke godkendes.
+- Serveren genopbygger planen fra det autoritative import-, match-, konflikt- og PrestaShop-grundlag ved selve godkendelsen. Et stabilt grundlagsfingeraftryk ignorerer kun nyt plan-id og oprettelsestidspunkt; ændrede forretningsdata afvises som forældede.
+- Planen og godkendelsen gemmes transaktionelt med serverbestemt bruger og tidspunkt. Handlingen starter ingen synkroniseringskørsel og skriver ikke til PrestaShop.
+- API-build, Vue-TypeScript og lint bestod uden fejl. Vite/Vitest kunne ikke startes i Codex-miljøet på grund af den kendte Windows-fejl `spawn EPERM`; de samlede tests køres derfor i brugerens PowerShell.
+

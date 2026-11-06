@@ -719,10 +719,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At bygge planen direkte i browseren blev fravalgt, fordi grundlaget kan manipuleres eller være forældet. At blande opdatering af eksisterende produkter og oprettelse af nye varianter blev fravalgt, fordi de har forskellige sikkerheds- og godkendelseskrav.
 - **Konsekvens:** Endpointet gemmer og godkender ikke planen og skriver ikke til PrestaShop. Brugerfladen kasserer en vist plan, hvis fil, mapping, match eller konfliktvalg ændres. En senere etape skal håndtere eksplicit godkendelse og separat sikker produktoprettelse.
 
+## D-080 — Plangodkendelse kræver et genopbygget og uændret grundlag
+
+- **Dato:** 2026-11-06
+- **Status:** Accepteret
+- **Beslutning:** Brugeren godkender ændringsplanen gennem en særskilt handling. Serveren genopbygger planen fra leverandørfilen, feltforbindelserne, de seneste gemte beslutninger og friske PrestaShop-værdier. Godkendelsen accepteres kun, når det autoritative grundlag har samme fingeraftryk som den viste plan; tekniske preview-id'er og oprettelsestidspunkter indgår ikke i dette grundlagsfingeraftryk.
+- **Begrundelse:** En preview-plan er kortlivet og må ikke kunne godkendes, hvis de forretningsmæssige data har ændret sig. Samtidig må en sikker genopbygning ikke fejle alene, fordi serveren tildeler et nyt plan-id eller tidspunkt.
+- **Alternativer:** At gemme og godkende browserens plan direkte blev fravalgt, fordi klientdata kan være forældede eller manipulerede. At sammenligne hele planfingeraftrykket blev fravalgt, fordi ny teknisk metadata ellers gør enhver genopbygning kunstigt forskellig.
+- **Konsekvens:** Plan og godkendelse gemmes transaktionelt som auditspor med serverbestemt bruger og tidspunkt. Godkendelsen starter ikke en synkroniseringskørsel og skriver ikke til PrestaShop. Et ændret datagrundlag giver konflikt og kræver en ny forhåndsvisning.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-080 — Kort titel
+## D-081 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

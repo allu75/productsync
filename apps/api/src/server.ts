@@ -12,7 +12,10 @@ import {
   deactivateManagedUser,
   listManagedUsers,
 } from './auth/user-administration.js';
-import { findChangePlan } from './db/change-plan-repository.js';
+import {
+  findChangePlan,
+  saveApprovedChangePlan,
+} from './db/change-plan-repository.js';
 import {
   readStoredSyncRunProgress,
   StoredSyncRunNotFoundError,
@@ -68,6 +71,8 @@ const app = createApp({
       saveConflictDecision(database, decision),
     listLatestConflictDecisions: (importRunId, actorUserId) =>
       listLatestConflictDecisions(database, { importRunId, actorUserId }),
+    saveApprovedChangePlan: (plan, approval) =>
+      saveApprovedChangePlan(database, plan, approval),
   },
   supplierMappingProfiles: {
     listProfiles: () => listSupplierMappingProfiles(database),

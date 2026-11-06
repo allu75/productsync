@@ -206,7 +206,7 @@
 - [x] Tilføj sessionsbeskyttet API, der genopbygger konfliktgrundlaget før lagring af feltvalg.
 - [x] Kobl konfliktvisningens eksplicitte gemmehandling til den auditérbare beslutnings-API.
 - [x] Genindlæs seneste konfliktbeslutninger som grundlag for en skrivefri ændringsplan.
-- [ ] Tilføj eksplicit, auditérbar godkendelse af den viste ændringsplan uden at blande nye produkter ind i opdateringsflowet.
+- [x] Tilføj eksplicit, auditérbar godkendelse af den viste ændringsplan uden at blande nye produkter ind i opdateringsflowet.
 - [ ] Design behandling af mange konflikter uden at miste overblik.
 - [ ] Gennemfør en tidlig brugertest og registrér fund.
 - [ ] Iterér og evaluer den sammenhængende løsning.

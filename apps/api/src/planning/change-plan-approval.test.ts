@@ -5,6 +5,7 @@ import { buildChangePlan } from './change-plan.js';
 import {
   approvalMatchesPlan,
   approveChangePlan,
+  calculateChangePlanApprovalBasisFingerprint,
   calculateChangePlanFingerprint,
   ChangePlanNotApprovableError,
 } from './change-plan-approval.js';
@@ -125,6 +126,22 @@ describe('approveChangePlan', () => {
     ) as unknown as typeof plan;
 
     expect(calculateChangePlanFingerprint(reordered)).toBe(
+      calculateChangePlanFingerprint(plan),
+    );
+  });
+
+  it('keeps the approval basis stable when only technical metadata changes', () => {
+    const plan = readyPlan();
+    const rebuiltPlan = {
+      ...plan,
+      planId: 'rebuilt-plan',
+      createdAt: '2026-11-06T13:00:00.000Z',
+    };
+
+    expect(calculateChangePlanApprovalBasisFingerprint(rebuiltPlan)).toBe(
+      calculateChangePlanApprovalBasisFingerprint(plan),
+    );
+    expect(calculateChangePlanFingerprint(rebuiltPlan)).not.toBe(
       calculateChangePlanFingerprint(plan),
     );
   });

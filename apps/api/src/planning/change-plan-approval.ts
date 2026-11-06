@@ -72,6 +72,22 @@ export function calculateChangePlanFingerprint(plan: ChangePlan): string {
     .digest('hex');
 }
 
+export function calculateChangePlanApprovalBasisFingerprint(
+  plan: ChangePlan,
+): string {
+  const approvalBasis = {
+    importRunId: plan.importRunId,
+    status: plan.status,
+    updates: plan.updates,
+    creations: plan.creations,
+    blockers: plan.blockers,
+    summary: plan.summary,
+  };
+  return createHash('sha256')
+    .update(JSON.stringify(canonicalize(approvalBasis)))
+    .digest('hex');
+}
+
 export function approveChangePlan(
   plan: ChangePlan,
   commandInput: unknown,

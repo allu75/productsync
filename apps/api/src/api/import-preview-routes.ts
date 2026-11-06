@@ -25,6 +25,11 @@ import type {
   SupplierMappingProfile,
 } from '../importing/mapping-profile.js';
 import { buildChangePlan, type ChangePlan } from '../planning/change-plan.js';
+import {
+  approveChangePlan,
+  calculateChangePlanApprovalBasisFingerprint,
+  type ChangePlanApproval,
+} from '../planning/change-plan-approval.js';
 import { randomUUID } from 'node:crypto';
 
 const MAX_SOURCE_SIZE = 1_000_000;
@@ -133,6 +138,19 @@ const conflictDecisionRequestSchema = conflictPreviewRequestSchema.and(
           'supplierStock',
         ]),
         action: z.enum(['keep-existing', 'use-supplier']),
+        note: z.string().trim().min(1).max(1000).nullable(),
+      })
+      .strict(),
+  }),
+);
+
+const changePlanApprovalRequestSchema = conflictPreviewRequestSchema.and(
+  z.object({
+    expectedApprovalBasisFingerprint: z.string().regex(/^[0-9a-f]{64}$/),
+    approval: z
+      .object({
+        approvalId: z.string().trim().min(1).max(128),
+        confirmed: z.literal(true),
         note: z.string().trim().min(1).max(1000).nullable(),
       })
       .strict(),
@@ -272,6 +290,10 @@ export type ImportPreviewApiDependencies = {
     importRunId: string,
     actorUserId: string,
   ) => Promise<ConflictDecision[]>;
+  saveApprovedChangePlan?: (
+    plan: ChangePlan,
+    approval: ChangePlanApproval,
+  ) => Promise<ChangePlanApproval>;
 };
 
 async function authoritativeConflictPreview(
@@ -315,6 +337,52 @@ async function authoritativeConflictPreview(
       decisions,
       destinations,
     }),
+  };
+}
+
+async function authoritativeChangePlan(
+  input: z.infer<typeof conflictPreviewRequestSchema>,
+  actorUserId: string,
+  dependencies: ImportPreviewApiDependencies,
+) {
+  if (!dependencies.listLatestConflictDecisions) {
+    throw new Error('CHANGE_PLAN_PREVIEW_UNAVAILABLE');
+  }
+  const { preview } = await authoritativeConflictPreview(
+    input,
+    actorUserId,
+    dependencies,
+  );
+  const decisions = await dependencies.listLatestConflictDecisions(
+    input.importRunId,
+    actorUserId,
+  );
+  const comparisons = preview.items.flatMap((item) =>
+    item.status === 'compare-existing' && item.destination
+      ? item.comparisons.map((comparison) => ({
+          candidateKey: item.candidateKey,
+          sourceVariantIndex: item.sourceVariantIndex,
+          destination: item.destination!,
+          comparison,
+        }))
+      : [],
+  );
+  const plan: ChangePlan = buildChangePlan({
+    planId: `plan-${randomUUID()}`,
+    importRunId: input.importRunId,
+    createdAt: new Date().toISOString(),
+    comparisons,
+    decisions,
+    creations: [],
+    ignoredVariantKeys: preview.items
+      .filter((item) => item.status === 'ignored')
+      .map((item) => `${item.candidateKey}:${item.sourceVariantIndex}`),
+  });
+  return {
+    plan,
+    excludedNewVariantCount: preview.items.filter(
+      (item) => item.status === 'create-new',
+    ).length,
   };
 }
 
@@ -598,41 +666,16 @@ export function createImportPreviewRouter(
     }
 
     try {
-      const { preview } = await authoritativeConflictPreview(
+      const { plan, excludedNewVariantCount } = await authoritativeChangePlan(
         input.data,
         actor.userId,
         dependencies,
       );
-      const decisions = await dependencies.listLatestConflictDecisions(
-        input.data.importRunId,
-        actor.userId,
-      );
-      const comparisons = preview.items.flatMap((item) =>
-        item.status === 'compare-existing' && item.destination
-          ? item.comparisons.map((comparison) => ({
-              candidateKey: item.candidateKey,
-              sourceVariantIndex: item.sourceVariantIndex,
-              destination: item.destination!,
-              comparison,
-            }))
-          : [],
-      );
-      const plan: ChangePlan = buildChangePlan({
-        planId: `preview-${randomUUID()}`,
-        importRunId: input.data.importRunId,
-        createdAt: new Date().toISOString(),
-        comparisons,
-        decisions,
-        creations: [],
-        ignoredVariantKeys: preview.items
-          .filter((item) => item.status === 'ignored')
-          .map((item) => `${item.candidateKey}:${item.sourceVariantIndex}`),
-      });
       response.json({
         changePlanPreview: plan,
-        excludedNewVariantCount: preview.items.filter(
-          (item) => item.status === 'create-new',
-        ).length,
+        approvalBasisFingerprint:
+          calculateChangePlanApprovalBasisFingerprint(plan),
+        excludedNewVariantCount,
       });
     } catch (error) {
       if (error instanceof CsvSourceError || error instanceof XmlSourceError) {
@@ -643,6 +686,68 @@ export function createImportPreviewRouter(
         code: 'CHANGE_PLAN_PREVIEW_OUTDATED',
         message:
           'Ændringsplanen kunne ikke genopbygges fra de aktuelle data og gemte valg.',
+      });
+    }
+  });
+
+  router.post('/import/change-plan-approvals', async (request, response) => {
+    const actor = authenticatedUser(response);
+    if (!actor) {
+      response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
+      return;
+    }
+    if (!dependencies.saveApprovedChangePlan) {
+      response.status(503).json({ code: 'CHANGE_PLAN_APPROVAL_UNAVAILABLE' });
+      return;
+    }
+    const input = changePlanApprovalRequestSchema.safeParse(request.body);
+    if (!input.success) {
+      response
+        .status(422)
+        .json({ code: 'INVALID_CHANGE_PLAN_APPROVAL_REQUEST' });
+      return;
+    }
+
+    try {
+      const { plan } = await authoritativeChangePlan(
+        input.data,
+        actor.userId,
+        dependencies,
+      );
+      if (
+        calculateChangePlanApprovalBasisFingerprint(plan) !==
+        input.data.expectedApprovalBasisFingerprint
+      ) {
+        response.status(409).json({
+          code: 'CHANGE_PLAN_APPROVAL_OUTDATED',
+          message:
+            'Ændringsgrundlaget har ændret sig. Vis ændringsplanen igen før godkendelse.',
+        });
+        return;
+      }
+      const approval = approveChangePlan(
+        plan,
+        {
+          confirmed: input.data.approval.confirmed,
+          note: input.data.approval.note,
+        },
+        {
+          approvalId: input.data.approval.approvalId,
+          actorUserId: actor.userId,
+          approvedAt: new Date().toISOString(),
+        },
+      );
+      const saved = await dependencies.saveApprovedChangePlan(plan, approval);
+      response.status(201).json({ approval: saved });
+    } catch (error) {
+      if (error instanceof CsvSourceError || error instanceof XmlSourceError) {
+        response.status(422).json({ code: error.code, message: error.message });
+        return;
+      }
+      response.status(409).json({
+        code: 'CHANGE_PLAN_APPROVAL_REJECTED',
+        message:
+          'Ændringsplanen kunne ikke godkendes mod de aktuelle data og gemte valg.',
       });
     }
   });
