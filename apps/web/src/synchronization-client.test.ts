@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   listApprovedChangePlans,
+  executeSynchronization,
   prepareSynchronization,
   SynchronizationRequestError,
 } from './synchronization-client.js';
@@ -85,6 +86,55 @@ describe('synchronization client', () => {
       .mockResolvedValue(new Response(JSON.stringify({ run: {} })));
     await expect(
       prepareSynchronization('plan-1', 'request-1', fetchImplementation),
+    ).rejects.toMatchObject({ code: 'INVALID_RESPONSE' });
+  });
+
+  it('executes a prepared synchronization after explicit confirmation', async () => {
+    const fetchImplementation = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          run: {
+            runId: 'run-1',
+            status: 'completed',
+            summary: {
+              totalActions: 1,
+              pendingActions: 0,
+              succeededActions: 1,
+              blockedActions: 0,
+              failedActions: 0,
+            },
+          },
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      ),
+    );
+
+    await expect(
+      executeSynchronization('run-1', fetchImplementation),
+    ).resolves.toEqual({
+      runId: 'run-1',
+      status: 'completed',
+      totalActions: 1,
+      succeededActions: 1,
+      blockedActions: 0,
+      failedActions: 0,
+    });
+    expect(fetchImplementation).toHaveBeenCalledWith(
+      '/api/sync-runs/run-1/execute',
+      expect.objectContaining({
+        method: 'POST',
+        credentials: 'include',
+        body: JSON.stringify({ confirm: true }),
+      }),
+    );
+  });
+
+  it('rejects an invalid execution response', async () => {
+    const fetchImplementation = vi
+      .fn()
+      .mockResolvedValue(new Response(JSON.stringify({ run: {} })));
+    await expect(
+      executeSynchronization('run-1', fetchImplementation),
     ).rejects.toMatchObject({ code: 'INVALID_RESPONSE' });
   });
 });

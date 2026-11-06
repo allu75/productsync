@@ -1141,3 +1141,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Et stabilt request-id gør dobbeltklik og genforsøg idempotente. Forberedelsen starter ingen handlinger og skriver ikke til PrestaShop.
 - API'ets TypeScript-build og webklientens Vue-TypeScript-kontrol bestod. Vitest og Playwright køres i brugerens PowerShell på grund af den kendte Windows-fejl `spawn EPERM` i Codex-miljøet.
 
+## Administratorbekræftet start af synkroniseringskørsel
+
+- Synkroniseringsoversigten viser nu en særskilt startknap til administratorer, efter at en kørsel er lagt klar.
+- Start kræver endnu en tydelig bekræftelse, som forklarer, at handlingen kan ændre produktdata i PrestaShop. Operatører kan ikke starte kørslen.
+- Browseren sender kun den eksplicitte bekræftelse og run-id'et. Serveren anvender fortsat den gemte plan, godkendelse, autentificerede bruger, friskhedskontrol og det afgrænsede beskrivelsesflow.
+- UI'et viser efterfølgende antal gennemførte og ikke-gennemførte handlinger. API-build og Vue-TypeScript-kontrol bestod; Vitest kunne ikke startes i Codex-miljøet på grund af den kendte Windows-fejl `spawn EPERM` og køres derfor i brugerens PowerShell.
+

@@ -199,7 +199,10 @@ async function submitLogout() {
 
       <ImportView v-else-if="currentPage === 'import'" />
 
-      <SynchronizationsView v-else-if="currentPage === 'synchronizations'" />
+      <SynchronizationsView
+        v-else-if="currentPage === 'synchronizations'"
+        :role="user.role"
+      />
 
       <main v-else id="overview" class="dashboard">
         <p v-if="shellError" class="error-message" role="alert">

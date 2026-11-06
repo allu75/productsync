@@ -746,10 +746,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Automatisk forberedelse ved godkendelse og direkte udførelse fra planlisten blev fravalgt, fordi begge muligheder udvisker sikkerhedsgrænsen mellem gennemgang og eksekvering.
 - **Konsekvens:** UI'et bruger en totrinsbekræftelse. API'et kontrollerer ejerskab og opretter kun en forberedt kørsel. En senere, separat og administratorbeskyttet handling skal stå for start og PrestaShop-skrivning.
 
+## D-083 — Udførelse kræver administratorrolle og en ny bekræftelse
+
+- **Dato:** 2026-11-06
+- **Status:** Accepteret
+- **Beslutning:** En forberedt kørsel kan kun startes af en administrator efter en ny, tydelig totrinsbekræftelse. Klienten sender kun `{ "confirm": true }`; serveren bruger den gemte plan, godkendelse, kørsel og autentificerede bruger som autoritativt grundlag.
+- **Begrundelse:** Selve udførelsen er det første trin, der kan ændre PrestaShop, og skal derfor være tydeligt adskilt fra både plangodkendelse og skrivefri forberedelse.
+- **Alternativer:** Automatisk start efter forberedelse og udførelse for operatørrollen blev fravalgt, fordi de svækker sikkerhedsgrænsen omkring eksterne produktændringer. En bred generisk executor blev udskudt, indtil hver handlingstype har tilsvarende friskheds- og auditbeskyttelse.
+- **Konsekvens:** UI'et viser resultatoptællingen efter udførelse. Den nuværende executor forbliver afgrænset til den verificerede beskrivelsesopdatering; ikke-understøttede planer må fejle sikkert uden bredere PrestaShop-skrivninger.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-083 — Kort titel
+## D-084 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

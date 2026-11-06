@@ -108,19 +108,20 @@ test('shows the administrator user list', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('shows the authenticated users approved change plans', async ({
+test('prepares and explicitly starts an approved synchronization', async ({
   page,
 }) => {
   let executionRequested = false;
+  let preparedRunId = '';
   await page.route('**/api/auth/session', async (route) => {
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify({
         user: {
-          userId: 'operator-1',
-          email: 'operator@example.com',
-          role: 'operator',
+          userId: 'admin-1',
+          email: 'admin@example.com',
+          role: 'admin',
         },
       }),
     });
@@ -137,7 +138,7 @@ test('shows the authenticated users approved change plans', async ({
             status: 'ready-for-approval',
             approvedAt: '2026-11-06T12:00:00.000Z',
             note: 'Gennemgået med leverandørfilen.',
-            fieldChanges: 2,
+            fieldChanges: 1,
             creations: 0,
             blockers: 0,
           },
@@ -155,6 +156,7 @@ test('shows the authenticated users approved change plans', async ({
       };
       expect(body.confirm).toBe(true);
       expect(body.requestId).toBeTruthy();
+      preparedRunId = body.requestId;
       await route.fulfill({
         status: 201,
         contentType: 'application/json',
@@ -163,7 +165,7 @@ test('shows the authenticated users approved change plans', async ({
             runId: body.requestId,
             planId: 'plan-approved-1',
             status: 'prepared',
-            summary: { totalActions: 2 },
+            summary: { totalActions: 1 },
           },
         }),
       });
@@ -171,7 +173,24 @@ test('shows the authenticated users approved change plans', async ({
   );
   await page.route('**/api/sync-runs/*/execute', async (route) => {
     executionRequested = true;
-    await route.abort();
+    expect(route.request().postDataJSON()).toEqual({ confirm: true });
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        run: {
+          runId: preparedRunId,
+          status: 'completed',
+          summary: {
+            totalActions: 1,
+            pendingActions: 0,
+            succeededActions: 1,
+            blockedActions: 0,
+            failedActions: 0,
+          },
+        },
+      }),
+    });
   });
 
   await page.goto('/');
@@ -181,11 +200,6 @@ test('shows the authenticated users approved change plans', async ({
   ).toBeVisible();
   await expect(page.getByText('plan-approved-1')).toBeVisible();
   await expect(page.getByRole('cell', { name: 'Godkendt' })).toBeVisible();
-  await expect(
-    page.getByText(
-      'Oversigten starter ikke en synkronisering og ændrer ikke PrestaShop.',
-    ),
-  ).toBeVisible();
   await page.getByRole('button', { name: 'Forbered kørsel' }).click();
   await expect(
     page.getByText(
@@ -194,8 +208,19 @@ test('shows the authenticated users approved change plans', async ({
   ).toBeVisible();
   await page.getByRole('button', { name: 'Bekræft og forbered' }).click();
   await expect(page.getByText('Kørsel forberedt')).toBeVisible();
-  await expect(page.getByText('2 handlinger')).toBeVisible();
+  await expect(page.getByText('1 handling')).toBeVisible();
   expect(executionRequested).toBe(false);
+  await page.getByRole('button', { name: 'Start synkronisering' }).click();
+  await expect(
+    page.getByText('Dette udfører de godkendte ændringer.', { exact: false }),
+  ).toBeVisible();
+  expect(executionRequested).toBe(false);
+  await page.getByRole('button', { name: 'Ja, start synkronisering' }).click();
+  await expect(page.getByText('Kørsel afsluttet')).toBeVisible();
+  await expect(
+    page.getByText('1 gennemført · 0 ikke gennemført'),
+  ).toBeVisible();
+  expect(executionRequested).toBe(true);
 });
 
 test('previews a CSV file without importing it', async ({ page }) => {

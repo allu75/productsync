@@ -16,6 +16,15 @@ export type PreparedSynchronization = {
   totalActions: number;
 };
 
+export type ExecutedSynchronization = {
+  runId: string;
+  status: 'completed' | 'partially-failed' | 'failed';
+  totalActions: number;
+  succeededActions: number;
+  blockedActions: number;
+  failedActions: number;
+};
+
 export class SynchronizationRequestError extends Error {
   constructor(readonly code: 'INVALID_RESPONSE' | 'REQUEST_FAILED') {
     super(code);
@@ -52,6 +61,30 @@ function isPreparedSynchronization(
     run.status === 'prepared' &&
     !!summary &&
     typeof summary.totalActions === 'number'
+  );
+}
+
+function isExecutedSynchronization(
+  value: unknown,
+): value is ExecutedSynchronization & {
+  summary: {
+    totalActions: number;
+    succeededActions: number;
+    blockedActions: number;
+    failedActions: number;
+  };
+} {
+  if (!value || typeof value !== 'object') return false;
+  const run = value as Record<string, unknown>;
+  const summary = run.summary as Record<string, unknown> | undefined;
+  return (
+    typeof run.runId === 'string' &&
+    ['completed', 'partially-failed', 'failed'].includes(String(run.status)) &&
+    !!summary &&
+    typeof summary.totalActions === 'number' &&
+    typeof summary.succeededActions === 'number' &&
+    typeof summary.blockedActions === 'number' &&
+    typeof summary.failedActions === 'number'
   );
 }
 
@@ -93,5 +126,33 @@ export async function prepareSynchronization(
     planId: body.run.planId,
     status: body.run.status,
     totalActions: body.run.summary.totalActions,
+  };
+}
+
+export async function executeSynchronization(
+  runId: string,
+  fetchImplementation: typeof fetch = fetch,
+): Promise<ExecutedSynchronization> {
+  const response = await fetchImplementation(
+    `/api/sync-runs/${encodeURIComponent(runId)}/execute`,
+    {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: true }),
+    },
+  );
+  if (!response.ok) throw new SynchronizationRequestError('REQUEST_FAILED');
+  const body = (await response.json()) as { run?: unknown };
+  if (!isExecutedSynchronization(body.run)) {
+    throw new SynchronizationRequestError('INVALID_RESPONSE');
+  }
+  return {
+    runId: body.run.runId,
+    status: body.run.status,
+    totalActions: body.run.summary.totalActions,
+    succeededActions: body.run.summary.succeededActions,
+    blockedActions: body.run.summary.blockedActions,
+    failedActions: body.run.summary.failedActions,
   };
 }

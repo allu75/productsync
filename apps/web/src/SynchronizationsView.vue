@@ -2,10 +2,14 @@
 import { onMounted, ref } from 'vue';
 import {
   listApprovedChangePlans,
+  executeSynchronization,
   prepareSynchronization,
   type ApprovedChangePlanSummary,
   type PreparedSynchronization,
+  type ExecutedSynchronization,
 } from './synchronization-client.js';
+
+defineProps<{ role: 'admin' | 'operator' }>();
 
 const plans = ref<ApprovedChangePlanSummary[]>([]);
 const loading = ref(true);
@@ -14,10 +18,19 @@ const confirmingPlanId = ref('');
 const preparingPlanId = ref('');
 const preparationError = ref('');
 const preparedRuns = ref<Record<string, PreparedSynchronization>>({});
+const executedRuns = ref<Record<string, ExecutedSynchronization>>({});
+const confirmingExecutionRunId = ref('');
+const executingRunId = ref('');
+const executionError = ref('');
 const requestIds = new Map<string, string>();
 
 function preparedRun(planId: string) {
   return preparedRuns.value[planId];
+}
+
+function executedRun(planId: string) {
+  const prepared = preparedRun(planId);
+  return prepared ? executedRuns.value[prepared.runId] : undefined;
 }
 
 function formattedDate(value: string) {
@@ -58,6 +71,21 @@ async function confirmPreparation(planId: string) {
       'Kørslen kunne ikke forberedes. Ingen synkronisering blev startet.';
   } finally {
     preparingPlanId.value = '';
+  }
+}
+
+async function confirmExecution(runId: string) {
+  executingRunId.value = runId;
+  executionError.value = '';
+  try {
+    const run = await executeSynchronization(runId);
+    executedRuns.value = { ...executedRuns.value, [runId]: run };
+    confirmingExecutionRunId.value = '';
+  } catch {
+    executionError.value =
+      'Kørslen kunne ikke gennemføres. Se resultatet og prøv ikke igen, før årsagen er undersøgt.';
+  } finally {
+    executingRunId.value = '';
   }
 }
 </script>
@@ -113,13 +141,84 @@ async function confirmPreparation(planId: string) {
             <td>{{ plan.note || '—' }}</td>
             <td class="synchronization-action-cell">
               <div v-if="preparedRun(plan.planId)" class="prepared-run-note">
-                <span class="status-badge active">Kørsel forberedt</span>
-                <small
-                  >{{
-                    preparedRun(plan.planId)?.totalActions
-                  }}
-                  handlinger</small
-                >
+                <template v-if="executedRun(plan.planId)">
+                  <span class="status-badge active">Kørsel afsluttet</span>
+                  <small
+                    >{{ executedRun(plan.planId)!.succeededActions }}
+                    gennemført ·
+                    {{
+                      executedRun(plan.planId)!.blockedActions +
+                      executedRun(plan.planId)!.failedActions
+                    }}
+                    ikke gennemført</small
+                  >
+                </template>
+                <template v-else>
+                  <span class="status-badge active">Kørsel forberedt</span>
+                  <small
+                    >{{
+                      preparedRun(plan.planId)?.totalActions
+                    }}
+                    handlinger</small
+                  >
+                  <button
+                    v-if="
+                      role === 'admin' &&
+                      confirmingExecutionRunId !==
+                        preparedRun(plan.planId)?.runId
+                    "
+                    class="danger-button"
+                    type="button"
+                    @click="
+                      confirmingExecutionRunId = preparedRun(
+                        plan.planId,
+                      )!.runId;
+                      executionError = '';
+                    "
+                  >
+                    Start synkronisering
+                  </button>
+                  <small v-else-if="role !== 'admin'">
+                    Kun en administrator kan starte kørslen.
+                  </small>
+                  <div
+                    v-else
+                    class="execution-confirmation"
+                    role="group"
+                    aria-label="Bekræft synkronisering"
+                  >
+                    <strong>Start og skriv til PrestaShop?</strong>
+                    <small>
+                      Dette udfører de godkendte ændringer. Handlingen kan ændre
+                      produktdata i PrestaShop.
+                    </small>
+                    <div class="confirmation-actions">
+                      <button
+                        class="secondary-button"
+                        type="button"
+                        @click="confirmingExecutionRunId = ''"
+                      >
+                        Annuller
+                      </button>
+                      <button
+                        class="danger-button"
+                        type="button"
+                        :disabled="
+                          executingRunId === preparedRun(plan.planId)?.runId
+                        "
+                        @click="
+                          confirmExecution(preparedRun(plan.planId)!.runId)
+                        "
+                      >
+                        {{
+                          executingRunId === preparedRun(plan.planId)?.runId
+                            ? 'Synkroniserer…'
+                            : 'Ja, start synkronisering'
+                        }}
+                      </button>
+                    </div>
+                  </div>
+                </template>
               </div>
               <button
                 v-else-if="confirmingPlanId !== plan.planId"
@@ -177,8 +276,11 @@ async function confirmPreparation(planId: string) {
       <p v-if="preparationError" class="error-message" role="alert">
         {{ preparationError }}
       </p>
+      <p v-if="executionError" class="error-message" role="alert">
+        {{ executionError }}
+      </p>
       <p class="safe-preview-note">
-        Oversigten starter ikke en synkronisering og ændrer ikke PrestaShop.
+        En kørsel starter kun efter administratorens særskilte bekræftelse.
       </p>
     </section>
   </main>

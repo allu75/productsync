@@ -522,11 +522,13 @@ td strong,
   min-width: 19rem;
 }
 .prepare-confirmation,
+.execution-confirmation,
 .prepared-run-note {
   display: grid;
   gap: 0.5rem;
 }
 .prepare-confirmation small,
+.execution-confirmation small,
 .prepared-run-note small {
   color: #5f7168;
   line-height: 1.4;

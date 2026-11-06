@@ -209,6 +209,7 @@
 - [x] Tilføj eksplicit, auditérbar godkendelse af den viste ændringsplan uden at blande nye produkter ind i opdateringsflowet.
 - [x] Vis den indloggede brugers seneste godkendte planer i en skrivefri synkroniseringsoversigt.
 - [x] Lad godkendelsens ejer forberede en kørsel idempotent efter en særskilt bekræftelse uden at starte den.
+- [x] Lad en administrator starte en forberedt, understøttet kørsel efter en ny eksplicit bekræftelse og vis resultatet.
 - [ ] Design behandling af mange konflikter uden at miste overblik.
 - [ ] Gennemfør en tidlig brugertest og registrér fund.
 - [ ] Iterér og evaluer den sammenhængende løsning.
