@@ -204,7 +204,8 @@
 - [x] Tilføj lokale konfliktvalg med **Behold eksisterende** som sikker standard og domænestyrede handlinger.
 - [x] Persistér konfliktbeslutninger append-only med bruger, tidspunkt, valgt værdi og konfliktsnapshot.
 - [x] Tilføj sessionsbeskyttet API, der genopbygger konfliktgrundlaget før lagring af feltvalg.
-- [ ] Kobl konfliktvisningens eksplicitte gemmehandling til den auditérbare beslutnings-API.
+- [x] Kobl konfliktvisningens eksplicitte gemmehandling til den auditérbare beslutnings-API.
+- [ ] Genindlæs seneste konfliktbeslutninger som grundlag for en skrivefri ændringsplan.
 - [ ] Design behandling af mange konflikter uden at miste overblik.
 - [ ] Gennemfør en tidlig brugertest og registrér fund.
 - [ ] Iterér og evaluer den sammenhængende løsning.

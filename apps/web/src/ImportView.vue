@@ -23,6 +23,10 @@ import {
   saveManualMatchDecision,
   type ManualMatchCommand,
 } from './manual-match-decision-client.js';
+import {
+  ConflictDecisionRequestError,
+  saveConflictDecision,
+} from './conflict-decision-client.js';
 
 const MAX_FILE_SIZE = 1_000_000;
 const selectedFile = ref<File | null>(null);
@@ -58,7 +62,15 @@ const matchChoicesError = ref('');
 const conflictPreview = ref<ConflictPreview | null>(null);
 const conflictLoading = ref(false);
 const conflictError = ref('');
-const temporaryConflictChoices = ref<Record<string, 'keep-existing' | 'use-supplier'>>({});
+const temporaryConflictChoices = ref<
+  Record<string, 'keep-existing' | 'use-supplier'>
+>({});
+const conflictDecisionIds = ref<Record<string, string>>({});
+const savedConflictChoices = ref<
+  Record<string, 'keep-existing' | 'use-supplier'>
+>({});
+const conflictChoicesSaving = ref(false);
+const conflictChoicesError = ref('');
 
 const targetOptions: Array<{ value: MappingChoice; label: string }> = [
   { value: 'group.externalGroupReference', label: 'Produktgruppens reference' },
@@ -137,6 +149,9 @@ function invalidateConnectionPreview() {
   conflictPreview.value = null;
   conflictError.value = '';
   temporaryConflictChoices.value = {};
+  conflictDecisionIds.value = {};
+  savedConflictChoices.value = {};
+  conflictChoicesError.value = '';
 }
 
 function locationLabel(record: ImportPreview['records'][number]) {
@@ -291,10 +306,11 @@ const temporaryMatchChoiceCount = computed(
   () => Object.values(temporaryMatchChoices.value).filter(Boolean).length,
 );
 
-const unsavedMatchChoiceCount = computed(() =>
-  Object.entries(temporaryMatchChoices.value).filter(
-    ([key, choice]) => choice && savedMatchChoices.value[key] !== choice,
-  ).length,
+const unsavedMatchChoiceCount = computed(
+  () =>
+    Object.entries(temporaryMatchChoices.value).filter(
+      ([key, choice]) => choice && savedMatchChoices.value[key] !== choice,
+    ).length,
 );
 
 const savedMatchChoiceCount = computed(
@@ -408,6 +424,9 @@ async function loadConflictPreview() {
   conflictError.value = '';
   conflictPreview.value = null;
   temporaryConflictChoices.value = {};
+  conflictDecisionIds.value = {};
+  savedConflictChoices.value = {};
+  conflictChoicesError.value = '';
   try {
     const result = await requestConflictPreview({
       importRunId: importRunId.value,
@@ -420,6 +439,9 @@ async function loadConflictPreview() {
         : { recordPath: recordPath.value }),
     });
     conflictPreview.value = result;
+    conflictDecisionIds.value = {};
+    savedConflictChoices.value = {};
+    conflictChoicesError.value = '';
     temporaryConflictChoices.value = Object.fromEntries(
       result.items.flatMap((item) =>
         item.comparisons.map((comparison) => [
@@ -452,6 +474,78 @@ const supplierConflictChoiceCount = computed(
     ).length,
 );
 
+const unsavedConflictChoiceCount = computed(
+  () =>
+    Object.entries(temporaryConflictChoices.value).filter(
+      ([key, choice]) => savedConflictChoices.value[key] !== choice,
+    ).length,
+);
+
+const savedConflictChoiceCount = computed(
+  () =>
+    Object.entries(savedConflictChoices.value).filter(
+      ([key, choice]) => temporaryConflictChoices.value[key] === choice,
+    ).length,
+);
+
+function markConflictChoiceChanged(key: string) {
+  if (savedConflictChoices.value[key] === temporaryConflictChoices.value[key])
+    return;
+  delete conflictDecisionIds.value[key];
+  conflictChoicesError.value = '';
+}
+
+async function saveConflictChoices() {
+  if (!selectedFile.value || !importRunId.value || !conflictPreview.value)
+    return;
+  conflictChoicesSaving.value = true;
+  conflictChoicesError.value = '';
+  const source = {
+    importRunId: importRunId.value,
+    sourceName: selectedFile.value.name,
+    format: format.value,
+    content: await selectedFile.value.text(),
+    mappings: selectedMappings(),
+    ...(format.value === 'csv'
+      ? { delimiter: delimiter.value }
+      : { recordPath: recordPath.value }),
+  };
+  let failed = false;
+  for (const item of conflictPreview.value.items) {
+    if (item.status !== 'compare-existing') continue;
+    for (const comparison of item.comparisons) {
+      const key = conflictChoiceKey(item, comparison);
+      const action = temporaryConflictChoices.value[key];
+      if (!action || savedConflictChoices.value[key] === action) continue;
+      const decisionId = conflictDecisionIds.value[key] ?? createId();
+      conflictDecisionIds.value[key] = decisionId;
+      try {
+        await saveConflictDecision({
+          ...source,
+          decision: {
+            decisionId,
+            candidateKey: item.candidateKey,
+            sourceVariantIndex: item.sourceVariantIndex,
+            field: comparison.field,
+            action,
+            note: null,
+          },
+        });
+        savedConflictChoices.value[key] = action;
+      } catch (error) {
+        failed = true;
+        conflictChoicesError.value =
+          error instanceof ConflictDecisionRequestError &&
+          error.code === 'CONFLICT'
+            ? 'Konfliktgrundlaget er ændret. Kontrollér datakonflikterne igen før du gemmer.'
+            : 'Et eller flere konfliktvalg kunne ikke gemmes. Prøv igen.';
+      }
+    }
+  }
+  conflictChoicesSaving.value = false;
+  if (!failed) conflictChoicesError.value = '';
+}
+
 function supplierConflictChoiceLabel(count: number) {
   return count === 1
     ? '1 midlertidigt leverandørvalg'
@@ -474,7 +568,11 @@ function conflictVariant(item: ConflictPreview['items'][number]) {
 
 function conflictItemLabel(item: ConflictPreview['items'][number]) {
   const variant = conflictVariant(item);
-  return variant?.name ?? variant?.supplierSku ?? `Post ${item.sourceRecordIndex + 1}`;
+  return (
+    variant?.name ??
+    variant?.supplierSku ??
+    `Post ${item.sourceRecordIndex + 1}`
+  );
 }
 
 const conflictFieldLabels: Record<string, string> = {
@@ -494,10 +592,15 @@ const conflictOutcomeLabels: Record<string, string> = {
 };
 
 function displayConflictValue(value: unknown): string {
-  if (value === null || value === undefined || value === '') return 'Ikke udfyldt';
-  if (Array.isArray(value)) return value.length ? value.join(', ') : 'Ikke udfyldt';
+  if (value === null || value === undefined || value === '')
+    return 'Ikke udfyldt';
+  if (Array.isArray(value))
+    return value.length ? value.join(', ') : 'Ikke udfyldt';
   if (typeof value === 'object') {
-    const stock = value as { status?: string; reportedQuantity?: number | null };
+    const stock = value as {
+      status?: string;
+      reportedQuantity?: number | null;
+    };
     if (stock.status) {
       const quantity = stock.reportedQuantity;
       return `${stockStatusLabel(stock.status as StockStatus)}${quantity == null ? '' : ` · ${quantity} stk.`}`;
@@ -1018,9 +1121,11 @@ onMounted(loadProfiles);
                       "
                       :aria-label="`Handling for ${variant.name ?? variant.supplierSku ?? 'variant'}`"
                       class="match-choice-select"
-                      @change="markMatchChoiceChanged(
-                        matchChoiceKey(candidate.candidateKey, variantIndex),
-                      )"
+                      @change="
+                        markMatchChoiceChanged(
+                          matchChoiceKey(candidate.candidateKey, variantIndex),
+                        )
+                      "
                     >
                       <option value="">
                         Vælg handling
@@ -1120,9 +1225,7 @@ onMounted(loadProfiles);
           <h2 id="conflict-preview-heading">
             Kontrollér forskelle før godkendelse
           </h2>
-          <p>
-            De aktuelle værdier er genlæst direkte fra PrestaShop.
-          </p>
+          <p>De aktuelle værdier er genlæst direkte fra PrestaShop.</p>
         </div>
         <span class="safety-badge">Kun forhåndsvisning</span>
       </div>
@@ -1204,7 +1307,11 @@ onMounted(loadProfiles);
                 v-for="comparison in item.comparisons"
                 :key="comparison.field"
               >
-                <td>{{ conflictFieldLabels[comparison.field] ?? comparison.field }}</td>
+                <td>
+                  {{
+                    conflictFieldLabels[comparison.field] ?? comparison.field
+                  }}
+                </td>
                 <td>{{ displayConflictValue(comparison.existingValue) }}</td>
                 <td>{{ displayConflictValue(comparison.supplierValue) }}</td>
                 <td>
@@ -1218,9 +1325,18 @@ onMounted(loadProfiles);
                 <td>
                   <select
                     v-if="comparison.allowedActions.includes('use-supplier')"
-                    v-model="temporaryConflictChoices[conflictChoiceKey(item, comparison)]"
+                    v-model="
+                      temporaryConflictChoices[
+                        conflictChoiceKey(item, comparison)
+                      ]
+                    "
                     :aria-label="conflictChoiceLabel(item, comparison)"
                     class="conflict-choice"
+                    @change="
+                      markConflictChoiceChanged(
+                        conflictChoiceKey(item, comparison),
+                      )
+                    "
                   >
                     <option value="keep-existing">
                       Behold eksisterende
@@ -1247,13 +1363,33 @@ onMounted(loadProfiles);
           {{ supplierConflictChoiceLabel(supplierConflictChoiceCount) }}
         </strong>
         <span>
-          Valgene er ikke gemt eller godkendt og forsvinder ved en ny kontrol.
+          {{ savedConflictChoiceCount }} gemte og
+          {{ unsavedConflictChoiceCount }} ikke-gemte feltvalg.
         </span>
       </div>
 
+      <div class="form-actions">
+        <p
+          v-if="conflictChoicesError"
+          class="error-message"
+          role="alert"
+        >
+          {{ conflictChoicesError }}
+        </p>
+        <button
+          type="button"
+          :disabled="unsavedConflictChoiceCount === 0 || conflictChoicesSaving"
+          @click="saveConflictChoices"
+        >
+          {{
+            conflictChoicesSaving ? 'Gemmer konfliktvalg…' : 'Gem konfliktvalg'
+          }}
+        </button>
+      </div>
+
       <p class="preview-note">
-        Der er endnu ikke godkendt ændringer. Denne visning skriver ikke til
-        PrestaShop.
+        Gemte konfliktvalg er auditspor, men der er endnu ikke godkendt
+        ændringer. Denne visning skriver ikke til PrestaShop.
       </p>
     </section>
 

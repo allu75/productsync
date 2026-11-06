@@ -33,3 +33,11 @@ Før repositoryet kaldes, udfører serveren igen hele det autoritative læseflow
 5. serveren udleder den valgte værdi fra handlingen og gemmer hele snapshottet.
 
 Hvis kandidaten, destinationen eller feltet ikke længere findes på samme grundlag, afvises valget som forældet. Hvis feltpolitikken ikke tillader handlingen, afvises den uden lagring. API'et opretter ingen ændringsplan og udfører ingen PrestaShop-skrivning.
+
+## Gemmehandling i brugerfladen
+
+Konfliktvisningen starter fortsat med den sikre standard **Behold eksisterende**. Brugeren kan ændre tilladte felter lokalt og gemmer først valgene med den eksplicitte handling **Gem konfliktvalg**.
+
+Alle viste feltvalg gemmes, inklusive **Behold eksisterende**. Dermed dokumenterer auditsporet både valgte leverandørværdier og bevidst beskyttede eksisterende værdier. Hvert felt anvender et stabilt beslutnings-id under et genforsøg. Hvis et allerede gemt valg ændres, får den nye append-only beslutning et nyt id.
+
+UI'et viser antal gemte og ikke-gemte feltvalg. En vellykket lagring er kun et auditspor: den godkender ikke en ændringsplan og ændrer ikke PrestaShop.

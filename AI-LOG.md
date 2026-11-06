@@ -1104,3 +1104,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Feltpolitikken afgør fortsat, om **Brug leverandørværdi** er tilladt. Forældede grundlag og forbudte handlinger afvises, mens **Behold eksisterende** forbliver den sikre standard.
 - TypeScript-buildet bestod. Den målrettede Vitest-kørsel kunne ikke starte i Codex-miljøet på grund af den kendte Windows-fejl `spawn EPERM` og skal derfor køres i brugerens PowerShell.
 
+## Konfliktvalg gemmes fra brugerfladen
+
+- Konfliktvisningen har fået en eksplicit **Gem konfliktvalg**-handling med synligt antal gemte og ikke-gemte feltvalg.
+- Alle viste valg gemmes enkeltvis, også den sikre standard **Behold eksisterende**, så auditsporet dokumenterer hele medarbejderens vurdering.
+- Hvert felt bruger et stabilt beslutnings-id til idempotente genforsøg. Et ændret, tidligere gemt valg bliver en ny append-only beslutning.
+- Gemningen opretter ingen ændringsplan, godkender ingen produktændring og skriver ikke til PrestaShop.
+- Web-TypeScript-kontrollen og lint bestod. Vite-pakningen kunne ikke startes i Codex-miljøet på grund af den kendte Windows-fejl `spawn EPERM`; Vitest og Playwright skal køres i brugerens PowerShell.
+

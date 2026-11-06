@@ -701,10 +701,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Samlet lagring af alle browserens feltsnapshots blev fravalgt, fordi ét forældet eller ugyldigt felt gør fejlhåndtering og sikre genforsøg uklare. At stole på browserens valgte værdi blev fravalgt, fordi serveren selv skal udlede værdien af handlingen.
 - **Konsekvens:** Forældede destinationer og forbudte handlinger afvises. Et stabilt beslutnings-id gør genforsøg idempotente. Endpointet opretter ingen ændringsplan og skriver ikke til PrestaShop.
 
+## D-078 — Alle viste konfliktvalg gemmes eksplicit som auditbeslutninger
+
+- **Dato:** 2026-11-05
+- **Status:** Accepteret
+- **Beslutning:** Konfliktvisningen gemmer hvert viste feltvalg enkeltvis efter brugerens eksplicitte handling **Gem konfliktvalg**. Det gælder både **Behold eksisterende** og **Brug leverandørværdi**. Hvert felt får et stabilt beslutnings-id til sikre genforsøg.
+- **Begrundelse:** Et komplet auditspor skal også vise, at medarbejderen aktivt har beskyttet en eksisterende værdi. En samlet brugerhandling er samtidig tydeligere end automatisk lagring ved hvert dropdown-skift, mens den feltvise API bevarer præcis fejl- og genforsøgshåndtering.
+- **Alternativer:** Kun at gemme afvigelser fra standardvalget blev fravalgt, fordi fravær af en post ikke dokumenterer, om feltet blev vurderet. Automatisk lagring ved hvert valg blev fravalgt, fordi midlertidige fejlklik ellers straks bliver auditbeslutninger.
+- **Konsekvens:** UI'et viser antal gemte og ikke-gemte feltvalg. Ændres et gemt valg, oprettes næste gang en ny append-only beslutning. Gemningen godkender ingen produktændring, opretter ingen ændringsplan og skriver ikke til PrestaShop.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-078 — Kort titel
+## D-079 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

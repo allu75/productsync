@@ -335,6 +335,7 @@ test('previews a CSV file without importing it', async ({ page }) => {
   });
   let savedProfileRequest: Record<string, unknown> | undefined;
   let savedMatchDecisionRequest: Record<string, unknown> | undefined;
+  const savedConflictDecisionRequests: Record<string, unknown>[] = [];
   await page.route('**/api/manual-match-decisions', async (route) => {
     savedMatchDecisionRequest = route.request().postDataJSON() as Record<
       string,
@@ -344,7 +345,10 @@ test('previews a CSV file without importing it', async ({ page }) => {
       string,
       unknown
     >;
-    const command = savedMatchDecisionRequest.command as Record<string, unknown>;
+    const command = savedMatchDecisionRequest.command as Record<
+      string,
+      unknown
+    >;
     await route.fulfill({
       status: 201,
       contentType: 'application/json',
@@ -419,6 +423,21 @@ test('previews a CSV file without importing it', async ({ page }) => {
               ],
             },
           ],
+        },
+      }),
+    });
+  });
+  await page.route('**/api/import/conflict-decisions', async (route) => {
+    const body = route.request().postDataJSON() as Record<string, unknown>;
+    const decision = body.decision as Record<string, unknown>;
+    savedConflictDecisionRequests.push(body);
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        decision: {
+          ...decision,
+          importRunId: body.importRunId,
         },
       }),
     });
@@ -588,9 +607,7 @@ test('previews a CSV file without importing it', async ({ page }) => {
     .getByLabel('Handling for Protective gear, red')
     .selectOption('destination:20:31');
   await expect(
-    page.getByText(
-      '0 gemte og 1 ikke-gemt matchvalg i denne forhåndsvisning.',
-    ),
+    page.getByText('0 gemte og 1 ikke-gemt matchvalg i denne forhåndsvisning.'),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Gem matchvalg' }).click();
   await expect(
@@ -634,8 +651,37 @@ test('previews a CSV file without importing it', async ({ page }) => {
     conflictRegion.getByText('1 midlertidigt leverandørvalg'),
   ).toBeVisible();
   await expect(
+    conflictRegion.getByText('0 gemte og 4 ikke-gemte feltvalg.'),
+  ).toBeVisible();
+  await conflictRegion
+    .getByRole('button', { name: 'Gem konfliktvalg' })
+    .click();
+  await expect(
+    conflictRegion.getByText('4 gemte og 0 ikke-gemte feltvalg.'),
+  ).toBeVisible();
+  expect(savedConflictDecisionRequests).toHaveLength(4);
+  expect(savedConflictDecisionRequests).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        importRunId: expect.any(String),
+        decision: expect.objectContaining({
+          candidateKey: 'group:FAMILY-10',
+          sourceVariantIndex: 1,
+          field: 'purchasePrice',
+          action: 'use-supplier',
+        }),
+      }),
+      expect.objectContaining({
+        decision: expect.objectContaining({
+          field: 'supplierStock',
+          action: 'keep-existing',
+        }),
+      }),
+    ]),
+  );
+  await expect(
     conflictRegion.getByText(
-      'Der er endnu ikke godkendt ændringer. Denne visning skriver ikke til PrestaShop.',
+      'Gemte konfliktvalg er auditspor, men der er endnu ikke godkendt ændringer. Denne visning skriver ikke til PrestaShop.',
     ),
   ).toBeVisible();
   await expect(
