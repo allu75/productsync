@@ -9,6 +9,7 @@ import {
 } from './auth-client.js';
 import UsersView from './UsersView.vue';
 import ImportView from './ImportView.vue';
+import SynchronizationsView from './SynchronizationsView.vue';
 
 const user = ref<SessionUser | null>(null);
 const email = ref('');
@@ -17,7 +18,9 @@ const loadingSession = ref(true);
 const submitting = ref(false);
 const loginError = ref('');
 const shellError = ref('');
-const currentPage = ref<'overview' | 'import' | 'users'>('overview');
+const currentPage = ref<'overview' | 'import' | 'synchronizations' | 'users'>(
+  'overview',
+);
 
 const roleLabel = computed(() =>
   user.value?.role === 'admin' ? 'Administrator' : 'Medarbejder',
@@ -64,40 +67,16 @@ async function submitLogout() {
 </script>
 
 <template>
-  <div
-    v-if="loadingSession"
-    class="loading-screen"
-    aria-live="polite"
-  >
-    <div
-      class="brand-mark"
-      aria-hidden="true"
-    >
-      PS
-    </div>
+  <div v-if="loadingSession" class="loading-screen" aria-live="polite">
+    <div class="brand-mark" aria-hidden="true">PS</div>
     <p>ProductSync indlæses…</p>
   </div>
 
-  <main
-    v-else-if="!user"
-    class="login-page"
-  >
-    <section
-      class="login-intro"
-      aria-labelledby="product-name"
-    >
-      <div
-        class="brand-mark"
-        aria-hidden="true"
-      >
-        PS
-      </div>
-      <p class="eyebrow">
-        Kontrolleret produktintegration
-      </p>
-      <h1 id="product-name">
-        ProductSync
-      </h1>
+  <main v-else-if="!user" class="login-page">
+    <section class="login-intro" aria-labelledby="product-name">
+      <div class="brand-mark" aria-hidden="true">PS</div>
+      <p class="eyebrow">Kontrolleret produktintegration</p>
+      <h1 id="product-name">ProductSync</h1>
       <p class="intro-text">
         Saml leverandørdata, gennemgå konflikter og synkronisér godkendte
         ændringer med PrestaShop.
@@ -109,24 +88,12 @@ async function submitLogout() {
       </ul>
     </section>
 
-    <section
-      class="login-panel"
-      aria-labelledby="login-heading"
-    >
-      <form
-        class="login-card"
-        @submit.prevent="submitLogin"
-      >
+    <section class="login-panel" aria-labelledby="login-heading">
+      <form class="login-card" @submit.prevent="submitLogin">
         <div>
-          <p class="eyebrow">
-            Administrationsportal
-          </p>
-          <h2 id="login-heading">
-            Log ind
-          </h2>
-          <p class="form-help">
-            Brug din personlige ProductSync-konto.
-          </p>
+          <p class="eyebrow">Administrationsportal</p>
+          <h2 id="login-heading">Log ind</h2>
+          <p class="form-help">Brug din personlige ProductSync-konto.</p>
         </div>
 
         <label>
@@ -138,7 +105,7 @@ async function submitLogout() {
             name="email"
             type="email"
             required
-          >
+          />
         </label>
 
         <label>
@@ -149,40 +116,24 @@ async function submitLogout() {
             name="password"
             type="password"
             required
-          >
+          />
         </label>
 
-        <p
-          v-if="loginError"
-          class="error-message"
-          role="alert"
-        >
+        <p v-if="loginError" class="error-message" role="alert">
           {{ loginError }}
         </p>
 
-        <button
-          class="primary-button"
-          type="submit"
-          :disabled="submitting"
-        >
+        <button class="primary-button" type="submit" :disabled="submitting">
           {{ submitting ? 'Logger ind…' : 'Log ind' }}
         </button>
       </form>
     </section>
   </main>
 
-  <div
-    v-else
-    class="app-shell"
-  >
+  <div v-else class="app-shell">
     <aside class="sidebar">
       <div class="brand-lockup">
-        <div
-          class="brand-mark small"
-          aria-hidden="true"
-        >
-          PS
-        </div>
+        <div class="brand-mark small" aria-hidden="true">PS</div>
         <span>ProductSync</span>
       </div>
       <nav aria-label="Primær navigation">
@@ -203,7 +154,16 @@ async function submitLogout() {
           Import
         </button>
         <span>Match og konflikter</span>
-        <span>Synkroniseringer</span>
+        <button
+          type="button"
+          :class="{ active: currentPage === 'synchronizations' }"
+          :aria-current="
+            currentPage === 'synchronizations' ? 'page' : undefined
+          "
+          @click="currentPage = 'synchronizations'"
+        >
+          Synkroniseringer
+        </button>
         <button
           v-if="user.role === 'admin'"
           type="button"
@@ -219,20 +179,14 @@ async function submitLogout() {
     <div class="shell-content">
       <header class="topbar">
         <div>
-          <p class="eyebrow">
-            Administrationsportal
-          </p>
+          <p class="eyebrow">Administrationsportal</p>
           <p class="account-email">
             {{ user.email }}
           </p>
         </div>
         <div class="account-actions">
           <span class="role-badge">{{ roleLabel }}</span>
-          <button
-            class="text-button"
-            type="button"
-            @click="submitLogout"
-          >
+          <button class="text-button" type="button" @click="submitLogout">
             Log ud
           </button>
         </div>
@@ -245,22 +199,14 @@ async function submitLogout() {
 
       <ImportView v-else-if="currentPage === 'import'" />
 
-      <main
-        v-else
-        id="overview"
-        class="dashboard"
-      >
-        <p
-          v-if="shellError"
-          class="error-message"
-          role="alert"
-        >
+      <SynchronizationsView v-else-if="currentPage === 'synchronizations'" />
+
+      <main v-else id="overview" class="dashboard">
+        <p v-if="shellError" class="error-message" role="alert">
           {{ shellError }}
         </p>
         <section class="welcome-card">
-          <p class="eyebrow">
-            Sikker session aktiv
-          </p>
+          <p class="eyebrow">Sikker session aktiv</p>
           <h1>Velkommen til ProductSync</h1>
           <p>
             Login og adgangskontrol virker. De næste arbejdsgange til import,
@@ -268,25 +214,16 @@ async function submitLogout() {
           </p>
         </section>
 
-        <section
-          class="status-grid"
-          aria-label="Systemstatus"
-        >
+        <section class="status-grid" aria-label="Systemstatus">
           <article>
-            <span
-              class="status-dot success"
-              aria-hidden="true"
-            />
+            <span class="status-dot success" aria-hidden="true" />
             <div>
               <h2>Personlig session</h2>
               <p>Din identitet er valideret af serveren.</p>
             </div>
           </article>
           <article>
-            <span
-              class="status-dot neutral"
-              aria-hidden="true"
-            />
+            <span class="status-dot neutral" aria-hidden="true" />
             <div>
               <h2>Arbejdsgange</h2>
               <p>Brugerfladerne kobles på ét sikkert trin ad gangen.</p>

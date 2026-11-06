@@ -197,6 +197,7 @@ describe('authentication HTTP API', () => {
     const server = createApp({
       authenticationApi,
       synchronization: {
+        listApprovedPlans: vi.fn(),
         findPlan: vi.fn(),
         findRun: vi.fn(),
         executeRun,

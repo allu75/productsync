@@ -5,10 +5,7 @@ import {
   changePlanApprovalSchema,
   type ChangePlanApproval,
 } from '../planning/change-plan-approval.js';
-import {
-  changePlanSchema,
-  type ChangePlan,
-} from '../planning/change-plan.js';
+import { changePlanSchema, type ChangePlan } from '../planning/change-plan.js';
 import type {
   ChangePlanApprovals,
   ChangePlans,
@@ -18,6 +15,17 @@ import type {
 
 type ChangePlanRow = Selectable<ChangePlans>;
 type ChangePlanApprovalRow = Selectable<ChangePlanApprovals>;
+
+export type ApprovedChangePlanSummary = {
+  planId: string;
+  importRunId: string;
+  status: ChangePlan['status'];
+  approvedAt: string;
+  note: string | null;
+  fieldChanges: number;
+  creations: number;
+  blockers: number;
+};
 
 export class ChangePlanPersistenceConflictError extends Error {
   readonly code = 'CHANGE_PLAN_PERSISTENCE_CONFLICT';
@@ -152,9 +160,7 @@ export async function saveChangePlan(
   const encoded = encodeChangePlanRow(plan);
   const existing = await findChangePlan(database, plan.planId);
   if (existing) {
-    if (
-      calculateChangePlanFingerprint(existing) !== encoded.content_hash
-    ) {
+    if (calculateChangePlanFingerprint(existing) !== encoded.content_hash) {
       throw new ChangePlanPersistenceConflictError(
         'Plan-id findes allerede med et andet indhold.',
       );
@@ -176,6 +182,50 @@ export async function findChangePlanApproval(
     .where('plan_id', '=', planId)
     .executeTakeFirst();
   return row ? decodeChangePlanApprovalRow(row) : null;
+}
+
+export async function listApprovedChangePlans(
+  database: Kysely<DB>,
+  actorUserId: string,
+): Promise<ApprovedChangePlanSummary[]> {
+  const rows = await database
+    .selectFrom('change_plan_approvals')
+    .innerJoin(
+      'change_plans',
+      'change_plans.id',
+      'change_plan_approvals.plan_id',
+    )
+    .select([
+      'change_plans.document_json',
+      'change_plan_approvals.approved_at',
+      'change_plan_approvals.note',
+    ])
+    .where('change_plan_approvals.actor_user_id', '=', actorUserId)
+    .orderBy('change_plan_approvals.approved_at', 'desc')
+    .limit(50)
+    .execute();
+
+  return rows.map((row) => {
+    const parsed = changePlanSchema.safeParse(
+      parseStoredJson(row.document_json),
+    );
+    if (!parsed.success) {
+      throw new StoredChangePlanInvalidError(
+        'Den gemte ændringsplan havde et ugyldigt dokumentformat.',
+      );
+    }
+    const plan = parsed.data;
+    return {
+      planId: plan.planId,
+      importRunId: plan.importRunId,
+      status: plan.status,
+      approvedAt: row.approved_at.toISOString(),
+      note: row.note,
+      fieldChanges: plan.summary.fieldChanges,
+      creations: plan.summary.newProducts,
+      blockers: plan.blockers.length,
+    };
+  });
 }
 
 async function saveChangePlanApproval(

@@ -14,6 +14,7 @@ import {
 } from './auth/user-administration.js';
 import {
   findChangePlan,
+  listApprovedChangePlans,
   saveApprovedChangePlan,
 } from './db/change-plan-repository.js';
 import {
@@ -109,6 +110,8 @@ const app = createApp({
       deactivateManagedUser(database, actor, targetUserId),
   },
   synchronization: {
+    listApprovedPlans: (actorUserId) =>
+      listApprovedChangePlans(database, actorUserId),
     findPlan: (planId) => findChangePlan(database, planId),
     findRun: async (runId) => {
       try {

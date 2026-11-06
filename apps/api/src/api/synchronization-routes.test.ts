@@ -25,6 +25,18 @@ async function startApi(options: {
   actor?: { userId: string; role: 'admin' | 'operator' };
 }) {
   const dependencies = {
+    listApprovedPlans: vi.fn().mockResolvedValue([
+      {
+        planId: 'plan-1',
+        importRunId: 'import-1',
+        status: 'ready-for-approval',
+        approvedAt: '2026-11-06T12:00:00.000Z',
+        note: null,
+        fieldChanges: 2,
+        creations: 0,
+        blockers: 0,
+      },
+    ]),
     findPlan: vi.fn().mockResolvedValue({ planId: 'plan-1' }),
     findRun: vi.fn().mockResolvedValue({ runId: 'run-1', status: 'prepared' }),
     executeRun: vi.fn().mockResolvedValue({
@@ -51,6 +63,18 @@ async function startApi(options: {
 }
 
 describe('synchronization HTTP API', () => {
+  it('lists the authenticated actor approved plans', async () => {
+    const { baseUrl, dependencies } = await startApi({
+      actor: { userId: 'operator-1', role: 'operator' },
+    });
+    const response = await fetch(`${baseUrl}/api/change-plans`);
+    expect(response.status).toBe(200);
+    expect(dependencies.listApprovedPlans).toHaveBeenCalledWith('operator-1');
+    await expect(response.json()).resolves.toEqual({
+      plans: [expect.objectContaining({ planId: 'plan-1', fieldChanges: 2 })],
+    });
+  });
+
   it('returns a stored change plan', async () => {
     const { baseUrl } = await startApi({
       actor: { userId: 'operator-1', role: 'operator' },
@@ -84,6 +108,10 @@ describe('synchronization HTTP API', () => {
     expect(runResponse.status).toBe(401);
     expect(dependencies.findPlan).not.toHaveBeenCalled();
     expect(dependencies.findRun).not.toHaveBeenCalled();
+
+    const listResponse = await fetch(`${baseUrl}/api/change-plans`);
+    expect(listResponse.status).toBe(401);
+    expect(dependencies.listApprovedPlans).not.toHaveBeenCalled();
   });
 
   it('refuses execution without authenticated server context', async () => {

@@ -1127,3 +1127,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Planen og godkendelsen gemmes transaktionelt med serverbestemt bruger og tidspunkt. Handlingen starter ingen synkroniseringskørsel og skriver ikke til PrestaShop.
 - API-build, Vue-TypeScript og lint bestod uden fejl. Vite/Vitest kunne ikke startes i Codex-miljøet på grund af den kendte Windows-fejl `spawn EPERM`; de samlede tests køres derfor i brugerens PowerShell.
 
+## Skrivefri oversigt over godkendte ændringsplaner
+
+- Synkroniseringssiden viser den indloggede brugers seneste godkendte planer med tidspunkt, ændringstal, status og godkendelsesbemærkning.
+- Et sessionsbeskyttet endpoint filtrerer planlisten på brugeridentiteten fra serverens autentificerede session og begrænser resultatet til 50 planer.
+- Oversigten er bevidst skrivefri: den opretter eller starter ingen synkroniseringskørsel og ændrer ikke PrestaShop.
+- API-build og Vue-TypeScript-kontrol bestod. De samlede Vitest- og Playwright-kørsler udføres i brugerens PowerShell.
+

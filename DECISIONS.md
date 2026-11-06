@@ -728,10 +728,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At gemme og godkende browserens plan direkte blev fravalgt, fordi klientdata kan være forældede eller manipulerede. At sammenligne hele planfingeraftrykket blev fravalgt, fordi ny teknisk metadata ellers gør enhver genopbygning kunstigt forskellig.
 - **Konsekvens:** Plan og godkendelse gemmes transaktionelt som auditspor med serverbestemt bruger og tidspunkt. Godkendelsen starter ikke en synkroniseringskørsel og skriver ikke til PrestaShop. Et ændret datagrundlag giver konflikt og kræver en ny forhåndsvisning.
 
+## D-081 — Synkroniseringsoversigten starter som en personlig, skrivefri planliste
+
+- **Dato:** 2026-11-06
+- **Status:** Accepteret
+- **Beslutning:** Synkroniseringssiden viser den indloggede brugers seneste 50 godkendte ændringsplaner med godkendelsestidspunkt, antal feltændringer, nye produkter, status og bemærkning. Visningen må ikke starte en kørsel eller skrive til PrestaShop.
+- **Begrundelse:** Brugeren skal kunne se, at godkendelsen er gemt, før projektet introducerer en separat og mere risikofyldt udførelseshandling. Filtrering på den autentificerede bruger gør ejerskab og auditspor tydeligt.
+- **Alternativer:** En fælles global planliste blev udskudt, fordi adgangsregler og administrative behov først skal afklares. Automatisk oprettelse eller start af en synkroniseringskørsel ved godkendelse blev fravalgt, fordi godkendelse og udførelse skal være to tydelige handlinger.
+- **Konsekvens:** API'et udleder brugeridentiteten fra sessionen og returnerer kun denne brugers godkendelser. UI'et mærker planerne som godkendte, men tilbyder endnu ingen startknap.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-081 — Kort titel
+## D-082 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

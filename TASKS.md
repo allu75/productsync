@@ -207,6 +207,7 @@
 - [x] Kobl konfliktvisningens eksplicitte gemmehandling til den auditérbare beslutnings-API.
 - [x] Genindlæs seneste konfliktbeslutninger som grundlag for en skrivefri ændringsplan.
 - [x] Tilføj eksplicit, auditérbar godkendelse af den viste ændringsplan uden at blande nye produkter ind i opdateringsflowet.
+- [x] Vis den indloggede brugers seneste godkendte planer i en skrivefri synkroniseringsoversigt.
 - [ ] Design behandling af mange konflikter uden at miste overblik.
 - [ ] Gennemfør en tidlig brugertest og registrér fund.
 - [ ] Iterér og evaluer den sammenhængende løsning.

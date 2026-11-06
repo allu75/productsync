@@ -108,6 +108,57 @@ test('shows the administrator user list', async ({ page }) => {
   ).toBeVisible();
 });
 
+test('shows the authenticated users approved change plans', async ({
+  page,
+}) => {
+  await page.route('**/api/auth/session', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        user: {
+          userId: 'operator-1',
+          email: 'operator@example.com',
+          role: 'operator',
+        },
+      }),
+    });
+  });
+  await page.route('**/api/change-plans', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        plans: [
+          {
+            planId: 'plan-approved-1',
+            importRunId: 'import-1',
+            status: 'ready-for-approval',
+            approvedAt: '2026-11-06T12:00:00.000Z',
+            note: 'Gennemgået med leverandørfilen.',
+            fieldChanges: 2,
+            creations: 0,
+            blockers: 0,
+          },
+        ],
+      }),
+    });
+  });
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Synkroniseringer' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Synkroniseringer' }),
+  ).toBeVisible();
+  await expect(page.getByText('plan-approved-1')).toBeVisible();
+  await expect(page.getByRole('cell', { name: 'Godkendt' })).toBeVisible();
+  await expect(
+    page.getByText(
+      'Oversigten starter ikke en synkronisering og ændrer ikke PrestaShop.',
+    ),
+  ).toBeVisible();
+});
+
 test('previews a CSV file without importing it', async ({ page }) => {
   await page.route('**/api/auth/session', async (route) => {
     await route.fulfill({
