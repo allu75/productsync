@@ -24,6 +24,8 @@ import type {
   MappingTransformation,
   SupplierMappingProfile,
 } from '../importing/mapping-profile.js';
+import { buildChangePlan, type ChangePlan } from '../planning/change-plan.js';
+import { randomUUID } from 'node:crypto';
 
 const MAX_SOURCE_SIZE = 1_000_000;
 const MAX_MATCH_DESTINATIONS = 200;
@@ -266,6 +268,10 @@ export type ImportPreviewApiDependencies = {
   saveConflictDecision?: (
     decision: ConflictDecision,
   ) => Promise<ConflictDecision>;
+  listLatestConflictDecisions?: (
+    importRunId: string,
+    actorUserId: string,
+  ) => Promise<ConflictDecision[]>;
 };
 
 async function authoritativeConflictPreview(
@@ -569,6 +575,74 @@ export function createImportPreviewRouter(
         code: 'CONFLICT_DECISION_REJECTED',
         message:
           'Konfliktvalget kunne ikke gemmes mod det aktuelle grundlag. Kontrollér konflikterne igen.',
+      });
+    }
+  });
+
+  router.post('/import/change-plan-preview', async (request, response) => {
+    const actor = authenticatedUser(response);
+    if (!actor) {
+      response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
+      return;
+    }
+    if (!dependencies.listLatestConflictDecisions) {
+      response.status(503).json({ code: 'CHANGE_PLAN_PREVIEW_UNAVAILABLE' });
+      return;
+    }
+    const input = conflictPreviewRequestSchema.safeParse(request.body);
+    if (!input.success) {
+      response
+        .status(422)
+        .json({ code: 'INVALID_CHANGE_PLAN_PREVIEW_REQUEST' });
+      return;
+    }
+
+    try {
+      const { preview } = await authoritativeConflictPreview(
+        input.data,
+        actor.userId,
+        dependencies,
+      );
+      const decisions = await dependencies.listLatestConflictDecisions(
+        input.data.importRunId,
+        actor.userId,
+      );
+      const comparisons = preview.items.flatMap((item) =>
+        item.status === 'compare-existing' && item.destination
+          ? item.comparisons.map((comparison) => ({
+              candidateKey: item.candidateKey,
+              sourceVariantIndex: item.sourceVariantIndex,
+              destination: item.destination!,
+              comparison,
+            }))
+          : [],
+      );
+      const plan: ChangePlan = buildChangePlan({
+        planId: `preview-${randomUUID()}`,
+        importRunId: input.data.importRunId,
+        createdAt: new Date().toISOString(),
+        comparisons,
+        decisions,
+        creations: [],
+        ignoredVariantKeys: preview.items
+          .filter((item) => item.status === 'ignored')
+          .map((item) => `${item.candidateKey}:${item.sourceVariantIndex}`),
+      });
+      response.json({
+        changePlanPreview: plan,
+        excludedNewVariantCount: preview.items.filter(
+          (item) => item.status === 'create-new',
+        ).length,
+      });
+    } catch (error) {
+      if (error instanceof CsvSourceError || error instanceof XmlSourceError) {
+        response.status(422).json({ code: error.code, message: error.message });
+        return;
+      }
+      response.status(409).json({
+        code: 'CHANGE_PLAN_PREVIEW_OUTDATED',
+        message:
+          'Ændringsplanen kunne ikke genopbygges fra de aktuelle data og gemte valg.',
       });
     }
   });

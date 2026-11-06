@@ -27,6 +27,11 @@ import {
   ConflictDecisionRequestError,
   saveConflictDecision,
 } from './conflict-decision-client.js';
+import {
+  ChangePlanPreviewRequestError,
+  requestChangePlanPreview,
+  type ChangePlanPreview,
+} from './change-plan-preview-client.js';
 
 const MAX_FILE_SIZE = 1_000_000;
 const selectedFile = ref<File | null>(null);
@@ -71,6 +76,10 @@ const savedConflictChoices = ref<
 >({});
 const conflictChoicesSaving = ref(false);
 const conflictChoicesError = ref('');
+const changePlanPreview = ref<ChangePlanPreview | null>(null);
+const excludedNewVariantCount = ref(0);
+const changePlanLoading = ref(false);
+const changePlanError = ref('');
 
 const targetOptions: Array<{ value: MappingChoice; label: string }> = [
   { value: 'group.externalGroupReference', label: 'Produktgruppens reference' },
@@ -150,6 +159,9 @@ function invalidateConnectionPreview() {
   conflictError.value = '';
   temporaryConflictChoices.value = {};
   conflictDecisionIds.value = {};
+  changePlanPreview.value = null;
+  changePlanError.value = '';
+  excludedNewVariantCount.value = 0;
   savedConflictChoices.value = {};
   conflictChoicesError.value = '';
 }
@@ -336,6 +348,9 @@ function markMatchChoiceChanged(key: string) {
   conflictPreview.value = null;
   conflictError.value = '';
   temporaryConflictChoices.value = {};
+  changePlanPreview.value = null;
+  changePlanError.value = '';
+  excludedNewVariantCount.value = 0;
 }
 
 function commandFromChoice(choice: string): ManualMatchCommand {
@@ -377,6 +392,9 @@ async function saveMatchChoices() {
       savedMatchChoices.value[key] = choice;
       conflictPreview.value = null;
       temporaryConflictChoices.value = {};
+      changePlanPreview.value = null;
+      changePlanError.value = '';
+      excludedNewVariantCount.value = 0;
     } catch (error) {
       failed = true;
       matchChoicesError.value =
@@ -426,6 +444,9 @@ async function loadConflictPreview() {
   temporaryConflictChoices.value = {};
   conflictDecisionIds.value = {};
   savedConflictChoices.value = {};
+  changePlanPreview.value = null;
+  changePlanError.value = '';
+  excludedNewVariantCount.value = 0;
   conflictChoicesError.value = '';
   try {
     const result = await requestConflictPreview({
@@ -493,6 +514,8 @@ function markConflictChoiceChanged(key: string) {
     return;
   delete conflictDecisionIds.value[key];
   conflictChoicesError.value = '';
+  changePlanPreview.value = null;
+  changePlanError.value = '';
 }
 
 async function saveConflictChoices() {
@@ -543,7 +566,40 @@ async function saveConflictChoices() {
     }
   }
   conflictChoicesSaving.value = false;
-  if (!failed) conflictChoicesError.value = '';
+  if (!failed) {
+    conflictChoicesError.value = '';
+    changePlanPreview.value = null;
+  }
+}
+
+async function loadChangePlanPreview() {
+  if (!selectedFile.value || !importRunId.value || !conflictPreview.value)
+    return;
+  changePlanLoading.value = true;
+  changePlanError.value = '';
+  changePlanPreview.value = null;
+  try {
+    const result = await requestChangePlanPreview({
+      importRunId: importRunId.value,
+      sourceName: selectedFile.value.name,
+      format: format.value,
+      content: await selectedFile.value.text(),
+      mappings: selectedMappings(),
+      ...(format.value === 'csv'
+        ? { delimiter: delimiter.value }
+        : { recordPath: recordPath.value }),
+    });
+    changePlanPreview.value = result.plan;
+    excludedNewVariantCount.value = result.excludedNewVariantCount;
+  } catch (error) {
+    changePlanError.value =
+      error instanceof ChangePlanPreviewRequestError &&
+      error.code === 'CONFLICT'
+        ? 'Planen kunne ikke dannes, fordi data eller gemte valg er ændret. Kontrollér konflikterne igen.'
+        : 'Den skrivefri ændringsplan kunne ikke indlæses. Prøv igen.';
+  } finally {
+    changePlanLoading.value = false;
+  }
 }
 
 function supplierConflictChoiceLabel(count: number) {
@@ -811,6 +867,9 @@ async function previewConnections() {
     matchChoicesError.value = '';
     conflictPreview.value = null;
     conflictError.value = '';
+    changePlanPreview.value = null;
+    changePlanError.value = '';
+    excludedNewVariantCount.value = 0;
     if (!mappingPreview.value.success) {
       mappingError.value =
         mappingPreview.value.profileIssues
@@ -873,9 +932,7 @@ onMounted(loadProfiles);
   <main class="dashboard import-page">
     <header class="page-heading">
       <div>
-        <p class="eyebrow">
-          Leverandørdata
-        </p>
+        <p class="eyebrow">Leverandørdata</p>
         <h1>Importér fil</h1>
         <p>Kontrollér filens indhold, før du går videre til felttilknytning.</p>
       </div>
@@ -883,18 +940,11 @@ onMounted(loadProfiles);
       <span class="safety-badge">Kun forhåndsvisning</span>
     </header>
 
-    <section
-      class="import-card"
-      aria-labelledby="source-heading"
-    >
+    <section class="import-card" aria-labelledby="source-heading">
       <div class="form-heading">
         <div>
-          <p class="eyebrow">
-            Trin 1
-          </p>
-          <h2 id="source-heading">
-            Vælg leverandørfil
-          </h2>
+          <p class="eyebrow">Trin 1</p>
+          <h2 id="source-heading">Vælg leverandørfil</h2>
         </div>
       </div>
 
@@ -918,14 +968,12 @@ onMounted(loadProfiles);
             {{ stored.profile.name }} (version {{ stored.version }})
           </option>
         </select>
-        <small>En valgt profil udfylder forbindelserne, men starter ikke
-          import.</small>
+        <small
+          >En valgt profil udfylder forbindelserne, men starter ikke
+          import.</small
+        >
       </label>
-      <p
-        v-if="profilesError"
-        class="error-message"
-        role="alert"
-      >
+      <p v-if="profilesError" class="error-message" role="alert">
         {{ profilesError }}
       </p>
 
@@ -935,7 +983,7 @@ onMounted(loadProfiles);
           type="file"
           accept=".csv,.xml,text/csv,application/xml,text/xml"
           @change="selectFile"
-        >
+        />
         <small>{{ fileDescription }}</small>
       </label>
 
@@ -959,16 +1007,12 @@ onMounted(loadProfiles);
           <input
             v-model.trim="recordPath"
             placeholder="f.eks. catalog.product"
-          >
+          />
           <small>Angiv elementerne fra roden adskilt med punktum.</small>
         </label>
       </div>
 
-      <p
-        v-if="errorMessage"
-        class="error-message"
-        role="alert"
-      >
+      <p v-if="errorMessage" class="error-message" role="alert">
         {{ errorMessage }}
       </p>
       <div class="form-submit">
@@ -990,12 +1034,8 @@ onMounted(loadProfiles);
     >
       <div class="preview-summary">
         <div>
-          <p class="eyebrow">
-            Trin 4 · Produktmatch
-          </p>
-          <h2 id="matching-preview-heading">
-            Sammenligning med PrestaShop
-          </h2>
+          <p class="eyebrow">Trin 4 · Produktmatch</p>
+          <h2 id="matching-preview-heading">Sammenligning med PrestaShop</h2>
           <p v-if="mappingPreview.matchingPreview.status === 'ready'">
             {{ mappingPreview.matchingPreview.productsScanned }} produkter i
             PrestaShop blev undersøgt.
@@ -1012,10 +1052,7 @@ onMounted(loadProfiles);
         v-if="mappingPreview.matchingPreview.status === 'ready'"
         class="match-review"
       >
-        <div
-          class="match-summary"
-          aria-label="Filtrér matchresultater"
-        >
+        <div class="match-summary" aria-label="Filtrér matchresultater">
           <button
             type="button"
             :class="{ active: matchFilter === 'all' }"
@@ -1075,8 +1112,8 @@ onMounted(loadProfiles);
                   <td>
                     {{
                       variant.name ??
-                        variant.supplierSku ??
-                        'Unavngiven variant'
+                      variant.supplierSku ??
+                      'Unavngiven variant'
                     }}
                   </td>
                   <td>{{ variant.ean ?? 'Mangler EAN' }}</td>
@@ -1127,18 +1164,12 @@ onMounted(loadProfiles);
                         )
                       "
                     >
-                      <option value="">
-                        Vælg handling
-                      </option>
-                      <option value="create-new">
-                        Opret som ny
-                      </option>
+                      <option value="">Vælg handling</option>
+                      <option value="create-new">Opret som ny</option>
                       <option value="ignore">
                         Ignorér i denne forhåndsvisning
                       </option>
-                      <option disabled>
-                        ──────────
-                      </option>
+                      <option disabled>──────────</option>
                       <option
                         v-for="destination in mappingPreview.matchingPreview
                           .destinations"
@@ -1154,19 +1185,12 @@ onMounted(loadProfiles);
             </tbody>
           </table>
         </div>
-        <p
-          v-if="temporaryMatchChoiceCount > 0"
-          class="temporary-choice-note"
-        >
+        <p v-if="temporaryMatchChoiceCount > 0" class="temporary-choice-note">
           {{ matchChoiceCountLabel(savedMatchChoiceCount, true) }} og
           {{ matchChoiceCountLabel(unsavedMatchChoiceCount, false) }} matchvalg
           i denne forhåndsvisning.
         </p>
-        <p
-          v-if="matchChoicesError"
-          class="error-message"
-          role="alert"
-        >
+        <p v-if="matchChoicesError" class="error-message" role="alert">
           {{ matchChoicesError }}
         </p>
         <div class="form-submit match-save-actions">
@@ -1191,11 +1215,7 @@ onMounted(loadProfiles);
             }}
           </button>
         </div>
-        <p
-          v-if="conflictError"
-          class="error-message"
-          role="alert"
-        >
+        <p v-if="conflictError" class="error-message" role="alert">
           {{ conflictError }}
         </p>
         <p
@@ -1219,9 +1239,7 @@ onMounted(loadProfiles);
     >
       <div class="preview-summary">
         <div>
-          <p class="eyebrow">
-            Trin 5 · Datakonflikter
-          </p>
+          <p class="eyebrow">Trin 5 · Datakonflikter</p>
           <h2 id="conflict-preview-heading">
             Kontrollér forskelle før godkendelse
           </h2>
@@ -1230,10 +1248,7 @@ onMounted(loadProfiles);
         <span class="safety-badge">Kun forhåndsvisning</span>
       </div>
 
-      <div
-        class="conflict-summary"
-        aria-label="Opsummering af datakonflikter"
-      >
+      <div class="conflict-summary" aria-label="Opsummering af datakonflikter">
         <span>{{ conflictPreview.comparisonCount }} sammenligninger</span>
         <span>{{ conflictPreview.reviewCount }} kræver vurdering</span>
         <span :class="{ blocked: conflictPreview.blockedCount > 0 }">
@@ -1251,10 +1266,7 @@ onMounted(loadProfiles);
             <span>Leverandørvariant</span>
             <h3>{{ conflictItemLabel(item) }}</h3>
           </div>
-          <span
-            class="status-badge"
-            :class="`is-${item.status}`"
-          >
+          <span class="status-badge" :class="`is-${item.status}`">
             {{
               item.status === 'compare-existing'
                 ? 'Sammenlignes med eksisterende'
@@ -1267,17 +1279,11 @@ onMounted(loadProfiles);
           </span>
         </div>
 
-        <p
-          v-if="item.status === 'create-new'"
-          class="preview-note"
-        >
+        <p v-if="item.status === 'create-new'" class="preview-note">
           Varianten har ingen eksisterende destination og indeholder derfor
           ingen datakonflikter endnu.
         </p>
-        <p
-          v-else-if="item.status === 'ignored'"
-          class="preview-note"
-        >
+        <p v-else-if="item.status === 'ignored'" class="preview-note">
           Varianten er udeladt efter medarbejderens gemte valg.
         </p>
         <p
@@ -1288,10 +1294,7 @@ onMounted(loadProfiles);
           match igen før næste trin.
         </p>
 
-        <div
-          v-else
-          class="table-scroll"
-        >
+        <div v-else class="table-scroll">
           <table>
             <thead>
               <tr>
@@ -1338,17 +1341,10 @@ onMounted(loadProfiles);
                       )
                     "
                   >
-                    <option value="keep-existing">
-                      Behold eksisterende
-                    </option>
-                    <option value="use-supplier">
-                      Brug leverandørværdi
-                    </option>
+                    <option value="keep-existing">Behold eksisterende</option>
+                    <option value="use-supplier">Brug leverandørværdi</option>
                   </select>
-                  <span
-                    v-else
-                    class="locked-conflict-choice"
-                  >
+                  <span v-else class="locked-conflict-choice">
                     Behold eksisterende
                   </span>
                 </td>
@@ -1369,11 +1365,7 @@ onMounted(loadProfiles);
       </div>
 
       <div class="form-actions">
-        <p
-          v-if="conflictChoicesError"
-          class="error-message"
-          role="alert"
-        >
+        <p v-if="conflictChoicesError" class="error-message" role="alert">
           {{ conflictChoicesError }}
         </p>
         <button
@@ -1385,6 +1377,18 @@ onMounted(loadProfiles);
             conflictChoicesSaving ? 'Gemmer konfliktvalg…' : 'Gem konfliktvalg'
           }}
         </button>
+        <button
+          type="button"
+          class="secondary-button"
+          :disabled="
+            unsavedConflictChoiceCount > 0 ||
+            conflictChoicesSaving ||
+            changePlanLoading
+          "
+          @click="loadChangePlanPreview"
+        >
+          {{ changePlanLoading ? 'Danner ændringsplan…' : 'Vis ændringsplan' }}
+        </button>
       </div>
 
       <p class="preview-note">
@@ -1394,18 +1398,96 @@ onMounted(loadProfiles);
     </section>
 
     <section
+      v-if="changePlanPreview"
+      class="conflict-preview-card"
+      aria-labelledby="change-plan-preview-heading"
+    >
+      <div class="preview-summary">
+        <div>
+          <p class="eyebrow">Trin 6 · Skrivefri ændringsplan</p>
+          <h2 id="change-plan-preview-heading">
+            Dette vil en senere godkendelse ændre
+          </h2>
+          <p>
+            Planen er genopbygget fra friske PrestaShop-værdier og gemte
+            konfliktvalg.
+          </p>
+        </div>
+        <span class="safety-badge">Ikke godkendt</span>
+      </div>
+
+      <div class="conflict-summary" aria-label="Opsummering af ændringsplan">
+        <span>{{ changePlanPreview.summary.fieldChanges }} feltændringer</span>
+        <span>{{ changePlanPreview.summary.keptExisting }} beholdes</span>
+        <span>{{ changePlanPreview.summary.protectedFields }} beskyttede</span>
+        <span :class="{ blocked: changePlanPreview.status === 'blocked' }">
+          {{ changePlanPreview.summary.unresolvedConflicts }} blokeringer
+        </span>
+      </div>
+
+      <div v-if="changePlanPreview.updates.length" class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Felt</th>
+              <th>PrestaShop nu</th>
+              <th>Foreslået værdi</th>
+              <th>Destination</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="update in changePlanPreview.updates"
+              :key="update.decisionId"
+            >
+              <td>{{ conflictFieldLabels[update.field] ?? update.field }}</td>
+              <td>{{ displayConflictValue(update.expectedExistingValue) }}</td>
+              <td>{{ displayConflictValue(update.newValue) }}</td>
+              <td>
+                Produkt {{ update.destination.productId
+                }}<span v-if="update.destination.variantId"
+                  >, variant {{ update.destination.variantId }}</span
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p v-else class="preview-note">
+        Ingen eksisterende felter er valgt til ændring.
+      </p>
+
+      <ul v-if="changePlanPreview.blockers.length" class="error-message">
+        <li
+          v-for="blocker in changePlanPreview.blockers"
+          :key="`${blocker.code}:${blocker.message}`"
+        >
+          {{ blocker.message }}
+        </li>
+      </ul>
+      <p v-if="excludedNewVariantCount" class="preview-note">
+        {{ excludedNewVariantCount }} ny variant er ikke med i denne feltplan og
+        behandles i et senere, særskilt oprettelsestrin.
+      </p>
+      <p class="preview-note">
+        Planen er ikke gemt eller godkendt, og der er ikke skrevet til
+        PrestaShop.
+      </p>
+    </section>
+
+    <p v-if="changePlanError" class="error-message" role="alert">
+      {{ changePlanError }}
+    </p>
+
+    <section
       v-if="preview"
       class="mapping-card"
       aria-labelledby="mapping-heading"
     >
       <div class="form-heading">
         <div>
-          <p class="eyebrow">
-            Trin 2
-          </p>
-          <h2 id="mapping-heading">
-            Forbind felter
-          </h2>
+          <p class="eyebrow">Trin 2</p>
+          <h2 id="mapping-heading">Forbind felter</h2>
           <p class="form-help">
             Vælg hvad hvert felt fra leverandøren betyder i ProductSync.
             Forslagene kan ændres.
@@ -1413,10 +1495,7 @@ onMounted(loadProfiles);
         </div>
       </div>
       <div class="mapping-list">
-        <div
-          v-for="field in preview.discoveredFields"
-          :key="field"
-        >
+        <div v-for="field in preview.discoveredFields" :key="field">
           <label :for="`mapping-${field}`">
             <code>{{ field }}</code>
           </label>
@@ -1425,9 +1504,7 @@ onMounted(loadProfiles);
             v-model="mappingSelections[field]"
             @change="invalidateConnectionPreview"
           >
-            <option value="">
-              Brug ikke dette felt
-            </option>
+            <option value="">Brug ikke dette felt</option>
             <option
               v-for="option in targetOptions"
               :key="option.value"
@@ -1444,7 +1521,9 @@ onMounted(loadProfiles);
               v-for="sourceValue in distinctSourceValues(field)"
               :key="sourceValue"
             >
-              <span><code>{{ sourceValue }}</code> betyder</span>
+              <span
+                ><code>{{ sourceValue }}</code> betyder</span
+              >
               <select
                 v-model="stockStatusSelections[field]![sourceValue]"
                 @change="invalidateConnectionPreview"
@@ -1469,11 +1548,7 @@ onMounted(loadProfiles);
       >
         {{ profileApplicationMessage }}
       </p>
-      <p
-        v-if="mappingError"
-        class="error-message"
-        role="alert"
-      >
+      <p v-if="mappingError" class="error-message" role="alert">
         {{ mappingError }}
       </p>
       <div class="form-submit">
@@ -1499,9 +1574,7 @@ onMounted(loadProfiles);
     >
       <div class="preview-summary">
         <div>
-          <p class="eyebrow">
-            Trin 3 · Produktforhåndsvisning
-          </p>
+          <p class="eyebrow">Trin 3 · Produktforhåndsvisning</p>
           <h2 id="normalized-preview-heading">
             Sådan bliver produkterne forstået
           </h2>
@@ -1524,15 +1597,17 @@ onMounted(loadProfiles);
             <h3>
               {{
                 candidate.product.name ??
-                  candidate.product.externalGroupReference ??
-                  'Uden produktnavn'
+                candidate.product.externalGroupReference ??
+                'Uden produktnavn'
               }}
             </h3>
             <p v-if="candidate.product.externalGroupReference">
               Reference: {{ candidate.product.externalGroupReference }}
             </p>
           </div>
-          <span class="count-badge">{{ candidate.product.variants.length }} varianter</span>
+          <span class="count-badge"
+            >{{ candidate.product.variants.length }} varianter</span
+          >
         </div>
 
         <div
@@ -1541,7 +1616,7 @@ onMounted(loadProfiles);
         >
           {{
             candidate.issues[0]?.message ??
-              'Produktet kræver manuel gruppering.'
+            'Produktet kræver manuel gruppering.'
           }}
         </div>
 
@@ -1567,10 +1642,7 @@ onMounted(loadProfiles);
                 <td>{{ variant.supplierSku ?? '—' }}</td>
                 <td>
                   <span v-if="variant.ean">{{ variant.ean }}</span>
-                  <span
-                    v-else
-                    class="missing-value"
-                  >Mangler EAN</span>
+                  <span v-else class="missing-value">Mangler EAN</span>
                 </td>
                 <td>{{ attributeLabel(variant.attributes) }}</td>
                 <td>
@@ -1594,10 +1666,7 @@ onMounted(loadProfiles);
         </div>
       </article>
 
-      <p
-        v-if="mappingPreview.normalizedPreview.truncated"
-        class="preview-note"
-      >
+      <p v-if="mappingPreview.normalizedPreview.truncated" class="preview-note">
         Kun de første 20 produktgrupper vises.
       </p>
       <p class="preview-note">
@@ -1612,12 +1681,8 @@ onMounted(loadProfiles);
     >
       <div class="preview-summary">
         <div>
-          <p class="eyebrow">
-            Resultat
-          </p>
-          <h2 id="mapping-result-heading">
-            Felterne kan forbindes
-          </h2>
+          <p class="eyebrow">Resultat</p>
+          <h2 id="mapping-result-heading">Felterne kan forbindes</h2>
           <p>
             {{ mappingPreview.recordCount }} poster ·
             {{ mappingPreview.fieldErrorCount }} feltfejl
@@ -1673,12 +1738,8 @@ onMounted(loadProfiles);
     >
       <div class="form-heading">
         <div>
-          <p class="eyebrow">
-            Trin 5
-          </p>
-          <h2 id="profile-save-heading">
-            Gem forbindelserne
-          </h2>
+          <p class="eyebrow">Trin 5</p>
+          <h2 id="profile-save-heading">Gem forbindelserne</h2>
           <p class="form-help">
             Gem opsætningen som en leverandørprofil, så den kan genbruges ved
             næste fil.
@@ -1693,20 +1754,12 @@ onMounted(loadProfiles);
           maxlength="120"
           placeholder="f.eks. Centrano produktkatalog"
           @input="profileError = ''"
-        >
+        />
       </label>
-      <p
-        v-if="profileError"
-        class="error-message"
-        role="alert"
-      >
+      <p v-if="profileError" class="error-message" role="alert">
         {{ profileError }}
       </p>
-      <div
-        v-if="savedProfile"
-        class="profile-save-success"
-        role="status"
-      >
+      <div v-if="savedProfile" class="profile-save-success" role="status">
         <strong>{{ savedProfile.profile.name }} er gemt</strong>
         <span>Version {{ savedProfile.version }} · Klar til genbrug</span>
       </div>
@@ -1739,9 +1792,7 @@ onMounted(loadProfiles);
     >
       <div class="preview-summary">
         <div>
-          <p class="eyebrow">
-            Sikker forhåndsvisning
-          </p>
+          <p class="eyebrow">Sikker forhåndsvisning</p>
           <h2 id="preview-heading">
             {{ preview.sourceName }}
           </h2>
@@ -1753,14 +1804,8 @@ onMounted(loadProfiles);
         <span class="status-badge is-active">Filen kan læses</span>
       </div>
 
-      <div
-        class="field-list"
-        aria-label="Fundne felter"
-      >
-        <span
-          v-for="field in preview.discoveredFields"
-          :key="field"
-        >{{
+      <div class="field-list" aria-label="Fundne felter">
+        <span v-for="field in preview.discoveredFields" :key="field">{{
           field
         }}</span>
       </div>
@@ -1770,36 +1815,24 @@ onMounted(loadProfiles);
           <thead>
             <tr>
               <th>Placering</th>
-              <th
-                v-for="field in preview.discoveredFields"
-                :key="field"
-              >
+              <th v-for="field in preview.discoveredFields" :key="field">
                 {{ field }}
               </th>
             </tr>
           </thead>
           <tbody>
-            <tr
-              v-for="record in preview.records"
-              :key="record.recordIndex"
-            >
+            <tr v-for="record in preview.records" :key="record.recordIndex">
               <td>
                 <strong>{{ locationLabel(record) }}</strong>
               </td>
-              <td
-                v-for="field in preview.discoveredFields"
-                :key="field"
-              >
+              <td v-for="field in preview.discoveredFields" :key="field">
                 {{ record.values[field] ?? '—' }}
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p
-        v-if="preview.truncated"
-        class="preview-note"
-      >
+      <p v-if="preview.truncated" class="preview-note">
         Kun de første fem poster vises.
       </p>
       <p class="preview-note">

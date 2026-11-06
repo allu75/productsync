@@ -31,7 +31,10 @@ import {
   listLatestManualMatchDecisions,
   saveManualMatchDecision,
 } from './db/manual-match-decision-repository.js';
-import { saveConflictDecision } from './db/conflict-decision-repository.js';
+import {
+  listLatestConflictDecisions,
+  saveConflictDecision,
+} from './db/conflict-decision-repository.js';
 
 const environment = loadEnvironment();
 const prestaShopEnvironment = loadPrestaShopWriteEnvironment();
@@ -63,11 +66,12 @@ const app = createApp({
       ),
     saveConflictDecision: (decision) =>
       saveConflictDecision(database, decision),
+    listLatestConflictDecisions: (importRunId, actorUserId) =>
+      listLatestConflictDecisions(database, { importRunId, actorUserId }),
   },
   supplierMappingProfiles: {
     listProfiles: () => listSupplierMappingProfiles(database),
-    findProfile: (profileId) =>
-      findSupplierMappingProfile(database, profileId),
+    findProfile: (profileId) => findSupplierMappingProfile(database, profileId),
     createProfile: (profile, actorUserId) =>
       createSupplierMappingProfile(database, profile, actorUserId),
     updateProfile: (profile, actorUserId, expectedVersion) =>
@@ -79,10 +83,8 @@ const app = createApp({
       ),
   },
   manualMatchDecisions: {
-    findDecision: (decisionId) =>
-      findManualMatchDecision(database, decisionId),
-    saveDecision: (decision) =>
-      saveManualMatchDecision(database, decision),
+    findDecision: (decisionId) => findManualMatchDecision(database, decisionId),
+    saveDecision: (decision) => saveManualMatchDecision(database, decision),
     listLatestDecisions: (importRunId, actorUserId) =>
       listLatestManualMatchDecisions(database, {
         importRunId,

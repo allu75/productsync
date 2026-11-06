@@ -23,6 +23,14 @@ Planen har to mulige tilstande:
 
 Planlagte produktoprettelser markeres eksplicit som inaktive, skjulte og ikke-bestilbare kladder. Planen opretter ikke selv produktet og aktiverer det aldrig.
 
+I importflowets første ændringsplanforhåndsvisning holdes nye varianter helt uden for planen. Antallet vises særskilt, og oprettelser behandles senere i et selvstændigt flow med egne sikkerhedsregler.
+
+## Skrivefri API-forhåndsvisning
+
+Det sessionsbeskyttede endpoint `POST /api/import/change-plan-preview` genopbygger leverandørgrundlaget og konfliktforhåndsvisningen på serveren. Derefter indlæses den aktuelle brugers seneste gemte konfliktbeslutninger, og den centrale planbygger danner resultatet.
+
+Browseren indsender ikke en færdig plan eller aktuelle PrestaShop-værdier. Endpointet gemmer eller godkender heller ikke planen og udfører ingen PrestaShop-skrivning. Hvis grundlaget er forældet, mangler beslutninger eller indeholder overflødige beslutninger, returneres planen som blokeret.
+
 ## Opsummering
 
 Opsummeringen indeholder antal nye og opdaterede produkter, berørte varianter, feltændringer, bevarede værdier, beskyttede felter, informative felter, uændrede felter, ignorerede varianter og uafklarede blokeringer.

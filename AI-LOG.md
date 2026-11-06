@@ -1112,3 +1112,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Gemningen opretter ingen ændringsplan, godkender ingen produktændring og skriver ikke til PrestaShop.
 - Web-TypeScript-kontrollen og lint bestod. Vite-pakningen kunne ikke startes i Codex-miljøet på grund af den kendte Windows-fejl `spawn EPERM`; Vitest og Playwright skal køres i brugerens PowerShell.
 
+## Skrivefri ændringsplan fra gemte konfliktvalg
+
+- Import-API'et kan nu genopbygge det autoritative konfliktgrundlag og forbinde det med den indloggede brugers seneste append-only konfliktbeslutninger.
+- Den centrale planbygger afviser manglende, forældede og overflødige beslutninger og returnerer enten en blokeret plan eller en plan, der er klar til en senere eksplicit godkendelse.
+- Første UI-version viser opsummering, feltændringer og blokeringer. Nye varianter holdes uden for planen og oplyses særskilt, så oprettelse ikke blandes sammen med opdatering af eksisterende data.
+- Forhåndsvisningen gemmer eller godkender ikke planen og skriver ikke til PrestaShop. En vist plan nulstilles, når dens fil-, mapping-, match- eller konfliktgrundlag ændres.
+- API-TypeScript-kontrollen og webens Vue-TypeScript-kontrol bestod. Vite/Vitest-processerne kunne ikke startes i Codex-miljøet på grund af Windows-fejlen `spawn EPERM`; de fulde kontroller udføres derfor i brugerens PowerShell.
+

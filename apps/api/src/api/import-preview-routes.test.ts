@@ -2,6 +2,8 @@ import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp } from '../app.js';
+import { compareField } from '../conflicts/field-comparison.js';
+import { recordConflictDecision } from '../conflicts/conflict-decision.js';
 
 const servers: Server[] = [];
 
@@ -41,40 +43,38 @@ async function startApi(
     importPreview:
       withMatchTargets || withConflictPreview
         ? {
-          loadMatchTargets: vi.fn().mockResolvedValue({
-            productsScanned: 2,
-            destinations: [
-              {
-                productId: 20,
-                variantId: 31,
-                ean: null,
-                sku: 'ITEM-1',
-                productName: 'Protective gear',
-                variantLabel: 'Farve: Blue',
-                active: false,
-              },
-            ],
-          }),
-          ...(withConflictPreview
-            ? {
-                listLatestMatchDecisions: vi.fn().mockResolvedValue([
-                  {
-                    decisionId: 'decision-1',
-                    importRunId: 'import-1',
-                    candidateKey: 'group:FAMILY-1',
-                    sourceVariantIndex: 0,
-                    sourceRecordIndex: 0,
-                    actorUserId: 'operator-1',
-                    decidedAt: '2026-11-05T19:00:00.000Z',
-                    action: 'select-existing' as const,
-                    destination: { productId: 20, variantId: 31 },
-                    note: null,
-                    automaticMatchSnapshot,
-                  },
-                ]),
-                loadConflictDestinationSnapshots: vi
-                  .fn()
-                  .mockResolvedValue([
+            loadMatchTargets: vi.fn().mockResolvedValue({
+              productsScanned: 2,
+              destinations: [
+                {
+                  productId: 20,
+                  variantId: 31,
+                  ean: null,
+                  sku: 'ITEM-1',
+                  productName: 'Protective gear',
+                  variantLabel: 'Farve: Blue',
+                  active: false,
+                },
+              ],
+            }),
+            ...(withConflictPreview
+              ? {
+                  listLatestMatchDecisions: vi.fn().mockResolvedValue([
+                    {
+                      decisionId: 'decision-1',
+                      importRunId: 'import-1',
+                      candidateKey: 'group:FAMILY-1',
+                      sourceVariantIndex: 0,
+                      sourceRecordIndex: 0,
+                      actorUserId: 'operator-1',
+                      decidedAt: '2026-11-05T19:00:00.000Z',
+                      action: 'select-existing' as const,
+                      destination: { productId: 20, variantId: 31 },
+                      note: null,
+                      automaticMatchSnapshot,
+                    },
+                  ]),
+                  loadConflictDestinationSnapshots: vi.fn().mockResolvedValue([
                     {
                       destination: { productId: 20, variantId: 31 },
                       ean: null,
@@ -82,26 +82,62 @@ async function startApi(
                       weightGrams: 700,
                     },
                   ]),
-                saveConflictDecision: vi.fn(async (decision) => decision),
-              }
-            : {}),
+                  saveConflictDecision: vi.fn(async (decision) => decision),
+                  listLatestConflictDecisions: vi.fn().mockResolvedValue([
+                    recordConflictDecision(
+                      compareField({
+                        field: 'ean',
+                        existingValue: null,
+                        supplierValue: '5701234567898',
+                        matchAssurance: 'manual-confirmed',
+                      }),
+                      { action: 'keep-existing', note: null },
+                      {
+                        decisionId: 'conflict-ean-1',
+                        importRunId: 'import-1',
+                        candidateKey: 'group:FAMILY-1',
+                        sourceVariantIndex: 0,
+                        destination: { productId: 20, variantId: 31 },
+                        actorUserId: 'operator-1',
+                        decidedAt: '2026-11-06T10:00:00.000Z',
+                      },
+                    ),
+                    recordConflictDecision(
+                      compareField({
+                        field: 'weightGrams',
+                        existingValue: 700,
+                        supplierValue: 780,
+                        matchAssurance: 'manual-confirmed',
+                      }),
+                      { action: 'use-supplier', note: null },
+                      {
+                        decisionId: 'conflict-weight-1',
+                        importRunId: 'import-1',
+                        candidateKey: 'group:FAMILY-1',
+                        sourceVariantIndex: 0,
+                        destination: { productId: 20, variantId: 31 },
+                        actorUserId: 'operator-1',
+                        decidedAt: '2026-11-06T10:01:00.000Z',
+                      },
+                    ),
+                  ]),
+                }
+              : {}),
           }
         : true,
     authenticationApi: {
       login: vi.fn(),
       logout: vi.fn(),
       secureCookies: false,
-      authenticate: vi
-        .fn()
-        .mockResolvedValue(
-          authenticated
-            ? {
-                userId: 'operator-1',
-                email: 'operator@example.com',
-                role: 'operator',
-              }
-            : null,
-        ),
+      authenticate: vi.fn().mockResolvedValue(
+        authenticated
+          ? {
+              userId: 'operator-1',
+              email: 'operator@example.com',
+              role: 'operator',
+            }
+          : null,
+      ),
     },
   });
   const server = app.listen(0, '127.0.0.1');
@@ -441,6 +477,62 @@ describe('import preview HTTP API', () => {
           supplierValue: 780,
           outcome: 'review',
         },
+      },
+    });
+  });
+
+  it('builds a write-free change plan from fresh values and saved choices', async () => {
+    const baseUrl = await startApi(true, false, true);
+    const response = await fetch(`${baseUrl}/api/import/change-plan-preview`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Cookie: `productsync_session=${'a'.repeat(43)}`,
+      },
+      body: JSON.stringify({
+        importRunId: 'import-1',
+        sourceName: 'supplier.csv',
+        format: 'csv',
+        delimiter: 'semicolon',
+        content:
+          'parent;sku;ean;cost;weight;stock\nFAMILY-1;ITEM-1;5701234567898;249,95;780;available',
+        mappings: [
+          { sourceField: 'parent', target: 'group.externalGroupReference' },
+          { sourceField: 'sku', target: 'variant.supplierSku' },
+          { sourceField: 'ean', target: 'variant.ean' },
+          { sourceField: 'cost', target: 'variant.purchasePriceDkk' },
+          { sourceField: 'weight', target: 'variant.weightGrams' },
+          {
+            sourceField: 'stock',
+            target: 'variant.supplierStockStatus',
+            stockStatusRules: [
+              { sourceValue: 'available', targetStatus: 'available' },
+            ],
+          },
+        ],
+      }),
+    });
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({
+      excludedNewVariantCount: 0,
+      changePlanPreview: {
+        status: 'ready-for-approval',
+        updates: [
+          {
+            decisionId: 'conflict-weight-1',
+            field: 'weightGrams',
+            expectedExistingValue: 700,
+            newValue: 780,
+          },
+        ],
+        summary: {
+          fieldChanges: 1,
+          keptExisting: 1,
+          unchangedFields: 1,
+          informationalFields: 1,
+        },
+        blockers: [],
       },
     });
   });

@@ -710,10 +710,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Kun at gemme afvigelser fra standardvalget blev fravalgt, fordi fravær af en post ikke dokumenterer, om feltet blev vurderet. Automatisk lagring ved hvert valg blev fravalgt, fordi midlertidige fejlklik ellers straks bliver auditbeslutninger.
 - **Konsekvens:** UI'et viser antal gemte og ikke-gemte feltvalg. Ændres et gemt valg, oprettes næste gang en ny append-only beslutning. Gemningen godkender ingen produktændring, opretter ingen ændringsplan og skriver ikke til PrestaShop.
 
+## D-079 — Ændringsplanen genopbygges skrivefrit fra friske konfliktdata
+
+- **Dato:** 2026-11-06
+- **Status:** Accepteret
+- **Beslutning:** En ændringsplan kan kun forhåndsvises, når serveren har genopbygget konfliktgrundlaget og indlæst den aktuelle brugers seneste gemte konfliktbeslutninger. Forhåndsvisningen omfatter i første version kun eksisterende destinationer; nye varianter tælles og henvises til et særskilt oprettelsesflow.
+- **Begrundelse:** Planen skal være afledt af autoritative leverandørdata, friske PrestaShop-værdier og auditérbare brugerbeslutninger. Det gør det muligt at forklare præcist, hvilke felter der foreslås ændret, uden at en browser kan indsende en opdigtet plan.
+- **Alternativer:** At bygge planen direkte i browseren blev fravalgt, fordi grundlaget kan manipuleres eller være forældet. At blande opdatering af eksisterende produkter og oprettelse af nye varianter blev fravalgt, fordi de har forskellige sikkerheds- og godkendelseskrav.
+- **Konsekvens:** Endpointet gemmer og godkender ikke planen og skriver ikke til PrestaShop. Brugerfladen kasserer en vist plan, hvis fil, mapping, match eller konfliktvalg ændres. En senere etape skal håndtere eksplicit godkendelse og separat sikker produktoprettelse.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-079 — Kort titel
+## D-080 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

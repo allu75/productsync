@@ -123,6 +123,32 @@ export async function listConflictDecisionHistory(
   return rows.map(decodeConflictDecisionRow);
 }
 
+export async function listLatestConflictDecisions(
+  database: Kysely<DB>,
+  input: { importRunId: string; actorUserId: string },
+): Promise<ConflictDecision[]> {
+  const rows = await database
+    .selectFrom('conflict_decisions')
+    .selectAll()
+    .where('import_run_id', '=', input.importRunId)
+    .where('actor_user_id', '=', input.actorUserId)
+    .orderBy('decided_at', 'desc')
+    .orderBy('id', 'desc')
+    .execute();
+
+  const latest = new Map<string, ConflictDecision>();
+  for (const row of rows) {
+    const decision = decodeConflictDecisionRow(row);
+    const key = [
+      decision.candidateKey,
+      decision.sourceVariantIndex,
+      decision.field,
+    ].join(':');
+    if (!latest.has(key)) latest.set(key, decision);
+  }
+  return [...latest.values()];
+}
+
 export async function saveConflictDecision(
   database: Kysely<DB>,
   input: ConflictDecision,
