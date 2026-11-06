@@ -25,6 +25,20 @@ export type ExecutedSynchronization = {
   failedActions: number;
 };
 
+export type SynchronizationHistoryItem = {
+  runId: string;
+  planId: string;
+  status: 'prepared' | 'running' | 'completed' | 'partially-failed' | 'failed';
+  preparedAt: string;
+  startedAt: string | null;
+  completedAt: string | null;
+  retryOfRunId: string | null;
+  totalActions: number;
+  succeededActions: number;
+  blockedActions: number;
+  failedActions: number;
+};
+
 export class SynchronizationRequestError extends Error {
   constructor(readonly code: 'INVALID_RESPONSE' | 'REQUEST_FAILED') {
     super(code);
@@ -86,6 +100,61 @@ function isExecutedSynchronization(
     typeof summary.blockedActions === 'number' &&
     typeof summary.failedActions === 'number'
   );
+}
+
+function isHistoryItem(value: unknown): value is SynchronizationHistoryItem & {
+  summary: {
+    totalActions: number;
+    succeededActions: number;
+    blockedActions: number;
+    failedActions: number;
+  };
+} {
+  if (!value || typeof value !== 'object') return false;
+  const run = value as Record<string, unknown>;
+  const summary = run.summary as Record<string, unknown> | undefined;
+  return (
+    typeof run.runId === 'string' &&
+    typeof run.planId === 'string' &&
+    ['prepared', 'running', 'completed', 'partially-failed', 'failed'].includes(
+      String(run.status),
+    ) &&
+    typeof run.preparedAt === 'string' &&
+    (typeof run.startedAt === 'string' || run.startedAt === null) &&
+    (typeof run.completedAt === 'string' || run.completedAt === null) &&
+    (typeof run.retryOfRunId === 'string' || run.retryOfRunId === null) &&
+    !!summary &&
+    typeof summary.totalActions === 'number' &&
+    typeof summary.succeededActions === 'number' &&
+    typeof summary.blockedActions === 'number' &&
+    typeof summary.failedActions === 'number'
+  );
+}
+
+export async function listSynchronizationHistory(
+  fetchImplementation: typeof fetch = fetch,
+): Promise<SynchronizationHistoryItem[]> {
+  const response = await fetchImplementation('/api/sync-runs', {
+    credentials: 'include',
+  });
+  if (!response.ok) throw new SynchronizationRequestError('REQUEST_FAILED');
+  const body = (await response.json()) as { runs?: unknown };
+  if (!Array.isArray(body.runs) || !body.runs.every(isHistoryItem)) {
+    throw new SynchronizationRequestError('INVALID_RESPONSE');
+  }
+  return body.runs.map((run) => ({
+    runId: run.runId,
+    planId: run.planId,
+    status: run.status,
+    preparedAt: run.preparedAt,
+    startedAt: run.startedAt,
+    completedAt: run.completedAt,
+    retryOfRunId: run.retryOfRunId,
+    totalActions: run.summary.totalActions,
+    succeededActions: run.summary.succeededActions,
+    blockedActions: run.summary.blockedActions,
+    failedActions: run.summary.failedActions,
+  }));
 }
 
 export async function listApprovedChangePlans(

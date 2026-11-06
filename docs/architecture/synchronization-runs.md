@@ -85,6 +85,12 @@ HTTP-flowet kræver en særskilt bekræftelse fra godkendelsens ejer. Klienten s
 
 Start er et efterfølgende og separat administratortrin. UI'et kræver en ny bekræftelse, før det kalder udførelses-endpointet, og viser derefter den serverberegnede slutstatus samt antal gennemførte, blokerede og fejlede handlinger. Den eksisterende orkestrator bevarer friskhedskontrol, auditposter og den afgrænsede støtte til én verificeret beskrivelsesopdatering.
 
+## Personlig historik
+
+`GET /api/sync-runs` returnerer højst de 50 seneste kørsler, hvor `initiated_by_user_id` svarer til den autentificerede bruger. Bruger-id'et modtages ikke som forespørgselsparameter. Hver historikpost indeholder planreference, forberedelses-, start- og sluttidspunkt, status, retry-reference og serverberegnede handlingstal.
+
+Webvisningen beskriver aktøren som **Dig**, fordi endpointet kun kan returnere den aktive brugers egne poster. Historikken er skrivefri og tilbyder ingen genstarts- eller udførelseshandling.
+
 ## Afgrænsning
 
 Repositorylaget gemmer nu en forberedt kørsel og alle dens handlinger i én transaktion. Det indlæser udelukkende den validerede plan og godkendelse fra databasen; en klientkopi kan derfor ikke bruges som skrivegrundlag. Gentagelse med samme run-id og identisk indhold er idempotent, mens andet indhold afvises. En retry får et nyt run-id og skal referere til en eksisterende kørsel af samme plan.

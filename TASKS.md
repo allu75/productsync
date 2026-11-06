@@ -232,7 +232,7 @@
 - [x] Definér og test en beskyttet HTTP-API-grænse til planvisning, kørselsstatus og bekræftet udførelse.
 - [x] Genlæs aktuelle EAN-, indkøbspris- og vægtværdier for valgte PrestaShop-destinationer uden skrivning.
 - [x] Sørg for, at genforsøg ikke skaber ukontrollerede dobbeltændringer i den første afgrænsede beskrivelsesexecutor.
-- [ ] Log hvem/hvad/hvornår/resultat for hver kørsel.
+- [x] Log hvem/hvad/hvornår/resultat for hver kørsel og vis brugerens gemte historik efter genindlæsning.
 - [x] Definér kørsels- og handlingskontrakt med bruger, tider, snapshots og fejlplads.
 - [x] Definér og test sikre statusovergange samt samlet resultat for en synkroniseringskørsel.
 - [x] Persistér kørselsstart, handlingsresultater og afslutning atomisk og idempotent.

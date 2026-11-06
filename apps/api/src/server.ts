@@ -25,6 +25,7 @@ import {
 } from './db/sync-run-repository.js';
 import {
   readStoredSyncRunProgress,
+  listStoredSyncRunsForUser,
   StoredSyncRunNotFoundError,
 } from './db/sync-run-lifecycle-repository.js';
 import { executeStoredDescriptionRun } from './synchronization/description-run-orchestrator.js';
@@ -118,6 +119,7 @@ const app = createApp({
   synchronization: {
     listApprovedPlans: (actorUserId) =>
       listApprovedChangePlans(database, actorUserId),
+    listRuns: (actorUserId) => listStoredSyncRunsForUser(database, actorUserId),
     findPlan: (planId) => findChangePlan(database, planId),
     prepareRun: async (planId, actorUserId, requestId) => {
       const approval = await findChangePlanApproval(database, planId);

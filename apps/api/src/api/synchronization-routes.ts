@@ -1,7 +1,10 @@
 import { Router, type RequestHandler } from 'express';
 import { z } from 'zod';
 import type { ChangePlan } from '../planning/change-plan.js';
-import type { StoredSyncRunProgress } from '../db/sync-run-lifecycle-repository.js';
+import type {
+  StoredSyncRunHistoryItem,
+  StoredSyncRunProgress,
+} from '../db/sync-run-lifecycle-repository.js';
 import type { ApprovedChangePlanSummary } from '../db/change-plan-repository.js';
 import type { PreparedSyncRun } from '../synchronization/sync-run.js';
 
@@ -23,6 +26,7 @@ export type SynchronizationApiDependencies = {
   listApprovedPlans: (
     actorUserId: string,
   ) => Promise<ApprovedChangePlanSummary[]>;
+  listRuns: (actorUserId: string) => Promise<StoredSyncRunHistoryItem[]>;
   findPlan: (planId: string) => Promise<ChangePlan | null>;
   prepareRun: (
     planId: string,
@@ -99,6 +103,16 @@ export function createSynchronizationRouter(
       return;
     }
     response.status(201).json({ run });
+  });
+
+  router.get('/sync-runs', async (_request, response) => {
+    const actor = actorFrom(response);
+    if (!actor) {
+      response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
+      return;
+    }
+    const runs = await dependencies.listRuns(actor.userId);
+    response.json({ runs });
   });
 
   router.get('/sync-runs/:runId', async (request, response) => {

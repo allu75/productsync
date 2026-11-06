@@ -198,6 +198,7 @@ describe('authentication HTTP API', () => {
       authenticationApi,
       synchronization: {
         listApprovedPlans: vi.fn(),
+        listRuns: vi.fn(),
         prepareRun: vi.fn(),
         findPlan: vi.fn(),
         findRun: vi.fn(),

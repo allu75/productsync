@@ -1,12 +1,55 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   listApprovedChangePlans,
+  listSynchronizationHistory,
   executeSynchronization,
   prepareSynchronization,
   SynchronizationRequestError,
 } from './synchronization-client.js';
 
 describe('synchronization client', () => {
+  it('reads the personal synchronization history', async () => {
+    const fetchImplementation = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          runs: [
+            {
+              runId: 'run-1',
+              planId: 'plan-1',
+              status: 'completed',
+              preparedAt: '2026-11-06T12:00:00.000Z',
+              startedAt: '2026-11-06T12:01:00.000Z',
+              completedAt: '2026-11-06T12:02:00.000Z',
+              retryOfRunId: null,
+              summary: {
+                totalActions: 2,
+                pendingActions: 0,
+                succeededActions: 2,
+                blockedActions: 0,
+                failedActions: 0,
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      ),
+    );
+
+    await expect(
+      listSynchronizationHistory(fetchImplementation),
+    ).resolves.toEqual([
+      expect.objectContaining({
+        runId: 'run-1',
+        planId: 'plan-1',
+        status: 'completed',
+        succeededActions: 2,
+      }),
+    ]);
+    expect(fetchImplementation).toHaveBeenCalledWith('/api/sync-runs', {
+      credentials: 'include',
+    });
+  });
+
   it('reads approved change plan summaries', async () => {
     const fetchImplementation = vi.fn().mockResolvedValue(
       new Response(

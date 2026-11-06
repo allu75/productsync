@@ -755,10 +755,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Automatisk start efter forberedelse og udførelse for operatørrollen blev fravalgt, fordi de svækker sikkerhedsgrænsen omkring eksterne produktændringer. En bred generisk executor blev udskudt, indtil hver handlingstype har tilsvarende friskheds- og auditbeskyttelse.
 - **Konsekvens:** UI'et viser resultatoptællingen efter udførelse. Den nuværende executor forbliver afgrænset til den verificerede beskrivelsesopdatering; ikke-understøttede planer må fejle sikkert uden bredere PrestaShop-skrivninger.
 
+## D-084 — Kørselshistorikken er personlig og skrivefri
+
+- **Dato:** 2026-11-06
+- **Status:** Accepteret
+- **Beslutning:** Synkroniseringssiden viser de seneste 50 gemte kørsler, som den indloggede bruger selv har startet. Hver række viser tidspunkt, aktør, plan, status og resultatoptælling. Listen er kun til læsning.
+- **Begrundelse:** Auditdata skal kunne genfindes efter en genindlæsning og må ikke afhænge af browserens kortlivede tilstand. Serverbaseret filtrering beskytter andre brugeres kørsler.
+- **Alternativer:** En fælles historik for alle brugere blev udskudt, fordi den kræver særskilte administrative adgangsregler. Browserlagret historik blev fravalgt, fordi den ikke er et pålideligt auditspor.
+- **Konsekvens:** API'et udleder brugeren fra sessionen og returnerer kun vedkommendes kørsler. Historikvisningen kan ikke starte, genstarte eller ændre en kørsel og foretager ingen PrestaShop-skrivning.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-084 — Kort titel
+## D-085 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

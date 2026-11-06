@@ -146,6 +146,33 @@ test('prepares and explicitly starts an approved synchronization', async ({
       }),
     });
   });
+  await page.route('**/api/sync-runs', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        runs: [
+          {
+            runId: 'historic-run-1',
+            planId: 'historic-plan-1',
+            initiatedByUserId: 'admin-1',
+            retryOfRunId: null,
+            status: 'completed',
+            preparedAt: '2026-11-05T12:00:00.000Z',
+            startedAt: '2026-11-05T12:01:00.000Z',
+            completedAt: '2026-11-05T12:02:00.000Z',
+            summary: {
+              totalActions: 2,
+              pendingActions: 0,
+              succeededActions: 2,
+              blockedActions: 0,
+              failedActions: 0,
+            },
+          },
+        ],
+      }),
+    });
+  });
   await page.route(
     '**/api/change-plans/plan-approved-1/prepare',
     async (route) => {
@@ -200,6 +227,12 @@ test('prepares and explicitly starts an approved synchronization', async ({
   ).toBeVisible();
   await expect(page.getByText('plan-approved-1')).toBeVisible();
   await expect(page.getByRole('cell', { name: 'Godkendt' })).toBeVisible();
+  const history = page.getByLabel('Personlig kørselshistorik');
+  await expect(
+    page.getByRole('heading', { name: 'Din kørselshistorik' }),
+  ).toBeVisible();
+  await expect(history.getByText('historic-plan-1')).toBeVisible();
+  await expect(history.getByText('2 af 2 gennemført')).toBeVisible();
   await page.getByRole('button', { name: 'Forbered kørsel' }).click();
   await expect(
     page.getByText(

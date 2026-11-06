@@ -2,16 +2,19 @@
 import { onMounted, ref } from 'vue';
 import {
   listApprovedChangePlans,
+  listSynchronizationHistory,
   executeSynchronization,
   prepareSynchronization,
   type ApprovedChangePlanSummary,
   type PreparedSynchronization,
   type ExecutedSynchronization,
+  type SynchronizationHistoryItem,
 } from './synchronization-client.js';
 
 defineProps<{ role: 'admin' | 'operator' }>();
 
 const plans = ref<ApprovedChangePlanSummary[]>([]);
+const history = ref<SynchronizationHistoryItem[]>([]);
 const loading = ref(true);
 const error = ref('');
 const confirmingPlanId = ref('');
@@ -40,11 +43,22 @@ function formattedDate(value: string) {
   }).format(new Date(value));
 }
 
+const statusLabels: Record<SynchronizationHistoryItem['status'], string> = {
+  prepared: 'Forberedt',
+  running: 'I gang',
+  completed: 'Gennemført',
+  'partially-failed': 'Delvist gennemført',
+  failed: 'Fejlet',
+};
+
 async function loadPlans() {
   loading.value = true;
   error.value = '';
   try {
-    plans.value = await listApprovedChangePlans();
+    [plans.value, history.value] = await Promise.all([
+      listApprovedChangePlans(),
+      listSynchronizationHistory(),
+    ]);
   } catch {
     error.value = 'De godkendte ændringsplaner kunne ikke hentes. Prøv igen.';
   } finally {
@@ -282,6 +296,59 @@ async function confirmExecution(runId: string) {
       <p class="safe-preview-note">
         En kørsel starter kun efter administratorens særskilte bekræftelse.
       </p>
+    </section>
+
+    <section class="synchronization-history" aria-labelledby="history-heading">
+      <header class="section-heading">
+        <div>
+          <p class="eyebrow">Gemte resultater</p>
+          <h2 id="history-heading">Din kørselshistorik</h2>
+          <p>Viser hvem, hvad, hvornår og resultatet efter genindlæsning.</p>
+        </div>
+        <span class="count-badge">{{ history.length }} kørsler</span>
+      </header>
+      <div v-if="history.length === 0" class="empty-state compact">
+        <p>Du har endnu ingen gemte synkroniseringskørsler.</p>
+      </div>
+      <div v-else class="table-scroll" aria-label="Personlig kørselshistorik">
+        <table>
+          <thead>
+            <tr>
+              <th>Tidspunkt</th>
+              <th>Startet af</th>
+              <th>Plan</th>
+              <th>Status</th>
+              <th>Resultat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="run in history" :key="run.runId">
+              <td>{{ formattedDate(run.completedAt || run.preparedAt) }}</td>
+              <td>Dig</td>
+              <td>
+                <code>{{ run.planId }}</code>
+              </td>
+              <td>
+                <span
+                  class="status-badge"
+                  :class="{ active: run.status === 'completed' }"
+                >
+                  {{ statusLabels[run.status] }}
+                </span>
+              </td>
+              <td>
+                {{ run.succeededActions }} af {{ run.totalActions }} gennemført
+                <small v-if="run.blockedActions + run.failedActions > 0">
+                  · {{ run.blockedActions + run.failedActions }} ikke gennemført
+                </small>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="safe-preview-note">
+          Historikken er kun til læsning og starter ikke en ny synkronisering.
+        </p>
+      </div>
     </section>
   </main>
 </template>

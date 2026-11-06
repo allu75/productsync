@@ -37,6 +37,25 @@ async function startApi(options: {
         blockers: 0,
       },
     ]),
+    listRuns: vi.fn().mockResolvedValue([
+      {
+        runId: 'run-1',
+        planId: 'plan-1',
+        initiatedByUserId: 'operator-1',
+        retryOfRunId: null,
+        status: 'completed',
+        preparedAt: '2026-11-06T12:05:00.000Z',
+        startedAt: '2026-11-06T12:06:00.000Z',
+        completedAt: '2026-11-06T12:07:00.000Z',
+        summary: {
+          totalActions: 2,
+          pendingActions: 0,
+          succeededActions: 2,
+          blockedActions: 0,
+          failedActions: 0,
+        },
+      },
+    ]),
     findPlan: vi.fn().mockResolvedValue({ planId: 'plan-1' }),
     prepareRun: vi.fn().mockResolvedValue({
       runId: '11111111-1111-4111-8111-111111111111',
@@ -89,6 +108,18 @@ describe('synchronization HTTP API', () => {
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toEqual({
       plan: { planId: 'plan-1' },
+    });
+  });
+
+  it('lists only the authenticated actor synchronization runs', async () => {
+    const { baseUrl, dependencies } = await startApi({
+      actor: { userId: 'operator-1', role: 'operator' },
+    });
+    const response = await fetch(`${baseUrl}/api/sync-runs`);
+    expect(response.status).toBe(200);
+    expect(dependencies.listRuns).toHaveBeenCalledWith('operator-1');
+    await expect(response.json()).resolves.toEqual({
+      runs: [expect.objectContaining({ runId: 'run-1', status: 'completed' })],
     });
   });
 

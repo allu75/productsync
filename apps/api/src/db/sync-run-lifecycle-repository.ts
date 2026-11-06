@@ -28,6 +28,13 @@ export type StoredSyncRunProgress = {
   };
 };
 
+export type StoredSyncRunHistoryItem = StoredSyncRunProgress & {
+  planId: string;
+  initiatedByUserId: string;
+  retryOfRunId: string | null;
+  preparedAt: string;
+};
+
 export class SyncRunTransitionConflictError extends Error {
   readonly code = 'SYNC_RUN_TRANSITION_CONFLICT';
 
@@ -110,6 +117,36 @@ export async function readStoredSyncRunProgress(
     completedAt: run.completed_at?.toISOString() ?? null,
     summary: countStatuses(actions.map((action) => action.status)),
   };
+}
+
+export async function listStoredSyncRunsForUser(
+  database: Database,
+  actorUserId: string,
+  limit = 50,
+): Promise<StoredSyncRunHistoryItem[]> {
+  const runs = await database
+    .selectFrom('sync_runs')
+    .select([
+      'id',
+      'plan_id',
+      'initiated_by_user_id',
+      'retry_of_run_id',
+      'prepared_at',
+    ])
+    .where('initiated_by_user_id', '=', actorUserId)
+    .orderBy('prepared_at', 'desc')
+    .limit(limit)
+    .execute();
+
+  return Promise.all(
+    runs.map(async (run) => ({
+      ...(await readStoredSyncRunProgress(database, run.id)),
+      planId: run.plan_id,
+      initiatedByUserId: run.initiated_by_user_id,
+      retryOfRunId: run.retry_of_run_id,
+      preparedAt: run.prepared_at.toISOString(),
+    })),
+  );
 }
 
 export async function startStoredSyncRun(

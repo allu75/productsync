@@ -1155,3 +1155,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - En ny orkestreringstest dokumenterer, at dette resultat gemmes som succes, og at den afbrudte kørsel afsluttes normalt uden endnu en ekstern ændring.
 - Beskyttelsen gælder den nuværende beskrivelsesexecutor. Andre fremtidige skrivetyper skal definere og teste deres egen observerbare idempotensregel.
 
+## Personlig, persistent kørselshistorik
+
+- De eksisterende auditposter for synkroniseringskørsler vises nu igen efter genindlæsning med tidspunkt, aktør, plan, status og resultatoptælling.
+- Serveren filtrerer historikken på bruger-id'et fra den autentificerede session og begrænser listen til de seneste 50 kørsler.
+- Visningen er kun til læsning. Den starter eller genstarter ingen kørsel og udfører ingen PrestaShop-skrivning.
+- TypeScript-kontrol og lint bestod uden fejl. Vitest kunne ikke startes i Codex-miljøet på grund af den kendte Windows-fejl `spawn EPERM` og køres derfor i brugerens PowerShell.
+
