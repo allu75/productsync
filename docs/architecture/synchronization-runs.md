@@ -55,6 +55,8 @@ Orkestreringslaget er verificeret sammen med resten af API'et: 38 testfiler og 2
 
 En `running` kørsel med en ventende beskrivelseshandling kan genoptages. Executoren genlæser først destinationsværdien. Står den godkendte målværdi allerede i PrestaShop, registreres handlingen som succes uden en ny `PATCH`. Det dækker et afbrud efter ekstern skrivning, men før lokal resultatlagring.
 
+Orkestreringstesten dækker nu også dette resultat direkte: `writePerformed: false` registreres som en vellykket handling, hvorefter kørslen afsluttes normalt. Dermed bliver et observeret, allerede opnået mål ikke fejlagtigt behandlet som konflikt eller sendt til PrestaShop igen.
+
 Hvis handlingens resultat allerede er gemt, men kørslen stadig er `running`, springer orkestratoren både adapter og resultatregistrering over og udfører kun den deterministiske kørselsafslutning. Det dækker et afbrud mellem lokal resultatlagring og samlet status.
 
 Genoptagelsesforløbene er verificeret sammen med resten af API'et: 38 testfiler og 222 tests bestod uden live-skrivning.

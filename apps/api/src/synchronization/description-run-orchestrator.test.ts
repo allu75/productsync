@@ -93,6 +93,34 @@ describe('description synchronization orchestration', () => {
     expect(deps.recordResult).toHaveBeenCalledOnce();
   });
 
+  it('records an already applied target as success without requiring a second write', async () => {
+    const deps = dependencies({
+      status: 'succeeded',
+      update: {} as never,
+      previousValue: 'Original',
+      newValue: 'Ny',
+      writePerformed: false,
+    });
+    deps.loadContext.mockResolvedValue({
+      plan,
+      approval,
+      actionId: 'run-1:action:0',
+      runStatus: 'running',
+      actionStatus: 'pending',
+    });
+
+    await orchestrateDescriptionRun('run-1', deps);
+
+    expect(deps.startRun).not.toHaveBeenCalled();
+    expect(deps.executeUpdate).toHaveBeenCalledOnce();
+    expect(deps.recordResult).toHaveBeenCalledWith(
+      expect.objectContaining({
+        result: { status: 'succeeded', error: null },
+      }),
+    );
+    expect(deps.completeRun).toHaveBeenCalledOnce();
+  });
+
   it('finishes a running execution whose action result was already stored', async () => {
     const deps = dependencies();
     deps.loadContext.mockResolvedValue({

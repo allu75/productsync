@@ -223,7 +223,7 @@
 - [x] Fastlæg ændringsplanens informationsindhold og eksplicitte godkendelse.
 - [x] Definér og test feltvis friskhedskontrol mod nyere destinationsværdier før opdatering.
 - [x] Kobl standardproduktets beskrivelse til read-only genlæsning og friskhedskontrol i PrestaShop-adapteren.
-- [ ] Kobl friskhedskontrollen til genlæsning fra PrestaShop umiddelbart før hver skriveoperation.
+- [x] Kobl friskhedskontrollen til genlæsning fra PrestaShop umiddelbart før hver skriveoperation.
 - [x] Implementér første afgrænsede beskrivelsesexecutor med versionskontrol, friskhedstjek og efterverifikation.
 - [x] Orkestrér én gemt beskrivelseshandling fra godkendt plan til klassificeret kørselsresultat.
 - [x] Understøt sikker genoptagelse af den første beskrivelsesexecutor efter afbrudt resultatlagring eller kørselsafslutning.
@@ -231,7 +231,7 @@
 - [x] Forbered en eksplicit bekræftet live-diagnose, der kun kan ændre det inaktive ProductSync-testprodukt.
 - [x] Definér og test en beskyttet HTTP-API-grænse til planvisning, kørselsstatus og bekræftet udførelse.
 - [x] Genlæs aktuelle EAN-, indkøbspris- og vægtværdier for valgte PrestaShop-destinationer uden skrivning.
-- [ ] Sørg for, at genforsøg ikke skaber ukontrollerede dobbeltændringer.
+- [x] Sørg for, at genforsøg ikke skaber ukontrollerede dobbeltændringer i den første afgrænsede beskrivelsesexecutor.
 - [ ] Log hvem/hvad/hvornår/resultat for hver kørsel.
 - [x] Definér kørsels- og handlingskontrakt med bruger, tider, snapshots og fejlplads.
 - [x] Definér og test sikre statusovergange samt samlet resultat for en synkroniseringskørsel.

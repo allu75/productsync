@@ -1148,3 +1148,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Browseren sender kun den eksplicitte bekræftelse og run-id'et. Serveren anvender fortsat den gemte plan, godkendelse, autentificerede bruger, friskhedskontrol og det afgrænsede beskrivelsesflow.
 - UI'et viser efterfølgende antal gennemførte og ikke-gennemførte handlinger. API-build og Vue-TypeScript-kontrol bestod; Vitest kunne ikke startes i Codex-miljøet på grund af den kendte Windows-fejl `spawn EPERM` og køres derfor i brugerens PowerShell.
 
+## Verificeret genoptagelse uden dobbeltskrivning
+
+- Den afgrænsede beskrivelsesexecutor genlæser fortsat PrestaShop umiddelbart før skrivning og efterverificerer en udført ændring.
+- Hvis et genforsøg observerer, at den godkendte målværdi allerede er skrevet, returnerer executoren succes med `writePerformed: false` og sender ingen ny `PATCH`.
+- En ny orkestreringstest dokumenterer, at dette resultat gemmes som succes, og at den afbrudte kørsel afsluttes normalt uden endnu en ekstern ændring.
+- Beskyttelsen gælder den nuværende beskrivelsesexecutor. Andre fremtidige skrivetyper skal definere og teste deres egen observerbare idempotensregel.
+
