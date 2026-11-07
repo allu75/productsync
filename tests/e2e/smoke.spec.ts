@@ -846,8 +846,27 @@ test('previews a CSV file without importing it', async ({ page }) => {
   const conflictRegion = page.getByRole('region', {
     name: 'Kontrollér forskelle før godkendelse',
   });
-  await expect(conflictRegion.getByText('4 sammenligninger')).toBeVisible();
+  await expect(
+    conflictRegion.getByText('4 sammenligninger', { exact: true }),
+  ).toBeVisible();
   await expect(conflictRegion.getByText('2 kræver vurdering')).toBeVisible();
+  await expect(
+    conflictRegion.getByText('4 af 4 sammenligninger vises'),
+  ).toBeVisible();
+  await conflictRegion
+    .getByRole('button', { name: 'Kræver vurdering 2' })
+    .click();
+  await expect(
+    conflictRegion.getByText('2 af 4 sammenligninger vises'),
+  ).toBeVisible();
+  await expect(conflictRegion.getByText('EAN', { exact: true })).toHaveCount(0);
+  await conflictRegion.getByRole('button', { name: 'Alle 4' }).click();
+  await conflictRegion.getByLabel('Søg i konflikter').fill('Indkøbspris');
+  await expect(
+    conflictRegion.getByText('1 af 4 sammenligninger vises'),
+  ).toBeVisible();
+  await expect(conflictRegion.getByText('Indkøbspris')).toBeVisible();
+  await conflictRegion.getByLabel('Søg i konflikter').clear();
   await expect(
     conflictRegion.getByText('Kræver særskilt godkendelse'),
   ).toBeVisible();

@@ -1162,3 +1162,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Visningen er kun til læsning. Den starter eller genstarter ingen kørsel og udfører ingen PrestaShop-skrivning.
 - TypeScript-kontrol og lint bestod uden fejl. Vitest kunne ikke startes i Codex-miljøet på grund af den kendte Windows-fejl `spawn EPERM` og køres derfor i brugerens PowerShell.
 
+## Konfliktoverblik med søgning og filtre
+
+- Konfliktoversigten kan nu søges på variant, SKU, EAN, felt, værdi og vurdering.
+- Lokale filtre viser alle konflikter, felter der kræver vurdering, ikke-gemte valg eller blokerede felter samt antallet af synlige sammenligninger.
+- Filtrering ændrer ikke konfliktgrundlaget eller medarbejderens valg. Gemning behandler fortsat hele den autoritative forhåndsvisning, også når enkelte rækker er skjult.
+- TypeScript-kontrol og lint bestod uden fejl; eksisterende lintadvarsler er uændrede. De fulde Vitest- og Playwright-kørsler udføres i brugerens PowerShell.
+

@@ -764,10 +764,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** En fælles historik for alle brugere blev udskudt, fordi den kræver særskilte administrative adgangsregler. Browserlagret historik blev fravalgt, fordi den ikke er et pålideligt auditspor.
 - **Konsekvens:** API'et udleder brugeren fra sessionen og returnerer kun vedkommendes kørsler. Historikvisningen kan ikke starte, genstarte eller ændre en kørsel og foretager ingen PrestaShop-skrivning.
 
+## D-085 — Konfliktfiltre ændrer kun visningen
+
+- **Dato:** 2026-11-06
+- **Status:** Accepteret
+- **Beslutning:** Konfliktoversigten kan søges og filtreres efter vurderingsbehov, ikke-gemte valg og blokeringer. Filtrene skjuler kun rækker i browseren; de ændrer hverken konfliktgrundlaget, medarbejderens valg eller de beslutninger, som gemmes.
+- **Begrundelse:** Mange feltkonflikter skal kunne gennemgås uden at brugeren mister overblik eller risikerer, at skjulte rækker utilsigtet forsvinder fra auditsporet.
+- **Alternativer:** Serverbaseret filtrering blev udskudt, fordi hele det afgrænsede konfliktgrundlag allerede er nødvendigt for sikker gemning og planlægning. Automatisk gemning ved filtrering blev fravalgt, fordi visning og beslutning skal være adskilte handlinger.
+- **Konsekvens:** Søgning og filtre er lokale og skrivefrie. Gemning arbejder fortsat på hele den autoritative forhåndsvisning, og UI'et viser altid antallet af synlige rækker i forhold til det samlede antal.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-085 — Kort titel
+## D-086 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

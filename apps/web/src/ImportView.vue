@@ -78,6 +78,8 @@ const savedConflictChoices = ref<
 >({});
 const conflictChoicesSaving = ref(false);
 const conflictChoicesError = ref('');
+const conflictSearch = ref('');
+const conflictFilter = ref<'all' | 'review' | 'unsaved' | 'blocked'>('all');
 const changePlanPreview = ref<ChangePlanPreview | null>(null);
 const excludedNewVariantCount = ref(0);
 const changePlanLoading = ref(false);
@@ -179,6 +181,8 @@ function invalidateConnectionPreview() {
   excludedNewVariantCount.value = 0;
   savedConflictChoices.value = {};
   conflictChoicesError.value = '';
+  conflictSearch.value = '';
+  conflictFilter.value = 'all';
 }
 
 function locationLabel(record: ImportPreview['records'][number]) {
@@ -525,6 +529,82 @@ const savedConflictChoiceCount = computed(
     Object.entries(savedConflictChoices.value).filter(
       ([key, choice]) => temporaryConflictChoices.value[key] === choice,
     ).length,
+);
+
+function conflictNeedsReview(
+  comparison: ConflictPreview['items'][number]['comparisons'][number],
+) {
+  return ['review', 'explicit-approval', 'blocked'].includes(
+    comparison.outcome,
+  );
+}
+
+function conflictMatchesSearch(
+  item: ConflictPreview['items'][number],
+  comparison: ConflictPreview['items'][number]['comparisons'][number],
+) {
+  const query = conflictSearch.value.trim().toLocaleLowerCase('da-DK');
+  if (!query) return true;
+  return [
+    conflictItemLabel(item),
+    conflictVariant(item)?.supplierSku,
+    conflictVariant(item)?.ean,
+    conflictFieldLabels[comparison.field] ?? comparison.field,
+    displayConflictValue(comparison.existingValue),
+    displayConflictValue(comparison.supplierValue),
+    conflictOutcomeLabels[comparison.outcome],
+  ].some((value) => value?.toLocaleLowerCase('da-DK').includes(query));
+}
+
+function conflictMatchesFilter(
+  item: ConflictPreview['items'][number],
+  comparison: ConflictPreview['items'][number]['comparisons'][number],
+) {
+  if (conflictFilter.value === 'review') return conflictNeedsReview(comparison);
+  if (conflictFilter.value === 'blocked')
+    return comparison.outcome === 'blocked';
+  if (conflictFilter.value === 'unsaved') {
+    const key = conflictChoiceKey(item, comparison);
+    return (
+      savedConflictChoices.value[key] !== temporaryConflictChoices.value[key]
+    );
+  }
+  return true;
+}
+
+const reviewConflictCount = computed(
+  () =>
+    conflictPreview.value?.items.reduce(
+      (count, item) =>
+        count + item.comparisons.filter(conflictNeedsReview).length,
+      0,
+    ) ?? 0,
+);
+
+const visibleConflictItems = computed(() =>
+  (conflictPreview.value?.items ?? [])
+    .map((item) => ({
+      item,
+      comparisons: item.comparisons.filter(
+        (comparison) =>
+          conflictMatchesFilter(item, comparison) &&
+          conflictMatchesSearch(item, comparison),
+      ),
+    }))
+    .filter(
+      ({ item, comparisons }) =>
+        comparisons.length > 0 ||
+        (conflictFilter.value === 'all' &&
+          !conflictSearch.value.trim() &&
+          item.status !== 'compare-existing'),
+    ),
+);
+
+const visibleConflictCount = computed(() =>
+  visibleConflictItems.value.reduce(
+    (count, entry) => count + entry.comparisons.length,
+    0,
+  ),
 );
 
 function markConflictChoiceChanged(key: string) {
@@ -1321,38 +1401,92 @@ onMounted(loadProfiles);
         </span>
       </div>
 
+      <div class="conflict-toolbar">
+        <label class="conflict-search">
+          <span>Søg i konflikter</span>
+          <input
+            v-model="conflictSearch"
+            type="search"
+            placeholder="Variant, SKU, felt eller værdi"
+          />
+        </label>
+        <div class="conflict-filter-group" aria-label="Filtrér datakonflikter">
+          <button
+            type="button"
+            :class="{ active: conflictFilter === 'all' }"
+            :aria-pressed="conflictFilter === 'all'"
+            @click="conflictFilter = 'all'"
+          >
+            Alle {{ conflictPreview.comparisonCount }}
+          </button>
+          <button
+            type="button"
+            :class="{ active: conflictFilter === 'review' }"
+            :aria-pressed="conflictFilter === 'review'"
+            @click="conflictFilter = 'review'"
+          >
+            Kræver vurdering {{ reviewConflictCount }}
+          </button>
+          <button
+            type="button"
+            :class="{ active: conflictFilter === 'unsaved' }"
+            :aria-pressed="conflictFilter === 'unsaved'"
+            @click="conflictFilter = 'unsaved'"
+          >
+            Ikke gemt {{ unsavedConflictChoiceCount }}
+          </button>
+          <button
+            type="button"
+            :class="{ active: conflictFilter === 'blocked' }"
+            :aria-pressed="conflictFilter === 'blocked'"
+            @click="conflictFilter = 'blocked'"
+          >
+            Blokerede {{ conflictPreview.blockedCount }}
+          </button>
+        </div>
+        <p class="conflict-result-count" aria-live="polite">
+          {{ visibleConflictCount }} af
+          {{ conflictPreview.comparisonCount }} sammenligninger vises
+        </p>
+      </div>
+
+      <div v-if="visibleConflictItems.length === 0" class="empty-state">
+        <strong>Ingen konflikter matcher visningen</strong>
+        <span>Prøv et andet søgeord eller vælg et andet filter.</span>
+      </div>
+
       <article
-        v-for="item in conflictPreview.items"
-        :key="item.decisionId"
+        v-for="entry in visibleConflictItems"
+        :key="entry.item.decisionId"
         class="conflict-item"
       >
         <div class="conflict-item-heading">
           <div>
             <span>Leverandørvariant</span>
-            <h3>{{ conflictItemLabel(item) }}</h3>
+            <h3>{{ conflictItemLabel(entry.item) }}</h3>
           </div>
-          <span class="status-badge" :class="`is-${item.status}`">
+          <span class="status-badge" :class="`is-${entry.item.status}`">
             {{
-              item.status === 'compare-existing'
+              entry.item.status === 'compare-existing'
                 ? 'Sammenlignes med eksisterende'
-                : item.status === 'create-new'
+                : entry.item.status === 'create-new'
                   ? 'Oprettes som ny'
-                  : item.status === 'ignored'
+                  : entry.item.status === 'ignored'
                     ? 'Ignoreres'
                     : 'Destination mangler'
             }}
           </span>
         </div>
 
-        <p v-if="item.status === 'create-new'" class="preview-note">
+        <p v-if="entry.item.status === 'create-new'" class="preview-note">
           Varianten har ingen eksisterende destination og indeholder derfor
           ingen datakonflikter endnu.
         </p>
-        <p v-else-if="item.status === 'ignored'" class="preview-note">
+        <p v-else-if="entry.item.status === 'ignored'" class="preview-note">
           Varianten er udeladt efter medarbejderens gemte valg.
         </p>
         <p
-          v-else-if="item.status === 'destination-missing'"
+          v-else-if="entry.item.status === 'destination-missing'"
           class="error-message"
         >
           Den valgte PrestaShop-destination kunne ikke længere genlæses. Vælg
@@ -1372,7 +1506,7 @@ onMounted(loadProfiles);
             </thead>
             <tbody>
               <tr
-                v-for="comparison in item.comparisons"
+                v-for="comparison in entry.comparisons"
                 :key="comparison.field"
               >
                 <td>
@@ -1395,14 +1529,14 @@ onMounted(loadProfiles);
                     v-if="comparison.allowedActions.includes('use-supplier')"
                     v-model="
                       temporaryConflictChoices[
-                        conflictChoiceKey(item, comparison)
+                        conflictChoiceKey(entry.item, comparison)
                       ]
                     "
-                    :aria-label="conflictChoiceLabel(item, comparison)"
+                    :aria-label="conflictChoiceLabel(entry.item, comparison)"
                     class="conflict-choice"
                     @change="
                       markConflictChoiceChanged(
-                        conflictChoiceKey(item, comparison),
+                        conflictChoiceKey(entry.item, comparison),
                       )
                     "
                   >
