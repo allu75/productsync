@@ -1183,4 +1183,7 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Testpersonen gennemførte derefter forløbet, men oplevede stadig siden som lang og vanskelig at orientere sig i. Importen er derfor samlet i fire synlige faser: **Vælg fil**, **Forstå data**, **Sammenlign** og **Godkend**.
 - Kun den aktive fase vises. Hver fase forklarer både formålet og sikkerhedsgrænsen, og brugeren kan gå tilbage til tidligere faser uden at miste valgene.
 - Vue-TypeScript-kontrol og lint bestod efter ændringen.
+- Den samlede fire-fase-arbejdsgang blev efterfølgende gennemført på 6 minutter. Testpersonen kunne fuldføre forløbet, men oplevede fase 2 som informationstung.
+- Fase 2 viser derfor nu en kort opsummering af ProductSyncs forslag som standard. Den fulde liste over kolonner og lagerregler ligger under **Vis og ret alle kolonner** og åbnes automatisk, hvis valideringen finder et problem.
+- Den efterfølgende værdi-for-værdi-kontrol fyldte fortsat en hel skærm uden at tilføre den normale arbejdsgang en ny beslutning. Den er nu erstattet af et kort resultat og den valgfrie udfoldning **Vis teknisk kontrol af værdier**. Ved feltfejl åbnes kontrollen automatisk.
 

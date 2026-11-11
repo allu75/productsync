@@ -791,10 +791,28 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At fjerne validering, match, konfliktgennemgang eller særskilt godkendelse blev fravalgt, fordi det ville svække sikkerheden. En uændret lang side med flere hjælpetekster blev fravalgt, fordi hovedproblemet også var informationsmængden.
 - **Konsekvens:** Brugerfladen giver én hovedopgave og én kort sikkerhedsforklaring ad gangen. Brugeren kan genbesøge tidligere faser, og browsertesten skal kontrollere faseovergangene.
 
+## D-088 — Kolonnedetaljer vises efter behov
+
+- **Dato:** 2026-11-11
+- **Status:** Accepteret
+- **Beslutning:** Fase 2 viser som standard en kort opsummering af de foreslåede kolonnebetydninger. Alle kolonner og lagerregler kan åbnes og redigeres efter behov, og området åbnes automatisk ved valideringsfejl.
+- **Begrundelse:** Den komplette fire-fase-test blev gennemført på 6 minutter, men testpersonen oplevede fortsat fase 2 som informationstung. De fleste normale filer får allerede brugbare forslag og bør ikke kræve gennemgang af alle detaljer.
+- **Alternativer:** At fjerne feltforbindelserne eller godkende dem helt automatisk blev fravalgt, fordi brugeren fortsat skal kunne kontrollere leverandørspecifikke betydninger. At opdele dem i flere hovedfaser blev fravalgt, fordi det ville gøre processen længere.
+- **Konsekvens:** Standardforløbet bliver kortere, mens manuel kontrol, lagerregler og fejlretning fortsat er tilgængelige. Browsertesten åbner detaljerne eksplicit, når den kontrollerer redigeringen.
+
+## D-089 — Teknisk værdikontrol er valgfri ved succes
+
+- **Dato:** 2026-11-12
+- **Status:** Accepteret
+- **Beslutning:** En vellykket kolonnevalidering vises som et kort resultat med antal poster og feltfejl. Den fulde tabel med oprindelige og fortolkede værdier er valgfri og sammenklappet. Ved feltfejl åbnes den automatisk.
+- **Begrundelse:** Tabellen er vigtig som dokumentation og fejlsøgningsværktøj, men gentager mange værdier og gør fase 2 unødigt lang for brugeren, når alle værdier allerede er fortolket korrekt.
+- **Alternativer:** At fjerne tabellen helt blev fravalgt, fordi den fortsat er værdifuld ved fejl og for avanceret kontrol. At vise den permanent blev fravalgt på baggrund af brugertestens observation om informationsmængden.
+- **Konsekvens:** Normalforløbet viser resultatet først og tekniske beviser efter behov. Datavalidering og kvalitet ændres ikke.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-088 — Kort titel
+## D-090 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

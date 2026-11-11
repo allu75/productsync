@@ -246,7 +246,9 @@
 - [x] Gennemfør første tidlige brugertest og registrér afbrudt feltforbindelsesopgave.
 - [x] Gentest kolonneforståelsen efter sproglig og visuel forenkling (4 minutter, hjælpeniveau 1).
 - [x] Saml importarbejdsgangen i fire progressive faser med forklaring af formål og sikkerhedsgrænse.
-- [ ] Gentest hele fire-fase-forløbet med en person, der ikke har fået arbejdsgangen forklaret på forhånd.
+- [x] Gentest hele fire-fase-forløbet med en person, der ikke har fået arbejdsgangen forklaret på forhånd (gennemført på 6 minutter).
+- [x] Reducér informationsmængden i fase 2 ved at vise forslag først og kolonnedetaljer efter behov.
+- [x] Gør den tekniske værdi-for-værdi-kontrol valgfri ved succes og automatisk synlig ved fejl.
 - [ ] Definér teststrategi og prioriter de risikofyldte regler.
 - [ ] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
 - [x] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.

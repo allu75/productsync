@@ -792,6 +792,12 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await page
     .getByRole('button', { name: 'Fortsæt: forstå leverandørens data' })
     .click();
+  await expect(
+    page.getByText('ProductSync har foreslået kolonnernes betydning'),
+  ).toBeVisible();
+  await page
+    .getByText('Vis og ret alle 5 kolonner', { exact: true })
+    .click();
   await expect(page.getByLabel('colour')).toHaveValue(
     'variant.attributeColour',
   );
@@ -822,11 +828,21 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await expect(
     page.getByText('Eksempelværdi:', { exact: false }).first(),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Kontrollér kolonnerne' }).click();
+  await page
+    .getByRole('button', { name: 'Godkend forslagene og fortsæt' })
+    .click();
   await expect(
-    page.getByRole('heading', { name: 'Felterne kan forbindes' }),
+    page.getByRole('heading', { name: 'Kolonnerne er kontrolleret' }),
   ).toBeVisible();
   await expect(page.getByText('Klar til næste trin')).toBeVisible();
+  await expect(
+    page.getByText(
+      'ProductSync kunne fortolke alle valgte værdier. Du kan fortsætte uden at gennemgå den tekniske kontrol.',
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('columnheader', { name: 'Kildefelt' }),
+  ).not.toBeVisible();
   await expect(
     page.getByRole('heading', {
       name: 'Gem kolonnevalgene til næste gang',
@@ -993,7 +1009,7 @@ test('previews a CSV file without importing it', async ({ page }) => {
     ),
   ).toBeVisible();
   await expect(
-    page.getByText('Forbindelserne er kun forhåndsvist og er endnu ikke gemt.'),
+    page.getByText('Vis teknisk kontrol af værdier'),
   ).toBeVisible();
   await page.getByLabel('Navn på leverandørprofil').fill('Testleverandør');
   await page.getByRole('button', { name: 'Gem som leverandørprofil' }).click();

@@ -806,6 +806,31 @@ label small {
   color: #9c2922;
   font-weight: 700;
 }
+.mapping-result-summary {
+  margin: 0;
+  color: #526159;
+}
+.mapping-value-details {
+  border: 1px solid #dbe1dc;
+  border-radius: 10px;
+  background: #f8faf8;
+}
+.mapping-value-details summary {
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  color: #244c3e;
+  font-weight: 800;
+}
+.mapping-value-details[open] summary {
+  border-bottom: 1px solid #dbe1dc;
+}
+.mapping-value-details .table-scroll {
+  margin: 0;
+  padding: 0 1rem;
+}
+.mapping-value-details .preview-note {
+  padding: 0 1rem 1rem;
+}
 .profile-save-card > label {
   display: grid;
   gap: 0.45rem;
@@ -873,6 +898,44 @@ label small {
 .mapping-guide code {
   color: #214f3f;
   font-weight: 700;
+}
+.mapping-overview {
+  padding: 1rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid #b8ddca;
+  border-radius: 10px;
+  background: #e8f6ee;
+  color: #315447;
+}
+.mapping-overview > div {
+  display: grid;
+  gap: 0.25rem;
+}
+.mapping-overview strong {
+  color: #1f6249;
+}
+.mapping-details {
+  border: 1px solid #dbe1dc;
+  border-radius: 10px;
+  background: #f8faf8;
+}
+.mapping-details summary {
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  color: #244c3e;
+  font-weight: 800;
+}
+.mapping-details[open] summary {
+  border-bottom: 1px solid #dbe1dc;
+}
+.mapping-details .mapping-guide {
+  margin: 1rem;
+}
+.mapping-details .mapping-list {
+  padding: 0 1rem 1rem;
 }
 .profile-application-message {
   margin: 1rem 0 0;
@@ -1305,5 +1368,9 @@ label small {
   }
   .mapping-list {
     grid-template-columns: 1fr;
+  }
+  .mapping-overview {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

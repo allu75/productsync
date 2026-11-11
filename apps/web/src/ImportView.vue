@@ -47,6 +47,7 @@ const mappingSelections = ref<Record<string, MappingChoice | ''>>({});
 const mappingPreview = ref<MappingPreview | null>(null);
 const mappingLoading = ref(false);
 const mappingError = ref('');
+const mappingDetailsOpen = ref(false);
 const stockStatusSelections = ref<
   Record<string, Record<string, StockStatus | ''>>
 >({});
@@ -124,6 +125,18 @@ const fileDescription = computed(() => {
   return `${selectedFile.value.name} · ${Math.ceil(selectedFile.value.size / 1024)} KB`;
 });
 
+const mappedFieldCount = computed(() =>
+  preview.value
+    ? preview.value.discoveredFields.filter(
+        (field) => Boolean(mappingSelections.value[field]),
+      ).length
+    : 0,
+);
+
+const ignoredFieldCount = computed(
+  () => (preview.value?.discoveredFields.length ?? 0) - mappedFieldCount.value,
+);
+
 function selectFile(event: Event) {
   const input = event.target as HTMLInputElement;
   selectedFile.value = input.files?.[0] ?? null;
@@ -135,9 +148,14 @@ function selectFile(event: Event) {
   savedProfile.value = null;
   profileApplicationMessage.value = '';
   activePhase.value = 1;
+  mappingDetailsOpen.value = false;
   const extension = selectedFile.value?.name.split('.').pop()?.toLowerCase();
   if (extension === 'xml') format.value = 'xml';
   if (extension === 'csv') format.value = 'csv';
+}
+
+function toggleMappingDetails(event: Event) {
+  mappingDetailsOpen.value = (event.currentTarget as HTMLDetailsElement).open;
 }
 
 function applySuggestedMappings() {
@@ -984,12 +1002,14 @@ async function previewConnections() {
   const mappings = selectedMappings();
   if (mappings.length === 0) {
     mappingError.value = 'Forbind mindst ét leverandørfelt for at fortsætte.';
+    mappingDetailsOpen.value = true;
     return;
   }
   if (
     new Set(mappings.map((mapping) => mapping.target)).size !== mappings.length
   ) {
     mappingError.value = 'Det samme ProductSync-felt må kun vælges én gang.';
+    mappingDetailsOpen.value = true;
     return;
   }
   const incompleteStockField = mappings.find(
@@ -1000,6 +1020,7 @@ async function previewConnections() {
   );
   if (incompleteStockField) {
     mappingError.value = 'Vælg betydningen af alle leverandørens lagerværdier.';
+    mappingDetailsOpen.value = true;
     return;
   }
 
@@ -1029,12 +1050,14 @@ async function previewConnections() {
         mappingPreview.value.profileIssues
           ?.map((issue) => issue.message)
           .join(' ') ?? 'Felterne kunne ikke forbindes.';
+      mappingDetailsOpen.value = true;
     }
   } catch (error) {
     mappingError.value =
       error instanceof ImportPreviewError && error.detail
         ? error.detail
         : 'Forhåndsvisningen af de forbundne felter mislykkedes.';
+    mappingDetailsOpen.value = true;
   } finally {
     mappingLoading.value = false;
   }
@@ -1805,68 +1828,86 @@ onMounted(loadProfiles);
           </p>
         </div>
       </div>
-      <div class="mapping-guide" role="note">
-        <strong>Sådan læses et valg</strong>
-        <span>
-          <code>item_code</code> er navnet i leverandørfilen. Når du vælger
-          “Variantens SKU / varenummer”, fortæller du ProductSync, hvad værdierne
-          i kolonnen skal bruges som.
-        </span>
+      <div class="mapping-overview" role="status">
+        <div>
+          <strong>ProductSync har foreslået kolonnernes betydning</strong>
+          <span>
+            {{ mappedFieldCount }} af {{ preview.discoveredFields.length }}
+            kolonner bruges<span v-if="ignoredFieldCount">
+              · {{ ignoredFieldCount }} bruges ikke</span
+            >.
+          </span>
+        </div>
+        <span class="status-badge is-active">Forslag klar</span>
       </div>
-      <div class="mapping-list">
-        <div v-for="field in preview.discoveredFields" :key="field">
-          <div class="source-column">
-            <span>Kolonne i leverandørfilen</span>
-            <code>{{ field }}</code>
-            <small>
-              Eksempelværdi:
-              <strong>{{ distinctSourceValues(field)[0] ?? '—' }}</strong>
-            </small>
-          </div>
-          <label :for="`mapping-${field}`"> Hvad indeholder kolonnen? </label>
-          <select
-            :id="`mapping-${field}`"
-            :aria-label="field"
-            v-model="mappingSelections[field]"
-            @change="invalidateConnectionPreview"
-          >
-            <option value="">Brug ikke dette felt</option>
-            <option
-              v-for="option in targetOptions"
-              :key="option.value"
-              :value="option.value"
+
+      <details
+        class="mapping-details"
+        :open="mappingDetailsOpen"
+        @toggle="toggleMappingDetails"
+      >
+        <summary>Vis og ret alle {{ preview.discoveredFields.length }} kolonner</summary>
+        <div class="mapping-guide" role="note">
+          <strong>Sådan læses et valg</strong>
+          <span>
+            <code>item_code</code> er navnet i leverandørfilen. Når du vælger
+            “Variantens SKU / varenummer”, fortæller du ProductSync, hvad
+            værdierne i kolonnen skal bruges som.
+          </span>
+        </div>
+        <div class="mapping-list">
+          <div v-for="field in preview.discoveredFields" :key="field">
+            <div class="source-column">
+              <span>Kolonne i leverandørfilen</span>
+              <code>{{ field }}</code>
+              <small>
+                Eksempelværdi:
+                <strong>{{ distinctSourceValues(field)[0] ?? '—' }}</strong>
+              </small>
+            </div>
+            <label :for="`mapping-${field}`"> Hvad indeholder kolonnen? </label>
+            <select
+              :id="`mapping-${field}`"
+              :aria-label="field"
+              v-model="mappingSelections[field]"
+              @change="invalidateConnectionPreview"
             >
-              {{ option.label }}
-            </option>
-          </select>
-          <div
-            v-if="mappingSelections[field] === 'variant.supplierStockStatus'"
-            class="stock-rule-list"
-          >
-            <label
-              v-for="sourceValue in distinctSourceValues(field)"
-              :key="sourceValue"
+              <option value="">Brug ikke dette felt</option>
+              <option
+                v-for="option in targetOptions"
+                :key="option.value"
+                :value="option.value"
+              >
+                {{ option.label }}
+              </option>
+            </select>
+            <div
+              v-if="mappingSelections[field] === 'variant.supplierStockStatus'"
+              class="stock-rule-list"
             >
-              <span
-                ><code>{{ sourceValue }}</code> betyder</span
+              <label
+                v-for="sourceValue in distinctSourceValues(field)"
+                :key="sourceValue"
               >
-              <select
-                v-model="stockStatusSelections[field]![sourceValue]"
-                @change="invalidateConnectionPreview"
-              >
-                <option value="">Vælg betydning</option>
-                <option
-                  v-for="option in stockStatusOptions"
-                  :key="option.value"
-                  :value="option.value"
+                <span><code>{{ sourceValue }}</code> betyder</span>
+                <select
+                  v-model="stockStatusSelections[field]![sourceValue]"
+                  @change="invalidateConnectionPreview"
                 >
-                  {{ option.label }}
-                </option>
-              </select>
-            </label>
+                  <option value="">Vælg betydning</option>
+                  <option
+                    v-for="option in stockStatusOptions"
+                    :key="option.value"
+                    :value="option.value"
+                  >
+                    {{ option.label }}
+                  </option>
+                </select>
+              </label>
+            </div>
           </div>
         </div>
-      </div>
+      </details>
       <p
         v-if="profileApplicationMessage"
         class="profile-application-message"
@@ -1887,7 +1928,7 @@ onMounted(loadProfiles);
           {{
             mappingLoading
               ? 'Kontrollerer forbindelser…'
-              : 'Kontrollér kolonnerne'
+              : 'Godkend forslagene og fortsæt'
           }}
         </button>
       </div>
@@ -2015,53 +2056,69 @@ onMounted(loadProfiles);
       <div class="preview-summary">
         <div>
           <p class="eyebrow">Resultat</p>
-          <h2 id="mapping-result-heading">Felterne kan forbindes</h2>
+          <h2 id="mapping-result-heading">Kolonnerne er kontrolleret</h2>
           <p>
             {{ mappingPreview.recordCount }} poster ·
-            {{ mappingPreview.fieldErrorCount }} feltfejl
+            {{ mappingPreview.fieldErrorCount ?? 0 }} feltfejl
           </p>
         </div>
         <span class="status-badge is-active">Klar til næste trin</span>
       </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Post</th>
-              <th>Kildefelt</th>
-              <th>Oprindelig værdi</th>
-              <th>Fortolket værdi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <template
-              v-for="record in mappingPreview.records"
-              :key="record.sourceRecordIndex"
-            >
-              <tr
-                v-for="field in record.fields"
-                :key="`${record.sourceRecordIndex}-${field.sourceField}`"
-              >
-                <td>{{ record.sourceRecordIndex + 1 }}</td>
-                <td>
-                  <code>{{ field.sourceField }}</code>
-                </td>
-                <td>{{ field.rawValue ?? '—' }}</td>
-                <td :class="{ 'mapping-error': !field.result.success }">
-                  {{
-                    field.result.success
-                      ? (field.result.value ?? '—')
-                      : field.result.error.message
-                  }}
-                </td>
-              </tr>
-            </template>
-          </tbody>
-        </table>
-      </div>
-      <p class="preview-note">
-        Forbindelserne er kun forhåndsvist og er endnu ikke gemt.
+      <p class="mapping-result-summary">
+        <template v-if="(mappingPreview.fieldErrorCount ?? 0) === 0">
+          ProductSync kunne fortolke alle valgte værdier. Du kan fortsætte uden
+          at gennemgå den tekniske kontrol.
+        </template>
+        <template v-else>
+          Nogle værdier kræver din opmærksomhed. Den tekniske kontrol er åbnet
+          nedenfor.
+        </template>
       </p>
+      <details
+        class="mapping-value-details"
+        :open="(mappingPreview.fieldErrorCount ?? 0) > 0"
+      >
+        <summary>Vis teknisk kontrol af værdier</summary>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Post</th>
+                <th>Kildefelt</th>
+                <th>Oprindelig værdi</th>
+                <th>Fortolket værdi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template
+                v-for="record in mappingPreview.records"
+                :key="record.sourceRecordIndex"
+              >
+                <tr
+                  v-for="field in record.fields"
+                  :key="`${record.sourceRecordIndex}-${field.sourceField}`"
+                >
+                  <td>{{ record.sourceRecordIndex + 1 }}</td>
+                  <td>
+                    <code>{{ field.sourceField }}</code>
+                  </td>
+                  <td>{{ field.rawValue ?? '—' }}</td>
+                  <td :class="{ 'mapping-error': !field.result.success }">
+                    {{
+                      field.result.success
+                        ? (field.result.value ?? '—')
+                        : field.result.error.message
+                    }}
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <p class="preview-note">
+          Kontrollen er kun en forhåndsvisning og er endnu ikke gemt.
+        </p>
+      </details>
     </section>
 
     <section
