@@ -1169,3 +1169,18 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Filtrering ændrer ikke konfliktgrundlaget eller medarbejderens valg. Gemning behandler fortsat hele den autoritative forhåndsvisning, også når enkelte rækker er skjult.
 - TypeScript-kontrol og lint bestod uden fejl; eksisterende lintadvarsler er uændrede. De fulde Vitest- og Playwright-kørsler udføres i brugerens PowerShell.
 
+## Første brugertest og forenklet kolonneforståelse
+
+- En testperson med praktisk produktarbejde, men begrænset PrestaShop-erfaring, gennemførte login og filvisning på 45 sekunder uden hjælp.
+- Testen blev afbrudt i trin 2, fordi betegnelsen **Forbind felter** og sidens informationsmængde krævede så meget forklaring, at resten ikke længere kunne vurderes selvstændigt.
+- Trin 2 hedder derfor nu **Fortæl hvad kolonnerne betyder**, forklarer formålet i almindeligt sprog og viser et konkret eksempel fra kildekolonne til produktoplysning.
+- Genbrug af en tidligere leverandøropsætning er flyttet ind under et sammenklappet, valgfrit valg, så førstegangsbrugeren ikke møder det som en hovedopgave.
+- Et opfølgende spørgsmål i testen viste, at trin 5 ikke tydeligt fortalte, hvad leverandørprofilen indeholder. Trinnet siger nu direkte, at valgene fra trin 2 og tilhørende regler gemmes, mens produktdata, match- og konfliktvalg ikke gemmes.
+- Ved gentesten var det fortsat uklart, om eksempelvis `parent_code` kom fra leverandørfilen, og om navnet varierer mellem leverandører. Hvert valg viser derfor nu eksplicit kolonnen fra den aktuelle fil, en eksempelværdi og spørgsmålet om, hvad kolonnen indeholder.
+- Gentesten afslørede samtidig, at trin 4 visuelt stod umiddelbart efter trin 1. Importvisningen har nu en eksplicit progressiv visningsrækkefølge, og lagring af leverandørprofilen er mærket som valgfrit genbrug i stedet for endnu et trin 5.
+- Vue-TypeScript-kontrollen bestod. Vitest kunne ikke starte i Codex-miljøet på grund af den kendte Windows-fejl `spawn EPERM`; web- og Playwright-tests skal derfor køres i brugerens PowerShell.
+- Gentesten af kolonneforståelsen blev gennemført på 4 minutter med hjælpeniveau 1, mod afbrudt opgave og hjælpeniveau 3 i første forsøg.
+- Testpersonen gennemførte derefter forløbet, men oplevede stadig siden som lang og vanskelig at orientere sig i. Importen er derfor samlet i fire synlige faser: **Vælg fil**, **Forstå data**, **Sammenlign** og **Godkend**.
+- Kun den aktive fase vises. Hver fase forklarer både formålet og sikkerhedsgrænsen, og brugeren kan gå tilbage til tidligere faser uden at miste valgene.
+- Vue-TypeScript-kontrol og lint bestod efter ændringen.
+

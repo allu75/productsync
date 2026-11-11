@@ -91,6 +91,13 @@ const approvalId = ref('');
 const planApproval = ref<ChangePlanApproval | null>(null);
 const approvalSaving = ref(false);
 const approvalError = ref('');
+const activePhase = ref<1 | 2 | 3 | 4>(1);
+const phaseOptions = [
+  { number: 1 as const, label: 'Vælg fil' },
+  { number: 2 as const, label: 'Forstå data' },
+  { number: 3 as const, label: 'Sammenlign' },
+  { number: 4 as const, label: 'Godkend' },
+];
 
 const targetOptions: Array<{ value: MappingChoice; label: string }> = [
   { value: 'group.externalGroupReference', label: 'Produktgruppens reference' },
@@ -127,6 +134,7 @@ function selectFile(event: Event) {
   profileError.value = '';
   savedProfile.value = null;
   profileApplicationMessage.value = '';
+  activePhase.value = 1;
   const extension = selectedFile.value?.name.split('.').pop()?.toLowerCase();
   if (extension === 'xml') format.value = 'xml';
   if (extension === 'csv') format.value = 'csv';
@@ -696,6 +704,7 @@ async function loadChangePlanPreview() {
     changePlanPreview.value = result.plan;
     approvalBasisFingerprint.value = result.approvalBasisFingerprint;
     excludedNewVariantCount.value = result.excludedNewVariantCount;
+    activePhase.value = 4;
   } catch (error) {
     changePlanError.value =
       error instanceof ChangePlanPreviewRequestError &&
@@ -1085,39 +1094,85 @@ onMounted(loadProfiles);
       <span class="safety-badge">Kun forhåndsvisning</span>
     </header>
 
-    <section class="import-card" aria-labelledby="source-heading">
+    <nav class="import-phases" aria-label="Importens fire faser">
+      <button
+        v-for="phase in phaseOptions"
+        :key="phase.number"
+        type="button"
+        :class="{ 'is-active': activePhase === phase.number }"
+        :disabled="
+          (phase.number === 2 && !preview) ||
+          (phase.number === 3 && !mappingPreview?.success) ||
+          (phase.number === 4 && !changePlanPreview)
+        "
+        @click="activePhase = phase.number"
+      >
+        <span>Fase {{ phase.number }}</span>
+        <strong>{{ phase.label }}</strong>
+      </button>
+    </nav>
+
+    <aside class="phase-explanation" role="note">
+      <strong>
+        {{
+          [
+            'Vælg og kontrollér leverandørfilen',
+            'Fortæl ProductSync, hvad leverandørens kolonner betyder',
+            'Sammenlign produkterne med PrestaShop og gennemgå forskelle',
+            'Kontrollér den samlede plan, før du godkender',
+          ][activePhase - 1]
+        }}
+      </strong>
+      <span>
+        {{
+          [
+            'Filen læses kun. Intet bliver gemt eller sendt til PrestaShop.',
+            'Du ser forslag og kan rette dem. PrestaShop bliver ikke ændret.',
+            'Match og konfliktvalg gemmes som dokumentation, men ændrer ikke PrestaShop.',
+            'Godkendelse og selve synkroniseringen er to separate handlinger.',
+          ][activePhase - 1]
+        }}
+      </span>
+    </aside>
+
+    <section v-show="activePhase === 1" class="import-card" aria-labelledby="source-heading">
       <div class="form-heading">
         <div>
-          <p class="eyebrow">Trin 1</p>
+          <p class="eyebrow">Fase 1</p>
           <h2 id="source-heading">Vælg leverandørfil</h2>
         </div>
       </div>
 
-      <label class="profile-selector">
-        Gemte leverandørforbindelser
-        <select
-          v-model="selectedProfileId"
-          :disabled="profilesLoading"
-          @change="selectExistingProfile"
-        >
-          <option value="">
-            {{
-              profilesLoading ? 'Henter profiler…' : 'Brug forslag ud fra filen'
-            }}
-          </option>
-          <option
-            v-for="stored in availableProfiles"
-            :key="stored.profile.profileId"
-            :value="stored.profile.profileId"
+      <details class="saved-setup">
+        <summary>Brug en tidligere opsætning <span>(valgfrit)</span></summary>
+        <label class="profile-selector">
+          Tidligere leverandøropsætning
+          <select
+            v-model="selectedProfileId"
+            :disabled="profilesLoading"
+            @change="selectExistingProfile"
           >
-            {{ stored.profile.name }} (version {{ stored.version }})
-          </option>
-        </select>
-        <small
-          >En valgt profil udfylder forbindelserne, men starter ikke
-          import.</small
-        >
-      </label>
+            <option value="">
+              {{
+                profilesLoading
+                  ? 'Henter opsætninger…'
+                  : 'Brug forslag ud fra filen'
+              }}
+            </option>
+            <option
+              v-for="stored in availableProfiles"
+              :key="stored.profile.profileId"
+              :value="stored.profile.profileId"
+            >
+              {{ stored.profile.name }} (version {{ stored.version }})
+            </option>
+          </select>
+          <small>
+            Vælg kun en tidligere opsætning, hvis den samme leverandør og
+            filtype er brugt før. Det starter ikke en import.
+          </small>
+        </label>
+      </details>
       <p v-if="profilesError" class="error-message" role="alert">
         {{ profilesError }}
       </p>
@@ -1174,12 +1229,13 @@ onMounted(loadProfiles);
 
     <section
       v-if="mappingPreview?.success && mappingPreview.matchingPreview"
+      v-show="activePhase === 3"
       class="matching-preview-card"
       aria-labelledby="matching-preview-heading"
     >
       <div class="preview-summary">
         <div>
-          <p class="eyebrow">Trin 4 · Produktmatch</p>
+          <p class="eyebrow">Fase 3 · Produktmatch</p>
           <h2 id="matching-preview-heading">Sammenligning med PrestaShop</h2>
           <p v-if="mappingPreview.matchingPreview.status === 'ready'">
             {{ mappingPreview.matchingPreview.productsScanned }} produkter i
@@ -1379,12 +1435,13 @@ onMounted(loadProfiles);
 
     <section
       v-if="conflictPreview"
+      v-show="activePhase === 3"
       class="conflict-preview-card"
       aria-labelledby="conflict-preview-heading"
     >
       <div class="preview-summary">
         <div>
-          <p class="eyebrow">Trin 5 · Datakonflikter</p>
+          <p class="eyebrow">Gennemgang · Datakonflikter</p>
           <h2 id="conflict-preview-heading">
             Kontrollér forskelle før godkendelse
           </h2>
@@ -1598,12 +1655,13 @@ onMounted(loadProfiles);
 
     <section
       v-if="changePlanPreview"
+      v-show="activePhase === 4"
       class="conflict-preview-card"
       aria-labelledby="change-plan-preview-heading"
     >
       <div class="preview-summary">
         <div>
-          <p class="eyebrow">Trin 6 · Skrivefri ændringsplan</p>
+          <p class="eyebrow">Fase 4 · Skrivefri ændringsplan</p>
           <h2 id="change-plan-preview-heading">
             Dette vil en senere godkendelse ændre
           </h2>
@@ -1731,26 +1789,44 @@ onMounted(loadProfiles);
 
     <section
       v-if="preview"
+      v-show="activePhase === 2"
       class="mapping-card"
       aria-labelledby="mapping-heading"
     >
       <div class="form-heading">
         <div>
-          <p class="eyebrow">Trin 2</p>
-          <h2 id="mapping-heading">Forbind felter</h2>
+          <p class="eyebrow">Fase 2</p>
+          <h2 id="mapping-heading">Hvad betyder kolonnerne i denne fil?</h2>
           <p class="form-help">
-            Vælg hvad hvert felt fra leverandøren betyder i ProductSync.
-            Forslagene kan ændres.
+            Kolonnenavnene nedenfor kommer direkte fra
+            <strong>{{ preview.sourceName }}</strong> og kan hedde noget andet
+            i filer fra andre leverandører. Vælg, hvilken produktoplysning hver
+            kolonne indeholder.
           </p>
         </div>
       </div>
+      <div class="mapping-guide" role="note">
+        <strong>Sådan læses et valg</strong>
+        <span>
+          <code>item_code</code> er navnet i leverandørfilen. Når du vælger
+          “Variantens SKU / varenummer”, fortæller du ProductSync, hvad værdierne
+          i kolonnen skal bruges som.
+        </span>
+      </div>
       <div class="mapping-list">
         <div v-for="field in preview.discoveredFields" :key="field">
-          <label :for="`mapping-${field}`">
+          <div class="source-column">
+            <span>Kolonne i leverandørfilen</span>
             <code>{{ field }}</code>
-          </label>
+            <small>
+              Eksempelværdi:
+              <strong>{{ distinctSourceValues(field)[0] ?? '—' }}</strong>
+            </small>
+          </div>
+          <label :for="`mapping-${field}`"> Hvad indeholder kolonnen? </label>
           <select
             :id="`mapping-${field}`"
+            :aria-label="field"
             v-model="mappingSelections[field]"
             @change="invalidateConnectionPreview"
           >
@@ -1811,7 +1887,7 @@ onMounted(loadProfiles);
           {{
             mappingLoading
               ? 'Kontrollerer forbindelser…'
-              : 'Kontrollér forbindelser'
+              : 'Kontrollér kolonnerne'
           }}
         </button>
       </div>
@@ -1819,12 +1895,13 @@ onMounted(loadProfiles);
 
     <section
       v-if="mappingPreview?.success && mappingPreview.normalizedPreview"
+      v-show="activePhase === 2"
       class="normalized-preview-card"
       aria-labelledby="normalized-preview-heading"
     >
       <div class="preview-summary">
         <div>
-          <p class="eyebrow">Trin 3 · Produktforhåndsvisning</p>
+          <p class="eyebrow">Kontrol · Produktforhåndsvisning</p>
           <h2 id="normalized-preview-heading">
             Sådan bliver produkterne forstået
           </h2>
@@ -1922,10 +1999,16 @@ onMounted(loadProfiles);
       <p class="preview-note">
         Produktgrupperne er ikke gemt, matchet eller sendt til PrestaShop.
       </p>
+      <div class="phase-continue">
+        <button class="primary-button" type="button" @click="activePhase = 3">
+          Fortsæt til sammenligning
+        </button>
+      </div>
     </section>
 
     <section
       v-if="mappingPreview?.success"
+      v-show="activePhase === 2"
       class="mapping-result"
       aria-labelledby="mapping-result-heading"
     >
@@ -1983,16 +2066,18 @@ onMounted(loadProfiles);
 
     <section
       v-if="mappingPreview?.success"
+      v-show="activePhase === 2"
       class="mapping-card profile-save-card"
       aria-labelledby="profile-save-heading"
     >
       <div class="form-heading">
         <div>
-          <p class="eyebrow">Trin 5</p>
-          <h2 id="profile-save-heading">Gem forbindelserne</h2>
+          <p class="eyebrow">Valgfrit · Genbrug</p>
+          <h2 id="profile-save-heading">Gem kolonnevalgene til næste gang</h2>
           <p class="form-help">
-            Gem opsætningen som en leverandørprofil, så den kan genbruges ved
-            næste fil.
+            Det er dine valg fra trin 2 og reglerne for eksempelvis lagerstatus,
+            der gemmes. De kan genbruges, næste gang du modtager en fil fra
+            samme leverandør.
           </p>
         </div>
         <span class="safety-badge">Starter ikke import</span>
@@ -2030,13 +2115,14 @@ onMounted(loadProfiles);
         </button>
       </div>
       <p class="preview-note">
-        Der gemmes kun feltforbindelser og regler. Produktdata importeres ikke,
-        og PrestaShop ændres ikke.
+        Produktdata, produktmatch og konfliktvalg gemmes ikke i profilen.
+        Handlingen starter ingen import og ændrer ikke PrestaShop.
       </p>
     </section>
 
     <section
       v-if="preview"
+      v-show="activePhase === 1"
       class="preview-card"
       aria-labelledby="preview-heading"
     >
@@ -2088,6 +2174,11 @@ onMounted(loadProfiles);
       <p class="preview-note">
         Der er ikke gemt data eller foretaget ændringer i PrestaShop.
       </p>
+      <div class="phase-continue">
+        <button class="primary-button" type="button" @click="activePhase = 2">
+          Fortsæt: forstå leverandørens data
+        </button>
+      </div>
     </section>
   </main>
 </template>

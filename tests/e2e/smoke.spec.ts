@@ -764,8 +764,9 @@ test('previews a CSV file without importing it', async ({ page }) => {
 
   await page.goto('/');
   await page.getByRole('button', { name: 'Import' }).click();
+  await page.getByText('Brug en tidligere opsætning', { exact: false }).click();
   await page
-    .getByLabel('Gemte leverandørforbindelser')
+    .getByLabel('Tidligere leverandøropsætning')
     .selectOption('profile-existing');
   await page.getByLabel('CSV- eller XML-fil').setInputFiles({
     name: 'supplier.csv',
@@ -777,12 +778,20 @@ test('previews a CSV file without importing it', async ({ page }) => {
     page.getByRole('heading', { name: 'supplier.csv' }),
   ).toBeVisible();
   await expect(page.getByText('2 poster · 5 fundne felter')).toBeVisible();
-  await expect(page.getByText('Hjul')).toBeVisible();
+  await expect(
+    page.getByRole('cell', { name: 'Hjul', exact: true }),
+  ).toBeVisible();
   await expect(
     page.getByText(
       'Der er ikke gemt data eller foretaget ændringer i PrestaShop.',
     ),
   ).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Fase 2 Forstå data' }),
+  ).toBeEnabled();
+  await page
+    .getByRole('button', { name: 'Fortsæt: forstå leverandørens data' })
+    .click();
   await expect(page.getByLabel('colour')).toHaveValue(
     'variant.attributeColour',
   );
@@ -797,11 +806,36 @@ test('previews a CSV file without importing it', async ({ page }) => {
       'Eksisterende leverandør version 1 udfyldte 4 feltforbindelser. Kontrollér dem før næste trin.',
     ),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Kontrollér forbindelser' }).click();
+  await expect(
+    page.getByRole('heading', {
+      name: 'Hvad betyder kolonnerne i denne fil?',
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('Kolonnenavnene nedenfor kommer direkte fra supplier.csv', {
+      exact: false,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('Kolonne i leverandørfilen').first(),
+  ).toBeVisible();
+  await expect(
+    page.getByText('Eksempelværdi:', { exact: false }).first(),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Kontrollér kolonnerne' }).click();
   await expect(
     page.getByRole('heading', { name: 'Felterne kan forbindes' }),
   ).toBeVisible();
   await expect(page.getByText('Klar til næste trin')).toBeVisible();
+  await expect(
+    page.getByRole('heading', {
+      name: 'Gem kolonnevalgene til næste gang',
+    }),
+  ).toBeVisible();
+  await expect(page.getByText('Valgfrit · Genbrug')).toBeVisible();
+  await expect(
+    page.getByText('Det er dine valg fra trin 2', { exact: false }),
+  ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Sådan bliver produkterne forstået' }),
   ).toBeVisible();
@@ -810,6 +844,10 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await expect(
     page.getByRole('article').getByText('Mangler EAN', { exact: true }),
   ).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Fase 3 Sammenlign' }),
+  ).toBeEnabled();
+  await page.getByRole('button', { name: 'Fortsæt til sammenligning' }).click();
   await expect(
     page.getByRole('heading', { name: 'Sammenligning med PrestaShop' }),
   ).toBeVisible();
@@ -942,11 +980,13 @@ test('previews a CSV file without importing it', async ({ page }) => {
       note: 'Kontrolleret i browsertesten.',
     },
   });
+  await page.getByRole('button', { name: 'Fase 3 Sammenlign' }).click();
   await expect(
     conflictRegion.getByText(
       'Gemte konfliktvalg er auditspor, men der er endnu ikke godkendt ændringer. Denne visning skriver ikke til PrestaShop.',
     ),
   ).toBeVisible();
+  await page.getByRole('button', { name: 'Fase 2 Forstå data' }).click();
   await expect(
     page.getByText(
       'Produktgrupperne er ikke gemt, matchet eller sendt til PrestaShop.',
@@ -965,7 +1005,7 @@ test('previews a CSV file without importing it', async ({ page }) => {
   });
   await expect(
     page.getByText(
-      'Der gemmes kun feltforbindelser og regler. Produktdata importeres ikke, og PrestaShop ændres ikke.',
+      'Produktdata, produktmatch og konfliktvalg gemmes ikke i profilen. Handlingen starter ingen import og ændrer ikke PrestaShop.',
     ),
   ).toBeVisible();
 });

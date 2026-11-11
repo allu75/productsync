@@ -270,6 +270,102 @@ select:focus {
 .dashboard {
   padding: clamp(1.5rem, 4vw, 4rem);
 }
+.import-page {
+  display: flex;
+  flex-direction: column;
+}
+.import-page > .page-heading {
+  order: 0;
+}
+.import-page > .import-phases {
+  order: 1;
+}
+.import-page > .phase-explanation {
+  order: 2;
+}
+.import-page > .import-card {
+  order: 10;
+}
+.import-page > .preview-card {
+  order: 20;
+}
+.import-page > .mapping-card:not(.profile-save-card) {
+  order: 30;
+}
+.import-page > .mapping-result {
+  order: 40;
+}
+.import-page > .profile-save-card {
+  order: 50;
+}
+.import-page > .normalized-preview-card {
+  order: 60;
+}
+.import-page > .matching-preview-card {
+  order: 70;
+}
+.import-page > .conflict-preview-card,
+.import-page > .error-message {
+  order: 80;
+}
+.import-phases {
+  margin: 1.25rem 0 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.import-phases button {
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  border: 1px solid #cbd7d0;
+  border-radius: 12px;
+  background: #fff;
+  color: #506159;
+  text-align: left;
+}
+.import-phases button span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.import-phases button strong {
+  color: #17231d;
+}
+.import-phases button.is-active {
+  border-color: #174b3b;
+  background: #174b3b;
+  color: #d9ff59;
+}
+.import-phases button.is-active strong {
+  color: #fff;
+}
+.import-phases button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.phase-explanation {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-left: 4px solid #174b3b;
+  border-radius: 0 10px 10px 0;
+  background: #eaf4ef;
+  color: #3f554b;
+}
+.phase-explanation strong {
+  color: #173c30;
+}
+.phase-continue {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: flex-end;
+}
 .welcome-card {
   padding: clamp(2rem, 5vw, 4rem);
   border-radius: 22px;
@@ -667,6 +763,30 @@ label small {
   display: block;
   margin-bottom: 0.45rem;
 }
+.source-column {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid #dbe1dc;
+}
+.source-column > span {
+  color: #607067;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.source-column code {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.source-column small {
+  color: #607067;
+}
+.source-column small strong {
+  color: #263d33;
+}
 .mapping-list code,
 .mapping-result code {
   color: #315f4e;
@@ -718,9 +838,41 @@ label small {
   margin-bottom: 1rem;
   font-weight: 700;
 }
+.saved-setup {
+  max-width: 38rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #dbe1dc;
+  border-radius: 10px;
+  background: #f8faf8;
+}
+.saved-setup summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #244c3e;
+}
+.saved-setup summary span {
+  font-weight: 400;
+  color: #607067;
+}
+.saved-setup[open] .profile-selector {
+  margin-top: 0.9rem;
+}
 .profile-selector small {
   color: #637168;
   font-weight: 400;
+}
+.mapping-guide {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border-left: 4px solid #2f8a68;
+  border-radius: 8px;
+  background: #eef7f2;
+  color: #315447;
+}
+.mapping-guide code {
+  color: #214f3f;
+  font-weight: 700;
 }
 .profile-application-message {
   margin: 1rem 0 0;
@@ -1055,13 +1207,23 @@ label small {
   margin: 0;
 }
 .approval-confirmation {
+  width: fit-content;
+  padding: 0.85rem 1rem;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.65rem;
+  border: 1px solid #cbd8d0;
+  border-radius: 10px;
+  background: #fff;
   font-weight: 700;
+  cursor: pointer;
 }
 .approval-confirmation input {
-  margin-top: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
 }
 .approval-panel textarea {
   width: 100%;
@@ -1119,6 +1281,9 @@ label small {
   .page-heading {
     align-items: flex-start;
     flex-direction: column;
+  }
+  .import-phases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .page-actions {
     width: 100%;

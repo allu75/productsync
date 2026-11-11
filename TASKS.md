@@ -187,7 +187,8 @@
 - [x] Beskriv det primære brugerflow.
 - [x] Lav low-fidelity-wireframes for upload/kildevalg, mapping, importresultat, match, konfliktbehandling, ændringsplan og kørselsresultat.
 - [ ] Gennemgå og validér brugerhistorierne i `docs/ux/user-stories.md`.
-- [ ] Gennemgå brugerrettede betegnelser og erstat unødigt tekniske ord som "feltmapping".
+- [x] Erstat den testede tekniske betegnelse "Forbind felter" med en opgaveorienteret forklaring af kolonnernes betydning.
+- [ ] Gennemgå de resterende brugerrettede betegnelser og erstat unødigt tekniske ord som "feltmapping".
 - [ ] Design importstatus, valideringsfejl og tomme tilstande.
 - [x] Afgræns hovedflowets resultatvisning og prioriter CSV-eksport som Should.
 - [ ] Definér konkrete valideringskoder og brugerrettede fejltekster for MVP-felterne.
@@ -211,7 +212,8 @@
 - [x] Lad godkendelsens ejer forberede en kørsel idempotent efter en særskilt bekræftelse uden at starte den.
 - [x] Lad en administrator starte en forberedt, understøttet kørsel efter en ny eksplicit bekræftelse og vis resultatet.
 - [x] Design behandling af mange konflikter uden at miste overblik.
-- [ ] Gennemfør en tidlig brugertest og registrér fund.
+- [x] Gennemfør en tidlig brugertest, registrér stop i trin 2 og omsæt fundet til en første UI-forenkling.
+- [ ] Gentest login, filvisning og kolonneforståelse med samme målgruppe.
 - [ ] Iterér og evaluer den sammenhængende løsning.
 
 ### Synkronisering, sikkerhed og sporbarhed
@@ -241,6 +243,10 @@
 
 ### Test og aflevering
 
+- [x] Gennemfør første tidlige brugertest og registrér afbrudt feltforbindelsesopgave.
+- [x] Gentest kolonneforståelsen efter sproglig og visuel forenkling (4 minutter, hjælpeniveau 1).
+- [x] Saml importarbejdsgangen i fire progressive faser med forklaring af formål og sikkerhedsgrænse.
+- [ ] Gentest hele fire-fase-forløbet med en person, der ikke har fået arbejdsgangen forklaret på forhånd.
 - [ ] Definér teststrategi og prioriter de risikofyldte regler.
 - [ ] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
 - [x] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.

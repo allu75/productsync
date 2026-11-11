@@ -773,10 +773,28 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Serverbaseret filtrering blev udskudt, fordi hele det afgrænsede konfliktgrundlag allerede er nødvendigt for sikker gemning og planlægning. Automatisk gemning ved filtrering blev fravalgt, fordi visning og beslutning skal være adskilte handlinger.
 - **Konsekvens:** Søgning og filtre er lokale og skrivefrie. Gemning arbejder fortsat på hele den autoritative forhåndsvisning, og UI'et viser altid antallet af synlige rækker i forhold til det samlede antal.
 
+## D-086 — Feltforbindelse forklares som kolonnebetydning
+
+- **Dato:** 2026-11-11
+- **Status:** Accepteret
+- **Beslutning:** Førstegangsbrugeren møder trin 2 som **Fortæl hvad kolonnerne betyder** med en kort forklaring og et konkret eksempel. Genbrug af en tidligere leverandøropsætning er valgfrit og sammenklappet i trin 1.
+- **Begrundelse:** Den første brugertest viste, at testpersonen kunne logge ind og vise filen uden hjælp, men ikke forstod **Forbind felter**. Den synlige profilvælger og informationsmængden gjorde desuden siden svær at afkode.
+- **Alternativer:** Mere mundtlig oplæring og flere tekniske hjælpetekster blev fravalgt som primær løsning, fordi arbejdsgangens grundformål skal kunne forstås direkte i brugerfladen.
+- **Konsekvens:** Ordvalg og visuel prioritering er enklere, mens datakontrakter, forslag, validering og sikkerhedsgrænser er uændrede. Trin 1 og 2 skal gentestes, før resten af brugertesten fortsættes.
+
+## D-087 — Importforløbet vises som fire progressive faser
+
+- **Dato:** 2026-11-11
+- **Status:** Accepteret
+- **Beslutning:** Den lange importside opdeles visuelt i fire faser: **Vælg fil**, **Forstå data**, **Sammenlign** og **Godkend**. Kun den aktive fase vises, mens de eksisterende tekniske kontroller og sikkerhedsgrænser bevares.
+- **Begrundelse:** Gentesten viste en tydelig forbedring af kolonneforståelsen, men testpersonen oplevede stadig for mange synlige trin og for meget information på én gang.
+- **Alternativer:** At fjerne validering, match, konfliktgennemgang eller særskilt godkendelse blev fravalgt, fordi det ville svække sikkerheden. En uændret lang side med flere hjælpetekster blev fravalgt, fordi hovedproblemet også var informationsmængden.
+- **Konsekvens:** Brugerfladen giver én hovedopgave og én kort sikkerhedsforklaring ad gangen. Brugeren kan genbesøge tidligere faser, og browsertesten skal kontrollere faseovergangene.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-086 — Kort titel
+## D-088 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist
