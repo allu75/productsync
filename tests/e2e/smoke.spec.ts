@@ -837,7 +837,7 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await expect(page.getByText('Klar til næste trin')).toBeVisible();
   await expect(
     page.getByText(
-      'ProductSync kunne fortolke alle valgte værdier. Du kan fortsætte uden at gennemgå den tekniske kontrol.',
+      'ProductSync kunne fortolke alle valgte værdier. Du behøver normalt ikke åbne de tekniske detaljer nedenfor.',
     ),
   ).toBeVisible();
   await expect(
@@ -1009,7 +1009,7 @@ test('previews a CSV file without importing it', async ({ page }) => {
     ),
   ).toBeVisible();
   await expect(
-    page.getByText('Vis teknisk kontrol af værdier'),
+    page.getByText('Tekniske detaljer – kun ved fejl'),
   ).toBeVisible();
   await page.getByLabel('Navn på leverandørprofil').fill('Testleverandør');
   await page.getByRole('button', { name: 'Gem som leverandørprofil' }).click();

@@ -824,6 +824,11 @@ label small {
 .mapping-value-details[open] summary {
   border-bottom: 1px solid #dbe1dc;
 }
+.mapping-value-guidance {
+  margin: 0;
+  padding: 0.9rem 1rem 0;
+  color: #526159;
+}
 .mapping-value-details .table-scroll {
   margin: 0;
   padding: 0 1rem;

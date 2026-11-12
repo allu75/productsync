@@ -2066,8 +2066,8 @@ onMounted(loadProfiles);
       </div>
       <p class="mapping-result-summary">
         <template v-if="(mappingPreview.fieldErrorCount ?? 0) === 0">
-          ProductSync kunne fortolke alle valgte værdier. Du kan fortsætte uden
-          at gennemgå den tekniske kontrol.
+          ProductSync kunne fortolke alle valgte værdier. Du behøver normalt
+          ikke åbne de tekniske detaljer nedenfor.
         </template>
         <template v-else>
           Nogle værdier kræver din opmærksomhed. Den tekniske kontrol er åbnet
@@ -2078,7 +2078,11 @@ onMounted(loadProfiles);
         class="mapping-value-details"
         :open="(mappingPreview.fieldErrorCount ?? 0) > 0"
       >
-        <summary>Vis teknisk kontrol af værdier</summary>
+        <summary>Tekniske detaljer – kun ved fejl</summary>
+        <p class="mapping-value-guidance">
+          Brug kun denne kontrol, hvis en kolonne ikke bliver fortolket som
+          forventet.
+        </p>
         <div class="table-scroll">
           <table>
             <thead>

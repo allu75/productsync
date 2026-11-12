@@ -1186,4 +1186,5 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den samlede fire-fase-arbejdsgang blev efterfølgende gennemført på 6 minutter. Testpersonen kunne fuldføre forløbet, men oplevede fase 2 som informationstung.
 - Fase 2 viser derfor nu en kort opsummering af ProductSyncs forslag som standard. Den fulde liste over kolonner og lagerregler ligger under **Vis og ret alle kolonner** og åbnes automatisk, hvis valideringen finder et problem.
 - Den efterfølgende værdi-for-værdi-kontrol fyldte fortsat en hel skærm uden at tilføre den normale arbejdsgang en ny beslutning. Den er nu erstattet af et kort resultat og den valgfrie udfoldning **Vis teknisk kontrol af værdier**. Ved feltfejl åbnes kontrollen automatisk.
+- Ved gentest af den forenklede fase 2 var hjælpeniveauet 1. Testpersonen åbnede de valgfrie tekniske detaljer og spurgte, om de krævede handling, men vurderede samtidig fase 2 som forbedret. Udfoldningen er derfor omdøbt til **Tekniske detaljer – kun ved fejl** og forklarer, at den normalt ikke skal åbnes.
 

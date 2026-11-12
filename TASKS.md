@@ -249,6 +249,7 @@
 - [x] Gentest hele fire-fase-forløbet med en person, der ikke har fået arbejdsgangen forklaret på forhånd (gennemført på 6 minutter).
 - [x] Reducér informationsmængden i fase 2 ved at vise forslag først og kolonnedetaljer efter behov.
 - [x] Gør den tekniske værdi-for-værdi-kontrol valgfri ved succes og automatisk synlig ved fejl.
+- [x] Gentest den forenklede fase 2 (hjælpeniveau 1) og tydeliggør, at tekniske detaljer kun er relevante ved fejl.
 - [ ] Definér teststrategi og prioriter de risikofyldte regler.
 - [ ] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
 - [x] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.
