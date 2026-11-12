@@ -1190,4 +1190,5 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Efter denne præcisering gennemførte testpersonen fase 2 uden yderligere hjælp, svarende til hjælpeniveau 0. Fase 2 betragtes derfor som valideret for denne testperson, og der planlægges ikke flere ændringer på baggrund af den aktuelle test.
 - Testpersonen fortsatte selvstændigt gennem fase 3 og valgte at oprette begge fundne poster som nye. Fasen krævede ingen hjælp; det begrænsede antal relevante valgmuligheder blev oplevet som intuitivt.
 - Fase 4 blev også gennemført uden hjælp. Testen sluttede med godkendelse af ændringsplanen. Der blev ikke startet en synkronisering, og denne test dokumenterer derfor forståelse og godkendelse af planen, men ikke udførelse mod PrestaShop.
+- Brugertesten tydeliggjorde, at godkendelse var sidste handling i importflowet, uden en synlig overgang til den separate synkronisering. Efter godkendelse viser fase 4 derfor nu, at PrestaShop endnu ikke er ændret, og tilbyder **Gå til synkronisering**. Selve synkroniseringen kræver fortsat en særskilt, bevidst handling på siden Synkroniseringer.
 

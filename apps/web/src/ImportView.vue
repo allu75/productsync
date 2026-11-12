@@ -35,6 +35,10 @@ import {
   type ChangePlanPreview,
 } from './change-plan-preview-client.js';
 
+const emit = defineEmits<{
+  (event: 'open-synchronizations'): void;
+}>();
+
 const MAX_FILE_SIZE = 1_000_000;
 const selectedFile = ref<File | null>(null);
 const format = ref<'csv' | 'xml'>('csv');
@@ -1686,14 +1690,20 @@ onMounted(loadProfiles);
         <div>
           <p class="eyebrow">Fase 4 · Skrivefri ændringsplan</p>
           <h2 id="change-plan-preview-heading">
-            Dette vil en senere godkendelse ændre
+            {{
+              planApproval
+                ? 'Ændringsplanen er godkendt'
+                : 'Dette vil en senere godkendelse ændre'
+            }}
           </h2>
           <p>
             Planen er genopbygget fra friske PrestaShop-værdier og gemte
             konfliktvalg.
           </p>
         </div>
-        <span class="safety-badge">Ikke godkendt</span>
+        <span :class="planApproval ? 'status-badge is-active' : 'safety-badge'">
+          {{ planApproval ? 'Godkendt' : 'Ikke godkendt' }}
+        </span>
       </div>
 
       <div class="conflict-summary" aria-label="Opsummering af ændringsplan">
@@ -1794,12 +1804,22 @@ onMounted(loadProfiles);
           </button>
         </div>
       </div>
-      <div v-else class="success-message" role="status">
-        <strong>Ændringsplanen er godkendt</strong>
-        <span>
-          Godkendelsen blev gemt
-          {{ new Date(planApproval.approvedAt).toLocaleString('da-DK') }}.
-        </span>
+      <div v-else class="approval-complete" role="status">
+        <div>
+          <strong>Klar til næste trin</strong>
+          <p>
+            Godkendelsen blev gemt
+            {{ new Date(planApproval.approvedAt).toLocaleString('da-DK') }}.
+            PrestaShop er endnu ikke ændret.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="primary-button"
+          @click="emit('open-synchronizations')"
+        >
+          Gå til synkronisering
+        </button>
       </div>
       <p v-if="approvalError" class="error-message" role="alert">
         {{ approvalError }}

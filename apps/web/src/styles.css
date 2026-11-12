@@ -1306,8 +1306,30 @@ label small {
   margin-top: 0.25rem;
   font-weight: 400;
 }
+.approval-complete {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid #b7dfcc;
+  border-radius: 12px;
+  background: #e7f6ee;
+  color: #145f42;
+}
+.approval-complete p {
+  margin: 0.35rem 0 0;
+  color: #355c4d;
+}
+.approval-complete .primary-button {
+  flex: 0 0 auto;
+}
 
 @media (max-width: 800px) {
+  .approval-complete {
+    align-items: stretch;
+    flex-direction: column;
+  }
   .login-page {
     grid-template-columns: 1fr;
   }

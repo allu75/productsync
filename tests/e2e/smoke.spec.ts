@@ -985,8 +985,20 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await changePlanRegion
     .getByRole('button', { name: 'Godkend planen' })
     .click();
+  const approvedPlanRegion = page.getByRole('region', {
+    name: 'Ændringsplanen er godkendt',
+  });
   await expect(
-    changePlanRegion.getByText('Ændringsplanen er godkendt'),
+    approvedPlanRegion.getByText('Godkendt', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    approvedPlanRegion.getByText('Klar til næste trin'),
+  ).toBeVisible();
+  await expect(
+    approvedPlanRegion.getByText('PrestaShop er endnu ikke ændret.'),
+  ).toBeVisible();
+  await expect(
+    approvedPlanRegion.getByRole('button', { name: 'Gå til synkronisering' }),
   ).toBeVisible();
   expect(savedPlanApprovalRequest).toMatchObject({
     importRunId: expect.any(String),

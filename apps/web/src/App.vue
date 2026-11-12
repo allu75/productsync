@@ -197,7 +197,10 @@ async function submitLogout() {
         :current-user-id="user.userId"
       />
 
-      <ImportView v-else-if="currentPage === 'import'" />
+      <ImportView
+        v-else-if="currentPage === 'import'"
+        @open-synchronizations="currentPage = 'synchronizations'"
+      />
 
       <SynchronizationsView
         v-else-if="currentPage === 'synchronizations'"
