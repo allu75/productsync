@@ -103,6 +103,10 @@ Produktoprettelsen har nu en særskilt orkestrator bag den eksisterende administ
 
 Serveren vælger beskrivelses- eller produktoprettelsesexecutoren ud fra den persistente handlingstype; klienten kan ikke vælge executor. Produktoprettelse er dog fortsat låst som standard med `PRESTASHOP_PRODUCT_CREATE_ENABLED=false`. Den aktiveres først efter migration, simuleret ende-til-ende-kontrol og en særskilt bekræftet live-test mod en inaktiv testkladde.
 
+Kommandoen `npm.cmd run db:product-create-run-check -w @productsync/api` verificerer forløbet med rigtig MySQL-persistens og simulerede PrestaShop-operationer. Den gemmer midlertidigt plan, godkendelse, kørsel og handling, registrerer medarbejderen som initiativtager og en separat administrator som udfører, simulerer et restriktivt produkt med to kombinationer og kræver slutstatus `completed`.
+
+Kontrollen er gennemført med det forventede resultat. Den sletter sine egne midlertidige databaseposter og foretager ingen netværksanmodning eller live-skrivning til PrestaShop. Standardlåsen forbliver derfor slået til, indtil en særskilt live-test bekræftes og gennemføres.
+
 ## Afgrænsning
 
 Repositorylaget gemmer nu en forberedt kørsel og alle dens handlinger i én transaktion. Det indlæser udelukkende den validerede plan og godkendelse fra databasen; en klientkopi kan derfor ikke bruges som skrivegrundlag. Gentagelse med samme run-id og identisk indhold er idempotent, mens andet indhold afvises. En retry får et nyt run-id og skal referere til en eksisterende kørsel af samme plan.

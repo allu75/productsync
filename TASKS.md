@@ -258,7 +258,8 @@
 - [x] Gem komplette variant-snapshots i produktoprettelseshandlinger, så en godkendt plan er selvbærende.
 - [x] Implementér en isoleret executor til restriktive produkter og kombinationer med egenskabs-preflight og efterverifikation.
 - [x] Kobl produktoprettelsesexecutoren til administratorens separate starttrin med tydelig udføreridentitet i auditsporet og en deaktiveret standardlås.
-- [ ] Verificér produktoprettelsen først simuleret og derefter med en særskilt bekræftet live-test mod en inaktiv testkladde.
+- [x] Verificér produktoprettelsen ende-til-ende med rigtig MySQL-persistens og simulerede PrestaShop-operationer.
+- [ ] Gennemfør en særskilt bekræftet live-test af produktoprettelsen som en inaktiv, restriktiv testkladde.
 - [ ] Definér teststrategi og prioriter de risikofyldte regler.
 - [ ] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
 - [x] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.

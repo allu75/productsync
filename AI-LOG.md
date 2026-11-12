@@ -1211,3 +1211,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - En særskilt produktoprettelsesorkestrator validerer den gemte handling mod plan og godkendelse, starter kørslen, klassificerer resultatet og afslutter auditsporet gennem de eksisterende transaktionelle repositories.
 - Serveren vælger executor ud fra den gemte handlingstype. Produktoprettelse er fortsat låst som standard med `PRESTASHOP_PRODUCT_CREATE_ENABLED=false`, indtil migration og live-verifikation er gennemført.
 
+## Simuleret ende-til-ende-kontrol af produktoprettelse
+
+- En lokal diagnose gemmer en medarbejdergodkendt produktoprettelsesplan og en forberedt kørsel i den rigtige MySQL-database.
+- En anden brugeridentitet repræsenterer administratoren, der starter kørslen. Kontrollen bekræfter, at initiativtager og udfører gemmes hver for sig.
+- PrestaShop-operationerne simulerer et restriktivt produkt og to kombinationer, mens de rigtige repositories, statusovergange og auditposter anvendes.
+- Kørsel `product-create-run-check-1794515914591` sluttede som `completed` med én vellykket handling. Diagnoseposterne blev derefter slettet, og ingen live PrestaShop-skrivning blev udført.
+- Live-produktoprettelse er fortsat låst med `PRESTASHOP_PRODUCT_CREATE_ENABLED=false`.
+
