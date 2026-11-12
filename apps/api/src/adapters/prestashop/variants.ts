@@ -70,6 +70,8 @@ export interface PrestaShopVariantSummary {
   options: PrestaShopVariantOption[];
 }
 
+export type PrestaShopVariantOptionLookup = PrestaShopVariantOption;
+
 async function fetchJson(
   url: URL,
   connection: PrestaShopConnection,
@@ -94,6 +96,61 @@ function createListUrl(
   url.searchParams.set('display', display);
   url.searchParams.set('output_format', 'JSON');
   return url;
+}
+
+export async function listVariantOptionLookup(
+  connection: PrestaShopConnection,
+  fetchImplementation: typeof fetch = fetch,
+): Promise<PrestaShopVariantOptionLookup[]> {
+  const valuesUrl = createListUrl(
+    connection,
+    'product_option_values',
+    '[id,id_attribute_group,name]',
+  );
+  valuesUrl.searchParams.set('language', String(connection.languageId));
+  valuesUrl.searchParams.set('limit', '0,1000');
+  const values = optionValueResponseSchema.safeParse(
+    await fetchJson(valuesUrl, connection, fetchImplementation),
+  );
+  if (!values.success) {
+    throw new Error('PrestaShop returnerede et ukendt egenskabsværdiformat.');
+  }
+
+  const groupIds = [
+    ...new Set(
+      values.data.product_option_values.map(
+        ({ id_attribute_group }) => id_attribute_group,
+      ),
+    ),
+  ];
+  if (groupIds.length === 0) return [];
+  const groupsUrl = createListUrl(connection, 'product_options', '[id,name]');
+  groupsUrl.searchParams.set('filter[id]', idFilter(groupIds));
+  groupsUrl.searchParams.set('language', String(connection.languageId));
+  groupsUrl.searchParams.set('limit', '0,1000');
+  const groups = optionGroupResponseSchema.safeParse(
+    await fetchJson(groupsUrl, connection, fetchImplementation),
+  );
+  if (!groups.success) {
+    throw new Error('PrestaShop returnerede et ukendt egenskabsgruppeformat.');
+  }
+  const groupById = new Map(
+    groups.data.product_options.map((group) => [group.id, group.name]),
+  );
+  return values.data.product_option_values.map((value) => {
+    const groupName = groupById.get(value.id_attribute_group);
+    if (!groupName) {
+      throw new Error(
+        `PrestaShop mangler egenskabsgruppen ${value.id_attribute_group}.`,
+      );
+    }
+    return {
+      groupId: value.id_attribute_group,
+      groupName,
+      valueId: value.id,
+      valueName: value.name,
+    };
+  });
 }
 
 function idFilter(ids: number[]): string {

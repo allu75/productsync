@@ -24,7 +24,17 @@ export type PendingFieldComparison = {
 export type DraftProductCreation = {
   candidateKey: string;
   sourceVariantIndexes: number[];
+  variants: ProductCreationVariant[];
   plan: ProductCreationPlan;
+};
+
+export type ProductCreationVariant = {
+  sourceVariantIndex: number;
+  supplierSku: string;
+  ean: string | null;
+  name: string | null;
+  attributes: Array<{ name: string; value: string }>;
+  weightGrams: number | null;
 };
 
 export type PlannedFieldUpdate = {
@@ -109,6 +119,23 @@ const destinationReferenceSchema = z
     variantId: z.number().int().positive().nullable(),
   })
   .strict();
+const productCreationVariantSchema = z
+  .object({
+    sourceVariantIndex: z.number().int().nonnegative(),
+    supplierSku: z.string().trim().min(1).max(64),
+    ean: z.string().trim().min(1).max(32).nullable(),
+    name: z.string().trim().min(1).max(128).nullable(),
+    attributes: z.array(
+      z
+        .object({
+          name: z.string().trim().min(1).max(128),
+          value: z.string().trim().min(1).max(128),
+        })
+        .strict(),
+    ),
+    weightGrams: z.number().finite().nonnegative().nullable(),
+  })
+  .strict();
 
 export const changePlanSchema: z.ZodType<ChangePlan> = z
   .object({
@@ -134,6 +161,7 @@ export const changePlanSchema: z.ZodType<ChangePlan> = z
         .object({
           candidateKey: z.string().trim().min(1),
           sourceVariantIndexes: z.array(z.number().int().nonnegative()),
+          variants: z.array(productCreationVariantSchema).min(1),
           plan: productCreationPlanSchema,
           activation: z.literal('inactive'),
           visibility: z.literal('none'),
@@ -214,7 +242,9 @@ function snapshotsEqual(
   decision: ConflictDecision,
   comparison: FieldComparison,
 ): boolean {
-  return JSON.stringify(decision.comparisonSnapshot) === JSON.stringify(comparison);
+  return (
+    JSON.stringify(decision.comparisonSnapshot) === JSON.stringify(comparison)
+  );
 }
 
 export function buildChangePlan(input: BuildChangePlanInput): ChangePlan {
@@ -272,7 +302,8 @@ export function buildChangePlan(input: BuildChangePlanInput): ChangePlan {
       continue;
     }
     if (decisions.length > 1) {
-      for (const decision of decisions) consumedDecisionIds.add(decision.decisionId);
+      for (const decision of decisions)
+        consumedDecisionIds.add(decision.decisionId);
       blockers.push({
         code: 'DUPLICATE_DECISION',
         candidateKey: item.candidateKey,

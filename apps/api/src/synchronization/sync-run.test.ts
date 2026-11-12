@@ -43,6 +43,24 @@ function approvedPlan() {
       {
         candidateKey: 'supplier:new',
         sourceVariantIndexes: [1, 2],
+        variants: [
+          {
+            sourceVariantIndex: 1,
+            supplierSku: 'NEW-001-BLUE',
+            ean: '5701234567898',
+            name: 'Nyt produkt, blå',
+            attributes: [{ name: 'Farve', value: 'Blå' }],
+            weightGrams: 780,
+          },
+          {
+            sourceVariantIndex: 2,
+            supplierSku: 'NEW-001-RED',
+            ean: null,
+            name: 'Nyt produkt, rød',
+            attributes: [{ name: 'Farve', value: 'Rød' }],
+            weightGrams: 0,
+          },
+        ],
         plan: {
           languageId: 1,
           shopId: 1,

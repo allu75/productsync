@@ -91,6 +91,16 @@ Start er et efterfølgende og separat administratortrin. UI'et kræver en ny bek
 
 Webvisningen beskriver aktøren som **Dig**, fordi endpointet kun kan returnere den aktive brugers egne poster. Historikken er skrivefri og tilbyder ingen genstarts- eller udførelseshandling.
 
+## Restriktiv produktoprettelse
+
+En `product-create`-handling er selvbærende. Den godkendte plan indeholder både den restriktive produktplan og et snapshot af hver variants navn, leverandør-SKU, EAN, egenskaber og vægt. Udførelsen skal derfor ikke genlæse den oprindelige leverandørfil.
+
+Den isolerede produktoprettelsesexecutor accepterer foreløbig præcis ét komplet produkt og ingen feltopdateringer i samme udførelse. Den kontrollerer godkendelsesfingeraftrykket og PrestaShop-versionen. Derefter slår den samtlige variantegenskaber op. Hver gruppe og værdi skal findes præcis én gang; ellers stoppes handlingen før første skrivning. Executoren opretter ikke globale egenskaber i PrestaShop.
+
+Produktet oprettes inaktivt, skjult, ikke-bestilbart og uden synlig pris. Produktet genlæses og sammenholdes med den godkendte plan, før kombinationer oprettes. Kombinationerne får nul prisforskel og verificeres efter hver skrivning. En eksisterende korrekt kladde eller kombination genbruges ved genforsøg, mens en eksisterende reference med andet indhold blokerer udførelsen.
+
+Executoren er endnu ikke koblet til HTTP-starten. Før live-aktivering kræves en orkestrator, der registrerer den faktiske administrator som udfører, klassificerer resultatet i kørselsloggen og er verificeret både simuleret og med en særskilt bekræftet live-test mod en inaktiv testkladde.
+
 ## Afgrænsning
 
 Repositorylaget gemmer nu en forberedt kørsel og alle dens handlinger i én transaktion. Det indlæser udelukkende den validerede plan og godkendelse fra databasen; en klientkopi kan derfor ikke bruges som skrivegrundlag. Gentagelse med samme run-id og identisk indhold er idempotent, mens andet indhold afvises. En retry får et nyt run-id og skal referere til en eksisterende kørsel af samme plan.

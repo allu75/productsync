@@ -1194,3 +1194,13 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - De to varianter, som testpersonen valgte som **Opret som ny**, forsvandt tidligere fra ændringsplanen. De samles nu pr. produktgruppe og vises som en restriktiv produktoprettelse med inaktiv, skjult og ikke-bestilbar standardtilstand.
 - Ændringsplanens eksisterende `product-create`-handling bruges nu som den sporbare overgang til synkronisering. Den faktiske PrestaShop-oprettelse er fortsat adskilt fra godkendelsen og må ikke ske automatisk.
 
+## Sikker executor til restriktiv produktoprettelse
+
+- Den autoritative ændringsplan gemmer nu variantnavn, SKU, EAN, egenskaber og vægt for hver planlagt ny variant. Planen kan derfor udføres og revideres uden den oprindelige browserfil.
+- En ny isoleret PrestaShop-executor understøtter præcis én komplet produktoprettelse ad gangen. Den kontrollerer godkendelsesfingeraftrykket og den verificerede PrestaShop-version før skrivning.
+- Alle farver, størrelser og øvrige variantegenskaber skal findes entydigt i PrestaShop, før produktet oprettes. Manglende eller tvetydige værdier stopper hele handlingen før første produkt-POST.
+- Produktet oprettes som restriktiv kladde og genlæses. Kombinationerne oprettes derefter enkeltvis med nul prisforskel og genlæses efter hver skrivning.
+- Ved genforsøg genbruges en allerede korrekt restriktiv kladde og allerede verificerede kombinationer. En eksisterende reference med andet indhold blokerer handlingen.
+- Executoren er med vilje endnu ikke koblet til administratorens startknap. Før live-aktivering skal udføreridentitet, orkestrering og en eksplicit live-test være på plads.
+- TypeScript-kontrol og lint bestod. De fulde Vitest-kørsler udføres i brugerens PowerShell på grund af den kendte Windows-begrænsning i Codex-miljøet.
+

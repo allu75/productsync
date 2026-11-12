@@ -255,6 +255,10 @@
 - [x] Bekræft, at fase 4 kan gennemføres uden hjælp frem til godkendelse af ændringsplanen, uden at synkroniseringen startes.
 - [x] Tilføj en tydelig og sikker overgang fra den godkendte ændringsplan til den separate synkroniseringsside.
 - [x] Medtag gemte "Opret som ny"-valg som restriktive produktoprettelser i den autoritative ændringsplan.
+- [x] Gem komplette variant-snapshots i produktoprettelseshandlinger, så en godkendt plan er selvbærende.
+- [x] Implementér en isoleret executor til restriktive produkter og kombinationer med egenskabs-preflight og efterverifikation.
+- [ ] Kobl produktoprettelsesexecutoren til administratorens separate starttrin med tydelig udføreridentitet i auditsporet.
+- [ ] Verificér produktoprettelsen først simuleret og derefter med en særskilt bekræftet live-test mod en inaktiv testkladde.
 - [ ] Definér teststrategi og prioriter de risikofyldte regler.
 - [ ] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
 - [x] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.

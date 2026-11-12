@@ -390,7 +390,7 @@ function draftProductCreations(
       const variants = sourceVariantIndexes.map(
         (index) => candidate.product.variants[index],
       );
-      if (variants.some((variant) => !variant)) {
+      if (variants.some((variant) => !variant || !variant.supplierSku)) {
         throw new Error('CHANGE_PLAN_CREATION_SOURCE_MISSING');
       }
       const reference =
@@ -404,6 +404,17 @@ function draftProductCreations(
       return {
         candidateKey,
         sourceVariantIndexes,
+        variants: variants.map((variant, position) => ({
+          sourceVariantIndex: sourceVariantIndexes[position]!,
+          supplierSku: variant!.supplierSku!,
+          ean: variant!.ean,
+          name: variant!.name,
+          attributes: variant!.attributes.map(({ name, value }) => ({
+            name,
+            value,
+          })),
+          weightGrams: variant!.dimensions.weightGrams,
+        })),
         plan: {
           ...defaults,
           productType:

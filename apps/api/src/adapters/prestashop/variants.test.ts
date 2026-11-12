@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { listProductVariants } from './variants.js';
+import { listProductVariants, listVariantOptionLookup } from './variants.js';
 
 const connection = {
   baseUrl: 'http://localhost:8080',
@@ -124,5 +124,33 @@ describe('listProductVariants', () => {
       listProductVariants(connection, 20, fetchImplementation),
     ).resolves.toEqual([]);
     expect(fetchImplementation).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('listVariantOptionLookup', () => {
+  it('loads the bounded localized option dictionary used before creation', async () => {
+    const fetchImplementation = vi.fn<typeof fetch>(async (input) => {
+      const url = new URL(input.toString());
+      if (url.pathname === '/api/product_option_values/') {
+        expect(url.searchParams.get('limit')).toBe('0,1000');
+        return Response.json({
+          product_option_values: [
+            { id: 8, id_attribute_group: 2, name: 'Blue' },
+          ],
+        });
+      }
+      if (url.pathname === '/api/product_options/') {
+        return Response.json({
+          product_options: [{ id: 2, name: 'Color' }],
+        });
+      }
+      return new Response('', { status: 404 });
+    });
+
+    await expect(
+      listVariantOptionLookup(connection, fetchImplementation),
+    ).resolves.toEqual([
+      { groupId: 2, groupName: 'Color', valueId: 8, valueName: 'Blue' },
+    ]);
   });
 });

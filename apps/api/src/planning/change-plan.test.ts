@@ -176,6 +176,24 @@ describe('buildChangePlan', () => {
         {
           candidateKey: 'supplier:new-product',
           sourceVariantIndexes: [1, 2],
+          variants: [
+            {
+              sourceVariantIndex: 1,
+              supplierSku: 'SUPPLIER-NEW-BLUE',
+              ean: '5701234567898',
+              name: 'Nyt produkt, blå',
+              attributes: [{ name: 'Farve', value: 'Blå' }],
+              weightGrams: 780,
+            },
+            {
+              sourceVariantIndex: 2,
+              supplierSku: 'SUPPLIER-NEW-RED',
+              ean: null,
+              name: 'Nyt produkt, rød',
+              attributes: [{ name: 'Farve', value: 'Rød' }],
+              weightGrams: 0,
+            },
+          ],
           plan: {
             languageId: 1,
             shopId: 1,

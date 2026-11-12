@@ -818,6 +818,15 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At fortsætte med at udelade nye varianter blev fravalgt, fordi godkendelsen så var misvisende. Automatisk direkte oprettelse blev fravalgt, fordi det ville omgå den særskilte godkendelse og synkronisering.
 - **Konsekvens:** Fase 4 viser de planlagte kladder og antal varianter. Den godkendte plan kan danne en sporbar `product-create`-handling, mens den faktiske skrivning fortsat kræver et særskilt sikkert udførelsestrin.
 
+## D-091 — Produktoprettelser er selvbærende og kontrolleres før skrivning
+
+- **Dato:** 2026-11-12
+- **Status:** Accepteret
+- **Beslutning:** En godkendt produktoprettelse gemmer det fulde nødvendige variant-snapshot. Før første skrivning skal alle variantens egenskaber kunne findes entydigt blandt eksisterende PrestaShop-egenskaber. ProductSync opretter ikke globale egenskaber automatisk. Produktet oprettes inaktivt, skjult, ikke-bestilbart og uden synlig pris, hvorefter produkt og kombinationer genlæses og kontrolleres.
+- **Begrundelse:** En synkronisering kan ske senere end filvisningen og må derfor ikke være afhængig af en fil i browseren. Samtidig kan en delvist oprettet variantstruktur være vanskelig at rydde sikkert op, så fejl i farver, størrelser eller andre egenskaber skal opdages før produktet oprettes.
+- **Alternativer:** At genlæse den oprindelige leverandørfil under synkronisering blev fravalgt, fordi filen ikke er et stabilt auditgrundlag. Automatisk oprettelse af nye globale PrestaShop-egenskaber blev fravalgt, fordi det udvider ændringens omfang og risiko.
+- **Konsekvens:** Executoren kan genkende en allerede korrekt oprettet restriktiv kladde og fortsætte uden dubletter. Den kobles ikke til live-starten, før administratorudførelse, auditidentitet og en særskilt live-test er på plads.
+
 ## Skabelon til næste beslutning
 
 ```markdown
