@@ -1188,4 +1188,6 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den efterfølgende værdi-for-værdi-kontrol fyldte fortsat en hel skærm uden at tilføre den normale arbejdsgang en ny beslutning. Den er nu erstattet af et kort resultat og den valgfrie udfoldning **Vis teknisk kontrol af værdier**. Ved feltfejl åbnes kontrollen automatisk.
 - Ved gentest af den forenklede fase 2 var hjælpeniveauet 1. Testpersonen åbnede de valgfrie tekniske detaljer og spurgte, om de krævede handling, men vurderede samtidig fase 2 som forbedret. Udfoldningen er derfor omdøbt til **Tekniske detaljer – kun ved fejl** og forklarer, at den normalt ikke skal åbnes.
 - Efter denne præcisering gennemførte testpersonen fase 2 uden yderligere hjælp, svarende til hjælpeniveau 0. Fase 2 betragtes derfor som valideret for denne testperson, og der planlægges ikke flere ændringer på baggrund af den aktuelle test.
+- Testpersonen fortsatte selvstændigt gennem fase 3 og valgte at oprette begge fundne poster som nye. Fasen krævede ingen hjælp; det begrænsede antal relevante valgmuligheder blev oplevet som intuitivt.
+- Fase 4 blev også gennemført uden hjælp. Testen sluttede med godkendelse af ændringsplanen. Der blev ikke startet en synkronisering, og denne test dokumenterer derfor forståelse og godkendelse af planen, men ikke udførelse mod PrestaShop.
 

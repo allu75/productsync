@@ -251,6 +251,8 @@
 - [x] Gør den tekniske værdi-for-værdi-kontrol valgfri ved succes og automatisk synlig ved fejl.
 - [x] Gentest den forenklede fase 2 (hjælpeniveau 1) og tydeliggør, at tekniske detaljer kun er relevante ved fejl.
 - [x] Bekræft ved afsluttende gentest, at fase 2 kan gennemføres selvstændigt uden yderligere hjælp (hjælpeniveau 0).
+- [x] Bekræft, at fase 3 kan gennemføres uden hjælp, inklusive et selvstændigt valg om at oprette to fundne poster som nye.
+- [x] Bekræft, at fase 4 kan gennemføres uden hjælp frem til godkendelse af ændringsplanen, uden at synkroniseringen startes.
 - [ ] Definér teststrategi og prioriter de risikofyldte regler.
 - [ ] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
 - [x] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.
