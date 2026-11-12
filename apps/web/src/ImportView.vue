@@ -131,8 +131,8 @@ const fileDescription = computed(() => {
 
 const mappedFieldCount = computed(() =>
   preview.value
-    ? preview.value.discoveredFields.filter(
-        (field) => Boolean(mappingSelections.value[field]),
+    ? preview.value.discoveredFields.filter((field) =>
+        Boolean(mappingSelections.value[field]),
       ).length
     : 0,
 );
@@ -1162,7 +1162,11 @@ onMounted(loadProfiles);
       </span>
     </aside>
 
-    <section v-show="activePhase === 1" class="import-card" aria-labelledby="source-heading">
+    <section
+      v-show="activePhase === 1"
+      class="import-card"
+      aria-labelledby="source-heading"
+    >
       <div class="form-heading">
         <div>
           <p class="eyebrow">Fase 1</p>
@@ -1747,6 +1751,31 @@ onMounted(loadProfiles);
         Ingen eksisterende felter er valgt til ændring.
       </p>
 
+      <div v-if="changePlanPreview.creations.length" class="creation-preview">
+        <h3>Nye produkter som restriktive kladder</h3>
+        <p class="form-help">
+          De oprettes inaktive, skjulte og uden mulighed for bestilling. Selve
+          oprettelsen kræver stadig en særskilt synkronisering.
+        </p>
+        <ul>
+          <li
+            v-for="creation in changePlanPreview.creations"
+            :key="creation.candidateKey"
+          >
+            <strong>{{ creation.plan.name }}</strong>
+            <span>
+              Reference {{ creation.plan.reference }} ·
+              {{ creation.sourceVariantIndexes.length }}
+              {{
+                creation.sourceVariantIndexes.length === 1
+                  ? 'variant'
+                  : 'varianter'
+              }}
+            </span>
+          </li>
+        </ul>
+      </div>
+
       <ul v-if="changePlanPreview.blockers.length" class="error-message">
         <li
           v-for="blocker in changePlanPreview.blockers"
@@ -1755,10 +1784,6 @@ onMounted(loadProfiles);
           {{ blocker.message }}
         </li>
       </ul>
-      <p v-if="excludedNewVariantCount" class="preview-note">
-        {{ excludedNewVariantCount }} ny variant er ikke med i denne feltplan og
-        behandles i et senere, særskilt oprettelsestrin.
-      </p>
       <p class="preview-note">
         <template v-if="planApproval">
           Planen og godkendelsen er gemt som auditspor. Der er stadig ikke
@@ -1842,8 +1867,8 @@ onMounted(loadProfiles);
           <h2 id="mapping-heading">Hvad betyder kolonnerne i denne fil?</h2>
           <p class="form-help">
             Kolonnenavnene nedenfor kommer direkte fra
-            <strong>{{ preview.sourceName }}</strong> og kan hedde noget andet
-            i filer fra andre leverandører. Vælg, hvilken produktoplysning hver
+            <strong>{{ preview.sourceName }}</strong> og kan hedde noget andet i
+            filer fra andre leverandører. Vælg, hvilken produktoplysning hver
             kolonne indeholder.
           </p>
         </div>
@@ -1852,8 +1877,10 @@ onMounted(loadProfiles);
         <div>
           <strong>ProductSync har foreslået kolonnernes betydning</strong>
           <span>
-            {{ mappedFieldCount }} af {{ preview.discoveredFields.length }}
-            kolonner bruges<span v-if="ignoredFieldCount">
+            {{ mappedFieldCount }} af
+            {{ preview.discoveredFields.length }} kolonner bruges<span
+              v-if="ignoredFieldCount"
+            >
               · {{ ignoredFieldCount }} bruges ikke</span
             >.
           </span>
@@ -1866,7 +1893,9 @@ onMounted(loadProfiles);
         :open="mappingDetailsOpen"
         @toggle="toggleMappingDetails"
       >
-        <summary>Vis og ret alle {{ preview.discoveredFields.length }} kolonner</summary>
+        <summary>
+          Vis og ret alle {{ preview.discoveredFields.length }} kolonner
+        </summary>
         <div class="mapping-guide" role="note">
           <strong>Sådan læses et valg</strong>
           <span>
@@ -1909,7 +1938,9 @@ onMounted(loadProfiles);
                 v-for="sourceValue in distinctSourceValues(field)"
                 :key="sourceValue"
               >
-                <span><code>{{ sourceValue }}</code> betyder</span>
+                <span
+                  ><code>{{ sourceValue }}</code> betyder</span
+                >
                 <select
                   v-model="stockStatusSelections[field]![sourceValue]"
                   @change="invalidateConnectionPreview"

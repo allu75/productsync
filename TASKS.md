@@ -254,6 +254,7 @@
 - [x] Bekræft, at fase 3 kan gennemføres uden hjælp, inklusive et selvstændigt valg om at oprette to fundne poster som nye.
 - [x] Bekræft, at fase 4 kan gennemføres uden hjælp frem til godkendelse af ændringsplanen, uden at synkroniseringen startes.
 - [x] Tilføj en tydelig og sikker overgang fra den godkendte ændringsplan til den separate synkroniseringsside.
+- [x] Medtag gemte "Opret som ny"-valg som restriktive produktoprettelser i den autoritative ændringsplan.
 - [ ] Definér teststrategi og prioriter de risikofyldte regler.
 - [ ] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
 - [x] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.

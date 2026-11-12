@@ -809,10 +809,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At fjerne tabellen helt blev fravalgt, fordi den fortsat er værdifuld ved fejl og for avanceret kontrol. At vise den permanent blev fravalgt på baggrund af brugertestens observation om informationsmængden.
 - **Konsekvens:** Normalforløbet viser resultatet først og tekniske beviser efter behov. Datavalidering og kvalitet ændres ikke.
 
+## D-090 — Nye matchvalg bliver restriktive produktoprettelser
+
+- **Dato:** 2026-11-12
+- **Status:** Accepteret
+- **Beslutning:** Varianter, som medarbejderen vælger som **Opret som ny**, grupperes efter leverandørens produktgruppe og medtages i den autoritative ændringsplan som én produktoprettelse. Produktet planlægges inaktivt, skjult og uden mulighed for bestilling.
+- **Begrundelse:** Brugertesten viste, at valget var forståeligt, men den efterfølgende plan viste nul nye produkter og ingen handlinger. Det brød sammenhængen mellem medarbejderens valg, godkendelsen og synkroniseringssiden.
+- **Alternativer:** At fortsætte med at udelade nye varianter blev fravalgt, fordi godkendelsen så var misvisende. Automatisk direkte oprettelse blev fravalgt, fordi det ville omgå den særskilte godkendelse og synkronisering.
+- **Konsekvens:** Fase 4 viser de planlagte kladder og antal varianter. Den godkendte plan kan danne en sporbar `product-create`-handling, mens den faktiske skrivning fortsat kræver et særskilt sikkert udførelsestrin.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-090 — Kort titel
+## D-091 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

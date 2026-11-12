@@ -30,6 +30,7 @@ describe('requestChangePlanPreview', () => {
             createdAt: '2026-11-06T12:00:00.000Z',
             status: 'ready-for-approval',
             updates: [],
+            creations: [],
             blockers: [],
             summary: {},
           },

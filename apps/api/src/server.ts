@@ -1,5 +1,8 @@
 import { createApp } from './app.js';
-import { loadPrestaShopWriteEnvironment } from './adapters/prestashop/config.js';
+import {
+  loadPrestaShopCreationSpikeEnvironment,
+  loadPrestaShopWriteEnvironment,
+} from './adapters/prestashop/config.js';
 import {
   authenticateToken,
   loginWithPassword,
@@ -49,6 +52,7 @@ import {
 
 const environment = loadEnvironment();
 const prestaShopEnvironment = loadPrestaShopWriteEnvironment();
+const creationEnvironment = loadPrestaShopCreationSpikeEnvironment();
 const database = createDatabase(environment);
 const prestaShopConnection = {
   baseUrl: prestaShopEnvironment.PRESTASHOP_BASE_URL,
@@ -62,6 +66,12 @@ const prestaShopReadConnection = {
 };
 const app = createApp({
   importPreview: {
+    productCreationDefaults: {
+      languageId: creationEnvironment.PRESTASHOP_LANGUAGE_ID,
+      shopId: creationEnvironment.PRESTASHOP_TEST_SHOP_ID,
+      categoryId: creationEnvironment.PRESTASHOP_TEST_CATEGORY_ID,
+      taxRulesGroupId: creationEnvironment.PRESTASHOP_TEST_TAX_RULES_GROUP_ID,
+    },
     loadMatchTargets: () =>
       buildPrestaShopMatchTargetIndex(prestaShopReadConnection),
     listLatestMatchDecisions: (importRunId, actorUserId) =>

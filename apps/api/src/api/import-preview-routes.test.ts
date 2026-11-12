@@ -24,6 +24,7 @@ async function startApi(
   authenticated: boolean,
   withMatchTargets = false,
   withConflictPreview = false,
+  createNew = false,
 ) {
   const automaticMatchSnapshot = {
     candidateKey: 'group:FAMILY-1',
@@ -43,6 +44,12 @@ async function startApi(
     importPreview:
       withMatchTargets || withConflictPreview
         ? {
+            productCreationDefaults: {
+              languageId: 1,
+              shopId: 1,
+              categoryId: 2,
+              taxRulesGroupId: 0,
+            },
             loadMatchTargets: vi.fn().mockResolvedValue({
               productsScanned: 2,
               destinations: [
@@ -68,8 +75,12 @@ async function startApi(
                       sourceRecordIndex: 0,
                       actorUserId: 'operator-1',
                       decidedAt: '2026-11-05T19:00:00.000Z',
-                      action: 'select-existing' as const,
-                      destination: { productId: 20, variantId: 31 },
+                      action: createNew
+                        ? ('create-new' as const)
+                        : ('select-existing' as const),
+                      destination: createNew
+                        ? null
+                        : { productId: 20, variantId: 31 },
                       note: null,
                       automaticMatchSnapshot,
                     },
@@ -83,44 +94,48 @@ async function startApi(
                     },
                   ]),
                   saveConflictDecision: vi.fn(async (decision) => decision),
-                  listLatestConflictDecisions: vi.fn().mockResolvedValue([
-                    recordConflictDecision(
-                      compareField({
-                        field: 'ean',
-                        existingValue: null,
-                        supplierValue: '5701234567898',
-                        matchAssurance: 'manual-confirmed',
-                      }),
-                      { action: 'keep-existing', note: null },
-                      {
-                        decisionId: 'conflict-ean-1',
-                        importRunId: 'import-1',
-                        candidateKey: 'group:FAMILY-1',
-                        sourceVariantIndex: 0,
-                        destination: { productId: 20, variantId: 31 },
-                        actorUserId: 'operator-1',
-                        decidedAt: '2026-11-06T10:00:00.000Z',
-                      },
-                    ),
-                    recordConflictDecision(
-                      compareField({
-                        field: 'weightGrams',
-                        existingValue: 700,
-                        supplierValue: 780,
-                        matchAssurance: 'manual-confirmed',
-                      }),
-                      { action: 'use-supplier', note: null },
-                      {
-                        decisionId: 'conflict-weight-1',
-                        importRunId: 'import-1',
-                        candidateKey: 'group:FAMILY-1',
-                        sourceVariantIndex: 0,
-                        destination: { productId: 20, variantId: 31 },
-                        actorUserId: 'operator-1',
-                        decidedAt: '2026-11-06T10:01:00.000Z',
-                      },
-                    ),
-                  ]),
+                  listLatestConflictDecisions: vi.fn().mockResolvedValue(
+                    createNew
+                      ? []
+                      : [
+                          recordConflictDecision(
+                            compareField({
+                              field: 'ean',
+                              existingValue: null,
+                              supplierValue: '5701234567898',
+                              matchAssurance: 'manual-confirmed',
+                            }),
+                            { action: 'keep-existing', note: null },
+                            {
+                              decisionId: 'conflict-ean-1',
+                              importRunId: 'import-1',
+                              candidateKey: 'group:FAMILY-1',
+                              sourceVariantIndex: 0,
+                              destination: { productId: 20, variantId: 31 },
+                              actorUserId: 'operator-1',
+                              decidedAt: '2026-11-06T10:00:00.000Z',
+                            },
+                          ),
+                          recordConflictDecision(
+                            compareField({
+                              field: 'weightGrams',
+                              existingValue: 700,
+                              supplierValue: 780,
+                              matchAssurance: 'manual-confirmed',
+                            }),
+                            { action: 'use-supplier', note: null },
+                            {
+                              decisionId: 'conflict-weight-1',
+                              importRunId: 'import-1',
+                              candidateKey: 'group:FAMILY-1',
+                              sourceVariantIndex: 0,
+                              destination: { productId: 20, variantId: 31 },
+                              actorUserId: 'operator-1',
+                              decidedAt: '2026-11-06T10:01:00.000Z',
+                            },
+                          ),
+                        ],
+                  ),
                   saveApprovedChangePlan: vi.fn(
                     async (_plan, approval) => approval,
                   ),
@@ -537,6 +552,52 @@ describe('import preview HTTP API', () => {
           informationalFields: 1,
         },
         blockers: [],
+      },
+    });
+  });
+
+  it('groups create-new variants into one restrictive draft product', async () => {
+    const baseUrl = await startApi(true, false, true, true);
+    const response = await fetch(`${baseUrl}/api/import/change-plan-preview`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Cookie: `productsync_session=${'a'.repeat(43)}`,
+      },
+      body: JSON.stringify({
+        importRunId: 'import-1',
+        sourceName: 'supplier.csv',
+        format: 'csv',
+        delimiter: 'semicolon',
+        content: 'parent;sku;title\nFAMILY-1;ITEM-1;Protective gear',
+        mappings: [
+          { sourceField: 'parent', target: 'group.externalGroupReference' },
+          { sourceField: 'sku', target: 'variant.supplierSku' },
+          { sourceField: 'title', target: 'variant.name' },
+        ],
+      }),
+    });
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({
+      excludedNewVariantCount: 0,
+      changePlanPreview: {
+        creations: [
+          {
+            candidateKey: 'group:FAMILY-1',
+            sourceVariantIndexes: [0],
+            activation: 'inactive',
+            visibility: 'none',
+            availableForOrder: false,
+            plan: {
+              reference: 'FAMILY-1',
+              name: 'Protective gear',
+              linkRewrite: 'protective-gear',
+              productType: 'standard',
+            },
+          },
+        ],
+        summary: { newProducts: 1, affectedVariants: 1 },
       },
     });
   });

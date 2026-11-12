@@ -1191,4 +1191,6 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Testpersonen fortsatte selvstændigt gennem fase 3 og valgte at oprette begge fundne poster som nye. Fasen krævede ingen hjælp; det begrænsede antal relevante valgmuligheder blev oplevet som intuitivt.
 - Fase 4 blev også gennemført uden hjælp. Testen sluttede med godkendelse af ændringsplanen. Der blev ikke startet en synkronisering, og denne test dokumenterer derfor forståelse og godkendelse af planen, men ikke udførelse mod PrestaShop.
 - Brugertesten tydeliggjorde, at godkendelse var sidste handling i importflowet, uden en synlig overgang til den separate synkronisering. Efter godkendelse viser fase 4 derfor nu, at PrestaShop endnu ikke er ændret, og tilbyder **Gå til synkronisering**. Selve synkroniseringen kræver fortsat en særskilt, bevidst handling på siden Synkroniseringer.
+- De to varianter, som testpersonen valgte som **Opret som ny**, forsvandt tidligere fra ændringsplanen. De samles nu pr. produktgruppe og vises som en restriktiv produktoprettelse med inaktiv, skjult og ikke-bestilbar standardtilstand.
+- Ændringsplanens eksisterende `product-create`-handling bruges nu som den sporbare overgang til synkronisering. Den faktiske PrestaShop-oprettelse er fortsat adskilt fra godkendelsen og må ikke ske automatisk.
 

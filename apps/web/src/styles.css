@@ -1401,3 +1401,29 @@ label small {
     flex-direction: column;
   }
 }
+.creation-preview {
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border-color, #d7dfda);
+  border-radius: 0.8rem;
+  background: #f7faf8;
+}
+
+.creation-preview h3 {
+  margin: 0 0 0.35rem;
+}
+
+.creation-preview ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creation-preview li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}

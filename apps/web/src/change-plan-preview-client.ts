@@ -14,9 +14,22 @@ export type ChangePlanPreview = {
     expectedExistingValue: unknown;
     newValue: unknown;
   }>;
+  creations: Array<{
+    candidateKey: string;
+    sourceVariantIndexes: number[];
+    plan: {
+      reference: string;
+      name: string;
+      productType: 'standard' | 'combinations';
+    };
+    activation: 'inactive';
+    visibility: 'none';
+    availableForOrder: false;
+  }>;
   blockers: Array<{ code: string; message: string }>;
   summary: {
     fieldChanges: number;
+    newProducts: number;
     keptExisting: number;
     protectedFields: number;
     informationalFields: number;
@@ -69,6 +82,7 @@ export async function requestChangePlanPreview(
     !plan ||
     typeof plan.planId !== 'string' ||
     !Array.isArray(plan.updates) ||
+    !Array.isArray(plan.creations) ||
     !Array.isArray(plan.blockers) ||
     typeof body.approvalBasisFingerprint !== 'string' ||
     typeof body.excludedNewVariantCount !== 'number'

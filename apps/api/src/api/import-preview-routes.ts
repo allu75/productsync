@@ -24,7 +24,12 @@ import type {
   MappingTransformation,
   SupplierMappingProfile,
 } from '../importing/mapping-profile.js';
-import { buildChangePlan, type ChangePlan } from '../planning/change-plan.js';
+import {
+  buildChangePlan,
+  type ChangePlan,
+  type DraftProductCreation,
+} from '../planning/change-plan.js';
+import type { ProductCreationPlan } from '../adapters/prestashop/product-creation-plan.js';
 import {
   approveChangePlan,
   calculateChangePlanApprovalBasisFingerprint,
@@ -272,6 +277,10 @@ function createMappedImport(input: MappingPreviewInput) {
 }
 
 export type ImportPreviewApiDependencies = {
+  productCreationDefaults?: Pick<
+    ProductCreationPlan,
+    'languageId' | 'shopId' | 'categoryId' | 'taxRulesGroupId'
+  >;
   loadMatchTargets?: () => Promise<{
     productsScanned: number;
     destinations: MatchTargetVariant[];
@@ -332,12 +341,80 @@ async function authoritativeConflictPreview(
   ]);
   return {
     decisions,
+    candidates: normalizedPreview.candidates,
     preview: buildConflictPreview({
       candidates: normalizedPreview.candidates,
       decisions,
       destinations,
     }),
   };
+}
+
+function creationSlug(value: string): string {
+  const slug = value
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('en-US')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 128)
+    .replace(/-+$/g, '');
+  return slug || 'nyt-produkt';
+}
+
+function draftProductCreations(
+  candidates: Awaited<
+    ReturnType<typeof authoritativeConflictPreview>
+  >['candidates'],
+  preview: Awaited<ReturnType<typeof authoritativeConflictPreview>>['preview'],
+  defaults: NonNullable<
+    ImportPreviewApiDependencies['productCreationDefaults']
+  >,
+): DraftProductCreation[] {
+  const candidatesByKey = new Map(
+    candidates.map((candidate) => [candidate.candidateKey, candidate]),
+  );
+  const selectedIndexes = new Map<string, number[]>();
+  for (const item of preview.items) {
+    if (item.status !== 'create-new') continue;
+    selectedIndexes.set(item.candidateKey, [
+      ...(selectedIndexes.get(item.candidateKey) ?? []),
+      item.sourceVariantIndex,
+    ]);
+  }
+
+  return [...selectedIndexes.entries()].map(
+    ([candidateKey, sourceVariantIndexes]) => {
+      const candidate = candidatesByKey.get(candidateKey);
+      if (!candidate) throw new Error('CHANGE_PLAN_CREATION_SOURCE_MISSING');
+      const variants = sourceVariantIndexes.map(
+        (index) => candidate.product.variants[index],
+      );
+      if (variants.some((variant) => !variant)) {
+        throw new Error('CHANGE_PLAN_CREATION_SOURCE_MISSING');
+      }
+      const reference =
+        candidate.product.mainReference ??
+        candidate.product.externalGroupReference ??
+        variants[0]?.supplierSku;
+      const name = candidate.product.name ?? variants[0]?.name ?? reference;
+      if (!reference || !name) {
+        throw new Error('CHANGE_PLAN_CREATION_FIELDS_MISSING');
+      }
+      return {
+        candidateKey,
+        sourceVariantIndexes,
+        plan: {
+          ...defaults,
+          productType:
+            sourceVariantIndexes.length > 1 ? 'combinations' : 'standard',
+          reference: reference.slice(0, 64),
+          name: name.slice(0, 128),
+          linkRewrite: creationSlug(name),
+        },
+      };
+    },
+  );
 }
 
 async function authoritativeChangePlan(
@@ -348,7 +425,7 @@ async function authoritativeChangePlan(
   if (!dependencies.listLatestConflictDecisions) {
     throw new Error('CHANGE_PLAN_PREVIEW_UNAVAILABLE');
   }
-  const { preview } = await authoritativeConflictPreview(
+  const { preview, candidates } = await authoritativeConflictPreview(
     input,
     actorUserId,
     dependencies,
@@ -367,22 +444,33 @@ async function authoritativeChangePlan(
         }))
       : [],
   );
+  const creationItems = preview.items.filter(
+    (item) => item.status === 'create-new',
+  );
+  if (creationItems.length > 0 && !dependencies.productCreationDefaults) {
+    throw new Error('CHANGE_PLAN_CREATION_DEFAULTS_UNAVAILABLE');
+  }
+  const creations = dependencies.productCreationDefaults
+    ? draftProductCreations(
+        candidates,
+        preview,
+        dependencies.productCreationDefaults,
+      )
+    : [];
   const plan: ChangePlan = buildChangePlan({
     planId: `plan-${randomUUID()}`,
     importRunId: input.importRunId,
     createdAt: new Date().toISOString(),
     comparisons,
     decisions,
-    creations: [],
+    creations,
     ignoredVariantKeys: preview.items
       .filter((item) => item.status === 'ignored')
       .map((item) => `${item.candidateKey}:${item.sourceVariantIndex}`),
   });
   return {
     plan,
-    excludedNewVariantCount: preview.items.filter(
-      (item) => item.status === 'create-new',
-    ).length,
+    excludedNewVariantCount: 0,
   };
 }
 
