@@ -112,7 +112,10 @@ try {
   const actionStartedAt = new Date(Date.now() + 2_000).toISOString();
   const actionCompletedAt = new Date(Date.now() + 3_000).toISOString();
   const completedAt = new Date(Date.now() + 4_000).toISOString();
-  const startContext = { startedAt };
+  const startContext = {
+    startedAt,
+    actorUserId: context.initiatedByUserId,
+  };
   await startStoredSyncRun(database, runId, startContext);
   await startStoredSyncRun(database, runId, startContext);
   const resultCommand = {

@@ -32,6 +32,7 @@ import {
   StoredSyncRunNotFoundError,
 } from './db/sync-run-lifecycle-repository.js';
 import { executeStoredDescriptionRun } from './synchronization/description-run-orchestrator.js';
+import { executeStoredProductCreateRun } from './synchronization/product-create-run-orchestrator.js';
 import {
   createSupplierMappingProfile,
   findSupplierMappingProfile,
@@ -163,13 +164,37 @@ const app = createApp({
         throw error;
       }
     },
-    executeRun: (runId, actorUserId) =>
-      executeStoredDescriptionRun({
+    executeRun: async (runId, actorUserId) => {
+      const actions = await database
+        .selectFrom('sync_run_actions')
+        .select('action_type')
+        .where('run_id', '=', runId)
+        .orderBy('action_index')
+        .execute();
+      if (
+        actions.length === 1 &&
+        actions[0]?.action_type === 'product-create'
+      ) {
+        if (!creationEnvironment.PRESTASHOP_PRODUCT_CREATE_ENABLED) {
+          throw new Error(
+            'Produktoprettelse er låst, indtil den særskilte live-verifikation er gennemført.',
+          );
+        }
+        return executeStoredProductCreateRun({
+          database,
+          connection: prestaShopConnection,
+          weightUnit: prestaShopEnvironment.PRESTASHOP_WEIGHT_UNIT,
+          runId,
+          actorUserId,
+        });
+      }
+      return executeStoredDescriptionRun({
         database,
         connection: prestaShopConnection,
         runId,
         actorUserId,
-      }),
+      });
+    },
   },
 });
 

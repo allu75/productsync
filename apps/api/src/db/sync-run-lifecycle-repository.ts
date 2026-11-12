@@ -19,6 +19,7 @@ export type StoredSyncRunProgress = {
   status: 'prepared' | 'running' | 'completed' | 'partially-failed' | 'failed';
   startedAt: string | null;
   completedAt: string | null;
+  startedByUserId: string | null;
   summary: {
     totalActions: number;
     pendingActions: number;
@@ -89,7 +90,13 @@ export async function readStoredSyncRunProgress(
   const [run, actions] = await Promise.all([
     database
       .selectFrom('sync_runs')
-      .select(['id', 'status', 'started_at', 'completed_at'])
+      .select([
+        'id',
+        'status',
+        'started_at',
+        'completed_at',
+        'started_by_user_id',
+      ])
       .where('id', '=', runId)
       .executeTakeFirst(),
     database
@@ -115,6 +122,7 @@ export async function readStoredSyncRunProgress(
     status: run.status as StoredSyncRunProgress['status'],
     startedAt: run.started_at?.toISOString() ?? null,
     completedAt: run.completed_at?.toISOString() ?? null,
+    startedByUserId: run.started_by_user_id,
     summary: countStatuses(actions.map((action) => action.status)),
   };
 }
@@ -165,7 +173,8 @@ export async function startStoredSyncRun(
     if (!row) throw new StoredSyncRunNotFoundError(runId);
     if (
       row.status === 'running' &&
-      timeEquals(row.started_at, context.startedAt)
+      timeEquals(row.started_at, context.startedAt) &&
+      row.started_by_user_id === context.actorUserId
     ) {
       return readStoredSyncRunProgress(transaction, runId);
     }
@@ -179,7 +188,11 @@ export async function startStoredSyncRun(
     const running = startSyncRun(prepared, context);
     const result = await transaction
       .updateTable('sync_runs')
-      .set({ status: 'running', started_at: new Date(running.startedAt) })
+      .set({
+        status: 'running',
+        started_at: new Date(running.startedAt),
+        started_by_user_id: context.actorUserId,
+      })
       .where('id', '=', runId)
       .where('status', '=', 'prepared')
       .executeTakeFirst();

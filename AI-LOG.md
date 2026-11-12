@@ -1204,3 +1204,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Executoren er med vilje endnu ikke koblet til administratorens startknap. Før live-aktivering skal udføreridentitet, orkestrering og en eksplicit live-test være på plads.
 - TypeScript-kontrol og lint bestod. De fulde Vitest-kørsler udføres i brugerens PowerShell på grund af den kendte Windows-begrænsning i Codex-miljøet.
 
+## Administratorstart og udføreridentitet
+
+- Synkroniseringskørsler registrerer nu både medarbejderen, der forberedte kørslen, og administratoren, der faktisk startede den.
+- Beskrivelsesorkestratoren kan derfor udføre en medarbejders forberedte kørsel uden at miste initiativtageren. En allerede kørende handling kan kun genoptages af den samme registrerede administrator.
+- En særskilt produktoprettelsesorkestrator validerer den gemte handling mod plan og godkendelse, starter kørslen, klassificerer resultatet og afslutter auditsporet gennem de eksisterende transaktionelle repositories.
+- Serveren vælger executor ud fra den gemte handlingstype. Produktoprettelse er fortsat låst som standard med `PRESTASHOP_PRODUCT_CREATE_ENABLED=false`, indtil migration og live-verifikation er gennemført.
+

@@ -51,7 +51,10 @@ function prepared(): PreparedSyncRun {
 }
 
 function running() {
-  return startSyncRun(prepared(), { startedAt: '2026-11-02T10:01:00Z' });
+  return startSyncRun(prepared(), {
+    startedAt: '2026-11-02T10:01:00Z',
+    actorUserId: 'admin-1',
+  });
 }
 
 function result(
@@ -90,7 +93,10 @@ describe('synchronization run lifecycle', () => {
 
   it('rejects a start time before preparation', () => {
     expect(() =>
-      startSyncRun(prepared(), { startedAt: '2026-11-02T09:59:59Z' }),
+      startSyncRun(prepared(), {
+        startedAt: '2026-11-02T09:59:59Z',
+        actorUserId: 'admin-1',
+      }),
     ).toThrow(SyncRunLifecycleError);
   });
 

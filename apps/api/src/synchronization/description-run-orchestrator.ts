@@ -176,8 +176,9 @@ export async function executeStoredDescriptionRun(input: {
       ]);
       if (
         !run ||
-        run.initiated_by_user_id !== input.actorUserId ||
         !['prepared', 'running'].includes(run.status) ||
+        (run.status === 'running' &&
+          run.started_by_user_id !== input.actorUserId) ||
         actions.length !== 1 ||
         actions[0]?.action_type !== 'field-update' ||
         !['pending', 'succeeded', 'blocked', 'failed'].includes(
@@ -216,7 +217,10 @@ export async function executeStoredDescriptionRun(input: {
       };
     },
     startRun: async (runId, startedAt) => {
-      await startStoredSyncRun(input.database, runId, { startedAt });
+      await startStoredSyncRun(input.database, runId, {
+        startedAt,
+        actorUserId: input.actorUserId,
+      });
     },
     executeUpdate: (executionInput) =>
       executeApprovedDescriptionUpdate({

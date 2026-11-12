@@ -16,6 +16,10 @@ const prestaShopCreationSpikeEnvironmentSchema =
     PRESTASHOP_TEST_SHOP_ID: z.coerce.number().int().positive(),
     PRESTASHOP_TEST_CATEGORY_ID: z.coerce.number().int().positive(),
     PRESTASHOP_TEST_TAX_RULES_GROUP_ID: z.coerce.number().int().nonnegative(),
+    PRESTASHOP_PRODUCT_CREATE_ENABLED: z
+      .enum(['true', 'false'])
+      .default('false')
+      .transform((value) => value === 'true'),
   });
 
 export type PrestaShopEnvironment = z.infer<typeof prestaShopEnvironmentSchema>;

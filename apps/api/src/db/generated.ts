@@ -121,6 +121,7 @@ export interface SyncRuns {
   prepared_at: Date;
   retry_of_run_id: string | null;
   started_at: Date | null;
+  started_by_user_id: string | null;
   status: string;
 }
 

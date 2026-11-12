@@ -827,6 +827,15 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At genlæse den oprindelige leverandørfil under synkronisering blev fravalgt, fordi filen ikke er et stabilt auditgrundlag. Automatisk oprettelse af nye globale PrestaShop-egenskaber blev fravalgt, fordi det udvider ændringens omfang og risiko.
 - **Konsekvens:** Executoren kan genkende en allerede korrekt oprettet restriktiv kladde og fortsætte uden dubletter. Den kobles ikke til live-starten, før administratorudførelse, auditidentitet og en særskilt live-test er på plads.
 
+## D-092 — Forbereder og udfører registreres separat
+
+- **Dato:** 2026-11-12
+- **Status:** Accepteret
+- **Beslutning:** En medarbejder må forberede en synkroniseringskørsel, mens kun en administrator må starte den. Kørslens initiativtager og faktiske udfører gemmes derfor som to separate identiteter. Produktoprettelsesorkestreringen er koblet til administratorstarten, men er låst som standard af `PRESTASHOP_PRODUCT_CREATE_ENABLED=false`.
+- **Begrundelse:** Den tidligere beskrivelsesorkestrering krævede, at initiativtageren også udførte kørslen. Det gjorde det umuligt at bevare både medarbejderens forberedelse og administratorens særskilte ansvar i auditsporet.
+- **Alternativer:** At overskrive initiativtageren med administratoren blev fravalgt, fordi medarbejderens handling så forsvinder fra auditsporet. At aktivere produktoprettelse direkte blev fravalgt, indtil migration og live-verifikation er gennemført.
+- **Konsekvens:** Starttidspunktet får en `started_by_user_id`, og genoptagelse af en kørende udførelse kræver samme administrator. Produktoprettelse kan først aktiveres eksplicit efter de resterende kontroller.
+
 ## Skabelon til næste beslutning
 
 ```markdown

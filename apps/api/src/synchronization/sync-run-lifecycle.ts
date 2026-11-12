@@ -4,7 +4,10 @@ import type { PreparedSyncAction, PreparedSyncRun } from './sync-run.js';
 const timestampSchema = z.iso.datetime({ offset: true });
 
 export const startSyncRunContextSchema = z
-  .object({ startedAt: timestampSchema })
+  .object({
+    startedAt: timestampSchema,
+    actorUserId: z.string().trim().min(1).max(128),
+  })
   .strict();
 
 export const recordSyncActionResultCommandSchema = z

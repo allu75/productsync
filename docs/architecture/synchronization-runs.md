@@ -99,7 +99,9 @@ Den isolerede produktoprettelsesexecutor accepterer foreløbig præcis ét kompl
 
 Produktet oprettes inaktivt, skjult, ikke-bestilbart og uden synlig pris. Produktet genlæses og sammenholdes med den godkendte plan, før kombinationer oprettes. Kombinationerne får nul prisforskel og verificeres efter hver skrivning. En eksisterende korrekt kladde eller kombination genbruges ved genforsøg, mens en eksisterende reference med andet indhold blokerer udførelsen.
 
-Executoren er endnu ikke koblet til HTTP-starten. Før live-aktivering kræves en orkestrator, der registrerer den faktiske administrator som udfører, klassificerer resultatet i kørselsloggen og er verificeret både simuleret og med en særskilt bekræftet live-test mod en inaktiv testkladde.
+Produktoprettelsen har nu en særskilt orkestrator bag den eksisterende administratorbeskyttede HTTP-start. Kørslens `initiated_by_user_id` bevarer medarbejderen, der forberedte den, mens `started_by_user_id` registrerer administratoren, der faktisk starter skrivningen. En kørende udførelse kan kun genoptages af samme administrator.
+
+Serveren vælger beskrivelses- eller produktoprettelsesexecutoren ud fra den persistente handlingstype; klienten kan ikke vælge executor. Produktoprettelse er dog fortsat låst som standard med `PRESTASHOP_PRODUCT_CREATE_ENABLED=false`. Den aktiveres først efter migration, simuleret ende-til-ende-kontrol og en særskilt bekræftet live-test mod en inaktiv testkladde.
 
 ## Afgrænsning
 
