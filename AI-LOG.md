@@ -1234,3 +1234,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Serveren kontrollerer `initiated_by_user_id` før valg af executor og returnerer ikke en fremmed kørsel til udførelse. Udføreridentiteten kommer fortsat fra den validerede session.
 - Administratorrollen bevarer brugeradministration. Fremtidige højrisikohandlinger skal klassificeres særskilt og kan kræve ekstra godkendelse uden at belaste det almindelige produktflow.
 
+## Risikobaseret teststrategi
+
+- Testindsatsen er samlet i P0 for risiko for forkerte writes, adgangsbrud, skjulte delvise fejl og dubletter; P1 for det komplette MVP-flow og kapacitet; samt P2 for supplerende funktioner.
+- Strategien adskiller enheds-, API-, browser-, database-, simulerede ende-til-ende-, live- og brugertests og fastlægger kvalitetsporte før commit, integration og live-skrivning.
+- De næste prioriterede huller er et samlet automatiseret happy path, delvis fejl med uafhængige handlinger, selektivt genforsøg, en deterministisk 7.500-posters kapacitetsmåling og en samlet credential-kontrol.
+

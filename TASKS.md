@@ -260,7 +260,7 @@
 - [x] Kobl produktoprettelsesexecutoren til planens ejers separate starttrin med tydelig udføreridentitet i auditsporet og en deaktiveret standardlås.
 - [x] Verificér produktoprettelsen ende-til-ende med rigtig MySQL-persistens og simulerede PrestaShop-operationer.
 - [x] Gennemfør en særskilt bekræftet live-test af produktoprettelsen som en inaktiv, restriktiv testkladde.
-- [ ] Definér teststrategi og prioriter de risikofyldte regler.
+- [x] Definér teststrategi og prioriter de risikofyldte regler.
 - [ ] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
 - [x] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.
 - [ ] Mål parsing og normalisering med mindst 7.500 repræsentative poster.

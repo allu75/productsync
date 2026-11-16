@@ -11,6 +11,8 @@ Matrixen forbinder problemformuleringen og de validerede krav med konkret eviden
 
 Matrixen er en testplan, indtil løsningen er implementeret. En test markeres først som bestået, når resultat og evidens er registreret.
 
+Den overordnede risikomodel, testlagene og de faste kvalitetsporte er beskrevet i `test-strategy.md`. Denne matrix er den konkrete scenarieliste under strategien.
+
 ## Statusmarkering
 
 - **Planlagt:** Scenariet og forventningen er defineret.
@@ -156,3 +158,4 @@ Testene skal forberedes sammen med de funktioner, de undersøger:
 | 2026-10-30 | Første matrix oprettet med 22 tekniske scenarier, 6 UX-opgaver, evidenskrav og foreløbig beståelseslogik. |
 | 2026-10-30 | Scenarier prioriteret som P0/P1/P2 og koblet til den foreslåede udviklingsrækkefølge. |
 | 2026-10-30 | Udviklingsrækkefølgen revideret: PrestaShop-risikoprototype samt login- og auditfundament placeres før det fulde importflow. |
+| 2026-11-16 | Risikoklasser, testlag, kvalitetsporte, fixturekrav og de næste P0/P1-huller samlet i en særskilt teststrategi. |
