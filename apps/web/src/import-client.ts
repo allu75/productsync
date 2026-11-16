@@ -33,6 +33,8 @@ export type StockStatus = 'available' | 'limited' | 'unavailable' | 'unknown';
 export type MappingPreview = {
   success: boolean;
   recordCount?: number;
+  readyRecordCount?: number;
+  invalidRecordCount?: number;
   fieldErrorCount?: number;
   profileIssues?: { message: string }[];
   profileDocument?: SupplierMappingProfileDocument;
@@ -108,6 +110,7 @@ export type MatchingPreview =
 
 export type NormalizedPreview = {
   candidateCount: number;
+  actionableCandidateCount?: number;
   issueCount: number;
   truncated: boolean;
   candidates: Array<{

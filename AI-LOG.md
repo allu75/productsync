@@ -1281,3 +1281,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - PrestaShop-fejlklassifikationerne bruger nu en fælles fixture for authentication, validation, not-found, rate limit og serverfejl. HTTP `400/422` har fået den særskilte, ikke-genforsøgelige type `validation`, og rå fejlsvar eksponeres ikke.
 - Typekontrollen og den fulde API-testsuite blev bekræftet med 64 beståede testfiler og 352 beståede tests. Ingen database- eller PrestaShop-skrivning blev udført.
 
+## Isolering af ugyldige poster
+
+- Et nyt versionsstyret CSV-fixture indeholder to uafhængige produktposter: én med ugyldig pris og én med en gyldig pris.
+- HTTP-integrationstesten bekræfter, at begge poster bevares i valideringsresultatet med henholdsvis `has-errors` og `ready`, mens kun den fejlfri kandidat fortsætter til produktmatch.
+- Fejlramte kandidater filtreres nu også fra den efterfølgende konfliktbehandling. Brugerfladen viser ved feltfejl, hvor mange poster der fortsat kan fortsætte.
+- API- og web-typekontrollen var grøn. Den samlede testkørsel bestod med API 65/353, web 9/41, contracts 2/2 og browser 4/4. Ingen database- eller PrestaShop-skrivning blev udført.
+

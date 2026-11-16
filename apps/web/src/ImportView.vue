@@ -2113,7 +2113,14 @@ onMounted(loadProfiles);
             {{ mappingPreview.fieldErrorCount ?? 0 }} feltfejl
           </p>
         </div>
-        <span class="status-badge is-active">Klar til næste trin</span>
+        <span class="status-badge is-active">
+          <template v-if="(mappingPreview.fieldErrorCount ?? 0) > 0">
+            {{ mappingPreview.readyRecordCount ?? 0 }}
+            {{ (mappingPreview.readyRecordCount ?? 0) === 1 ? 'post' : 'poster' }}
+            kan fortsætte
+          </template>
+          <template v-else>Klar til næste trin</template>
+        </span>
       </div>
       <p class="mapping-result-summary">
         <template v-if="(mappingPreview.fieldErrorCount ?? 0) === 0">

@@ -112,5 +112,7 @@ Den samlede credential-kontrol er nu implementeret. Den sender unikke markører 
 
 Stabile fixtures for ugyldig CSV/XML og klassificerede PrestaShop-fejl er nu implementeret. Filscenarierne testes gennem HTTP-importgrænsen og bekræfter både en forståelig `422`-fejl og nul PrestaShop-kald. Adapter-fixturen dækker authentication, validation, not-found, rate limit og serverfejl; timeout og netværksfejl dækkes fortsat uden rå svar eller credentials.
 
-1. Isolér ugyldige produkt- og variantposter, så uafhængige gyldige poster kan fortsætte.
+Postisolering er nu implementeret og testet med et versionsstyret CSV-fixture, der indeholder én ugyldig pris og én gyldig, uafhængig post. Begge poster vises i valideringsresultatet, mens kun den fejlfri kandidat fortsætter til produktmatch og konfliktbehandling.
+
+1. Evaluér den samlede løsning op imod problemformuleringen og succeskriterierne.
 

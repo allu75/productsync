@@ -320,6 +320,9 @@ async function authoritativeConflictPreview(
   if (!result.success || !normalizedPreview) {
     throw new Error('CONFLICT_PREVIEW_SOURCE_INVALID');
   }
+  const actionableCandidates = normalizedPreview.candidates.filter(
+    (candidate) => candidate.issues.length === 0,
+  );
   const decisions = await dependencies.listLatestMatchDecisions(
     input.importRunId,
     actorUserId,
@@ -341,9 +344,9 @@ async function authoritativeConflictPreview(
   ]);
   return {
     decisions,
-    candidates: normalizedPreview.candidates,
+    candidates: actionableCandidates,
     preview: buildConflictPreview({
-      candidates: normalizedPreview.candidates,
+      candidates: actionableCandidates,
       decisions,
       destinations,
     }),
@@ -579,9 +582,11 @@ export function createImportPreviewRouter(
           matchingPreview = {
             status: 'ready',
             productsScanned: targetIndex.productsScanned,
-            variants: normalizedPreview.candidates.flatMap((candidate) =>
-              matchCandidateVariants(candidate, targetIndex.destinations),
-            ),
+            variants: normalizedPreview.candidates
+              .filter((candidate) => candidate.issues.length === 0)
+              .flatMap((candidate) =>
+                matchCandidateVariants(candidate, targetIndex.destinations),
+              ),
             destinations: targetIndex.destinations.slice(
               0,
               MAX_MATCH_DESTINATIONS,
@@ -598,6 +603,12 @@ export function createImportPreviewRouter(
         mappingPreview: result.success
           ? {
               ...result,
+              readyRecordCount: result.records.filter(
+                (record) => record.status === 'ready',
+              ).length,
+              invalidRecordCount: result.records.filter(
+                (record) => record.status === 'has-errors',
+              ).length,
               records: result.records.slice(0, 5),
               profileDocument: {
                 source: temporaryProfile.source,
@@ -606,6 +617,9 @@ export function createImportPreviewRouter(
               },
               normalizedPreview: normalizedPreview && {
                 candidateCount: normalizedPreview.candidateCount,
+                actionableCandidateCount: normalizedPreview.candidates.filter(
+                  (candidate) => candidate.issues.length === 0,
+                ).length,
                 issueCount: normalizedPreview.issueCount,
                 candidates: normalizedPreview.candidates.slice(0, 20),
                 truncated: normalizedPreview.candidateCount > 20,
