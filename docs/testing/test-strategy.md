@@ -106,6 +106,7 @@ Scenariet med to uafhængige handlinger, bevaret succes og slutstatus `partially
 
 Det sikre genforsøg er nu implementeret. Det opretter en ny sammenkædet kørsel med kun `failed` eller `blocked` handlinger og afviser genforsøg af en vellykket eller endnu ikke afsluttet kørsel.
 
-1. Deterministisk kapacitetsmåling med mindst 7.500 poster.
-2. Samlet kontrol af, at credentials ikke optræder i HTTP-fejl, logs eller gemte auditdata.
+Den deterministiske kapacitetstest er nu implementeret med 7.500 genererede variantposter, 3.750 produktgrupper og ni repræsentative felter. Den kontrollerer optællinger samt første og sidste normaliserede variant uden database- eller PrestaShop-skrivning. På den lokale Windows-maskine med Node.js 24.22.2 og Vitest 5.0.5 tog selve behandlingen 408 ms, og testprocessens maksimale RSS var 229,8 MiB.
+
+1. Samlet kontrol af, at credentials ikke optræder i HTTP-fejl, logs eller gemte auditdata.
 

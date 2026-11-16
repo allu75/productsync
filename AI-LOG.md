@@ -1261,3 +1261,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Integrationstesten udvider scenariet med delvis fejl: den første handling forbliver gennemført, den anden genforsøges alene og afsluttes med succes i en ny sammenkædet kørsel.
 - Repositorykontrollen simulerer en fejlet handling og bekræfter, at det gemte genforsøg kun indeholder denne handling. Kontrollen udfører ingen PrestaShop-skrivning.
 
+## Deterministisk kapacitetsmåling
+
+- En ny integrationstest genererer 7.500 repræsentative CSV-poster deterministisk og fører dem gennem parsing, mapping, transformation, gruppering og normalisering.
+- Datasættet danner 3.750 produktgrupper med to varianter i hver og ni kildefelter for reference, identifikatorer, navn, egenskaber, pris, lagerstatus og vægt.
+- Testen kontrollerer alle optællinger samt første og sidste normaliserede variant, så tab eller afkortning ikke kan skjules af en vellykket afslutning.
+- Den endelige lokale Windows-måling med Node.js 24.22.2 og Vitest 5.0.5 behandlede alle 7.500 poster på 408 ms med 229,8 MiB maksimal RSS for testprocessen. Den fulde API-testsuite bestod med 62 testfiler og 348 tests. Ingen database- eller PrestaShop-skrivning blev udført.
+

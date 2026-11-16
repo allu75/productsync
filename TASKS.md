@@ -263,7 +263,7 @@
 - [x] Definér teststrategi og prioriter de risikofyldte regler.
 - [ ] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
 - [x] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.
-- [ ] Mål parsing og normalisering med mindst 7.500 repræsentative poster.
+- [x] Mål parsing og normalisering med mindst 7.500 repræsentative poster.
 - [x] Test et komplet happy path-forløb fra leverandør-CSV til afsluttet simuleret synkronisering.
 - [x] Test en delvist mislykket kørsel med bevaret succes for en uafhængig handling.
 - [x] Test et selektivt genforsøg, som ikke gentager allerede gennemførte handlinger.
