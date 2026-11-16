@@ -119,9 +119,9 @@ test('prepares and explicitly starts an approved synchronization', async ({
       contentType: 'application/json',
       body: JSON.stringify({
         user: {
-          userId: 'admin-1',
-          email: 'admin@example.com',
-          role: 'admin',
+          userId: 'operator-1',
+          email: 'operator@example.com',
+          role: 'operator',
         },
       }),
     });
@@ -155,7 +155,7 @@ test('prepares and explicitly starts an approved synchronization', async ({
           {
             runId: 'historic-run-1',
             planId: 'historic-plan-1',
-            initiatedByUserId: 'admin-1',
+            initiatedByUserId: 'operator-1',
             retryOfRunId: null,
             status: 'completed',
             preparedAt: '2026-11-05T12:00:00.000Z',
@@ -795,9 +795,7 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await expect(
     page.getByText('ProductSync har foreslået kolonnernes betydning'),
   ).toBeVisible();
-  await page
-    .getByText('Vis og ret alle 5 kolonner', { exact: true })
-    .click();
+  await page.getByText('Vis og ret alle 5 kolonner', { exact: true }).click();
   await expect(page.getByLabel('colour')).toHaveValue(
     'variant.attributeColour',
   );

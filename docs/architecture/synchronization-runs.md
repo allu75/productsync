@@ -83,7 +83,7 @@ Den udvidede MySQL-kontrol gennemførte originalens handling med status `succeed
 
 HTTP-flowet kræver en særskilt bekræftelse fra godkendelsens ejer. Klienten sender et stabilt request-id, som også bruges som run-id. Gentagelse med samme plan, bruger og request-id returnerer derfor den allerede forberedte kørsel, mens modstridende indhold afvises. Resultatet har kun status `prepared`: ingen handling startes, og PrestaShop ændres ikke.
 
-Start er et efterfølgende og separat administratortrin. UI'et kræver en ny bekræftelse, før det kalder udførelses-endpointet, og viser derefter den serverberegnede slutstatus samt antal gennemførte, blokerede og fejlede handlinger. Den eksisterende orkestrator bevarer friskhedskontrol, auditposter og den afgrænsede støtte til én verificeret beskrivelsesopdatering.
+Start er et efterfølgende og separat trin, som kørslens ejer selv kan udføre for de understøttede almindelige handlinger. UI'et kræver en ny bekræftelse, før det kalder udførelses-endpointet, og viser derefter den serverberegnede slutstatus samt antal gennemførte, blokerede og fejlede handlinger. Serveren kontrollerer ejerskabet og udleder udføreridentiteten fra sessionen. Den eksisterende orkestrator bevarer friskhedskontrol, auditposter og den afgrænsede støtte til én verificeret beskrivelsesopdatering.
 
 ## Personlig historik
 
@@ -99,11 +99,11 @@ Den isolerede produktoprettelsesexecutor accepterer foreløbig præcis ét kompl
 
 Produktet oprettes inaktivt, skjult, ikke-bestilbart og uden synlig pris. Produktet genlæses og sammenholdes med den godkendte plan, før kombinationer oprettes. Kombinationerne får nul prisforskel og verificeres efter hver skrivning. En eksisterende korrekt kladde eller kombination genbruges ved genforsøg, mens en eksisterende reference med andet indhold blokerer udførelsen.
 
-Produktoprettelsen har nu en særskilt orkestrator bag den eksisterende administratorbeskyttede HTTP-start. Kørslens `initiated_by_user_id` bevarer medarbejderen, der forberedte den, mens `started_by_user_id` registrerer administratoren, der faktisk starter skrivningen. En kørende udførelse kan kun genoptages af samme administrator.
+Produktoprettelsen har en særskilt orkestrator bag den ejerskabsbeskyttede HTTP-start. Kørslens `initiated_by_user_id` bevarer brugeren, der forberedte den, mens `started_by_user_id` registrerer samme sessionsvaliderede bruger som udfører. En kørende udførelse kan kun genoptages af samme bruger.
 
 Serveren vælger beskrivelses- eller produktoprettelsesexecutoren ud fra den persistente handlingstype; klienten kan ikke vælge executor. Produktoprettelse er dog fortsat låst som standard med `PRESTASHOP_PRODUCT_CREATE_ENABLED=false`. Den aktiveres først efter migration, simuleret ende-til-ende-kontrol og en særskilt bekræftet live-test mod en inaktiv testkladde.
 
-Kommandoen `npm.cmd run db:product-create-run-check -w @productsync/api` verificerer forløbet med rigtig MySQL-persistens og simulerede PrestaShop-operationer. Den gemmer midlertidigt plan, godkendelse, kørsel og handling, registrerer medarbejderen som initiativtager og en separat administrator som udfører, simulerer et restriktivt produkt med to kombinationer og kræver slutstatus `completed`.
+Kommandoen `npm.cmd run db:product-create-run-check -w @productsync/api` verificerer forløbet med rigtig MySQL-persistens og simulerede PrestaShop-operationer. Den gemmer midlertidigt plan, godkendelse, kørsel og handling, registrerer den sessionsvaliderede bruger som initiativtager og udfører, simulerer et restriktivt produkt med to kombinationer og kræver slutstatus `completed`.
 
 Kontrollen er gennemført med det forventede resultat. Den sletter sine egne midlertidige databaseposter og foretager ingen netværksanmodning eller live-skrivning til PrestaShop. Standardlåsen forbliver derfor slået til, indtil en særskilt live-test bekræftes og gennemføres.
 

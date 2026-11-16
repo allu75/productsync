@@ -165,6 +165,13 @@ const app = createApp({
       }
     },
     executeRun: async (runId, actorUserId) => {
+      const run = await database
+        .selectFrom('sync_runs')
+        .select('initiated_by_user_id')
+        .where('id', '=', runId)
+        .executeTakeFirst();
+      if (!run || run.initiated_by_user_id !== actorUserId) return null;
+
       const actions = await database
         .selectFrom('sync_run_actions')
         .select('action_type')

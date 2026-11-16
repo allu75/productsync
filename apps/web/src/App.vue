@@ -202,10 +202,7 @@ async function submitLogout() {
         @open-synchronizations="currentPage = 'synchronizations'"
       />
 
-      <SynchronizationsView
-        v-else-if="currentPage === 'synchronizations'"
-        :role="user.role"
-      />
+      <SynchronizationsView v-else-if="currentPage === 'synchronizations'" />
 
       <main v-else id="overview" class="dashboard">
         <p v-if="shellError" class="error-message" role="alert">

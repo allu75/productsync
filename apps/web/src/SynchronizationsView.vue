@@ -11,8 +11,6 @@ import {
   type SynchronizationHistoryItem,
 } from './synchronization-client.js';
 
-defineProps<{ role: 'admin' | 'operator' }>();
-
 const plans = ref<ApprovedChangePlanSummary[]>([]);
 const history = ref<SynchronizationHistoryItem[]>([]);
 const loading = ref(true);
@@ -177,9 +175,8 @@ async function confirmExecution(runId: string) {
                   >
                   <button
                     v-if="
-                      role === 'admin' &&
                       confirmingExecutionRunId !==
-                        preparedRun(plan.planId)?.runId
+                      preparedRun(plan.planId)?.runId
                     "
                     class="danger-button"
                     type="button"
@@ -192,9 +189,6 @@ async function confirmExecution(runId: string) {
                   >
                     Start synkronisering
                   </button>
-                  <small v-else-if="role !== 'admin'">
-                    Kun en administrator kan starte kørslen.
-                  </small>
                   <div
                     v-else
                     class="execution-confirmation"
@@ -294,7 +288,7 @@ async function confirmExecution(runId: string) {
         {{ executionError }}
       </p>
       <p class="safe-preview-note">
-        En kørsel starter kun efter administratorens særskilte bekræftelse.
+        Kun planens ejer kan starte kørslen efter en særskilt bekræftelse.
       </p>
     </section>
 

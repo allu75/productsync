@@ -187,9 +187,9 @@ describe('authentication HTTP API', () => {
     const authenticationApi: AuthenticationHttpDependencies = {
       login: vi.fn(),
       authenticate: vi.fn().mockResolvedValue({
-        userId: 'admin-from-session',
-        email: 'admin@example.com',
-        role: 'admin',
+        userId: 'operator-from-session',
+        email: 'operator@example.com',
+        role: 'operator',
       }),
       logout: vi.fn(),
       secureCookies: false,
@@ -223,6 +223,6 @@ describe('authentication HTTP API', () => {
     );
 
     expect(response.status).toBe(200);
-    expect(executeRun).toHaveBeenCalledWith('run-1', 'admin-from-session');
+    expect(executeRun).toHaveBeenCalledWith('run-1', 'operator-from-session');
   });
 });

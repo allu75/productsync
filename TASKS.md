@@ -210,7 +210,7 @@
 - [x] Tilføj eksplicit, auditérbar godkendelse af den viste ændringsplan uden at blande nye produkter ind i opdateringsflowet.
 - [x] Vis den indloggede brugers seneste godkendte planer i en skrivefri synkroniseringsoversigt.
 - [x] Lad godkendelsens ejer forberede en kørsel idempotent efter en særskilt bekræftelse uden at starte den.
-- [x] Lad en administrator starte en forberedt, understøttet kørsel efter en ny eksplicit bekræftelse og vis resultatet.
+- [x] Lad planens ejer starte sin forberedte, understøttede kørsel efter en ny eksplicit bekræftelse og vis resultatet.
 - [x] Design behandling af mange konflikter uden at miste overblik.
 - [x] Gennemfør en tidlig brugertest, registrér stop i trin 2 og omsæt fundet til en første UI-forenkling.
 - [ ] Gentest login, filvisning og kolonneforståelse med samme målgruppe.
@@ -257,7 +257,7 @@
 - [x] Medtag gemte "Opret som ny"-valg som restriktive produktoprettelser i den autoritative ændringsplan.
 - [x] Gem komplette variant-snapshots i produktoprettelseshandlinger, så en godkendt plan er selvbærende.
 - [x] Implementér en isoleret executor til restriktive produkter og kombinationer med egenskabs-preflight og efterverifikation.
-- [x] Kobl produktoprettelsesexecutoren til administratorens separate starttrin med tydelig udføreridentitet i auditsporet og en deaktiveret standardlås.
+- [x] Kobl produktoprettelsesexecutoren til planens ejers separate starttrin med tydelig udføreridentitet i auditsporet og en deaktiveret standardlås.
 - [x] Verificér produktoprettelsen ende-til-ende med rigtig MySQL-persistens og simulerede PrestaShop-operationer.
 - [x] Gennemfør en særskilt bekræftet live-test af produktoprettelsen som en inaktiv, restriktiv testkladde.
 - [ ] Definér teststrategi og prioriter de risikofyldte regler.

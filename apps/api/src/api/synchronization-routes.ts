@@ -37,7 +37,7 @@ export type SynchronizationApiDependencies = {
   executeRun: (
     runId: string,
     actorUserId: string,
-  ) => Promise<StoredSyncRunProgress>;
+  ) => Promise<StoredSyncRunProgress | null>;
 };
 
 function actorFrom(response: Parameters<RequestHandler>[1]) {
@@ -139,10 +139,6 @@ export function createSynchronizationRouter(
       response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
       return;
     }
-    if (actor.role !== 'admin') {
-      response.status(403).json({ code: 'ADMIN_ROLE_REQUIRED' });
-      return;
-    }
     const parsedId = identifierSchema.safeParse(request.params.runId);
     if (!parsedId.success) {
       response.status(400).json({ code: 'INVALID_RUN_ID' });
@@ -154,6 +150,10 @@ export function createSynchronizationRouter(
       return;
     }
     const run = await dependencies.executeRun(parsedId.data, actor.userId);
+    if (!run) {
+      response.status(404).json({ code: 'SYNC_RUN_NOT_FOUND' });
+      return;
+    }
     response.json({ run });
   });
 

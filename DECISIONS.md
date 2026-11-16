@@ -830,7 +830,7 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 ## D-092 — Forbereder og udfører registreres separat
 
 - **Dato:** 2026-11-12
-- **Status:** Accepteret
+- **Status:** Erstattet af D-094
 - **Beslutning:** En medarbejder må forberede en synkroniseringskørsel, mens kun en administrator må starte den. Kørslens initiativtager og faktiske udfører gemmes derfor som to separate identiteter. Produktoprettelsesorkestreringen er koblet til administratorstarten, men er låst som standard af `PRESTASHOP_PRODUCT_CREATE_ENABLED=false`.
 - **Begrundelse:** Den tidligere beskrivelsesorkestrering krævede, at initiativtageren også udførte kørslen. Det gjorde det umuligt at bevare både medarbejderens forberedelse og administratorens særskilte ansvar i auditsporet.
 - **Alternativer:** At overskrive initiativtageren med administratoren blev fravalgt, fordi medarbejderens handling så forsvinder fra auditsporet. At aktivere produktoprettelse direkte blev fravalgt, indtil migration og live-verifikation er gennemført.
@@ -844,6 +844,15 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Begrundelse:** Den første live-test oprettede produktet og én kombination, før et lovligt PrestaShop-svar uden `images` stoppede aflæsningen. En ny produktoprettelse eller ukontrolleret gentagelse ville kunne skabe dubletter, mens observerbar genoptagelse bevarer både sikkerhed og auditspor.
 - **Alternativer:** Sletning af den delvise kladde blev fravalgt som unødvendigt destruktiv. Et helt nyt produkt blev fravalgt, fordi den eksisterende kladde allerede matchede den godkendte plan. Genbrug af samme afsluttede run-id blev fravalgt, fordi kørselsresultatet skal forblive uforanderligt.
 - **Konsekvens:** Retry-valideringen accepterer en tidligere kørsel af samme plan, også når den er afsluttet. PrestaShop-svar med tomme toplister og kombinationer uden billedassociation normaliseres sikkert. Standardlåsen for almindelig produktoprettelse forbliver deaktiveret, selv om den særskilte live-kontrol er gennemført.
+
+## D-094 — Almindelige synkroniseringer kræver ejerskab frem for administratorrolle
+
+- **Dato:** 2026-11-16
+- **Status:** Accepteret
+- **Beslutning:** Den bruger, som har godkendt og forberedt en understøttet almindelig synkronisering, må selv starte den efter en ny eksplicit bekræftelse. Serveren kræver, at brugeren ejer kørslen, og registrerer den sessionsvaliderede identitet som udfører. Ekstra administratorgodkendelse reserveres til fremtidige handlinger, der klassificeres som højrisiko.
+- **Begrundelse:** I målgruppens mindre virksomheder vil obligatorisk dobbeltgodkendelse af alle varer skabe en flaskehals og ekstra ressourceforbrug. De nuværende handlinger er allerede begrænset af forhåndsvisning, godkendelse, friskhedskontrol, auditspor og restriktive standarder for nye produktkladder.
+- **Alternativer:** Obligatorisk administratorstart for alle synkroniseringer blev fravalgt som uproportional. At lade enhver autentificeret bruger starte enhver kørsel blev fravalgt, fordi det bryder personligt ansvar og adgangsafgrænsning.
+- **Konsekvens:** Godkendelse og start forbliver to adskilte handlinger, men kan udføres af samme person. En bruger kan ikke starte en anden brugers kørsel ved at kende dens id. Administratorrollen bevarer brugeradministration, mens en senere risikomodel skal definere konkrete tærskler for handlinger, der kræver ekstra godkendelse.
 
 ## Skabelon til næste beslutning
 

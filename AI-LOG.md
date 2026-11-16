@@ -1227,3 +1227,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - En ny eksplicit godkendt retry-kørsel genbrugte samme plan, produkt og allerede verificerede blå kombination og oprettede kun den manglende røde kombination. Retry-relationen til den fejlede kørsel er bevaret.
 - Den afsluttende skrivefri kontrol bekræftede ét produkt med to kombinationer og lager nul. API-testsuiten bestod med 59 testfiler og 342 tests før genoptagelsen. Standardlåsen for almindelig live-produktoprettelse forbliver deaktiveret.
 
+## Risikobaseret start af almindelige synkroniseringer
+
+- Den obligatoriske administratorstart er erstattet af en ejerskabsregel for de aktuelt understøttede almindelige synkroniseringer.
+- Planens ejer kan efter forberedelse starte sin egen kørsel gennem en ny eksplicit bekræftelse. Godkendelse og udførelse er fortsat to adskilte handlinger.
+- Serveren kontrollerer `initiated_by_user_id` før valg af executor og returnerer ikke en fremmed kørsel til udførelse. Udføreridentiteten kommer fortsat fra den validerede session.
+- Administratorrollen bevarer brugeradministration. Fremtidige højrisikohandlinger skal klassificeres særskilt og kan kræve ekstra godkendelse uden at belaste det almindelige produktflow.
+

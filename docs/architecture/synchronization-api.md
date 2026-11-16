@@ -11,13 +11,13 @@ Alle endpoints kræver en autentificeret serverkontekst:
 - `GET /api/change-plans/:planId` returnerer en gemt og runtime-valideret ændringsplan.
 - `POST /api/change-plans/:planId/prepare` kræver den strikte body `{ "confirm": true, "requestId": "<uuid>" }` og opretter idempotent en kørsel med status `prepared` for godkendelsens ejer.
 - `GET /api/sync-runs/:runId` returnerer kørselsstatus og resultatoptælling.
-- `POST /api/sync-runs/:runId/execute` kræver administratorrollen samt den strikte body `{ "confirm": true }` og starter den afgrænsede beskrivelsesorkestrering.
+- `POST /api/sync-runs/:runId/execute` kræver, at den autentificerede bruger ejer den forberedte kørsel, samt den strikte body `{ "confirm": true }`. Endpointet starter den understøttede orkestrering uden at acceptere en brugeridentitet fra klienten.
 
-En operatør kan læse plan og resultat, men kan ikke udføre kørslen. Bruger-id i body eller en vilkårlig HTTP-header anvendes ikke som identitet. Udførelsen modtager kun bruger-id fra autentificeringsmiddleware og kontrollerer, at det stemmer med kørslens serverlagrede initiativtager.
+En operatør kan læse sine planer og resultater og udføre sin egen forberedte kørsel. Bruger-id i body eller en vilkårlig HTTP-header anvendes ikke som identitet. Udførelsen modtager kun bruger-id fra autentificeringsmiddleware og kontrollerer, at det stemmer med kørslens serverlagrede initiativtager.
 
 Forberedelses-endpointet udleder ligeledes brugeridentiteten fra sessionen og skjuler planer, som ikke tilhører den aktuelle bruger. Request-id'et bliver kørslens stabile id, så samme bekræftelse kan gentages sikkert. Endpointet starter ikke kørslen og foretager ingen PrestaShop-skrivning.
 
-Vue-klienten holder forberedelse og udførelse adskilt. Efter en skrivefri forberedelse får kun administratoren handlingen **Start synkronisering**. Den åbner endnu en bekræftelse, som udtrykkeligt oplyser, at godkendte ændringer nu udføres mod PrestaShop. Resultatet vises som antal gennemførte og ikke-gennemførte handlinger.
+Vue-klienten holder forberedelse og udførelse adskilt. Efter en skrivefri forberedelse får planens ejer handlingen **Start synkronisering**. Den åbner endnu en bekræftelse, som udtrykkeligt oplyser, at godkendte ændringer nu udføres mod PrestaShop. Resultatet vises som antal gennemførte og ikke-gennemførte handlinger. En bruger kan ikke starte en anden brugers kørsel ved at kende dens id.
 
 ## Fejlgrænse
 

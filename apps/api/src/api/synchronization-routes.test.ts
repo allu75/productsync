@@ -220,7 +220,7 @@ describe('synchronization HTTP API', () => {
     expect(dependencies.executeRun).not.toHaveBeenCalled();
   });
 
-  it('refuses execution by an operator', async () => {
+  it('lets an authenticated operator execute their prepared run', async () => {
     const { baseUrl, dependencies } = await startApi({
       actor: { userId: 'operator-1', role: 'operator' },
     });
@@ -229,8 +229,22 @@ describe('synchronization HTTP API', () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ confirm: true }),
     });
-    expect(response.status).toBe(403);
-    expect(dependencies.executeRun).not.toHaveBeenCalled();
+    expect(response.status).toBe(200);
+    expect(dependencies.executeRun).toHaveBeenCalledWith('run-1', 'operator-1');
+  });
+
+  it('hides a run that is not owned by the authenticated actor', async () => {
+    const { baseUrl, dependencies } = await startApi({
+      dependencies: { executeRun: vi.fn().mockResolvedValue(null) },
+      actor: { userId: 'operator-1', role: 'operator' },
+    });
+    const response = await fetch(`${baseUrl}/api/sync-runs/run-2/execute`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: true }),
+    });
+    expect(response.status).toBe(404);
+    expect(dependencies.executeRun).toHaveBeenCalledWith('run-2', 'operator-1');
   });
 
   it('requires explicit execution confirmation', async () => {
@@ -246,7 +260,7 @@ describe('synchronization HTTP API', () => {
     expect(dependencies.executeRun).not.toHaveBeenCalled();
   });
 
-  it('uses the authenticated administrator identity for execution', async () => {
+  it('uses the authenticated actor identity for execution', async () => {
     const { baseUrl, dependencies } = await startApi({
       actor: { userId: 'admin-1', role: 'admin' },
     });
