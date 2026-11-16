@@ -17,7 +17,10 @@ const combinationResponseSchema = z.object({
         product_option_values: z.array(
           z.object({ id: z.number().int().positive() }),
         ),
-        images: z.array(z.object({ id: z.number().int().positive() })),
+        images: z
+          .array(z.object({ id: z.number().int().positive() }))
+          .optional()
+          .default([]),
       }),
     }),
   ),
@@ -188,7 +191,11 @@ export async function listProductVariants(
   const combinations = combinationResponseSchema.safeParse(
     normalizedCombinationResult,
   );
-  const stocks = stockResponseSchema.safeParse(stockResult);
+  const normalizedStockResult =
+    Array.isArray(stockResult) && stockResult.length === 0
+      ? { stock_availables: [] }
+      : stockResult;
+  const stocks = stockResponseSchema.safeParse(normalizedStockResult);
 
   if (!combinations.success || !stocks.success) {
     throw new Error(

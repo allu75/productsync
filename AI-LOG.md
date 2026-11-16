@@ -1219,3 +1219,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Kørsel `product-create-run-check-1794515914591` sluttede som `completed` med én vellykket handling. Diagnoseposterne blev derefter slettet, og ingen live PrestaShop-skrivning blev udført.
 - Live-produktoprettelse er fortsat låst med `PRESTASHOP_PRODUCT_CREATE_ENABLED=false`.
 
+## Bekræftet live-produktoprettelse og kontrolleret genoptagelse
+
+- Skrive-API-nøglen blev først verificeret skrivefrit mod PrestaShop 9.2.1 og 25 variantegenskabsværdier. Den første afvisning skyldtes manglende GET-rettigheder til variantressourcerne og blev løst uden skrivning.
+- Den eksplicit godkendte live-kørsel oprettede produkt 22 som inaktivt, skjult, ikke-bestillingsbart og uden synlig pris samt den første kombination. Kørslens auditresultat blev `failed`, fordi PrestaShop udelod `images` fra en kombination uden billeder.
+- En skrivefri diagnose viste den præcise deltilstand. Variantadapteren normaliserer nu tomme topniveau-arrays og manglende billedassociationer, dækket af regressionstests.
+- En ny eksplicit godkendt retry-kørsel genbrugte samme plan, produkt og allerede verificerede blå kombination og oprettede kun den manglende røde kombination. Retry-relationen til den fejlede kørsel er bevaret.
+- Den afsluttende skrivefri kontrol bekræftede ét produkt med to kombinationer og lager nul. API-testsuiten bestod med 59 testfiler og 342 tests før genoptagelsen. Standardlåsen for almindelig live-produktoprettelse forbliver deaktiveret.
+

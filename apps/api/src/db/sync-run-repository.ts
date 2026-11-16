@@ -212,11 +212,12 @@ export async function createPreparedSyncRun(
       throw new ApprovedChangePlanNotFoundError(planId);
     }
     if (context.retryOfRunId) {
-      const previous = await findPreparedSyncRun(
-        transaction,
-        context.retryOfRunId,
-      );
-      if (!previous || previous.planId !== planId) {
+      const previous = await transaction
+        .selectFrom('sync_runs')
+        .select(['id', 'plan_id'])
+        .where('id', '=', context.retryOfRunId)
+        .executeTakeFirst();
+      if (!previous || previous.plan_id !== planId) {
         throw new SyncRunPersistenceConflictError(
           'Retry-kørslen refererer ikke til en tidligere kørsel af samme plan.',
         );

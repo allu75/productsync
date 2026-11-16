@@ -97,6 +97,66 @@ describe('listProductVariants', () => {
     ).toBe(true);
   });
 
+  it('treats omitted combination images as an empty list', async () => {
+    const fetchImplementation = vi.fn<typeof fetch>(async (input) => {
+      const url = new URL(input.toString());
+
+      if (url.pathname === '/api/combinations/') {
+        return Response.json({
+          combinations: [
+            {
+              id: 40,
+              id_product: 22,
+              reference: 'PRODUCTSYNC-LIVE-BLUE',
+              ean13: '',
+              price: '0.000000',
+              weight: '0.780000',
+              associations: {
+                product_option_values: [{ id: 2 }, { id: 14 }],
+              },
+            },
+          ],
+        });
+      }
+      if (url.pathname === '/api/stock_availables/') {
+        return Response.json({
+          stock_availables: [
+            { id_product_attribute: 0, quantity: 0 },
+            { id_product_attribute: 40, quantity: 0 },
+          ],
+        });
+      }
+      if (url.pathname === '/api/product_option_values/') {
+        return Response.json({
+          product_option_values: [
+            { id: 2, id_attribute_group: 1, name: 'M' },
+            { id: 14, id_attribute_group: 2, name: 'Blue' },
+          ],
+        });
+      }
+      if (url.pathname === '/api/product_options/') {
+        return Response.json({
+          product_options: [
+            { id: 1, name: 'Size' },
+            { id: 2, name: 'Color' },
+          ],
+        });
+      }
+      return new Response('', { status: 404 });
+    });
+
+    await expect(
+      listProductVariants(connection, 22, fetchImplementation),
+    ).resolves.toEqual([
+      expect.objectContaining({
+        id: 40,
+        productId: 22,
+        imageIds: [],
+        quantity: 0,
+      }),
+    ]);
+  });
+
   it('rejects invalid product ids before making requests', async () => {
     const fetchImplementation = vi.fn<typeof fetch>();
 
@@ -106,16 +166,14 @@ describe('listProductVariants', () => {
     expect(fetchImplementation).not.toHaveBeenCalled();
   });
 
-  it('treats an empty top-level combination array as no variants', async () => {
+  it('treats empty top-level combination and stock arrays as no variants', async () => {
     const fetchImplementation = vi.fn<typeof fetch>(async (input) => {
       const url = new URL(input.toString());
       if (url.pathname === '/api/combinations/') {
         return Response.json([]);
       }
       if (url.pathname === '/api/stock_availables/') {
-        return Response.json({
-          stock_availables: [{ id_product_attribute: 0, quantity: 12 }],
-        });
+        return Response.json([]);
       }
       return new Response('', { status: 404 });
     });

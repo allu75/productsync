@@ -836,6 +836,15 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** At overskrive initiativtageren med administratoren blev fravalgt, fordi medarbejderens handling så forsvinder fra auditsporet. At aktivere produktoprettelse direkte blev fravalgt, indtil migration og live-verifikation er gennemført.
 - **Konsekvens:** Starttidspunktet får en `started_by_user_id`, og genoptagelse af en kørende udførelse kræver samme administrator. Produktoprettelse kan først aktiveres eksplicit efter de resterende kontroller.
 
+## D-093 — Delvist oprettede restriktive kladder genoptages observerbart
+
+- **Dato:** 2026-11-16
+- **Status:** Accepteret
+- **Beslutning:** Et genforsøg får et nyt run-id og refererer til den afsluttede fejlede kørsel af samme godkendte plan. Executoren genlæser den eksisterende restriktive kladde og dens kombinationer, genbruger allerede verificerede dele og opretter kun manglende kombinationer.
+- **Begrundelse:** Den første live-test oprettede produktet og én kombination, før et lovligt PrestaShop-svar uden `images` stoppede aflæsningen. En ny produktoprettelse eller ukontrolleret gentagelse ville kunne skabe dubletter, mens observerbar genoptagelse bevarer både sikkerhed og auditspor.
+- **Alternativer:** Sletning af den delvise kladde blev fravalgt som unødvendigt destruktiv. Et helt nyt produkt blev fravalgt, fordi den eksisterende kladde allerede matchede den godkendte plan. Genbrug af samme afsluttede run-id blev fravalgt, fordi kørselsresultatet skal forblive uforanderligt.
+- **Konsekvens:** Retry-valideringen accepterer en tidligere kørsel af samme plan, også når den er afsluttet. PrestaShop-svar med tomme toplister og kombinationer uden billedassociation normaliseres sikkert. Standardlåsen for almindelig produktoprettelse forbliver deaktiveret, selv om den særskilte live-kontrol er gennemført.
+
 ## Skabelon til næste beslutning
 
 ```markdown

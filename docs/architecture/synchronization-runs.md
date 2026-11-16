@@ -107,6 +107,16 @@ Kommandoen `npm.cmd run db:product-create-run-check -w @productsync/api` verific
 
 Kontrollen er gennemført med det forventede resultat. Den sletter sine egne midlertidige databaseposter og foretager ingen netværksanmodning eller live-skrivning til PrestaShop. Standardlåsen forbliver derfor slået til, indtil en særskilt live-test bekræftes og gennemføres.
 
+## Bekræftet live-test af restriktiv produktoprettelse
+
+Den særskilte live-kontrol kræver både et eksplicit kommandoflag og en aktiv ProductSync-administrator. Skrivenøglen blev først kontrolleret skrivefrit mod PrestaShop-versionen og de eksisterende variantegenskaber. De nødvendige afgrænsede rettigheder er læsning af produkter, kombinationer, egenskabsgrupper, egenskabsværdier og lager samt oprettelse af produkter og kombinationer.
+
+Den første udførelse oprettede produkt 22 som inaktivt, skjult, ikke-bestillingsbart og uden synlig pris. Den oprettede derefter den første kombination, men PrestaShop 9.2.1 udelod den tomme `images`-association i JSON-svaret. ProductSync klassificerede derfor kørslen som fejlet og foretog ingen automatisk gentagelse. En skrivefri diagnose bekræftede den præcise deltilstand, før videre handling blev godkendt.
+
+Adapteren behandler nu tomme topniveau-arrays som tomme ressourcekollektioner og en udeladt billedassociation som en tom billedliste. En ny retry-kørsel refererede til den fejlede kørsel og genbrugte den samme godkendte plan. Executoren fandt produktet og den allerede korrekte første kombination og oprettede kun den manglende anden kombination.
+
+Den afsluttende skrivefri kontrol bekræftede præcis ét produkt med reference `PRODUCTSYNC-LIVE-1794830092882`, produkt-id 22, restriktive sikkerhedsindstillinger, to kombinationer og lagerantal nul. Den oprindelige fejlede kørsel og den vellykkede retry er begge bevaret i auditsporet. Den almindelige serverlås `PRESTASHOP_PRODUCT_CREATE_ENABLED=false` forbliver standard, så live-testen aktiverer ikke automatisk produktoprettelse i brugerfladen.
+
 ## Afgrænsning
 
 Repositorylaget gemmer nu en forberedt kørsel og alle dens handlinger i én transaktion. Det indlæser udelukkende den validerede plan og godkendelse fra databasen; en klientkopi kan derfor ikke bruges som skrivegrundlag. Gentagelse med samme run-id og identisk indhold er idempotent, mens andet indhold afvises. En retry får et nyt run-id og skal referere til en eksisterende kørsel af samme plan.
