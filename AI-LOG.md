@@ -1274,3 +1274,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Testen kontrollerer samlet, at markørerne ikke optræder i klientens HTTP-svar, den klassificerede adapterfejl, konsollogs eller det auditresultat, som sendes videre til databaselaget.
 - Den kontrollerer også, at sessionens hash ikke eksponeres. Forløbet udfører ingen database- eller PrestaShop-skrivning. Den fulde API-testsuite blev bekræftet med 63 beståede testfiler og 349 beståede tests.
 
+## Stabile fejl-fixtures
+
+- Syntaktisk ugyldig CSV og XML er flyttet til små, anonymiserede og versionsstyrede fixtures.
+- En ny integrationstest sender begge filer gennem HTTP-importgrænsen, forventer en forståelig `422`-fejl med den specifikke parserkode og bekræfter, at PrestaShop ikke kontaktes.
+- PrestaShop-fejlklassifikationerne bruger nu en fælles fixture for authentication, validation, not-found, rate limit og serverfejl. HTTP `400/422` har fået den særskilte, ikke-genforsøgelige type `validation`, og rå fejlsvar eksponeres ikke.
+- Typekontrollen og den fulde API-testsuite blev bekræftet med 64 beståede testfiler og 352 beståede tests. Ingen database- eller PrestaShop-skrivning blev udført.
+

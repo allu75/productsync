@@ -2,6 +2,7 @@ import type { PrestaShopCredentials } from './client.js';
 
 export type PrestaShopErrorKind =
   | 'authentication'
+  | 'validation'
   | 'not_found'
   | 'rate_limited'
   | 'server'
@@ -33,6 +34,15 @@ function errorForStatus(status: number): PrestaShopRequestError {
     return new PrestaShopRequestError(
       'PrestaShop afviste API-adgangen.',
       'authentication',
+      false,
+      status,
+    );
+  }
+
+  if (status === 400 || status === 422) {
+    return new PrestaShopRequestError(
+      'PrestaShop afviste de sendte data.',
+      'validation',
       false,
       status,
     );

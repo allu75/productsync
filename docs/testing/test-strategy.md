@@ -110,5 +110,7 @@ Den deterministiske kapacitetstest er nu implementeret med 7.500 genererede vari
 
 Den samlede credential-kontrol er nu implementeret. Den sender unikke markører for password, PrestaShop-API-nøgle og sessionstoken gennem rå interne fejl og kontrollerer, at de ikke optræder i det generiske HTTP-svar, adapterfejlen, logoutputtet eller auditresultatet, der sendes til databaselaget.
 
-1. Stabile fixtures for ugyldig CSV/XML samt klassificerede PrestaShop-fejl.
+Stabile fixtures for ugyldig CSV/XML og klassificerede PrestaShop-fejl er nu implementeret. Filscenarierne testes gennem HTTP-importgrænsen og bekræfter både en forståelig `422`-fejl og nul PrestaShop-kald. Adapter-fixturen dækker authentication, validation, not-found, rate limit og serverfejl; timeout og netværksfejl dækkes fortsat uden rå svar eller credentials.
+
+1. Isolér ugyldige produkt- og variantposter, så uafhængige gyldige poster kan fortsætte.
 

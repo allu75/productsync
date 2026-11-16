@@ -1,0 +1,32 @@
+[
+  {
+    "status": 401,
+    "kind": "authentication",
+    "retryable": false,
+    "message": "PrestaShop afviste API-adgangen."
+  },
+  {
+    "status": 422,
+    "kind": "validation",
+    "retryable": false,
+    "message": "PrestaShop afviste de sendte data."
+  },
+  {
+    "status": 404,
+    "kind": "not_found",
+    "retryable": false,
+    "message": "PrestaShop-ressourcen blev ikke fundet."
+  },
+  {
+    "status": 429,
+    "kind": "rate_limited",
+    "retryable": true,
+    "message": "PrestaShop begrænsede antallet af forespørgsler."
+  },
+  {
+    "status": 503,
+    "kind": "server",
+    "retryable": true,
+    "message": "PrestaShop havde en midlertidig serverfejl."
+  }
+]

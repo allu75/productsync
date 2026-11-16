@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { PrestaShopRequestError, requestPrestaShop } from './request.js';
 
@@ -6,22 +7,42 @@ const connection = {
   apiKey: 'A'.repeat(32),
 };
 const url = new URL('/api/products/', connection.baseUrl);
+const errorCases = JSON.parse(
+  readFileSync(
+    new URL(
+      '../../integration/fixtures/prestashop-error-cases.json',
+      import.meta.url,
+    ),
+    'utf8',
+  ),
+) as Array<{
+  status: number;
+  kind: string;
+  retryable: boolean;
+  message: string;
+}>;
 
 describe('requestPrestaShop', () => {
-  it.each([
-    [401, 'authentication', false],
-    [404, 'not_found', false],
-    [429, 'rate_limited', true],
-    [503, 'server', true],
-  ] as const)('classifies HTTP %i as %s', async (status, kind, retryable) => {
-    const fetchImplementation = vi
-      .fn<typeof fetch>()
-      .mockResolvedValue(new Response('', { status }));
+  it.each(errorCases)(
+    'classifies HTTP $status as $kind without exposing the raw response',
+    async ({ status, kind, retryable, message }) => {
+      const fetchImplementation = vi
+        .fn<typeof fetch>()
+        .mockResolvedValue(
+          new Response('credential=RAW_RESPONSE_MUST_NOT_LEAK', { status }),
+        );
 
-    await expect(
-      requestPrestaShop(connection, url, {}, fetchImplementation),
-    ).rejects.toMatchObject({ status, kind, retryable });
-  });
+      const error = await requestPrestaShop(
+        connection,
+        url,
+        {},
+        fetchImplementation,
+      ).catch((caught: unknown) => caught);
+
+      expect(error).toMatchObject({ status, kind, retryable, message });
+      expect(String(error)).not.toContain('RAW_RESPONSE_MUST_NOT_LEAK');
+    },
+  );
 
   it('classifies an aborted request as a retryable timeout', async () => {
     const fetchImplementation = vi.fn<typeof fetch>((_input, init) => {
