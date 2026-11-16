@@ -114,5 +114,7 @@ Stabile fixtures for ugyldig CSV/XML og klassificerede PrestaShop-fejl er nu imp
 
 Postisolering er nu implementeret og testet med et versionsstyret CSV-fixture, der indeholder én ugyldig pris og én gyldig, uafhængig post. Begge poster vises i valideringsresultatet, mens kun den fejlfri kandidat fortsætter til produktmatch og konfliktbehandling.
 
-1. Evaluér den samlede løsning op imod problemformuleringen og succeskriterierne.
+Den foreløbige MVP-evaluering er nu samlet i `mvp-evaluation.md`. Den vurderer alle tre dele af problemformuleringen som delvist opfyldt og adskiller dokumenterede resultater fra åbne evidenshuller.
+
+1. Sammenhold en godkendt flerhandlingsplan med præcis de udførte adapterkald.
 

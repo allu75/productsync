@@ -270,6 +270,8 @@
 - [x] Kontrollér samlet, at credentials ikke optræder i HTTP-fejl, logs eller auditdata.
 - [ ] Test ugyldige filer, netværksfejl, konflikter og delvist mislykkede kørsler.
 - [ ] Evaluér løsningen op imod problemformuleringen og succeskriterierne.
+  - [x] Udarbejd en foreløbig evidensbaseret MVP-evaluering med tydelige begrænsninger og resterende huller.
+  - [ ] Luk de prioriterede evidenshuller og skriv den endelige vurdering.
 - [ ] Klargør demo, rapportbilag og reproducerbar installationsvejledning.
 
 ## Færdig
