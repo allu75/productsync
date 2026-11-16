@@ -264,7 +264,7 @@
 - [ ] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
 - [x] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.
 - [ ] Mål parsing og normalisering med mindst 7.500 repræsentative poster.
-- [ ] Test et komplet happy path-forløb.
+- [x] Test et komplet happy path-forløb fra leverandør-CSV til afsluttet simuleret synkronisering.
 - [ ] Test ugyldige filer, netværksfejl, konflikter og delvist mislykkede kørsler.
 - [ ] Evaluér løsningen op imod problemformuleringen og succeskriterierne.
 - [ ] Klargør demo, rapportbilag og reproducerbar installationsvejledning.

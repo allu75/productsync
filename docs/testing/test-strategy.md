@@ -100,9 +100,10 @@ Automatiserede tests skal navngives efter den regel, de beviser. Matrixens scena
 
 ## Næste prioriterede huller
 
-1. Et samlet automatiseret happy path fra fixture til afsluttet simuleret kørsel.
-2. En kørsel med mindst to uafhængige handlinger, hvor én fejler og slutstatus bliver `partially-failed`.
-3. Et sikkert genforsøg, som kun udfører den fejlede eller ikke-udførte handling.
-4. Deterministisk kapacitetsmåling med mindst 7.500 poster.
-5. Samlet kontrol af, at credentials ikke optræder i HTTP-fejl, logs eller gemte auditdata.
+Det samlede automatiserede happy path fra leverandør-CSV til afsluttet simuleret kørsel er nu implementeret.
+
+1. En kørsel med mindst to uafhængige handlinger, hvor én fejler og slutstatus bliver `partially-failed`.
+2. Et sikkert genforsøg, som kun udfører den fejlede eller ikke-udførte handling.
+3. Deterministisk kapacitetsmåling med mindst 7.500 poster.
+4. Samlet kontrol af, at credentials ikke optræder i HTTP-fejl, logs eller gemte auditdata.
 
