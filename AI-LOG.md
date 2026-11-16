@@ -1254,3 +1254,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Slutstatus bliver `partially-failed`, og testen bekræfter, at den første succes og begge handlingers snapshots bevares uændret i auditsporet.
 - Ingen database- eller PrestaShop-skrivning udføres. Den fulde API-testsuite blev bekræftet med 61 beståede testfiler og 345 beståede tests.
 
+## Selektivt og sikkert genforsøg
+
+- Et genforsøg kan nu kun oprettes fra en afsluttet kørsel med status `failed` eller `partially-failed` og skal bruge samme godkendte plan.
+- Den nye kørsel indeholder kun handlinger, der sluttede som `failed` eller `blocked`. Handlinger med status `succeeded` kopieres ikke og kan derfor ikke udføres igen ved en fejl.
+- Integrationstesten udvider scenariet med delvis fejl: den første handling forbliver gennemført, den anden genforsøges alene og afsluttes med succes i en ny sammenkædet kørsel.
+- Repositorykontrollen simulerer en fejlet handling og bekræfter, at det gemte genforsøg kun indeholder denne handling. Kontrollen udfører ingen PrestaShop-skrivning.
+

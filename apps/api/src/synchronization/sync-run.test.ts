@@ -3,7 +3,11 @@ import { compareField } from '../conflicts/field-comparison.js';
 import { recordConflictDecision } from '../conflicts/conflict-decision.js';
 import { approveChangePlan } from '../planning/change-plan-approval.js';
 import { buildChangePlan } from '../planning/change-plan.js';
-import { prepareSyncRun, SyncRunPreparationError } from './sync-run.js';
+import {
+  prepareSelectiveRetrySyncRun,
+  prepareSyncRun,
+  SyncRunPreparationError,
+} from './sync-run.js';
 
 function approvedPlan() {
   const comparison = compareField({
@@ -145,6 +149,74 @@ describe('prepareSyncRun', () => {
 
     expect(run.retryOfRunId).toBe('sync-1');
     expect(run.actions).toHaveLength(2);
+  });
+
+  it('prepares a selective retry with only failed or blocked actions', () => {
+    const { plan, approval } = approvedPlan();
+    const run = prepareSelectiveRetrySyncRun(
+      plan,
+      approval,
+      {
+        runId: 'sync-1',
+        status: 'partially-failed',
+        actions: [
+          { actionIndex: 0, status: 'succeeded' },
+          { actionIndex: 1, status: 'failed' },
+        ],
+      },
+      { ...context, runId: 'sync-2', retryOfRunId: 'sync-1' },
+    );
+
+    expect(run.retryOfRunId).toBe('sync-1');
+    expect(run.actions).toEqual([
+      expect.objectContaining({
+        actionId: 'sync-2:action:0',
+        actionIndex: 0,
+        actionType: 'product-create',
+        candidateKey: 'supplier:new',
+      }),
+    ]);
+    expect(run.summary).toEqual({
+      totalActions: 1,
+      pendingActions: 1,
+      succeededActions: 0,
+      blockedActions: 0,
+      failedActions: 0,
+    });
+  });
+
+  it('rejects retry of a successful run or a mismatched source', () => {
+    const { plan, approval } = approvedPlan();
+    const retryContext = {
+      ...context,
+      runId: 'sync-2',
+      retryOfRunId: 'sync-1',
+    };
+
+    expect(() =>
+      prepareSelectiveRetrySyncRun(
+        plan,
+        approval,
+        {
+          runId: 'sync-1',
+          status: 'completed',
+          actions: [{ actionIndex: 0, status: 'succeeded' }],
+        },
+        retryContext,
+      ),
+    ).toThrow(expect.objectContaining({ code: 'RETRY_SOURCE_NOT_FINISHED' }));
+    expect(() =>
+      prepareSelectiveRetrySyncRun(
+        plan,
+        approval,
+        {
+          runId: 'another-run',
+          status: 'failed',
+          actions: [{ actionIndex: 0, status: 'failed' }],
+        },
+        retryContext,
+      ),
+    ).toThrow(expect.objectContaining({ code: 'RETRY_RELATION_MISMATCH' }));
   });
 
   it('rejects a plan changed after approval', () => {

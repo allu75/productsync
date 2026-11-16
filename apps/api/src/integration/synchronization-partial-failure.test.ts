@@ -9,7 +9,10 @@ import {
   recordSyncActionResult,
   startSyncRun,
 } from '../synchronization/sync-run-lifecycle.js';
-import { prepareSyncRun } from '../synchronization/sync-run.js';
+import {
+  prepareSelectiveRetrySyncRun,
+  prepareSyncRun,
+} from '../synchronization/sync-run.js';
 
 describe('partial synchronization failure', () => {
   it('preserves a successful independent action when the next action fails', () => {
@@ -161,5 +164,67 @@ describe('partial synchronization failure', () => {
         }),
       }),
     ]);
+
+    const retry = prepareSelectiveRetrySyncRun(plan, approval, completed, {
+      runId: 'partial-failure-sync-retry-1',
+      initiatedByUserId: actorUserId,
+      preparedAt: '2026-11-16T13:05:00+01:00',
+      retryOfRunId: completed.runId,
+    });
+
+    expect(retry).toMatchObject({
+      retryOfRunId: completed.runId,
+      summary: { totalActions: 1, pendingActions: 1 },
+    });
+    expect(retry.actions).toEqual([
+      expect.objectContaining({
+        actionIndex: 0,
+        status: 'pending',
+        actionSnapshot: expect.objectContaining({
+          destination: secondDestination,
+          newValue: 325,
+        }),
+      }),
+    ]);
+    expect(
+      retry.actions.some(
+        (action) =>
+          action.actionType === 'field-update' &&
+          action.actionSnapshot.destination.productId ===
+            firstDestination.productId &&
+          action.actionSnapshot.destination.variantId ===
+            firstDestination.variantId,
+      ),
+    ).toBe(false);
+
+    const retryRunning = startSyncRun(retry, {
+      actorUserId,
+      startedAt: '2026-11-16T13:06:00+01:00',
+    });
+    const retrySucceeded = recordSyncActionResult(
+      retryRunning,
+      {
+        actionId: retry.actions[0]!.actionId,
+        status: 'succeeded',
+        error: null,
+      },
+      {
+        startedAt: '2026-11-16T13:06:01+01:00',
+        completedAt: '2026-11-16T13:06:02+01:00',
+      },
+    );
+    const retryCompleted = completeSyncRun(retrySucceeded, {
+      completedAt: '2026-11-16T13:06:03+01:00',
+    });
+
+    expect(retryCompleted).toMatchObject({
+      status: 'completed',
+      retryOfRunId: completed.runId,
+      summary: {
+        totalActions: 1,
+        succeededActions: 1,
+        failedActions: 0,
+      },
+    });
   });
 });

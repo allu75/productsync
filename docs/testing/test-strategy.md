@@ -104,7 +104,8 @@ Det samlede automatiserede happy path fra leverandør-CSV til afsluttet simulere
 
 Scenariet med to uafhængige handlinger, bevaret succes og slutstatus `partially-failed` er nu også implementeret.
 
-1. Et sikkert genforsøg, som kun udfører den fejlede eller ikke-udførte handling.
-2. Deterministisk kapacitetsmåling med mindst 7.500 poster.
-3. Samlet kontrol af, at credentials ikke optræder i HTTP-fejl, logs eller gemte auditdata.
+Det sikre genforsøg er nu implementeret. Det opretter en ny sammenkædet kørsel med kun `failed` eller `blocked` handlinger og afviser genforsøg af en vellykket eller endnu ikke afsluttet kørsel.
+
+1. Deterministisk kapacitetsmåling med mindst 7.500 poster.
+2. Samlet kontrol af, at credentials ikke optræder i HTTP-fejl, logs eller gemte auditdata.
 

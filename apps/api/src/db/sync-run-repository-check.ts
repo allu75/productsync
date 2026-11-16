@@ -99,15 +99,6 @@ try {
     if (!(error instanceof SyncRunPersistenceConflictError)) throw error;
   }
 
-  const retry = await createPreparedSyncRun(database, planId, {
-    ...context,
-    runId: retryRunId,
-    retryOfRunId: runId,
-  });
-  if (retry.retryOfRunId !== runId) {
-    throw new Error('Retry-relationen blev ikke gemt korrekt.');
-  }
-
   const startedAt = new Date(Date.now() + 1_000).toISOString();
   const actionStartedAt = new Date(Date.now() + 2_000).toISOString();
   const actionCompletedAt = new Date(Date.now() + 3_000).toISOString();
@@ -120,8 +111,11 @@ try {
   await startStoredSyncRun(database, runId, startContext);
   const resultCommand = {
     actionId: first.actions[0]!.actionId,
-    status: 'succeeded' as const,
-    error: null,
+    status: 'failed' as const,
+    error: {
+      code: 'SIMULATED_FAILURE',
+      message: 'Simuleret fejl uden ekstern skrivning.',
+    },
   };
   const resultContext = {
     startedAt: actionStartedAt,
@@ -146,14 +140,27 @@ try {
     completedAt,
   });
   if (
-    completed.status !== 'completed' ||
-    completedAgain.summary.succeededActions !== 1
+    completed.status !== 'failed' ||
+    completedAgain.summary.failedActions !== 1
   ) {
     throw new Error('Kørslens afsluttede resultat blev ikke gemt korrekt.');
   }
 
+  const retry = await createPreparedSyncRun(database, planId, {
+    ...context,
+    runId: retryRunId,
+    retryOfRunId: runId,
+  });
+  if (
+    retry.retryOfRunId !== runId ||
+    retry.actions.length !== 1 ||
+    retry.actions[0]?.status !== 'pending'
+  ) {
+    throw new Error('Det selektive retry blev ikke gemt korrekt.');
+  }
+
   console.log(
-    `Kørsel ${runId}: planens handling blev gemt, startet og afsluttet idempotent med status "completed"; retry ${retryRunId} refererer korrekt til originalen. Ingen PrestaShop-skrivning blev udført.`,
+    `Kørsel ${runId}: planens handling fejlede kontrolleret; retry ${retryRunId} indeholder kun den fejlede handling og refererer korrekt til originalen. Ingen PrestaShop-skrivning blev udført.`,
   );
 } finally {
   await database

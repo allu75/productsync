@@ -1,9 +1,11 @@
 import type { Kysely, Selectable } from 'kysely';
 import {
+  prepareSelectiveRetrySyncRun,
   prepareSyncRun,
   type PreparedSyncAction,
   type PreparedSyncRun,
   type PrepareSyncRunContext,
+  type RetrySourceRun,
 } from '../synchronization/sync-run.js';
 import {
   findChangePlan,
@@ -173,13 +175,76 @@ async function loadPreparedSyncRun(
       'Kørslen refererede ikke til en gyldig gemt plan og godkendelse.',
     );
   }
-  const expected = prepareSyncRun(plan, approval, {
+  const context = {
     runId: row.id,
     initiatedByUserId: row.initiated_by_user_id,
     preparedAt: row.prepared_at.toISOString(),
     retryOfRunId: row.retry_of_run_id,
-  });
+  };
+  const retrySource = row.retry_of_run_id
+    ? await loadRetrySourceRun(database, row.retry_of_run_id)
+    : null;
+  if (row.retry_of_run_id && !retrySource) {
+    throw new StoredSyncRunInvalidError(
+      'Retry-kørslen refererede ikke til en eksisterende oprindelig kørsel.',
+    );
+  }
+  const expected = retrySource
+    ? prepareSelectiveRetrySyncRun(plan, approval, retrySource, context)
+    : prepareSyncRun(plan, approval, context);
   return decodePreparedSyncRunRows(row, actionRows, expected);
+}
+
+async function loadRetrySourceRun(
+  database: Kysely<DB>,
+  runId: string,
+): Promise<RetrySourceRun | null> {
+  const row = await database
+    .selectFrom('sync_runs')
+    .select(['id', 'status'])
+    .where('id', '=', runId)
+    .executeTakeFirst();
+  if (!row) return null;
+  const actions = await database
+    .selectFrom('sync_run_actions')
+    .select(['action_index', 'status'])
+    .where('run_id', '=', runId)
+    .orderBy('action_index')
+    .execute();
+  const runStatuses: RetrySourceRun['status'][] = [
+    'prepared',
+    'running',
+    'completed',
+    'partially-failed',
+    'failed',
+  ];
+  const actionStatuses: RetrySourceRun['actions'][number]['status'][] = [
+    'pending',
+    'succeeded',
+    'blocked',
+    'failed',
+  ];
+  if (
+    !runStatuses.includes(row.status as RetrySourceRun['status']) ||
+    actions.some(
+      ({ status }) =>
+        !actionStatuses.includes(
+          status as RetrySourceRun['actions'][number]['status'],
+        ),
+    )
+  ) {
+    throw new StoredSyncRunInvalidError(
+      'Den oprindelige retry-kørsel havde en ukendt status.',
+    );
+  }
+  return {
+    runId: row.id,
+    status: row.status as RetrySourceRun['status'],
+    actions: actions.map((action) => ({
+      actionIndex: action.action_index,
+      status: action.status as RetrySourceRun['actions'][number]['status'],
+    })),
+  };
 }
 
 export async function findPreparedSyncRun(
@@ -211,6 +276,7 @@ export async function createPreparedSyncRun(
     if (!plan || !approval) {
       throw new ApprovedChangePlanNotFoundError(planId);
     }
+    let retrySource: RetrySourceRun | null = null;
     if (context.retryOfRunId) {
       const previous = await transaction
         .selectFrom('sync_runs')
@@ -222,9 +288,12 @@ export async function createPreparedSyncRun(
           'Retry-kørslen refererer ikke til en tidligere kørsel af samme plan.',
         );
       }
+      retrySource = await loadRetrySourceRun(transaction, context.retryOfRunId);
     }
 
-    const prepared = prepareSyncRun(plan, approval, context);
+    const prepared = retrySource
+      ? prepareSelectiveRetrySyncRun(plan, approval, retrySource, context)
+      : prepareSyncRun(plan, approval, context);
     const existing = await findPreparedSyncRun(transaction, context.runId);
     if (existing) {
       if (!runsEqual(existing, prepared)) {

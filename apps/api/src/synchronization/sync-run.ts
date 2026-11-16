@@ -67,7 +67,12 @@ export type PreparedSyncRun = {
 };
 
 export class SyncRunPreparationError extends Error {
-  readonly code: 'APPROVAL_MISMATCH' | 'EMPTY_CHANGE_PLAN';
+  readonly code:
+    | 'APPROVAL_MISMATCH'
+    | 'EMPTY_CHANGE_PLAN'
+    | 'RETRY_RELATION_MISMATCH'
+    | 'RETRY_SOURCE_NOT_FINISHED'
+    | 'RETRY_SOURCE_HAS_NO_RETRYABLE_ACTIONS';
 
   constructor(code: SyncRunPreparationError['code'], message: string) {
     super(message);
@@ -75,6 +80,15 @@ export class SyncRunPreparationError extends Error {
     this.code = code;
   }
 }
+
+export type RetrySourceRun = {
+  runId: string;
+  status: 'prepared' | 'running' | 'completed' | 'partially-failed' | 'failed';
+  actions: Array<{
+    actionIndex: number;
+    status: 'pending' | 'succeeded' | 'blocked' | 'failed';
+  }>;
+};
 
 function actionId(runId: string, index: number): string {
   return `${runId}:action:${index}`;
@@ -143,6 +157,60 @@ export function prepareSyncRun(
     startedAt: null,
     completedAt: null,
     status: 'prepared',
+    actions,
+    summary: {
+      totalActions: actions.length,
+      pendingActions: actions.length,
+      succeededActions: 0,
+      blockedActions: 0,
+      failedActions: 0,
+    },
+  };
+}
+
+export function prepareSelectiveRetrySyncRun(
+  plan: ChangePlan,
+  approval: ChangePlanApproval,
+  retrySource: RetrySourceRun,
+  contextInput: unknown,
+): PreparedSyncRun {
+  const context = prepareSyncRunContextSchema.parse(contextInput);
+  if (context.retryOfRunId !== retrySource.runId) {
+    throw new SyncRunPreparationError(
+      'RETRY_RELATION_MISMATCH',
+      'Retry-kørslen skal referere til den kørsel, som resultaterne kommer fra.',
+    );
+  }
+  if (!['partially-failed', 'failed'].includes(retrySource.status)) {
+    throw new SyncRunPreparationError(
+      'RETRY_SOURCE_NOT_FINISHED',
+      'Kun en afsluttet fejlet eller delvist fejlet kørsel kan genforsøges.',
+    );
+  }
+
+  const retryableIndexes = new Set(
+    retrySource.actions
+      .filter(({ status }) => status === 'failed' || status === 'blocked')
+      .map(({ actionIndex }) => actionIndex),
+  );
+  const completeRun = prepareSyncRun(plan, approval, context);
+  const actions = completeRun.actions
+    .filter(({ actionIndex }) => retryableIndexes.has(actionIndex))
+    .map((action, actionIndex): PreparedSyncAction => ({
+      ...structuredClone(action),
+      actionId: actionId(context.runId, actionIndex),
+      actionIndex,
+    }));
+
+  if (actions.length === 0) {
+    throw new SyncRunPreparationError(
+      'RETRY_SOURCE_HAS_NO_RETRYABLE_ACTIONS',
+      'Den oprindelige kørsel indeholder ingen fejlede eller blokerede handlinger.',
+    );
+  }
+
+  return {
+    ...completeRun,
     actions,
     summary: {
       totalActions: actions.length,

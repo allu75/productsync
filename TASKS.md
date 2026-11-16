@@ -42,7 +42,7 @@
 - [ ] Design synkroniseringshistorik med status pr. produkt, variant og felt.
 - [ ] Design kontrolleret rollback-plan efter kerneflowet, hvis Should-scope kan nås.
 - [ ] Klassificér produktspecifikke og fatale fejl og design statusovergange for kørsler.
-- [ ] Design idempotent, kontrolleret genforsøg af fejlede og ikke-udførte elementer.
+- [x] Design idempotent, kontrolleret genforsøg af fejlede og ikke-udførte elementer.
 - [x] Fastlæg resultatstatus, fremdriftsvisning, filtre og sammenkædning af genforsøg.
 - [ ] Afklar valuta, moms og rabatgrundlag for leverandørens indkøbspris.
 - [ ] Afgræns hvilke tekniske specifikationer MVP'en modellerer struktureret.
@@ -266,6 +266,7 @@
 - [ ] Mål parsing og normalisering med mindst 7.500 repræsentative poster.
 - [x] Test et komplet happy path-forløb fra leverandør-CSV til afsluttet simuleret synkronisering.
 - [x] Test en delvist mislykket kørsel med bevaret succes for en uafhængig handling.
+- [x] Test et selektivt genforsøg, som ikke gentager allerede gennemførte handlinger.
 - [ ] Test ugyldige filer, netværksfejl, konflikter og delvist mislykkede kørsler.
 - [ ] Evaluér løsningen op imod problemformuleringen og succeskriterierne.
 - [ ] Klargør demo, rapportbilag og reproducerbar installationsvejledning.
