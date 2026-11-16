@@ -116,5 +116,7 @@ Postisolering er nu implementeret og testet med et versionsstyret CSV-fixture, d
 
 Den foreløbige MVP-evaluering er nu samlet i `mvp-evaluation.md`. Den vurderer alle tre dele af problemformuleringen som delvist opfyldt og adskiller dokumenterede resultater fra åbne evidenshuller.
 
-1. Sammenhold en godkendt flerhandlingsplan med præcis de udførte adapterkald.
+Flerhandlingskontrollen er nu implementeret for godkendte beskrivelsesændringer. Serveren validerer antal, rækkefølge og snapshot før start, udfører hvert godkendt snapshot én gang og afviser ændret indhold uden adapterkald. Blandede planer med både feltændringer og produktoprettelser er fortsat en dokumenteret afgrænsning.
+
+1. Test en komplet auditkæde med bruger, tidspunkt, objekt, beslutning, plan, handling og resultat.
 

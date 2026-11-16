@@ -22,14 +22,14 @@ Problemformuleringen er dog kun **delvist dokumenteret besvaret** på nuværende
 
 | Succeskriterium | Status | Evidens og begrænsning |
 |---|---|---|
-| Kun eksplicit godkendte og gemte planhandlinger må sendes til PrestaShop | Delvist opfyldt | Plan, godkendelse, fingerprint og handlingssnapshot valideres før udførelse. Der mangler én samlet integrationstest, som sammenholder en flerhandlingsplan med præcis alle adapterkald. |
+| Kun eksplicit godkendte og gemte planhandlinger må sendes til PrestaShop | Delvist opfyldt | En flerhandlingsintegrationstest beviser præcis ét executor-kald pr. godkendt beskrivelsessnapshot og nul kald ved ændret snapshot. Blandede planer med både feltændringer og produktoprettelser er endnu ikke dækket som én kørsel. |
 | Hver handling får korrekt slutstatus | Opfyldt | Livscyklus og repositories beregner `completed`, `partially-failed` eller `failed` ud fra de gemte handlingsresultater. |
 | Produktspecifikke fejl isoleres | Opfyldt | Integrationstesten for delvis fejl bevarer en uafhængig succes og registrerer den anden handling som fejlet. Ugyldige importposter isoleres tilsvarende før match. |
 | Genforsøg må ikke gentage succesfulde handlinger | Opfyldt | Et genforsøg oprettes som en ny sammenkædet kørsel med kun `failed`/`blocked` handlinger. Repositorykontrollen og integrationstesten verificerer dette. |
 | Mindst 7.500 poster uden datatab eller nedbrud | Opfyldt | Den deterministiske test behandler 7.500 poster og kontrollerer optællinger samt første og sidste normaliserede variant. Målt lokalt til 408 ms og 229,8 MiB maksimal RSS; en senere samlet parallel testkørsel målte 1.136 ms og 210,9 MiB. |
 | Restriktiv oprettelse af nyt produkt og varianter | Opfyldt i testmiljøet | Simuleret MySQL-forløb og en særskilt live-test mod PrestaShop 9.2.1 verificerede en inaktiv, skjult og ikke-bestilbar kladde med to kombinationer efter kontrolleret genforsøg. Funktionen er fortsat låst fra som standard. |
 
-Vurderingen er derfor stærk for fejlforløb, kapacitet og idempotent genforsøg, men kan først betegnes fuldt dokumenteret, når planens handlinger er sammenholdt ende-til-ende med de faktiske adapterkald.
+Vurderingen er derfor stærk for beskrivelsesændringer, fejlforløb, kapacitet og idempotent genforsøg. Blandet udførelse af feltændringer og produktoprettelser er fortsat en dokumenteret afgrænsning.
 
 ## 2. Beskyttelse af eksisterende produktdata — delvist opfyldt
 
@@ -72,10 +72,10 @@ CI/Actions var efterfølgende grøn. Testmængden er ikke i sig selv et kvalitet
 
 ## Prioriterede rester før endelig evaluering
 
-1. Test at en godkendt flerhandlingsplan producerer præcis de forventede adapterkald og ingen andre.
-2. Test en komplet auditkæde med bruger, tidspunkt, objekt, beslutning, plan, handling og resultat.
-3. Saml de vigtigste feltbeskyttelsesscenarier gennem beslutning og ændringsplan, især udeladt valg samt manglende EAN/billede.
-4. Gennemfør brugertest af tvetydigt match, feltkonflikt, kørselsresultat og sikkert genforsøg.
+1. Test en komplet auditkæde med bruger, tidspunkt, objekt, beslutning, plan, handling og resultat.
+2. Saml de vigtigste feltbeskyttelsesscenarier gennem beslutning og ændringsplan, især udeladt valg samt manglende EAN/billede.
+3. Gennemfør brugertest af tvetydigt match, feltkonflikt, kørselsresultat og sikkert genforsøg.
+4. Beslut om blandede kørsler med feltændringer og produktoprettelser skal implementeres eller fastholdes som eksplicit MVP-afgrænsning.
 5. Opdatér testmatrixen og skriv den endelige vurdering med både understøttende og afkræftende fund.
 
 Should-funktioner som HTTPS-import, CSV-eksport og kontrolleret rollback kan fortsat afgrænses væk uden at blokere MVP-konklusionen, hvis fravalget beskrives tydeligt.

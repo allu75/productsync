@@ -271,6 +271,7 @@
 - [ ] Test ugyldige filer, netværksfejl, konflikter og delvist mislykkede kørsler.
 - [ ] Evaluér løsningen op imod problemformuleringen og succeskriterierne.
   - [x] Udarbejd en foreløbig evidensbaseret MVP-evaluering med tydelige begrænsninger og resterende huller.
+  - [x] Sammenhold en godkendt flerhandlingsplan med præcis de udførte beskrivelses-executorkald.
   - [ ] Luk de prioriterede evidenshuller og skriv den endelige vurdering.
 - [ ] Klargør demo, rapportbilag og reproducerbar installationsvejledning.
 

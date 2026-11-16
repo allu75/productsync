@@ -1,5 +1,9 @@
 import type { Kysely } from 'kysely';
-import type { ChangePlanApproval } from '../planning/change-plan-approval.js';
+import {
+  approvalMatchesPlan,
+  approveChangePlan,
+  type ChangePlanApproval,
+} from '../planning/change-plan-approval.js';
 import type { ChangePlan } from '../planning/change-plan.js';
 import {
   DescriptionUpdateExecutionError,
@@ -158,94 +162,116 @@ export async function executeStoredDescriptionRun(input: {
   now?: () => string;
 }): Promise<StoredSyncRunProgress> {
   const now = input.now ?? (() => new Date().toISOString());
-  return orchestrateDescriptionRun(input.runId, {
-    now,
-    loadContext: async (runId) => {
-      const [run, actions] = await Promise.all([
-        input.database
-          .selectFrom('sync_runs')
-          .selectAll()
-          .where('id', '=', runId)
-          .executeTakeFirst(),
-        input.database
-          .selectFrom('sync_run_actions')
-          .selectAll()
-          .where('run_id', '=', runId)
-          .orderBy('action_index')
-          .execute(),
-      ]);
-      if (
-        !run ||
-        !['prepared', 'running'].includes(run.status) ||
-        (run.status === 'running' &&
-          run.started_by_user_id !== input.actorUserId) ||
-        actions.length !== 1 ||
-        actions[0]?.action_type !== 'field-update' ||
-        !['pending', 'succeeded', 'blocked', 'failed'].includes(
-          actions[0].status,
-        ) ||
-        (run.status === 'prepared' && actions[0].status !== 'pending')
-      ) {
-        throw new DescriptionRunOrchestrationError(
-          'Kørslen skal være forberedt eller kørende med præcis én ventende feltændring.',
-        );
-      }
-      const [plan, approval] = await Promise.all([
-        findChangePlan(input.database, run.plan_id),
-        findChangePlanApproval(input.database, run.plan_id),
-      ]);
-      const actionSnapshot = parseStoredJson(actions[0].action_json);
-      if (
-        !plan ||
-        !approval ||
-        approval.approvalId !== run.approval_id ||
-        approval.planFingerprint !== run.plan_fingerprint ||
-        plan.updates.length !== 1 ||
-        !valuesEqual(actionSnapshot, plan.updates[0])
-      ) {
-        throw new DescriptionRunOrchestrationError(
-          'Kørslens gemte handling, plan og godkendelse stemmer ikke overens.',
-        );
-      }
-      return {
-        plan,
-        approval,
-        actionId: actions[0].id,
-        runStatus: run.status as 'prepared' | 'running',
-        actionStatus: actions[0].status as
-          'pending' | 'succeeded' | 'blocked' | 'failed',
-      };
-    },
-    startRun: async (runId, startedAt) => {
-      await startStoredSyncRun(input.database, runId, {
-        startedAt,
-        actorUserId: input.actorUserId,
-      });
-    },
-    executeUpdate: (executionInput) =>
-      executeApprovedDescriptionUpdate({
+  const [run, actions] = await Promise.all([
+    input.database
+      .selectFrom('sync_runs')
+      .selectAll()
+      .where('id', '=', input.runId)
+      .executeTakeFirst(),
+    input.database
+      .selectFrom('sync_run_actions')
+      .selectAll()
+      .where('run_id', '=', input.runId)
+      .orderBy('action_index')
+      .execute(),
+  ]);
+  if (
+    !run ||
+    !['prepared', 'running'].includes(run.status) ||
+    (run.status === 'running' &&
+      run.started_by_user_id !== input.actorUserId) ||
+    actions.length === 0 ||
+    actions.some(
+      (action) =>
+        action.action_type !== 'field-update' ||
+        !['pending', 'succeeded', 'blocked', 'failed'].includes(action.status),
+    ) ||
+    (run.status === 'prepared' &&
+      actions.some((action) => action.status !== 'pending'))
+  ) {
+    throw new DescriptionRunOrchestrationError(
+      'Kørslen skal være forberedt eller kørende med godkendte feltændringer.',
+    );
+  }
+
+  const [plan, approval] = await Promise.all([
+    findChangePlan(input.database, run.plan_id),
+    findChangePlanApproval(input.database, run.plan_id),
+  ]);
+  if (
+    !plan ||
+    !approval ||
+    approval.approvalId !== run.approval_id ||
+    approval.planFingerprint !== run.plan_fingerprint ||
+    !approvalMatchesPlan(approval, plan) ||
+    plan.creations.length !== 0 ||
+    actions.length !== plan.updates.length ||
+    actions.some(
+      (action, index) =>
+        action.action_index !== index ||
+        !valuesEqual(parseStoredJson(action.action_json), plan.updates[index]),
+    )
+  ) {
+    throw new DescriptionRunOrchestrationError(
+      'Kørslens gemte handlinger, plan og godkendelse stemmer ikke overens.',
+    );
+  }
+
+  if (run.status === 'prepared') {
+    await startStoredSyncRun(input.database, input.runId, {
+      startedAt: now(),
+      actorUserId: input.actorUserId,
+    });
+  }
+
+  for (const [index, action] of actions.entries()) {
+    if (action.status !== 'pending') continue;
+    const update = plan.updates[index]!;
+    const scopedPlan: ChangePlan = {
+      ...structuredClone(plan),
+      updates: [structuredClone(update)],
+      creations: [],
+    };
+    const scopedApproval = approveChangePlan(
+      scopedPlan,
+      { confirmed: true, note: approval.note },
+      {
+        approvalId: approval.approvalId,
+        actorUserId: approval.actorUserId,
+        approvedAt: approval.approvedAt,
+      },
+    );
+    const startedAt = now();
+    let result: TerminalActionResult;
+    try {
+      const execution = await executeApprovedDescriptionUpdate({
         connection: input.connection,
-        ...executionInput,
+        plan: scopedPlan,
+        approval: scopedApproval,
+        checkedAt: startedAt,
         ...(input.fetchImplementation
           ? { fetchImplementation: input.fetchImplementation }
           : {}),
-      }),
-    recordResult: async (resultInput) => {
-      await recordStoredSyncActionResult(
-        input.database,
-        resultInput.runId,
-        {
-          actionId: resultInput.actionId,
-          status: resultInput.result.status,
-          error: resultInput.result.error,
-        },
-        {
-          startedAt: resultInput.startedAt,
-          completedAt: resultInput.completedAt,
-        },
-      );
-    },
-    completeRun: (runId, completedAt) =>
-      completeStoredSyncRun(input.database, runId, { completedAt }),
+      });
+      result =
+        execution.status === 'succeeded'
+          ? { status: 'succeeded', error: null }
+          : {
+              status: 'blocked',
+              error: { code: execution.code, message: execution.message },
+            };
+    } catch (error) {
+      result = classifyExecutionError(error);
+    }
+    await recordStoredSyncActionResult(
+      input.database,
+      input.runId,
+      { actionId: action.id, status: result.status, error: result.error },
+      { startedAt, completedAt: now() },
+    );
+  }
+
+  return completeStoredSyncRun(input.database, input.runId, {
+    completedAt: now(),
   });
 }

@@ -1295,3 +1295,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Evalueringen fremhæver både positive resultater og afgrænsninger. De vigtigste åbne huller er præcis sammenhæng mellem godkendt flerhandlingsplan og adapterkald, komplet auditkæde samt brugertest af tvetydige match, feltkonflikter, kørselsresultat og genforsøg.
 - Testmatrixen er samtidig opdateret med den allerede gennemførte produktoprettelse, rollebeskyttelse og de dokumenterede dele af brugertesten.
 
+## Godkendt flerhandlingsplan og executor-kald
+
+- Kortlægningen viste, at serveren kunne forberede flere handlinger, mens beskrivelsesexecutoren kun accepterede en kørsel med præcis én handling.
+- Den autoritative kørsel validerer nu alle feltændringers antal, rækkefølge og snapshots mod den gemte, fingerprint-godkendte plan før første executor-kald.
+- Hver ventende beskrivelseshandling udføres og auditeres separat. Allerede afsluttede handlinger springes over ved genoptagelse, og en ændret handling afviser hele starten uden adapterkald.
+- Integrationstesten bekræfter præcis to executor-kald for to godkendte snapshots og ingen ekstra kald. API-testsuiten bestod med 66 testfiler og 355 tests. Blandede planer med både feltændringer og produktoprettelser er fortsat en dokumenteret afgrænsning.
+
