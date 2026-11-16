@@ -102,8 +102,9 @@ Automatiserede tests skal navngives efter den regel, de beviser. Matrixens scena
 
 Det samlede automatiserede happy path fra leverandør-CSV til afsluttet simuleret kørsel er nu implementeret.
 
-1. En kørsel med mindst to uafhængige handlinger, hvor én fejler og slutstatus bliver `partially-failed`.
-2. Et sikkert genforsøg, som kun udfører den fejlede eller ikke-udførte handling.
-3. Deterministisk kapacitetsmåling med mindst 7.500 poster.
-4. Samlet kontrol af, at credentials ikke optræder i HTTP-fejl, logs eller gemte auditdata.
+Scenariet med to uafhængige handlinger, bevaret succes og slutstatus `partially-failed` er nu også implementeret.
+
+1. Et sikkert genforsøg, som kun udfører den fejlede eller ikke-udførte handling.
+2. Deterministisk kapacitetsmåling med mindst 7.500 poster.
+3. Samlet kontrol af, at credentials ikke optræder i HTTP-fejl, logs eller gemte auditdata.
 

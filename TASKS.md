@@ -265,6 +265,7 @@
 - [x] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.
 - [ ] Mål parsing og normalisering med mindst 7.500 repræsentative poster.
 - [x] Test et komplet happy path-forløb fra leverandør-CSV til afsluttet simuleret synkronisering.
+- [x] Test en delvist mislykket kørsel med bevaret succes for en uafhængig handling.
 - [ ] Test ugyldige filer, netværksfejl, konflikter og delvist mislykkede kørsler.
 - [ ] Evaluér løsningen op imod problemformuleringen og succeskriterierne.
 - [ ] Klargør demo, rapportbilag og reproducerbar installationsvejledning.

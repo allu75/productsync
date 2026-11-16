@@ -1238,7 +1238,7 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 
 - Testindsatsen er samlet i P0 for risiko for forkerte writes, adgangsbrud, skjulte delvise fejl og dubletter; P1 for det komplette MVP-flow og kapacitet; samt P2 for supplerende funktioner.
 - Strategien adskiller enheds-, API-, browser-, database-, simulerede ende-til-ende-, live- og brugertests og fastlægger kvalitetsporte før commit, integration og live-skrivning.
-- De næste prioriterede huller er et samlet automatiseret happy path, delvis fejl med uafhængige handlinger, selektivt genforsøg, en deterministisk 7.500-posters kapacitetsmåling og en samlet credential-kontrol.
+- De næste prioriterede huller blev fastlagt som et samlet automatiseret happy path, delvis fejl med uafhængige handlinger, selektivt genforsøg, en deterministisk 7.500-posters kapacitetsmåling og en samlet credential-kontrol.
 
 ## Samlet automatiseret happy path
 
@@ -1246,4 +1246,11 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den godkendte plan forberedes som en synkroniseringskørsel, handlingen registreres som simuleret succes, og kørslen afsluttes med status `completed` uden database- eller PrestaShop-skrivning.
 - Testen bruger de eksisterende produktionsfunktioner gennem hele kæden, så kontraktbrud mellem moduler opdages, selv når de enkelte modulers enhedstests fortsat består.
 - TypeScript-kontrollen er grøn. Den fulde API-testsuite blev derefter bekræftet i brugerens PowerShell med 60 beståede testfiler og 344 beståede tests.
+
+## Delvist mislykket synkronisering
+
+- En ny integrationstest bygger en rigtig godkendt ændringsplan med to uafhængige feltopdateringer og forbereder dem som én synkroniseringskørsel.
+- Den første handling registreres som gennemført, mens den anden registreres som fejlet med en klassificeret timeout-årsag.
+- Slutstatus bliver `partially-failed`, og testen bekræfter, at den første succes og begge handlingers snapshots bevares uændret i auditsporet.
+- Ingen database- eller PrestaShop-skrivning udføres. Den fulde API-testsuite blev bekræftet med 61 beståede testfiler og 345 beståede tests.
 
