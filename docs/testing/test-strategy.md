@@ -108,5 +108,7 @@ Det sikre genforsøg er nu implementeret. Det opretter en ny sammenkædet kørse
 
 Den deterministiske kapacitetstest er nu implementeret med 7.500 genererede variantposter, 3.750 produktgrupper og ni repræsentative felter. Den kontrollerer optællinger samt første og sidste normaliserede variant uden database- eller PrestaShop-skrivning. På den lokale Windows-maskine med Node.js 24.22.2 og Vitest 5.0.5 tog selve behandlingen 408 ms, og testprocessens maksimale RSS var 229,8 MiB.
 
-1. Samlet kontrol af, at credentials ikke optræder i HTTP-fejl, logs eller gemte auditdata.
+Den samlede credential-kontrol er nu implementeret. Den sender unikke markører for password, PrestaShop-API-nøgle og sessionstoken gennem rå interne fejl og kontrollerer, at de ikke optræder i det generiske HTTP-svar, adapterfejlen, logoutputtet eller auditresultatet, der sendes til databaselaget.
+
+1. Stabile fixtures for ugyldig CSV/XML samt klassificerede PrestaShop-fejl.
 

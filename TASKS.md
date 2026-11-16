@@ -267,6 +267,7 @@
 - [x] Test et komplet happy path-forløb fra leverandør-CSV til afsluttet simuleret synkronisering.
 - [x] Test en delvist mislykket kørsel med bevaret succes for en uafhængig handling.
 - [x] Test et selektivt genforsøg, som ikke gentager allerede gennemførte handlinger.
+- [x] Kontrollér samlet, at credentials ikke optræder i HTTP-fejl, logs eller auditdata.
 - [ ] Test ugyldige filer, netværksfejl, konflikter og delvist mislykkede kørsler.
 - [ ] Evaluér løsningen op imod problemformuleringen og succeskriterierne.
 - [ ] Klargør demo, rapportbilag og reproducerbar installationsvejledning.

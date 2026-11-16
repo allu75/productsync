@@ -1268,3 +1268,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Testen kontrollerer alle optællinger samt første og sidste normaliserede variant, så tab eller afkortning ikke kan skjules af en vellykket afslutning.
 - Den endelige lokale Windows-måling med Node.js 24.22.2 og Vitest 5.0.5 behandlede alle 7.500 poster på 408 ms med 229,8 MiB maksimal RSS for testprocessen. Den fulde API-testsuite bestod med 62 testfiler og 348 tests. Ingen database- eller PrestaShop-skrivning blev udført.
 
+## Samlet credential-kontrol
+
+- En ny integrationstest fører unikke markører for password, PrestaShop-API-nøgle og sessionstoken gennem interne HTTP-, netværks- og synkroniseringsfejl.
+- Testen kontrollerer samlet, at markørerne ikke optræder i klientens HTTP-svar, den klassificerede adapterfejl, konsollogs eller det auditresultat, som sendes videre til databaselaget.
+- Den kontrollerer også, at sessionens hash ikke eksponeres. Forløbet udfører ingen database- eller PrestaShop-skrivning. Den fulde API-testsuite blev bekræftet med 63 beståede testfiler og 349 beståede tests.
+
