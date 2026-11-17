@@ -1309,3 +1309,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Kontrollen genlæser de rå rækker og verificerer bruger-id, import-id, kandidat, beslutnings-id, plan-id, godkendelses-id, kørsels-id, status og alle centrale tidsstempler på tværs af tabellerne.
 - Kørsel `audit-run-1794952394301` bestod. Alle midlertidige poster blev slettet igen, og PrestaShop blev ikke kontaktet.
 
+## Feltbeskyttelse gennem beslutning og ændringsplan
+
+- En ny integrationstest samler feltpolitikken, konfliktbeslutningerne og den autoritative ændringsplan i samme forløb.
+- Udeladt valg for en almindelig feltforskel skaber ingen opdatering og blokerer godkendelse. Et eksplicit valg om at beholde den eksisterende værdi udelades ligeledes fra planen.
+- Salgspris og kategorier kan ikke vælges til leverandøropdatering. Manglende EAN og billeder kommer kun med efter sikkert match og aktive beslutninger, og den godkendte plan indeholder præcis disse to tilladte felter.
+- TypeScript- og formatkontrollen var grøn. Den fulde API-testsuite bestod med 67 testfiler og 357 tests. Der blev ikke udført database- eller PrestaShop-skrivning.
+

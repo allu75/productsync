@@ -16,7 +16,7 @@ Status anvendes sådan:
 
 ProductSync demonstrerer et sammenhængende og sikkerhedsorienteret integrationsflow fra leverandørfil til godkendt ændringsplan og kontrolleret synkroniseringskørsel. Prototypen viser dermed, at problemformuleringens tilgang er teknisk og brugsmæssigt realistisk: leverandørdata kan normaliseres, matches og sammenlignes, mens feltpolitik, eksplicitte valg, friskhedskontrol og auditspor begrænser utilsigtede ændringer.
 
-Problemformuleringen er dog kun **delvist dokumenteret besvaret** på nuværende tidspunkt. De stærkeste resultater er fejlisolering, selektivt genforsøg, kapacitet, credential-beskyttelse og restriktiv oprettelse af nye produkter. De vigtigste åbne evidenshuller er en samlet test af, at alle og kun godkendte planhandlinger bliver til adapterkald, en komplet auditkæde gennem hele brugerflowet og brugertest af synkroniseringsresultat, fejl og genforsøg.
+Problemformuleringen er dog kun **delvist dokumenteret besvaret** på nuværende tidspunkt. De stærkeste resultater er fejlisolering, selektivt genforsøg, kapacitet, credential- og feltbeskyttelse, auditspor samt restriktiv oprettelse af nye produkter. De vigtigste åbne evidenshuller er bredere friskhedskontrol tæt på adaptergrænsen, den dokumenterede afgrænsning omkring blandede kørsler samt brugertest af synkroniseringsresultat, fejl og genforsøg.
 
 ## 1. Pålidelig synkronisering — delvist opfyldt
 
@@ -35,14 +35,14 @@ Vurderingen er derfor stærk for beskrivelsesændringer, fejlforløb, kapacitet 
 
 | Succeskriterium | Status | Evidens og begrænsning |
 |---|---|---|
-| Beskyttede felter overskrives ikke i strid med feltpolitikken | Delvist opfyldt | Politik- og konflikttests dækker salgspris, EAN, kategorier, billeder og leverandørstyrede felter. Der mangler bredere integrationsevidens på tværs af beslutning, plan og adapter. |
-| Manglende EAN/billeder kræver sikkert match og aktiv godkendelse | Delvist opfyldt | Forslagspolitikken er testet, men det fulde beslutnings- og planforløb er ikke samlet dokumenteret for begge felter. |
-| Ingen valgt ændring bevarer eksisterende værdi | Ikke tilstrækkeligt dokumenteret | Sikker standard findes i konfliktmodellen, men matrixscenariet med udeladt valg og efterfølgende plan er endnu ikke dækket samlet. |
+| Beskyttede felter overskrives ikke i strid med feltpolitikken | Opfyldt for den testede planramme | En samlet integrationstest fører feltpolitikken gennem konfliktbeslutning og ændringsplan. Salgspris og kategorier afviser leverandørvalg, og den godkendelige plan indeholder kun de udtrykkeligt tilladte felter. |
+| Manglende EAN/billeder kræver sikkert match og aktiv godkendelse | Opfyldt | Efter et sikkert match indgår manglende EAN og billeder kun i planen, når begge har en aktiv `use-supplier`-beslutning. Uden beslutninger kan planen ikke godkendes. |
+| Ingen valgt ændring bevarer eksisterende værdi | Opfyldt | Et udeladt valg skaber ingen opdatering og blokerer godkendelse. Et eksplicit `keep-existing` tælles som bevaret og udelades ligeledes fra planens opdateringer. |
 | Nyere PrestaShop-værdi opdages før skrivning | Delvist opfyldt | Friskhedskontrol og executor-tests blokerer en forældet før-værdi. En bred adapterintegration med før/efter-data mangler. |
 | Ingen credentials i fejl, logs eller auditdata | Opfyldt for de testede grænser | En samlet integrationstest fører password-, API-nøgle- og tokenmarkører gennem HTTP-, adapter- og orkestreringsfejl uden læk i svar, logs eller auditinput. |
 | Gammel/ny værdi, beslutning, resultat, tid og bruger kan spores | Opfyldt | En samlet MySQL-kontrol gemmer og genlæser personlig bruger, manuel matchbeslutning, konfliktvalg med før/efter-snapshot, godkendt plan, kørsel, handling, resultat og tidsstempler gennem sammenhængende id'er. |
 
-Sikkerhedsdesignet er konsekvent defensivt, men den endelige konklusion kræver mere samlet evidens end de nuværende modul- og delintegrationstests.
+Sikkerhedsdesignet er konsekvent defensivt, og de centrale feltbeskyttelsesregler er nu dokumenteret samlet frem til den godkendte plan. Den endelige konklusion kræver fortsat bredere evidens for friskhedskontrollen umiddelbart før skrivning.
 
 ## 3. Understøttelse af konflikthåndtering — delvist opfyldt
 
@@ -63,7 +63,7 @@ Brugerunderstøttelsen vurderes derfor som lovende, men kun delvist opfyldt. Der
 
 Den seneste samlede lokale kørsel bestod med:
 
-- API: 65 testfiler og 353 tests,
+- API: 67 testfiler og 357 tests,
 - web: 9 testfiler og 41 tests,
 - contracts: 2 testfiler og 2 tests,
 - browser: 4 Playwright-tests.
@@ -72,8 +72,8 @@ CI/Actions var efterfølgende grøn. Testmængden er ikke i sig selv et kvalitet
 
 ## Prioriterede rester før endelig evaluering
 
-1. Saml de vigtigste feltbeskyttelsesscenarier gennem beslutning og ændringsplan, især udeladt valg samt manglende EAN/billede.
-2. Gennemfør brugertest af tvetydigt match, feltkonflikt, kørselsresultat og sikkert genforsøg.
+1. Gennemfør brugertest af tvetydigt match, feltkonflikt, kørselsresultat og sikkert genforsøg.
+2. Udvid friskhedsevidensen med en integration tættere på adapterens faktiske før/efter-data.
 3. Beslut om blandede kørsler med feltændringer og produktoprettelser skal implementeres eller fastholdes som eksplicit MVP-afgrænsning.
 4. Opdatér testmatrixen og skriv den endelige vurdering med både understøttende og afkræftende fund.
 

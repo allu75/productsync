@@ -120,5 +120,7 @@ Flerhandlingskontrollen er nu implementeret for godkendte beskrivelsesændringer
 
 Den komplette auditkæde er nu verificeret i MySQL. Kontrollen gemmer og genlæser personlig bruger, manuel matchbeslutning, konfliktvalg, godkendt plan, kørsel, handling, status og tidsstempler med sammenhængende id'er og rydder alle midlertidige poster op uden PrestaShop-kald.
 
-1. Saml de vigtigste feltbeskyttelsesscenarier gennem beslutning og ændringsplan.
+Feltbeskyttelsen er nu samlet gennem konfliktbeslutning og ændringsplan. Udeladt valg blokerer godkendelse uden at skabe en opdatering, `keep-existing` udelades fra planen, manglende EAN og billeder kræver aktive valg, og salgspris samt kategorier kan ikke vælges til ændring.
+
+1. Gennemfør de resterende brugertests af tvetydigt match, feltkonflikt, kørselsresultat og sikkert genforsøg.
 
