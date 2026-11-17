@@ -1329,3 +1329,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Afgrænsningen bevarer entydig status, fejlisolering, selektivt genforsøg og auditspor, fordi handlingstyperne har forskellige friskheds- og deltilstandsregler.
 - En fælles blandet kørsel er ikke nødvendig for at besvare problemformuleringen og kan genovervejes efter MVP'en med særskilte acceptkriterier. Beslutningen er registreret som D-095 og krævede ingen kodeændring eller PrestaShop-skrivning.
 
+## Afsluttende målrettet brugertest forberedt
+
+- En kort moderatorguide samler de resterende UX-scenarier: tvetydigt og manglende match, feltkonflikter og ændringsplan samt forståelse af et delvist mislykket kørselsresultat.
+- Guiden indeholder neutrale opgaver, tegn på succes, stopregel, hjælpeniveau 0–3, registrering af kritiske fejl og afsluttende spørgsmål.
+- Gennemgangen viste, at historikken kan vise delvise fejl, men at brugerfladen endnu ikke kan klargøre et selektivt genforsøg. U-06 kan derfor kun teste resultatforståelse, indtil denne handling er tilføjet.
+
