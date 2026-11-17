@@ -274,6 +274,7 @@
   - [x] Sammenhold en godkendt flerhandlingsplan med præcis de udførte beskrivelses-executorkald.
   - [x] Verificér den komplette auditkæde fra personlig bruger og beslutninger til gemt kørselsresultat.
   - [x] Saml feltbeskyttelsen for udeladt valg, manglende EAN/billeder samt beskyttet salgspris og kategorier.
+  - [x] Verificér en nyere PrestaShop-værdi fra gemt godkendt kørsel til blokeret resultat uden PATCH.
   - [ ] Luk de prioriterede evidenshuller og skriv den endelige vurdering.
 - [ ] Klargør demo, rapportbilag og reproducerbar installationsvejledning.
 

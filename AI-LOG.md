@@ -1316,3 +1316,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Salgspris og kategorier kan ikke vælges til leverandøropdatering. Manglende EAN og billeder kommer kun med efter sikkert match og aktive beslutninger, og den godkendte plan indeholder præcis disse to tilladte felter.
 - TypeScript- og formatkontrollen var grøn. Den fulde API-testsuite bestod med 67 testfiler og 357 tests. Der blev ikke udført database- eller PrestaShop-skrivning.
 
+## Friskhedskontrol fra gemt kørsel til adaptergrænse
+
+- En ny integrationstest starter med en gemt kørsel, hvis handling, plan og fingerprint-godkendelse stemmer overens.
+- Den rigtige beskrivelsesexecutor verificerer PrestaShop-versionen og genlæser den aktuelle beskrivelse gennem adapterens HTTP-grænse. Testsvaret indeholder en værdi, der er nyere end planens forventede før-værdi.
+- Handlingen registreres som `blocked` med `DESTINATION_VALUE_CHANGED`, og testen bekræfter, at de eneste to kald er versions- og beskrivelseslæsning; der sendes ingen PATCH.
+- TypeScript-kontrollen var grøn. Den fulde API-testsuite bestod med 68 testfiler og 358 tests. Der blev ikke udført database- eller live PrestaShop-skrivning.
+

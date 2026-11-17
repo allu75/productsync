@@ -122,5 +122,7 @@ Den komplette auditkæde er nu verificeret i MySQL. Kontrollen gemmer og genlæs
 
 Feltbeskyttelsen er nu samlet gennem konfliktbeslutning og ændringsplan. Udeladt valg blokerer godkendelse uden at skabe en opdatering, `keep-existing` udelades fra planen, manglende EAN og billeder kræver aktive valg, og salgspris samt kategorier kan ikke vælges til ændring.
 
+Friskhedskontrollen er nu integreret fra en gemt, godkendt kørsel gennem den rigtige PrestaShop-adapterlæsning til det auditerede handlingsresultat. En nyere beskrivelse blokerer handlingen med `DESTINATION_VALUE_CHANGED`, og testen bekræfter, at der ikke sendes en PATCH.
+
 1. Gennemfør de resterende brugertests af tvetydigt match, feltkonflikt, kørselsresultat og sikkert genforsøg.
 
