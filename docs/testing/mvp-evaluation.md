@@ -40,7 +40,7 @@ Vurderingen er derfor stærk for beskrivelsesændringer, fejlforløb, kapacitet 
 | Ingen valgt ændring bevarer eksisterende værdi | Ikke tilstrækkeligt dokumenteret | Sikker standard findes i konfliktmodellen, men matrixscenariet med udeladt valg og efterfølgende plan er endnu ikke dækket samlet. |
 | Nyere PrestaShop-værdi opdages før skrivning | Delvist opfyldt | Friskhedskontrol og executor-tests blokerer en forældet før-værdi. En bred adapterintegration med før/efter-data mangler. |
 | Ingen credentials i fejl, logs eller auditdata | Opfyldt for de testede grænser | En samlet integrationstest fører password-, API-nøgle- og tokenmarkører gennem HTTP-, adapter- og orkestreringsfejl uden læk i svar, logs eller auditinput. |
-| Gammel/ny værdi, beslutning, resultat, tid og bruger kan spores | Delvist opfyldt | De enkelte repositories og kørselsforløb gemmer disse oplysninger. En komplet audit-test fra import og beslutning til afsluttet synkronisering mangler. |
+| Gammel/ny værdi, beslutning, resultat, tid og bruger kan spores | Opfyldt | En samlet MySQL-kontrol gemmer og genlæser personlig bruger, manuel matchbeslutning, konfliktvalg med før/efter-snapshot, godkendt plan, kørsel, handling, resultat og tidsstempler gennem sammenhængende id'er. |
 
 Sikkerhedsdesignet er konsekvent defensivt, men den endelige konklusion kræver mere samlet evidens end de nuværende modul- og delintegrationstests.
 
@@ -72,10 +72,9 @@ CI/Actions var efterfølgende grøn. Testmængden er ikke i sig selv et kvalitet
 
 ## Prioriterede rester før endelig evaluering
 
-1. Test en komplet auditkæde med bruger, tidspunkt, objekt, beslutning, plan, handling og resultat.
-2. Saml de vigtigste feltbeskyttelsesscenarier gennem beslutning og ændringsplan, især udeladt valg samt manglende EAN/billede.
-3. Gennemfør brugertest af tvetydigt match, feltkonflikt, kørselsresultat og sikkert genforsøg.
-4. Beslut om blandede kørsler med feltændringer og produktoprettelser skal implementeres eller fastholdes som eksplicit MVP-afgrænsning.
-5. Opdatér testmatrixen og skriv den endelige vurdering med både understøttende og afkræftende fund.
+1. Saml de vigtigste feltbeskyttelsesscenarier gennem beslutning og ændringsplan, især udeladt valg samt manglende EAN/billede.
+2. Gennemfør brugertest af tvetydigt match, feltkonflikt, kørselsresultat og sikkert genforsøg.
+3. Beslut om blandede kørsler med feltændringer og produktoprettelser skal implementeres eller fastholdes som eksplicit MVP-afgrænsning.
+4. Opdatér testmatrixen og skriv den endelige vurdering med både understøttende og afkræftende fund.
 
 Should-funktioner som HTTPS-import, CSV-eksport og kontrolleret rollback kan fortsat afgrænses væk uden at blokere MVP-konklusionen, hvis fravalget beskrives tydeligt.

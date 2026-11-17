@@ -118,5 +118,7 @@ Den foreløbige MVP-evaluering er nu samlet i `mvp-evaluation.md`. Den vurderer 
 
 Flerhandlingskontrollen er nu implementeret for godkendte beskrivelsesændringer. Serveren validerer antal, rækkefølge og snapshot før start, udfører hvert godkendt snapshot én gang og afviser ændret indhold uden adapterkald. Blandede planer med både feltændringer og produktoprettelser er fortsat en dokumenteret afgrænsning.
 
-1. Test en komplet auditkæde med bruger, tidspunkt, objekt, beslutning, plan, handling og resultat.
+Den komplette auditkæde er nu verificeret i MySQL. Kontrollen gemmer og genlæser personlig bruger, manuel matchbeslutning, konfliktvalg, godkendt plan, kørsel, handling, status og tidsstempler med sammenhængende id'er og rydder alle midlertidige poster op uden PrestaShop-kald.
+
+1. Saml de vigtigste feltbeskyttelsesscenarier gennem beslutning og ændringsplan.
 

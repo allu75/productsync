@@ -272,6 +272,7 @@
 - [ ] Evaluér løsningen op imod problemformuleringen og succeskriterierne.
   - [x] Udarbejd en foreløbig evidensbaseret MVP-evaluering med tydelige begrænsninger og resterende huller.
   - [x] Sammenhold en godkendt flerhandlingsplan med præcis de udførte beskrivelses-executorkald.
+  - [x] Verificér den komplette auditkæde fra personlig bruger og beslutninger til gemt kørselsresultat.
   - [ ] Luk de prioriterede evidenshuller og skriv den endelige vurdering.
 - [ ] Klargør demo, rapportbilag og reproducerbar installationsvejledning.
 

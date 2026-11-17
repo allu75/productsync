@@ -1302,3 +1302,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Hver ventende beskrivelseshandling udføres og auditeres separat. Allerede afsluttede handlinger springes over ved genoptagelse, og en ændret handling afviser hele starten uden adapterkald.
 - Integrationstesten bekræfter præcis to executor-kald for to godkendte snapshots og ingen ekstra kald. API-testsuiten bestod med 66 testfiler og 355 tests. Blandede planer med både feltændringer og produktoprettelser er fortsat en dokumenteret afgrænsning.
 
+## Komplet auditkæde i MySQL
+
+- En ny skrivefri PrestaShop-kontrol opretter midlertidigt en sammenhængende auditkæde i den rigtige MySQL-database.
+- Kæden omfatter en aktiv personlig bruger, en manuel matchbeslutning med automatisk snapshot, et feltvist konfliktvalg, en fingerprint-godkendt ændringsplan, en forberedt og startet kørsel samt en afsluttet handling med resultat.
+- Kontrollen genlæser de rå rækker og verificerer bruger-id, import-id, kandidat, beslutnings-id, plan-id, godkendelses-id, kørsels-id, status og alle centrale tidsstempler på tværs af tabellerne.
+- Kørsel `audit-run-1794952394301` bestod. Alle midlertidige poster blev slettet igen, og PrestaShop blev ikke kontaktet.
+
