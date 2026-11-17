@@ -1342,3 +1342,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - UI'et kræver først bekræftelse af den skrivefri forberedelse og derefter en særskilt bekræftelse før start. Det forklarer både, at gennemførte handlinger ikke gentages, og at genforsøget er en ny kørsel.
 - API-tests bestod med 68 testfiler og 360 tests, webtests med 9 testfiler og 42 tests, kontrakttests med 2 testfiler og 2 tests samt browserflowet med 4 Playwright-tests. TypeScript og lint havde ingen fejl; eksisterende lintadvarsler er uændrede.
 
+## Reproducerbar opsætning til afsluttende brugertest
+
+- En skrivefri katalogopsætning kombinerer en gyldig EAN fra én testdestination med en SKU fra en anden og danner dermed et reelt tvetydigt match samt en særskilt ikke-matchet post i en lokal, Git-ignoreret CSV.
+- Samme kommando opretter for testpersonens personlige konto en afsluttet ProductSync-kørsel med én simuleret succes og én simuleret fejl. Den bruger de rigtige plan-, godkendelses-, kørsels- og handlingsrepositories, men udfører ingen PrestaShop-skrivning.
+- Kataloget havde først nul gyldige EAN-destinationer. Den eksisterende inaktive og skjulte testkladde, produkt 22, fik derfor den gyldige EAN `5701234567899` på sin blå testkombination. Derefter blev `final-usability-test.local.csv` og kørsel `usability-partial-run-1794957894212` oprettet korrekt til `tester1@test.com`.
+- Fixture-testen dokumenterer, at EAN/SKU-kombinationen klassificeres som `IDENTIFIERS_CONFLICT`. API-testsuiten bestod med 69 testfiler og 361 tests før den afsluttende opsætning.
+

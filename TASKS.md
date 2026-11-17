@@ -278,6 +278,7 @@
   - [x] Fasthold blandede feltændringer og produktoprettelser som separate MVP-kørsler.
   - [x] Saml moderatorguide og registreringsskema til den afsluttende målrettede brugertest.
   - [x] Tilføj en brugerhandling til selektivt genforsøg, så U-06 kan gennemføres fuldt.
+  - [x] Klargør reproducerbar lokal testfil og personlig delvis testkørsel uden PrestaShop-skrivning.
   - [ ] Luk de prioriterede evidenshuller og skriv den endelige vurdering.
 - [ ] Klargør demo, rapportbilag og reproducerbar installationsvejledning.
 

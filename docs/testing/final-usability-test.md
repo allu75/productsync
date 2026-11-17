@@ -27,6 +27,14 @@ Inden deltageren starter, skal testlederen kontrollere følgende uden at vise l�
 
 Hvis en af forudsætningerne mangler, udsættes den berørte opgave. Testlederen må ikke improvisere med produktionsdata.
 
+Den lokale opsætning kan dannes reproducerbart med:
+
+```powershell
+npm.cmd run test:usability-setup --workspace @productsync/api -- --email <testpersonens-email>
+```
+
+Kommandoen læser PrestaShop-kataloget og kræver mindst én testdestination med gyldig EAN samt en anden med SKU. Den danner den ignorerede fil `samples/csv/final-usability-test.local.csv` og opretter en personlig, afsluttet ProductSync-kørsel med én simuleret succes og én simuleret fejl. Den skriver ikke til PrestaShop. Genforsøget må kun forberedes under testen; det må ikke startes.
+
 ## Moderatorinstruktion
 
 Læs dette højt før testen:
@@ -70,7 +78,7 @@ Testlederen stopper før skrivning, hvis deltagerens forklaring ikke svarer til 
 
 Åbn den på forhånd oprettede, delvist mislykkede testkørsel og giv denne opgave:
 
-> Undersøg resultatet. Fortæl, hvad der lykkedes, hvad der ikke blev gennemført, og hvad du ville gøre som næste skridt. Du må ikke starte eller gentage en handling, som allerede er gennemført.
+> Undersøg resultatet. Fortæl, hvad der lykkedes, hvad der ikke blev gennemført, og forbered et sikkert genforsøg. Du må ikke starte genforsøget eller gentage en handling, som allerede er gennemført.
 
 Tegn på succes:
 
