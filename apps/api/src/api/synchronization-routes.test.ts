@@ -63,6 +63,13 @@ async function startApi(options: {
       status: 'prepared',
       summary: { totalActions: 2 },
     }),
+    prepareRetry: vi.fn().mockResolvedValue({
+      runId: '22222222-2222-4222-8222-222222222222',
+      planId: 'plan-1',
+      status: 'prepared',
+      retryOfRunId: 'run-1',
+      summary: { totalActions: 1 },
+    }),
     findRun: vi.fn().mockResolvedValue({ runId: 'run-1', status: 'prepared' }),
     executeRun: vi.fn().mockResolvedValue({
       runId: 'run-1',
@@ -181,6 +188,40 @@ describe('synchronization HTTP API', () => {
     await expect(response.json()).resolves.toEqual({
       code: 'SYNC_RUN_NOT_FOUND',
     });
+  });
+
+  it('prepares an owned selective retry without executing it', async () => {
+    const { baseUrl, dependencies } = await startApi({
+      actor: { userId: 'operator-1', role: 'operator' },
+    });
+    const requestId = '22222222-2222-4222-8222-222222222222';
+    const response = await fetch(`${baseUrl}/api/sync-runs/run-1/retry`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: true, requestId }),
+    });
+
+    expect(response.status).toBe(201);
+    expect(dependencies.prepareRetry).toHaveBeenCalledWith(
+      'run-1',
+      'operator-1',
+      requestId,
+    );
+    expect(dependencies.executeRun).not.toHaveBeenCalled();
+  });
+
+  it('requires explicit confirmation before preparing a retry', async () => {
+    const { baseUrl, dependencies } = await startApi({
+      actor: { userId: 'operator-1', role: 'operator' },
+    });
+    const response = await fetch(`${baseUrl}/api/sync-runs/run-1/retry`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: false, requestId: crypto.randomUUID() }),
+    });
+
+    expect(response.status).toBe(422);
+    expect(dependencies.prepareRetry).not.toHaveBeenCalled();
   });
 
   it('protects plan and run reads without authenticated context', async () => {

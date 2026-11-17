@@ -3,6 +3,7 @@ import {
   listApprovedChangePlans,
   listSynchronizationHistory,
   executeSynchronization,
+  prepareSynchronizationRetry,
   prepareSynchronization,
   SynchronizationRequestError,
 } from './synchronization-client.js';
@@ -130,6 +131,38 @@ describe('synchronization client', () => {
     await expect(
       prepareSynchronization('plan-1', 'request-1', fetchImplementation),
     ).rejects.toMatchObject({ code: 'INVALID_RESPONSE' });
+  });
+
+  it('prepares a selective retry without starting it', async () => {
+    const fetchImplementation = vi.fn().mockResolvedValue(
+      Response.json(
+        {
+          run: {
+            runId: 'retry-1',
+            planId: 'plan-1',
+            status: 'prepared',
+            summary: { totalActions: 1 },
+          },
+        },
+        { status: 201 },
+      ),
+    );
+
+    await expect(
+      prepareSynchronizationRetry('run-1', 'retry-1', fetchImplementation),
+    ).resolves.toEqual({
+      runId: 'retry-1',
+      planId: 'plan-1',
+      status: 'prepared',
+      totalActions: 1,
+    });
+    expect(fetchImplementation).toHaveBeenCalledWith(
+      '/api/sync-runs/run-1/retry',
+      expect.objectContaining({
+        method: 'POST',
+        body: JSON.stringify({ confirm: true, requestId: 'retry-1' }),
+      }),
+    );
   });
 
   it('executes a prepared synchronization after explicit confirmation', async () => {

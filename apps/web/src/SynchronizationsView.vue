@@ -5,6 +5,7 @@ import {
   listSynchronizationHistory,
   executeSynchronization,
   prepareSynchronization,
+  prepareSynchronizationRetry,
   type ApprovedChangePlanSummary,
   type PreparedSynchronization,
   type ExecutedSynchronization,
@@ -24,6 +25,11 @@ const confirmingExecutionRunId = ref('');
 const executingRunId = ref('');
 const executionError = ref('');
 const requestIds = new Map<string, string>();
+const confirmingRetryRunId = ref('');
+const preparingRetryRunId = ref('');
+const retryError = ref('');
+const preparedRetries = ref<Record<string, PreparedSynchronization>>({});
+const retryRequestIds = new Map<string, string>();
 
 function preparedRun(planId: string) {
   return preparedRuns.value[planId];
@@ -39,6 +45,13 @@ function formattedDate(value: string) {
     dateStyle: 'medium',
     timeStyle: 'short',
   }).format(new Date(value));
+}
+
+function canRetry(run: SynchronizationHistoryItem) {
+  return (
+    ['partially-failed', 'failed'].includes(run.status) &&
+    run.blockedActions + run.failedActions > 0
+  );
 }
 
 const statusLabels: Record<SynchronizationHistoryItem['status'], string> = {
@@ -98,6 +111,29 @@ async function confirmExecution(runId: string) {
       'Kørslen kunne ikke gennemføres. Se resultatet og prøv ikke igen, før årsagen er undersøgt.';
   } finally {
     executingRunId.value = '';
+  }
+}
+
+async function confirmRetry(sourceRunId: string) {
+  preparingRetryRunId.value = sourceRunId;
+  retryError.value = '';
+  let requestId = retryRequestIds.get(sourceRunId);
+  if (!requestId) {
+    requestId = crypto.randomUUID();
+    retryRequestIds.set(sourceRunId, requestId);
+  }
+  try {
+    const retry = await prepareSynchronizationRetry(sourceRunId, requestId);
+    preparedRetries.value = {
+      ...preparedRetries.value,
+      [sourceRunId]: retry,
+    };
+    confirmingRetryRunId.value = '';
+  } catch {
+    retryError.value =
+      'Genforsøget kunne ikke forberedes. Ingen synkronisering blev startet.';
+  } finally {
+    preparingRetryRunId.value = '';
   }
 }
 </script>
@@ -313,6 +349,7 @@ async function confirmExecution(runId: string) {
               <th>Plan</th>
               <th>Status</th>
               <th>Resultat</th>
+              <th>Handling</th>
             </tr>
           </thead>
           <tbody>
@@ -336,11 +373,142 @@ async function confirmExecution(runId: string) {
                   · {{ run.blockedActions + run.failedActions }} ikke gennemført
                 </small>
               </td>
+              <td class="synchronization-action-cell">
+                <div
+                  v-if="preparedRetries[run.runId]"
+                  class="prepared-run-note"
+                >
+                  <template
+                    v-if="executedRuns[preparedRetries[run.runId]!.runId]"
+                  >
+                    <span class="status-badge active">Genforsøg afsluttet</span>
+                    <small>
+                      Kun de tidligere ikke-gennemførte handlinger blev
+                      behandlet.
+                    </small>
+                  </template>
+                  <template v-else>
+                    <span class="status-badge active">Genforsøg forberedt</span>
+                    <small>
+                      {{ preparedRetries[run.runId]!.totalActions }} tidligere
+                      ikke-gennemførte handlinger. Intet er startet endnu.
+                    </small>
+                    <button
+                      v-if="
+                        confirmingExecutionRunId !==
+                        preparedRetries[run.runId]!.runId
+                      "
+                      class="danger-button"
+                      type="button"
+                      @click="
+                        confirmingExecutionRunId =
+                          preparedRetries[run.runId]!.runId;
+                        executionError = '';
+                      "
+                    >
+                      Start genforsøg
+                    </button>
+                    <div
+                      v-else
+                      class="execution-confirmation"
+                      role="group"
+                      aria-label="Bekræft start af genforsøg"
+                    >
+                      <strong>Start genforsøget?</strong>
+                      <small>
+                        Kun tidligere blokerede eller fejlede handlinger
+                        udføres. Det kan ændre testdata i PrestaShop.
+                      </small>
+                      <div class="confirmation-actions">
+                        <button
+                          class="secondary-button"
+                          type="button"
+                          @click="confirmingExecutionRunId = ''"
+                        >
+                          Annuller
+                        </button>
+                        <button
+                          class="danger-button"
+                          type="button"
+                          :disabled="
+                            executingRunId ===
+                            preparedRetries[run.runId]!.runId
+                          "
+                          @click="
+                            confirmExecution(
+                              preparedRetries[run.runId]!.runId,
+                            )
+                          "
+                        >
+                          {{
+                            executingRunId ===
+                            preparedRetries[run.runId]!.runId
+                              ? 'Genforsøger…'
+                              : 'Ja, start genforsøg'
+                          }}
+                        </button>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+                <button
+                  v-else-if="
+                    canRetry(run) && confirmingRetryRunId !== run.runId
+                  "
+                  class="secondary-button"
+                  type="button"
+                  @click="
+                    confirmingRetryRunId = run.runId;
+                    retryError = '';
+                  "
+                >
+                  Forbered sikkert genforsøg
+                </button>
+                <div
+                  v-else-if="canRetry(run)"
+                  class="prepare-confirmation"
+                  role="group"
+                  aria-label="Bekræft sikkert genforsøg"
+                >
+                  <strong>Forbered kun de ikke-gennemførte?</strong>
+                  <small>
+                    {{ run.succeededActions }} gennemførte handlinger gentages
+                    ikke. Genforsøget startes ikke endnu.
+                  </small>
+                  <div class="confirmation-actions">
+                    <button
+                      class="secondary-button"
+                      type="button"
+                      @click="confirmingRetryRunId = ''"
+                    >
+                      Annuller
+                    </button>
+                    <button
+                      class="primary-button"
+                      type="button"
+                      :disabled="preparingRetryRunId === run.runId"
+                      @click="confirmRetry(run.runId)"
+                    >
+                      {{
+                        preparingRetryRunId === run.runId
+                          ? 'Forbereder…'
+                          : 'Bekræft og forbered'
+                      }}
+                    </button>
+                  </div>
+                </div>
+                <span v-else>Ingen handlinger</span>
+              </td>
             </tr>
           </tbody>
         </table>
+        <p v-if="retryError" class="error-message" role="alert">
+          {{ retryError }}
+        </p>
         <p class="safe-preview-note">
-          Historikken er kun til læsning og starter ikke en ny synkronisering.
+          Et genforsøg oprettes som en ny kørsel og medtager kun tidligere
+          blokerede eller fejlede handlinger. Forberedelse starter ikke
+          synkroniseringen.
         </p>
       </div>
     </section>

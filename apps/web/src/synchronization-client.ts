@@ -198,6 +198,33 @@ export async function prepareSynchronization(
   };
 }
 
+export async function prepareSynchronizationRetry(
+  sourceRunId: string,
+  requestId: string,
+  fetchImplementation: typeof fetch = fetch,
+): Promise<PreparedSynchronization> {
+  const response = await fetchImplementation(
+    `/api/sync-runs/${encodeURIComponent(sourceRunId)}/retry`,
+    {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: true, requestId }),
+    },
+  );
+  if (!response.ok) throw new SynchronizationRequestError('REQUEST_FAILED');
+  const body = (await response.json()) as { run?: unknown };
+  if (!isPreparedSynchronization(body.run)) {
+    throw new SynchronizationRequestError('INVALID_RESPONSE');
+  }
+  return {
+    runId: body.run.runId,
+    planId: body.run.planId,
+    status: body.run.status,
+    totalActions: body.run.summary.totalActions,
+  };
+}
+
 export async function executeSynchronization(
   runId: string,
   fetchImplementation: typeof fetch = fetch,

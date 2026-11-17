@@ -113,6 +113,7 @@ test('prepares and explicitly starts an approved synchronization', async ({
 }) => {
   let executionRequested = false;
   let preparedRunId = '';
+  let retryPreparedRunId = '';
   await page.route('**/api/auth/session', async (route) => {
     await route.fulfill({
       status: 200,
@@ -169,6 +170,23 @@ test('prepares and explicitly starts an approved synchronization', async ({
               failedActions: 0,
             },
           },
+          {
+            runId: 'historic-partial-1',
+            planId: 'historic-plan-partial-1',
+            initiatedByUserId: 'operator-1',
+            retryOfRunId: null,
+            status: 'partially-failed',
+            preparedAt: '2026-11-05T13:00:00.000Z',
+            startedAt: '2026-11-05T13:01:00.000Z',
+            completedAt: '2026-11-05T13:02:00.000Z',
+            summary: {
+              totalActions: 2,
+              pendingActions: 0,
+              succeededActions: 1,
+              blockedActions: 0,
+              failedActions: 1,
+            },
+          },
         ],
       }),
     });
@@ -206,7 +224,9 @@ test('prepares and explicitly starts an approved synchronization', async ({
       contentType: 'application/json',
       body: JSON.stringify({
         run: {
-          runId: preparedRunId,
+          runId: route.request().url().includes(retryPreparedRunId)
+            ? retryPreparedRunId
+            : preparedRunId,
           status: 'completed',
           summary: {
             totalActions: 1,
@@ -219,6 +239,30 @@ test('prepares and explicitly starts an approved synchronization', async ({
       }),
     });
   });
+  await page.route(
+    '**/api/sync-runs/historic-partial-1/retry',
+    async (route) => {
+      const body = route.request().postDataJSON() as {
+        confirm: boolean;
+        requestId: string;
+      };
+      expect(body.confirm).toBe(true);
+      retryPreparedRunId = body.requestId;
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          run: {
+            runId: body.requestId,
+            planId: 'historic-plan-partial-1',
+            status: 'prepared',
+            retryOfRunId: 'historic-partial-1',
+            summary: { totalActions: 1 },
+          },
+        }),
+      });
+    },
+  );
 
   await page.goto('/');
   await page.getByRole('button', { name: 'Synkroniseringer' }).click();
@@ -233,6 +277,7 @@ test('prepares and explicitly starts an approved synchronization', async ({
   ).toBeVisible();
   await expect(history.getByText('historic-plan-1')).toBeVisible();
   await expect(history.getByText('2 af 2 gennemført')).toBeVisible();
+  await expect(history.getByText('1 af 2 gennemført')).toBeVisible();
   await page.getByRole('button', { name: 'Forbered kørsel' }).click();
   await expect(
     page.getByText(
@@ -254,6 +299,30 @@ test('prepares and explicitly starts an approved synchronization', async ({
     page.getByText('1 gennemført · 0 ikke gennemført'),
   ).toBeVisible();
   expect(executionRequested).toBe(true);
+  await history
+    .getByRole('button', { name: 'Forbered sikkert genforsøg' })
+    .click();
+  await expect(
+    history.getByText('1 gennemførte handlinger gentages ikke.', {
+      exact: false,
+    }),
+  ).toBeVisible();
+  await history.getByRole('button', { name: 'Bekræft og forbered' }).click();
+  await expect(history.getByText('Genforsøg forberedt')).toBeVisible();
+  await expect(
+    history.getByText('1 tidligere ikke-gennemførte handlinger.', {
+      exact: false,
+    }),
+  ).toBeVisible();
+  await history.getByRole('button', { name: 'Start genforsøg' }).click();
+  await expect(
+    history.getByText(
+      'Kun tidligere blokerede eller fejlede handlinger udføres. Det kan ændre testdata i PrestaShop.',
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await history.getByRole('button', { name: 'Ja, start genforsøg' }).click();
+  await expect(history.getByText('Genforsøg afsluttet')).toBeVisible();
 });
 
 test('previews a CSV file without importing it', async ({ page }) => {

@@ -33,6 +33,11 @@ export type SynchronizationApiDependencies = {
     actorUserId: string,
     requestId: string,
   ) => Promise<PreparedSyncRun | null>;
+  prepareRetry: (
+    sourceRunId: string,
+    actorUserId: string,
+    requestId: string,
+  ) => Promise<PreparedSyncRun | null>;
   findRun: (runId: string) => Promise<StoredSyncRunProgress | null>;
   executeRun: (
     runId: string,
@@ -131,6 +136,34 @@ export function createSynchronizationRouter(
       return;
     }
     response.json({ run });
+  });
+
+  router.post('/sync-runs/:runId/retry', async (request, response) => {
+    const actor = actorFrom(response);
+    if (!actor) {
+      response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
+      return;
+    }
+    const parsedId = identifierSchema.safeParse(request.params.runId);
+    if (!parsedId.success) {
+      response.status(400).json({ code: 'INVALID_RUN_ID' });
+      return;
+    }
+    const command = prepareCommandSchema.safeParse(request.body);
+    if (!command.success) {
+      response.status(422).json({ code: 'RETRY_CONFIRMATION_REQUIRED' });
+      return;
+    }
+    const run = await dependencies.prepareRetry(
+      parsedId.data,
+      actor.userId,
+      command.data.requestId,
+    );
+    if (!run) {
+      response.status(404).json({ code: 'SYNC_RUN_NOT_FOUND' });
+      return;
+    }
+    response.status(201).json({ run });
   });
 
   router.post('/sync-runs/:runId/execute', async (request, response) => {

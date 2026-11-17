@@ -277,7 +277,7 @@
   - [x] Verificér en nyere PrestaShop-værdi fra gemt godkendt kørsel til blokeret resultat uden PATCH.
   - [x] Fasthold blandede feltændringer og produktoprettelser som separate MVP-kørsler.
   - [x] Saml moderatorguide og registreringsskema til den afsluttende målrettede brugertest.
-  - [ ] Tilføj en brugerhandling til selektivt genforsøg, før U-06 kan gennemføres fuldt.
+  - [x] Tilføj en brugerhandling til selektivt genforsøg, så U-06 kan gennemføres fuldt.
   - [ ] Luk de prioriterede evidenshuller og skriv den endelige vurdering.
 - [ ] Klargør demo, rapportbilag og reproducerbar installationsvejledning.
 

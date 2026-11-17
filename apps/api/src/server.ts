@@ -156,6 +156,35 @@ const app = createApp({
         retryOfRunId: null,
       });
     },
+    prepareRetry: async (sourceRunId, actorUserId, requestId) => {
+      const source = await database
+        .selectFrom('sync_runs')
+        .select(['plan_id', 'initiated_by_user_id'])
+        .where('id', '=', sourceRunId)
+        .executeTakeFirst();
+      if (!source || source.initiated_by_user_id !== actorUserId) return null;
+
+      const existing = await findPreparedSyncRun(database, requestId);
+      if (existing) {
+        if (
+          existing.planId !== source.plan_id ||
+          existing.initiatedByUserId !== actorUserId ||
+          existing.retryOfRunId !== sourceRunId
+        ) {
+          throw new SyncRunPersistenceConflictError(
+            'Kommando-id findes allerede med et andet indhold.',
+          );
+        }
+        return existing;
+      }
+
+      return createPreparedSyncRun(database, source.plan_id, {
+        runId: requestId,
+        initiatedByUserId: actorUserId,
+        preparedAt: new Date().toISOString(),
+        retryOfRunId: sourceRunId,
+      });
+    },
     findRun: async (runId) => {
       try {
         return await readStoredSyncRunProgress(database, runId);

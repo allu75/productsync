@@ -78,10 +78,7 @@ Tegn på succes:
 - Deltageren kan identificere antal gennemførte og ikke-gennemførte handlinger.
 - Deltageren forventer kun at genforsøge de blokerede eller fejlede handlinger.
 - Deltageren forventer, at et genforsøg bliver en ny, sporbar kørsel.
-
-### Aktuel begrænsning
-
-ProductSync viser kørselsresultatet, men brugerfladen kan endnu ikke klargøre et selektivt genforsøg. Opgave 3 kan derfor nu teste resultatforståelse, men ikke selve genforsøgshandlingen. U-06 kan først markeres fuldt gennemført, når en bruger kan vælge eller bekræfte et sikkert genforsøg i brugerfladen.
+- Deltageren kan forberede genforsøget uden at starte det og kan forklare, at en ny bekræftelse kræves før udførelse.
 
 ## Hjælpeniveau
 

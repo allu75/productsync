@@ -1335,3 +1335,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Guiden indeholder neutrale opgaver, tegn på succes, stopregel, hjælpeniveau 0–3, registrering af kritiske fejl og afsluttende spørgsmål.
 - Gennemgangen viste, at historikken kan vise delvise fejl, men at brugerfladen endnu ikke kan klargøre et selektivt genforsøg. U-06 kan derfor kun teste resultatforståelse, indtil denne handling er tilføjet.
 
+## Selektivt genforsøg tilgængeligt i brugerfladen
+
+- Kørselshistorikken tilbyder kun genforsøg for afsluttede `failed` eller `partially-failed` kørsler med blokerede eller fejlede handlinger.
+- Den sessionsbeskyttede API kontrollerer ejerskab og opretter idempotent en ny kørsel med repositoryets eksisterende selektive retry-regel. Gennemførte handlinger kopieres ikke.
+- UI'et kræver først bekræftelse af den skrivefri forberedelse og derefter en særskilt bekræftelse før start. Det forklarer både, at gennemførte handlinger ikke gentages, og at genforsøget er en ny kørsel.
+- API-tests bestod med 68 testfiler og 360 tests, webtests med 9 testfiler og 42 tests, kontrakttests med 2 testfiler og 2 tests samt browserflowet med 4 Playwright-tests. TypeScript og lint havde ingen fejl; eksisterende lintadvarsler er uændrede.
+

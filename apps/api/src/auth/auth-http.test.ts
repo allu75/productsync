@@ -200,6 +200,7 @@ describe('authentication HTTP API', () => {
         listApprovedPlans: vi.fn(),
         listRuns: vi.fn(),
         prepareRun: vi.fn(),
+        prepareRetry: vi.fn(),
         findPlan: vi.fn(),
         findRun: vi.fn(),
         executeRun,

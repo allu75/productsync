@@ -121,6 +121,8 @@ Den afsluttende skrivefri kontrol bekræftede præcis ét produkt med reference 
 
 Repositorylaget gemmer nu en forberedt kørsel og alle dens handlinger i én transaktion. Det indlæser udelukkende den validerede plan og godkendelse fra databasen; en klientkopi kan derfor ikke bruges som skrivegrundlag. Gentagelse med samme run-id og identisk indhold er idempotent, mens andet indhold afvises. Et genforsøg får et nyt run-id og skal referere til en afsluttet `failed` eller `partially-failed` kørsel af samme plan. Kun handlinger med status `failed` eller `blocked` kopieres til genforsøget. Allerede gennemførte handlinger gentages aldrig.
 
+Den personlige kørselshistorik gør nu denne repositoryregel tilgængelig som et eksplicit totrinsflow. Kun ejeren kan forberede genforsøget, og et stabilt request-id gør gentagen forberedelse idempotent. Den nye kørsel starter ikke automatisk; brugeren skal bekræfte udførelsen særskilt.
+
 MVP'en blander ikke feltændringer og produktoprettelser i samme kørsel. De to handlingstyper har forskellige friskheds-, udførelses- og genforsøgsregler og udføres derfor som separate, selvstændigt auditerede kørsler. Afgrænsningen gælder kombinationen af handlingstyper; både flerhandlingsopdateringer og restriktiv produktoprettelse er understøttet hver for sig.
 
 Statusovergange, udførelse af handlinger og adapterkald implementeres separat. Repositorylaget udfører ingen PrestaShop-skrivning.

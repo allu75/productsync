@@ -49,6 +49,7 @@ describe('credential boundaries', () => {
         .fn()
         .mockRejectedValue(new Error(`Database login failed: ${password}`)),
       prepareRun: vi.fn(),
+      prepareRetry: vi.fn(),
       findRun: vi.fn(),
       executeRun: vi.fn(),
     } as unknown as SynchronizationApiDependencies;
