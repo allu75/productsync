@@ -1323,3 +1323,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Handlingen registreres som `blocked` med `DESTINATION_VALUE_CHANGED`, og testen bekræfter, at de eneste to kald er versions- og beskrivelseslæsning; der sendes ingen PATCH.
 - TypeScript-kontrollen var grøn. Den fulde API-testsuite bestod med 68 testfiler og 358 tests. Der blev ikke udført database- eller live PrestaShop-skrivning.
 
+## Blandede kørsler afgrænset fra MVP'en
+
+- Feltændringer og restriktive produktoprettelser fastholdes som to understøttede, men separate kørselstyper i MVP'en.
+- Afgrænsningen bevarer entydig status, fejlisolering, selektivt genforsøg og auditspor, fordi handlingstyperne har forskellige friskheds- og deltilstandsregler.
+- En fælles blandet kørsel er ikke nødvendig for at besvare problemformuleringen og kan genovervejes efter MVP'en med særskilte acceptkriterier. Beslutningen er registreret som D-095 og krævede ingen kodeændring eller PrestaShop-skrivning.
+

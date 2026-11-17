@@ -29,7 +29,7 @@ Problemformuleringen er dog kun **delvist dokumenteret besvaret** på nuværende
 | Mindst 7.500 poster uden datatab eller nedbrud | Opfyldt | Den deterministiske test behandler 7.500 poster og kontrollerer optællinger samt første og sidste normaliserede variant. Målt lokalt til 408 ms og 229,8 MiB maksimal RSS; en senere samlet parallel testkørsel målte 1.136 ms og 210,9 MiB. |
 | Restriktiv oprettelse af nyt produkt og varianter | Opfyldt i testmiljøet | Simuleret MySQL-forløb og en særskilt live-test mod PrestaShop 9.2.1 verificerede en inaktiv, skjult og ikke-bestilbar kladde med to kombinationer efter kontrolleret genforsøg. Funktionen er fortsat låst fra som standard. |
 
-Vurderingen er derfor stærk for beskrivelsesændringer, fejlforløb, kapacitet og idempotent genforsøg. Blandet udførelse af feltændringer og produktoprettelser er fortsat en dokumenteret afgrænsning.
+Vurderingen er derfor stærk for beskrivelsesændringer, fejlforløb, kapacitet og idempotent genforsøg. Blandet udførelse af feltændringer og produktoprettelser er accepteret som en bevidst MVP-afgrænsning: handlingstyperne udføres i separate kørsler med hvert sit entydige resultat og auditspor.
 
 ## 2. Beskyttelse af eksisterende produktdata — delvist opfyldt
 
@@ -73,7 +73,6 @@ CI/Actions var efterfølgende grøn. Testmængden er ikke i sig selv et kvalitet
 ## Prioriterede rester før endelig evaluering
 
 1. Gennemfør brugertest af tvetydigt match, feltkonflikt, kørselsresultat og sikkert genforsøg.
-2. Beslut om blandede kørsler med feltændringer og produktoprettelser skal implementeres eller fastholdes som eksplicit MVP-afgrænsning.
-3. Opdatér testmatrixen og skriv den endelige vurdering med både understøttende og afkræftende fund.
+2. Opdatér testmatrixen og skriv den endelige vurdering med både understøttende og afkræftende fund.
 
 Should-funktioner som HTTPS-import, CSV-eksport og kontrolleret rollback kan fortsat afgrænses væk uden at blokere MVP-konklusionen, hvis fravalget beskrives tydeligt.

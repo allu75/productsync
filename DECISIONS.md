@@ -854,6 +854,15 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** Obligatorisk administratorstart for alle synkroniseringer blev fravalgt som uproportional. At lade enhver autentificeret bruger starte enhver kørsel blev fravalgt, fordi det bryder personligt ansvar og adgangsafgrænsning.
 - **Konsekvens:** Godkendelse og start forbliver to adskilte handlinger, men kan udføres af samme person. En bruger kan ikke starte en anden brugers kørsel ved at kende dens id. Administratorrollen bevarer brugeradministration, mens en senere risikomodel skal definere konkrete tærskler for handlinger, der kræver ekstra godkendelse.
 
+## D-095 — MVP-kørsler blander ikke feltændringer og produktoprettelser
+
+- **Dato:** 2026-11-17
+- **Status:** Accepteret
+- **Beslutning:** En synkroniseringskørsel i MVP'en indeholder enten feltændringer på eksisterende produkter eller restriktive produktoprettelser, men ikke begge handlingstyper. Hvis en godkendt arbejdsgang omfatter begge dele, skal de udføres som separate, selvstændigt sporbare kørsler.
+- **Begrundelse:** Handlingstyperne har forskellige risici, friskhedskontroller, deltilstande og genforsøgsregler. Separate kørsler gør det tydeligt for brugeren, hvad der udføres, og gør status, fejl og auditspor entydige uden at fjerne nogen af funktionerne.
+- **Alternativer:** En fælles blandet kørsel blev fravalgt i MVP'en, fordi den kræver yderligere orkestrering af delvise fejl på tværs af opdateringer og oprettelser. At fjerne en af handlingstyperne blev fravalgt, fordi begge allerede er relevante og dokumenteret hver for sig.
+- **Konsekvens:** Forberedelse og start skal afvise en blandet kørsel eller opdele den eksplicit. UI og rapport skal beskrive, at separate kørsler er en bevidst sikkerhedsafgrænsning, ikke en manglende understøttelse af de enkelte handlinger. En senere version kan genoverveje blanding med særskilte acceptkriterier for status, genforsøg og auditspor.
+
 ## Skabelon til næste beslutning
 
 ```markdown

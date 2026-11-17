@@ -124,5 +124,7 @@ Feltbeskyttelsen er nu samlet gennem konfliktbeslutning og ændringsplan. Udelad
 
 Friskhedskontrollen er nu integreret fra en gemt, godkendt kørsel gennem den rigtige PrestaShop-adapterlæsning til det auditerede handlingsresultat. En nyere beskrivelse blokerer handlingen med `DESTINATION_VALUE_CHANGED`, og testen bekræfter, at der ikke sendes en PATCH.
 
+Blandede kørsler er besluttet som en eksplicit MVP-afgrænsning. Feltændringer og restriktive produktoprettelser testes og udføres hver for sig, så delvise fejl, genforsøg og auditresultater forbliver entydige.
+
 1. Gennemfør de resterende brugertests af tvetydigt match, feltkonflikt, kørselsresultat og sikkert genforsøg.
 
