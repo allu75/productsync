@@ -86,7 +86,7 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 - særskilt forberedelse, start, friskhedskontrol og resultat,
 - delvis fejl, idempotens og selektivt genforsøg.
 
-**Grundlag:** arkitekturdokumenterne i `docs/architecture/`, Bilag B og udvalgte beslutninger fra `DECISIONS.md`.
+**Grundlag:** `docs/architecture/system-context.md`, de øvrige arkitekturdokumenter i `docs/architecture/`, Bilag B og udvalgte beslutninger fra `DECISIONS.md`.
 
 **Vigtig argumentation:** Godkendelse er ikke sikkerhed alene. Beskyttelsen opstår gennem flere lag: servervalideret identitet, feltpolitik, snapshots, fingeraftryk, friskhedskontrol, restriktive standarder og auditspor.
 

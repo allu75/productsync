@@ -1388,3 +1388,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Hvert kapitel har formål, centralt indhold, dokumentgrundlag og relevante forbehold. En sporbarhedstabel forbinder pålidelig synkronisering, databeskyttelse og konflikthåndtering med kapitler og konkret evidens.
 - Dispositionen fastholder væsentlige begrænsninger: én testdeltager, lokalt testmiljø, testet PrestaShop-version, separate kørselstyper og forskellen mellem en demonstreret MVP og produktionsmodenhed.
 
+## Systemkontekst dokumenteret
+
+- Et versionsstyret Mermaid-diagram viser medarbejder, administrator, leverandørfil, Vue-klient, Express-API, ProductSync-database og det isolerede PrestaShop-miljø.
+- Dokumentet tydeliggør tillidsgrænserne: browseren er ikke autoritativ, actor-identitet kommer fra sessionen, credentials forbliver på serveren, og PrestaShop tilgås gennem Webservice-adapteren frem for direkte databaseadgang.
+- ProductSyncs lokale MySQL 8.4 og PrestaShops interne Docker-MySQL er vist som to databaser med forskellige ejere og formål. Diagrammet beskriver MVP'ens lokale kontekst og hævder ikke produktionsmodenhed.
+

@@ -104,7 +104,7 @@
 
 ### Domæne og arkitektur
 
-- [ ] Tegn et systemkontekstdiagram.
+- [x] Tegn et systemkontekstdiagram.
 - [x] Definér det normaliserede produktformat.
 - [x] Definér grænser mellem kerne, import, adapter og web-UI.
 - [x] Modellér importkørsel, produktpost, match, ændringsforslag og konflikt.
