@@ -1376,3 +1376,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Teknisk testkode henvises til via repository og en entydig commit i stedet for at blive indsat som lange kodeudskrifter. Oversigten forbinder de vigtigste risici med konkrete integrationstests og databasekontroller.
 - Oversigten indeholder en afsluttende kontrol for interne henvisninger, reproducerbarhed, credentials, personoplysninger og lokale filstier. Milestone for demo, bilag og installationsvejledning er dermed klargjort; selve rapporteksporten følger uddannelsens afleveringsformat.
 
+## Opgaveoversigt afstemt med evidensen
+
+- Ældre åbne punkter i `TASKS.md` blev sammenholdt med krav, beslutninger, arkitekturdokumentation, implementering, tests og den afsluttende evaluering.
+- Kun punkter med entydig eksisterende evidens blev markeret afsluttet, herunder audit og historik, fejlklassifikation, krav og acceptkriterier, PrestaShop-undersøgelse, arkitekturgrænser, risikoprototype, integrationstests, rollbackbeslutning, credential-beskyttelse, fixtures og samlet MVP-evaluering.
+- Reelle rester som kalenderdatoer, ekstern validering af problemkonteksten, valuta/moms, HTTPS-import, rapportdisposition og systemkontekstdiagram forbliver åbne. Oprydningen ændrer ikke kode eller testresultater.
+

@@ -38,10 +38,10 @@
 - [x] Fremskaf eller konstruér en strukturelt anderledes CSV-referencecase til demonstration af generisk mapping.
 - [x] Vælg sikker sessions- og autentifikationsmekanisme til personlige konti.
 - [x] Design minimal brugeradministration for administrator og medarbejder.
-- [ ] Definér audit-hændelser og nødvendig opbevaring af gamle/nye værdier.
-- [ ] Design synkroniseringshistorik med status pr. produkt, variant og felt.
-- [ ] Design kontrolleret rollback-plan efter kerneflowet, hvis Should-scope kan nås.
-- [ ] Klassificér produktspecifikke og fatale fejl og design statusovergange for kørsler.
+- [x] Definér audit-hændelser og nødvendig opbevaring af gamle/nye værdier.
+- [x] Design synkroniseringshistorik med status pr. produkt, variant og felt.
+- [x] Design kontrolleret rollback-plan efter kerneflowet, hvis Should-scope kan nås.
+- [x] Klassificér produktspecifikke og fatale fejl og design statusovergange for kørsler.
 - [x] Design idempotent, kontrolleret genforsøg af fejlede og ikke-udførte elementer.
 - [x] Fastlæg resultatstatus, fremdriftsvisning, filtre og sammenkædning af genforsøg.
 - [ ] Afklar valuta, moms og rabatgrundlag for leverandørens indkøbspris.
@@ -86,19 +86,19 @@
 
 - [ ] Validér den foreløbige aktør- og problembeskrivelse i `REQUIREMENTS.md`.
 - [x] Validér det primære end-to-end-brugerflow på low-fidelity-niveau.
-- [ ] Formulér og prioriter funktionelle krav, ikke-funktionelle krav, forretningsregler og datakrav.
-- [ ] Tilføj testbare acceptkriterier til alle Must-krav.
+- [x] Formulér og prioriter funktionelle krav, ikke-funktionelle krav, forretningsregler og datakrav.
+- [x] Tilføj testbare acceptkriterier til alle Must-krav.
 - [x] Operationalisér problemformuleringens begreber: pålidelig, beskyttet og understøttet.
 - [x] Omsæt succeskriterierne til en første test- og evalueringsmatrix.
 - [x] Prioritér scenarierne i `docs/testing/test-evaluation-matrix.md` som P0/P1/P2.
 - [x] Gennemgå og godkend koblingen mellem testscenarier og udviklingsrækkefølge.
 - [ ] Opret fixtures og konkrete testprocedurer til matrixens tekniske scenarier.
 - [ ] Bekræft Centrano-feedets lagerbetydning, enheder, prisgrundlag og stabilitet for `group_id`.
-- [ ] Identificér relevante interessenter og primære brugere.
-- [ ] Planlæg dataindsamling og UX-evaluering.
+- [x] Identificér relevante interessenter og primære brugere.
+- [x] Planlæg dataindsamling og UX-evaluering.
 - [x] Udarbejd realistiske brugertestopgaver for match, konflikter, ændringsplan og fejlresultat.
 - [x] Formulér første udkast til opgavebaserede UX-scenarier i test- og evalueringsmatrixen.
-- [ ] Undersøg PrestaShop Webservice/API og relevante begrænsninger.
+- [x] Undersøg PrestaShop Webservice/API og relevante begrænsninger.
 - [ ] Dokumentér sikkerheds-, privatlivs- og datakvalitetsrisici.
 - [ ] Udarbejd rapportdisposition og kobling mellem produkt og undersøgelse.
 
@@ -106,10 +106,10 @@
 
 - [ ] Tegn et systemkontekstdiagram.
 - [x] Definér det normaliserede produktformat.
-- [ ] Definér grænser mellem kerne, import, adapter og web-UI.
-- [ ] Modellér importkørsel, produktpost, match, ændringsforslag og konflikt.
+- [x] Definér grænser mellem kerne, import, adapter og web-UI.
+- [x] Modellér importkørsel, produktpost, match, ændringsforslag og konflikt.
 - [x] Modellér synkroniseringskørsel og resultat pr. planhandling.
-- [ ] Beslut lagring af konfiguration, logs og kørselshistorik.
+- [x] Beslut lagring af konfiguration, logs og kørselshistorik.
 - [x] Opret første databasestruktur til uforanderlige ændringsplaner og deres godkendelser.
 - [x] Implementér valideret, transaktionel og idempotent lagring af ændringsplan og godkendelse.
 - [x] Definér bruger- og sessionstabeller samt kryptografisk password- og sessionstoken-grundlag uden standardkonto.
@@ -139,7 +139,7 @@
 - [x] Genbrug en eksisterende leverandørprofil i importflowet og kræv ny skrivefri kontrol af forbindelserne.
 - [x] Vis skrivefri, normaliserede produktgrupper og varianter før produktmatch.
 - [x] Vis skrivefri variantmatch mod PrestaShop med EAN-prioritet, SKU-fallback og tydelige tvetydige eller manglende resultater.
-- [ ] Lav en lille teknisk prototype af den mest risikable integration.
+- [x] Lav en lille teknisk prototype af den mest risikable integration.
 
 ### Import og normalisering
 
@@ -155,7 +155,7 @@
 
 ### PrestaShop-adapter
 
-- [ ] Afklar autentifikation, endpoints og nødvendige produktoperationer.
+- [x] Afklar autentifikation, endpoints og nødvendige produktoperationer.
 - [x] Registrér og håndtér observeret PrestaShop-version i adapterforbindelsen.
 - [x] Dokumentér præcist hvilke PrestaShop-versioner adapteroperationerne er testet mod.
 - [x] Implementér læsning af et afgrænset produktudsnit.
@@ -165,11 +165,11 @@
 - [x] Opret en separat lokal Webservice-nøgle med kun `GET` og `PATCH` til `products`.
 - [x] Opret et dedikeret, inaktivt produkt til reversible skrivetests.
 - [x] Afprøv en minimal `PATCH` af et beskrivelsesfelt med før-kontrol, efterkontrol og gendannelse.
-- [ ] Implementér opdatering af udvalgte felter i testmiljøet.
+- [x] Implementér opdatering af udvalgte felter i testmiljøet.
 - [ ] Håndtér timeouts, API-fejl og delvise fejl kontrolleret på tværs af alle adapteroperationer.
 - [x] Afprøv pagination, eksakt referencefilter og klassificering af timeout/HTTP-fejl på produktlisten.
 - [x] Anvend fælles timeout og fejlklassificering på alle nuværende read-only PrestaShop-kald.
-- [ ] Skriv integrationstests eller en reproducerbar testprocedure.
+- [x] Skriv integrationstests eller en reproducerbar testprocedure.
 
 ### Match og konflikter
 
@@ -193,7 +193,7 @@
 - [x] Afgræns hovedflowets resultatvisning og prioriter CSV-eksport som Should.
 - [ ] Definér konkrete valideringskoder og brugerrettede fejltekster for MVP-felterne.
 - [x] Fastlæg informationsindholdet i datakvalitetsvisningen og prioriter CSV-fejlrapport som Should.
-- [ ] Design en sammenligningsvisning for gammel og ny værdi.
+- [x] Design en sammenligningsvisning for gammel og ny værdi.
 - [x] Tilføj skrivefri filtrering og midlertidige medarbejdervalg til matchforhåndsvisningen.
 - [x] Persistér manuelle matchbeslutninger append-only med bruger, tidspunkt og automatisk matchøjebliksbillede.
 - [x] Tilføj sessionsbeskyttet og idempotent API til lagring af manuelle matchbeslutninger.
@@ -213,8 +213,8 @@
 - [x] Lad planens ejer starte sin forberedte, understøttede kørsel efter en ny eksplicit bekræftelse og vis resultatet.
 - [x] Design behandling af mange konflikter uden at miste overblik.
 - [x] Gennemfør en tidlig brugertest, registrér stop i trin 2 og omsæt fundet til en første UI-forenkling.
-- [ ] Gentest login, filvisning og kolonneforståelse med samme målgruppe.
-- [ ] Iterér og evaluer den sammenhængende løsning.
+- [x] Gentest login, filvisning og kolonneforståelse med samme målgruppe.
+- [x] Iterér og evaluer den sammenhængende løsning.
 
 ### Synkronisering, sikkerhed og sporbarhed
 
@@ -238,8 +238,8 @@
 - [x] Definér kørsels- og handlingskontrakt med bruger, tider, snapshots og fejlplads.
 - [x] Definér og test sikre statusovergange samt samlet resultat for en synkroniseringskørsel.
 - [x] Persistér kørselsstart, handlingsresultater og afslutning atomisk og idempotent.
-- [ ] Undersøg og beslut behovet for rollback.
-- [ ] Beskyt credentials og undgå følsomme data i logs og repository.
+- [x] Undersøg og beslut behovet for rollback.
+- [x] Beskyt credentials og undgå følsomme data i logs og repository.
 
 ### Test og aflevering
 
@@ -261,15 +261,15 @@
 - [x] Verificér produktoprettelsen ende-til-ende med rigtig MySQL-persistens og simulerede PrestaShop-operationer.
 - [x] Gennemfør en særskilt bekræftet live-test af produktoprettelsen som en inaktiv, restriktiv testkladde.
 - [x] Definér teststrategi og prioriter de risikofyldte regler.
-- [ ] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
+- [x] Opret stabile fixtures for CSV, XML og PrestaShop-svar.
 - [x] Udarbejd et lille renset XML-fixture fra referencekatalogets strukturelle cases.
 - [x] Mål parsing og normalisering med mindst 7.500 repræsentative poster.
 - [x] Test et komplet happy path-forløb fra leverandør-CSV til afsluttet simuleret synkronisering.
 - [x] Test en delvist mislykket kørsel med bevaret succes for en uafhængig handling.
 - [x] Test et selektivt genforsøg, som ikke gentager allerede gennemførte handlinger.
 - [x] Kontrollér samlet, at credentials ikke optræder i HTTP-fejl, logs eller auditdata.
-- [ ] Test ugyldige filer, netværksfejl, konflikter og delvist mislykkede kørsler.
-- [ ] Evaluér løsningen op imod problemformuleringen og succeskriterierne.
+- [x] Test ugyldige filer, netværksfejl, konflikter og delvist mislykkede kørsler.
+- [x] Evaluér løsningen op imod problemformuleringen og succeskriterierne.
   - [x] Udarbejd en foreløbig evidensbaseret MVP-evaluering med tydelige begrænsninger og resterende huller.
   - [x] Sammenhold en godkendt flerhandlingsplan med præcis de udførte beskrivelses-executorkald.
   - [x] Verificér den komplette auditkæde fra personlig bruger og beslutninger til gemt kørselsresultat.
