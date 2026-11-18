@@ -279,14 +279,20 @@ export function buildChangePlan(input: BuildChangePlanInput): ChangePlan {
     }
 
     if (comparison.outcome === 'protected') {
+      for (const decision of decisions)
+        consumedDecisionIds.add(decision.decisionId);
       protectedFields += 1;
       continue;
     }
     if (comparison.outcome === 'informational') {
+      for (const decision of decisions)
+        consumedDecisionIds.add(decision.decisionId);
       informationalFields += 1;
       continue;
     }
     if (comparison.outcome === 'unchanged') {
+      for (const decision of decisions)
+        consumedDecisionIds.add(decision.decisionId);
       unchangedFields += 1;
       continue;
     }

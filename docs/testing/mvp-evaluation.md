@@ -1,4 +1,4 @@
-# Foreløbig MVP-evaluering
+# MVP-evaluering
 
 ## Formål og vurderingsgrundlag
 
@@ -16,7 +16,7 @@ Status anvendes sådan:
 
 ProductSync demonstrerer et sammenhængende og sikkerhedsorienteret integrationsflow fra leverandørfil til godkendt ændringsplan og kontrolleret synkroniseringskørsel. Prototypen viser dermed, at problemformuleringens tilgang er teknisk og brugsmæssigt realistisk: leverandørdata kan normaliseres, matches og sammenlignes, mens feltpolitik, eksplicitte valg, friskhedskontrol og auditspor begrænser utilsigtede ændringer.
 
-Problemformuleringen er dog kun **delvist dokumenteret besvaret** på nuværende tidspunkt. De stærkeste resultater er fejlisolering, selektivt genforsøg, kapacitet, credential- og feltbeskyttelse, friskhedskontrol, auditspor samt restriktiv oprettelse af nye produkter. De vigtigste åbne evidenshuller er den dokumenterede afgrænsning omkring blandede kørsler samt brugertest af synkroniseringsresultat, fejl og genforsøg.
+Problemformuleringen er **dokumenteret besvaret inden for MVP-afgrænsningen**, men ikke som dokumentation for produktionsmodenhed. De stærkeste resultater er fejlisolering, selektivt genforsøg, kapacitet, credential- og feltbeskyttelse, friskhedskontrol, auditspor samt restriktiv oprettelse af nye produkter. Den afsluttende kvalitative test supplerer dette med et gennemført forløb for tvetydigt match, ændringsplan og sikkert genforsøg efter iteration. Begrænsningerne er især én deltager, et lokalt testmiljø og separate kørsler for feltændringer og produktoprettelser.
 
 ## 1. Pålidelig synkronisering — delvist opfyldt
 
@@ -44,27 +44,24 @@ Vurderingen er derfor stærk for beskrivelsesændringer, fejlforløb, kapacitet 
 
 Sikkerhedsdesignet er konsekvent defensivt. De centrale feltbeskyttelsesregler er dokumenteret samlet frem til den godkendte plan, og beskrivelsesexecutorens friskhedskontrol er dokumenteret helt frem til et blokeret kørselsresultat uden skrivning.
 
-## 3. Understøttelse af konflikthåndtering — delvist opfyldt
+## 3. Understøttelse af konflikthåndtering — opfyldt i den testede MVP
 
 Den første brugertest viste, at det oprindelige flow var for informationstungt. Testen måtte afbrydes, og opgaven om kolonneforståelse krævede hjælpeniveau 3. Efter omstrukturering til fire faser, konkrete forklaringer og valgfrie tekniske detaljer blev samme område først gennemført på fire minutter med hjælpeniveau 1 og senere uden yderligere hjælp.
 
 Testpersonen gennemførte derefter fase 3 uden hjælp, valgte to ikke-matchede poster som nye produkter og godkendte ændringsplanen i fase 4 uden hjælp. Det samlede fire-fase-flow blev på et tidspunkt gennemført på seks minutter. Resultaterne dokumenterer en tydelig forbedring for denne deltager og viser værdien af gradvis information og få relevante valg.
 
-Evidensen er stadig begrænset:
+Den afsluttende målrettede test dækkede derefter de resterende risici. Det første forsøg viste, at deltageren ikke kunne se, hvorfor EAN og SKU gjorde et match tvetydigt, og rullemenuerne gjorde konsekvenserne uklare. Efter at grænsefladen viste de relevante kandidater og mærkede dem med `EAN peger hertil` og `SKU peger hertil`, gennemførte deltageren matchvalget uden yderligere hjælp. Deltageren gennemgik derefter ændringsplanen på cirka ét minut uden hjælp og forberedte på cirka tre minutter et genforsøg med kun den ene ikke-gennemførte handling. Genforsøget blev ikke startet.
 
-- kun én deltagers iterationer er dokumenteret,
-- testen dækkede ikke en realistisk tvetydig matchbeslutning,
-- den dækkede ikke hele feltkonfliktpolitikken,
-- den sluttede ved godkendelse og omfattede ikke synkroniseringsresultat, delvis fejl eller genforsøg.
+Testen afdækkede også reelle tekniske fejl i genindlæsning af tekstbaserede konfliktværdier, håndtering af overflødige tidligere feltvalg og visning af historiske planer med ældre dokumentformat. Fejlene blev reproduceret og rettet under iterationen. Det styrker evalueringen, fordi det realistiske forløb ikke alene bekræftede happy path, men også fandt fejl ved grænserne mellem database, plan og historik.
 
-Brugerunderstøttelsen vurderes derfor som lovende, men kun delvist opfyldt. Der bør gennemføres mindst én målrettet gentest af de resterende risikoscenarier, og resultaterne skal fortsat rapporteres kvalitativt.
+Evidensen er fortsat kvalitativ og begrænset til én deltager. Hele feltpolitikkens bredde blev ikke brugertestet, og deltageren udtrykte lidt usikkerhed om, hvorvidt den allerede gennemførte handling ville blive gentaget. Brugerunderstøttelsen vurderes derfor som opfyldt for det testede MVP-forløb, men resultatet kan ikke generaliseres statistisk.
 
 ## Tværgående kvalitetsbevis
 
 Den seneste samlede lokale kørsel bestod med:
 
-- API: 68 testfiler og 358 tests,
-- web: 9 testfiler og 41 tests,
+- API: 69 testfiler og 363 tests,
+- web: 9 testfiler og 42 tests,
 - contracts: 2 testfiler og 2 tests,
 - browser: 4 Playwright-tests.
 
@@ -72,7 +69,7 @@ CI/Actions var efterfølgende grøn. Testmængden er ikke i sig selv et kvalitet
 
 ## Prioriterede rester før endelig evaluering
 
-1. Gennemfør brugertest af tvetydigt match, feltkonflikt, kørselsresultat og sikkert genforsøg.
-2. Opdatér testmatrixen og skriv den endelige vurdering med både understøttende og afkræftende fund.
+1. Kør den samlede regressionssuite og CI efter de fejlrettelser, som den afsluttende brugertest udløste.
+2. Fasthold de afkræftende fund og begrænsningen til én deltager i rapportens endelige evaluering.
 
 Should-funktioner som HTTPS-import, CSV-eksport og kontrolleret rollback kan fortsat afgrænses væk uden at blokere MVP-konklusionen, hvis fravalget beskrives tydeligt.

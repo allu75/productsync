@@ -279,7 +279,10 @@
   - [x] Saml moderatorguide og registreringsskema til den afsluttende målrettede brugertest.
   - [x] Tilføj en brugerhandling til selektivt genforsøg, så U-06 kan gennemføres fuldt.
   - [x] Klargør reproducerbar lokal testfil og personlig delvis testkørsel uden PrestaShop-skrivning.
-  - [ ] Luk de prioriterede evidenshuller og skriv den endelige vurdering.
+  - [x] Gør tvetydige og manglende matchvalg selvforklarende ud fra brugertestfundet.
+  - [x] Find og ret den reproducerbare fejl ved dannelse af ændringsplanen i den afsluttende brugertest.
+  - [x] Gennemfør den afsluttende målrettede brugertest uden live-skrivning og registrér resultaterne kvalitativt.
+  - [x] Luk de prioriterede evidenshuller og skriv den endelige MVP-vurdering.
 - [ ] Klargør demo, rapportbilag og reproducerbar installationsvejledning.
 
 ## Færdig

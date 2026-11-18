@@ -196,6 +196,7 @@ export async function listApprovedChangePlans(
       'change_plan_approvals.plan_id',
     )
     .select([
+      'change_plans.id as plan_id',
       'change_plans.document_json',
       'change_plan_approvals.approved_at',
       'change_plan_approvals.note',
@@ -205,26 +206,30 @@ export async function listApprovedChangePlans(
     .limit(50)
     .execute();
 
-  return rows.map((row) => {
+  return rows.flatMap((row): ApprovedChangePlanSummary[] => {
     const parsed = changePlanSchema.safeParse(
       parseStoredJson(row.document_json),
     );
     if (!parsed.success) {
-      throw new StoredChangePlanInvalidError(
-        'Den gemte ændringsplan havde et ugyldigt dokumentformat.',
+      console.warn(
+        `Approved change plan ${row.plan_id} was skipped because its stored format is incompatible.`,
+        parsed.error.issues.map((issue) => issue.path.join('.')),
       );
+      return [];
     }
     const plan = parsed.data;
-    return {
-      planId: plan.planId,
-      importRunId: plan.importRunId,
-      status: plan.status,
-      approvedAt: row.approved_at.toISOString(),
-      note: row.note,
-      fieldChanges: plan.summary.fieldChanges,
-      creations: plan.summary.newProducts,
-      blockers: plan.blockers.length,
-    };
+    return [
+      {
+        planId: plan.planId,
+        importRunId: plan.importRunId,
+        status: plan.status,
+        approvedAt: row.approved_at.toISOString(),
+        note: row.note,
+        fieldChanges: plan.summary.fieldChanges,
+        creations: plan.summary.newProducts,
+        blockers: plan.blockers.length,
+      },
+    ];
   });
 }
 

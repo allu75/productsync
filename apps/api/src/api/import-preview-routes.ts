@@ -795,10 +795,11 @@ export function createImportPreviewRouter(
         response.status(422).json({ code: error.code, message: error.message });
         return;
       }
+      console.error('Change-plan preview could not be rebuilt.', error);
       response.status(409).json({
         code: 'CHANGE_PLAN_PREVIEW_OUTDATED',
         message:
-          'Ændringsplanen kunne ikke genopbygges fra de aktuelle data og gemte valg.',
+          'De gemte valg kunne ikke bruges til den aktuelle plan. Genindlæs datakonflikterne og kontrollér valgene igen.',
       });
     }
   });

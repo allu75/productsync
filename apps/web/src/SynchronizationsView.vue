@@ -65,16 +65,19 @@ const statusLabels: Record<SynchronizationHistoryItem['status'], string> = {
 async function loadPlans() {
   loading.value = true;
   error.value = '';
-  try {
-    [plans.value, history.value] = await Promise.all([
-      listApprovedChangePlans(),
-      listSynchronizationHistory(),
-    ]);
-  } catch {
+  const [planResult, historyResult] = await Promise.allSettled([
+    listApprovedChangePlans(),
+    listSynchronizationHistory(),
+  ]);
+  if (planResult.status === 'fulfilled') plans.value = planResult.value;
+  if (historyResult.status === 'fulfilled') history.value = historyResult.value;
+  if (planResult.status === 'rejected' && historyResult.status === 'rejected')
+    error.value = 'Planer og kørselshistorik kunne ikke hentes. Prøv igen.';
+  else if (planResult.status === 'rejected')
     error.value = 'De godkendte ændringsplaner kunne ikke hentes. Prøv igen.';
-  } finally {
-    loading.value = false;
-  }
+  else if (historyResult.status === 'rejected')
+    error.value = 'Kørselshistorikken kunne ikke hentes. Prøv igen.';
+  loading.value = false;
 }
 
 onMounted(loadPlans);
@@ -431,18 +434,14 @@ async function confirmRetry(sourceRunId: string) {
                           class="danger-button"
                           type="button"
                           :disabled="
-                            executingRunId ===
-                            preparedRetries[run.runId]!.runId
+                            executingRunId === preparedRetries[run.runId]!.runId
                           "
                           @click="
-                            confirmExecution(
-                              preparedRetries[run.runId]!.runId,
-                            )
+                            confirmExecution(preparedRetries[run.runId]!.runId)
                           "
                         >
                           {{
-                            executingRunId ===
-                            preparedRetries[run.runId]!.runId
+                            executingRunId === preparedRetries[run.runId]!.runId
                               ? 'Genforsøger…'
                               : 'Ja, start genforsøg'
                           }}

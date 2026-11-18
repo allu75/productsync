@@ -121,3 +121,21 @@ En kritisk fejl er et valg eller en forståelse, som kunne forbinde det forkerte
 ## Vurdering
 
 Hver opgave rapporteres med gennemførelse, højeste hjælpeniveau, kritiske fejl, tid og konkrete observationer. Testen støtter brugerunderstøttelse, hvis deltageren kan gennemføre uden kritisk fejl og højst med hjælpeniveau 1. Et enkelt resultat beskrives som et fund for denne deltager, ikke som dokumentation for alle brugere.
+
+## Resultat 18. november 2026
+
+Deltageren havde erfaring med almindelig produktoprettelse, men mindre erfaring med PrestaShop end testlederen. Testen blev gennemført med en personlig medarbejderkonto og lokale testdata. Ingen synkronisering eller genforsøg blev startet.
+
+| Opgave | Resultat | Tid | Hjælp | Kritisk fejl | Observation |
+|---|---|---:|---:|---|---|
+| 1. Tvetydigt og manglende match | Gennemført efter iteration | Ikke isoleret | 0 | Nej | Første visning forklarede ikke, hvorfor EAN og SKU pegede på forskellige produkter, og rullemenuerne var uklare. Deltageren sprang derfor først den ikke-matchede post over. Efter at relevante kandidater og konsekvenser blev forklaret ved selve valget, valgte deltageren et eksisterende produkt og oprettelse af den ikke-matchede post som ny uden yderligere hjælp. |
+| 2. Konflikter og ændringsplan | Gennemført | Ca. 1 minut i den afsluttende gentagelse | 0 | Nej | Deltageren forstod sine feltvalg og kunne gennemgå en plan med to feltændringer og én restriktiv produktkladde. |
+| 3. Delvist kørselsresultat | Gennemført | Ca. 3 minutter | 0 | Nej | Deltageren forberedte et genforsøg med én tidligere ikke-gennemført handling og startede det ikke. På kontrolspørgsmålet svarede deltageren, at den allerede gennemførte handling ikke ville blive gentaget, men formulerede svaret med en smule usikkerhed. |
+
+Testen afdækkede desuden tre tekniske fejl under det realistiske forløb:
+
+- En tekstbaseret EAN blev fortolket som et tal ved genindlæsning fra MySQL, hvilket gjorde et gyldigt konfliktvalg ugyldigt.
+- Tidligere standardvalg for felter, som nu var uændrede eller kun informative, blokerede fejlagtigt ændringsplanen.
+- En ældre plan med et inkompatibelt dokumentformat forhindrede hele listen over godkendte planer i at blive vist.
+
+Fejlene blev reproduceret og rettet under iterationen. Inkompatible historiske planer springes nu over med en serveradvarsel, mens nyere gyldige planer og kørselshistorikken fortsat vises. Resultatet understøtter, at deltageren kan gennemføre de tre risikoscenarier uden hjælp efter iterationen, men det kan ikke generaliseres ud over denne deltager.

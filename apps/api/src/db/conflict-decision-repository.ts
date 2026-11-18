@@ -64,7 +64,7 @@ export function encodeConflictDecisionRow(input: ConflictDecision) {
 }
 
 export function decodeConflictDecisionRow(row: DecisionRow): ConflictDecision {
-  const parsed = conflictDecisionSchema.safeParse({
+  const base = {
     decisionId: row.id,
     importRunId: row.import_run_id,
     candidateKey: row.candidate_key,
@@ -77,16 +77,29 @@ export function decodeConflictDecisionRow(row: DecisionRow): ConflictDecision {
     actorUserId: row.actor_user_id,
     decidedAt: row.decided_at.toISOString(),
     action: row.action,
-    selectedValue: parseStoredJson(row.selected_value_json),
     note: row.note,
     comparisonSnapshot: parseStoredJson(row.comparison_snapshot_json),
+  };
+  const parsedValue = parseStoredJson(row.selected_value_json);
+  const parsed = conflictDecisionSchema.safeParse({
+    ...base,
+    selectedValue: parsedValue,
   });
-  if (!parsed.success) {
-    throw new StoredConflictDecisionInvalidError(
-      'Den gemte konfliktbeslutning havde et ugyldigt eller modstridende format.',
-    );
+  if (parsed.success) return parsed.data;
+
+  // mysql2 may already have decoded a JSON string primitive. In that case a
+  // numeric-looking EAN or decimal string must not be parsed a second time.
+  if (typeof row.selected_value_json === 'string') {
+    const alreadyDecoded = conflictDecisionSchema.safeParse({
+      ...base,
+      selectedValue: row.selected_value_json,
+    });
+    if (alreadyDecoded.success) return alreadyDecoded.data;
   }
-  return parsed.data;
+
+  throw new StoredConflictDecisionInvalidError(
+    'Den gemte konfliktbeslutning havde et ugyldigt eller modstridende format.',
+  );
 }
 
 export async function findConflictDecision(

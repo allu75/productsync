@@ -60,8 +60,13 @@ export function createSynchronizationRouter(
       response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
       return;
     }
-    const plans = await dependencies.listApprovedPlans(actor.userId);
-    response.json({ plans });
+    try {
+      const plans = await dependencies.listApprovedPlans(actor.userId);
+      response.json({ plans });
+    } catch (error) {
+      console.error('Approved change plans could not be loaded.', error);
+      response.status(500).json({ code: 'CHANGE_PLAN_LIST_FAILED' });
+    }
   });
 
   router.get('/change-plans/:planId', async (request, response) => {
@@ -116,8 +121,13 @@ export function createSynchronizationRouter(
       response.status(401).json({ code: 'AUTHENTICATION_REQUIRED' });
       return;
     }
-    const runs = await dependencies.listRuns(actor.userId);
-    response.json({ runs });
+    try {
+      const runs = await dependencies.listRuns(actor.userId);
+      response.json({ runs });
+    } catch (error) {
+      console.error('Synchronization history could not be loaded.', error);
+      response.status(500).json({ code: 'SYNC_RUN_LIST_FAILED' });
+    }
   });
 
   router.get('/sync-runs/:runId', async (request, response) => {

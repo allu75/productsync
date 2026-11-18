@@ -124,6 +124,21 @@ describe('buildChangePlan', () => {
     );
   });
 
+  it('does not block on an earlier choice when the current field no longer needs a choice', () => {
+    const currentUnchanged = compareField({
+      field: 'weightGrams',
+      existingValue: 225,
+      supplierValue: 225,
+      matchAssurance: 'safe',
+    });
+    const plan = build({ comparisons: [pending(currentUnchanged)] });
+
+    expect(plan.status).toBe('ready-for-approval');
+    expect(plan.blockers).toEqual([]);
+    expect(plan.updates).toEqual([]);
+    expect(plan.summary.unchangedFields).toBe(1);
+  });
+
   it('blocks unresolved matching', () => {
     const unresolved = compareField({
       field: 'description',

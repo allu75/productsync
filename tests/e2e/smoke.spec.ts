@@ -937,6 +937,11 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await expect(page.getByText('Sikkert match via EAN')).toBeVisible();
   await expect(page.getByText('Intet match')).toBeVisible();
   await expect(page.getByText('Ingen automatisk destination')).toBeVisible();
+  await expect(
+    page.getByText(
+      'ProductSync fandt ikke et eksisterende produkt. Opret det som nyt, eller spring det over, så det ikke kommer med i planen.',
+    ),
+  ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Alle 2' })).toBeVisible();
   await page
     .getByLabel('Handling for Protective gear, red')

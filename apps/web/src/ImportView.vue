@@ -8,6 +8,7 @@ import {
   type ConflictPreview,
   type ImportPreview,
   type MappingChoice,
+  type MatchDestinationPreview,
   type MappingPreview,
   type StockStatus,
   type VariantMatchPreview,
@@ -350,6 +351,67 @@ function destinationOptionLabel(destination: {
   if (destination.variantLabel) parts.push(destination.variantLabel);
   if (destination.sku) parts.push(`SKU ${destination.sku}`);
   return parts.join(' · ');
+}
+
+function matchCandidateDestinations(match: VariantMatchPreview | undefined) {
+  if (!match || !mappingPreview.value?.matchingPreview) return [];
+  const matching = mappingPreview.value.matchingPreview;
+  if (matching.status !== 'ready') return [];
+  const candidateKeys = new Set(
+    match.candidates.map(
+      (candidate) => `${candidate.productId}:${candidate.variantId ?? 0}`,
+    ),
+  );
+  return matching.destinations.filter((destination) =>
+    candidateKeys.has(`${destination.productId}:${destination.variantId ?? 0}`),
+  );
+}
+
+function otherMatchDestinations(match: VariantMatchPreview | undefined) {
+  if (!mappingPreview.value?.matchingPreview) return [];
+  const matching = mappingPreview.value.matchingPreview;
+  if (matching.status !== 'ready') return [];
+  const candidateKeys = new Set(
+    (match?.candidates ?? []).map(
+      (candidate) => `${candidate.productId}:${candidate.variantId ?? 0}`,
+    ),
+  );
+  return matching.destinations.filter(
+    (destination) =>
+      !candidateKeys.has(
+        `${destination.productId}:${destination.variantId ?? 0}`,
+      ),
+  );
+}
+
+function matchCandidateReason(
+  match: VariantMatchPreview,
+  destination: MatchDestinationPreview,
+) {
+  const reasons: string[] = [];
+  if (
+    match.normalizedIdentifiers.ean &&
+    destination.ean === match.normalizedIdentifiers.ean
+  )
+    reasons.push('EAN peger hertil');
+  if (
+    match.normalizedIdentifiers.sku &&
+    destination.sku?.toLocaleUpperCase() ===
+      match.normalizedIdentifiers.sku.toLocaleUpperCase()
+  )
+    reasons.push('SKU peger hertil');
+  return reasons.join(' og ');
+}
+
+function matchGuidance(match: VariantMatchPreview | undefined) {
+  if (!match) return '';
+  if (match.reason === 'IDENTIFIERS_CONFLICT')
+    return 'EAN og SKU peger på to forskellige produkter i PrestaShop. Vælg det produkt, som leverandørvarianten faktisk tilhører.';
+  if (match.status === 'ambiguous')
+    return 'Flere produkter passer til leverandørens oplysninger. Vælg det korrekte produkt, eller spring varianten over.';
+  if (match.status === 'unmatched')
+    return 'ProductSync fandt ikke et eksisterende produkt. Opret det som nyt, eller spring det over, så det ikke kommer med i planen.';
+  return '';
 }
 
 const matchCounts = computed(() => {
@@ -731,7 +793,7 @@ async function loadChangePlanPreview() {
     changePlanError.value =
       error instanceof ChangePlanPreviewRequestError &&
       error.code === 'CONFLICT'
-        ? 'Planen kunne ikke dannes, fordi data eller gemte valg er ændret. Kontrollér konflikterne igen.'
+        ? 'Planen kunne ikke dannes med de gemte valg. Hent datakonflikterne igen, kontrollér valgene og prøv derefter igen.'
         : 'Den skrivefri ændringsplan kunne ikke indlæses. Prøv igen.';
   } finally {
     changePlanLoading.value = false;
@@ -1381,36 +1443,106 @@ onMounted(loadProfiles);
                     >
                       Automatisk sikkert match
                     </span>
-                    <select
-                      v-else
-                      v-model="
-                        temporaryMatchChoices[
-                          matchChoiceKey(candidate.candidateKey, variantIndex)
-                        ]
-                      "
-                      :aria-label="`Handling for ${variant.name ?? variant.supplierSku ?? 'variant'}`"
-                      class="match-choice-select"
-                      @change="
-                        markMatchChoiceChanged(
-                          matchChoiceKey(candidate.candidateKey, variantIndex),
-                        )
-                      "
-                    >
-                      <option value="">Vælg handling</option>
-                      <option value="create-new">Opret som ny</option>
-                      <option value="ignore">
-                        Ignorér i denne forhåndsvisning
-                      </option>
-                      <option disabled>──────────</option>
-                      <option
-                        v-for="destination in mappingPreview.matchingPreview
-                          .destinations"
-                        :key="`${destination.productId}-${destination.variantId ?? 0}`"
-                        :value="`destination:${destination.productId}:${destination.variantId ?? 0}`"
+                    <div v-else class="match-choice-guidance">
+                      <p>
+                        {{
+                          matchGuidance(
+                            variantMatch(candidate.candidateKey, variantIndex),
+                          )
+                        }}
+                      </p>
+                      <select
+                        v-model="
+                          temporaryMatchChoices[
+                            matchChoiceKey(candidate.candidateKey, variantIndex)
+                          ]
+                        "
+                        :aria-label="`Handling for ${variant.name ?? variant.supplierSku ?? 'variant'}`"
+                        class="match-choice-select"
+                        @change="
+                          markMatchChoiceChanged(
+                            matchChoiceKey(
+                              candidate.candidateKey,
+                              variantIndex,
+                            ),
+                          )
+                        "
                       >
-                        {{ destinationOptionLabel(destination) }}
-                      </option>
-                    </select>
+                        <option value="">
+                          {{
+                            variantMatch(candidate.candidateKey, variantIndex)
+                              ?.status === 'unmatched'
+                              ? 'Vælg hvad der skal ske'
+                              : 'Vælg det korrekte PrestaShop-produkt'
+                          }}
+                        </option>
+                        <optgroup
+                          v-if="
+                            matchCandidateDestinations(
+                              variantMatch(
+                                candidate.candidateKey,
+                                variantIndex,
+                              ),
+                            ).length > 0
+                          "
+                          label="Produkter fundet via EAN eller SKU"
+                        >
+                          <option
+                            v-for="destination in matchCandidateDestinations(
+                              variantMatch(
+                                candidate.candidateKey,
+                                variantIndex,
+                              ),
+                            )"
+                            :key="`${destination.productId}-${destination.variantId ?? 0}`"
+                            :value="`destination:${destination.productId}:${destination.variantId ?? 0}`"
+                          >
+                            {{ destinationOptionLabel(destination) }} —
+                            {{
+                              matchCandidateReason(
+                                variantMatch(
+                                  candidate.candidateKey,
+                                  variantIndex,
+                                )!,
+                                destination,
+                              )
+                            }}
+                          </option>
+                        </optgroup>
+                        <optgroup label="Andre handlinger">
+                          <option value="create-new">
+                            Opret som nyt produkt
+                          </option>
+                          <option value="ignore">
+                            Spring over — medtages ikke i planen
+                          </option>
+                        </optgroup>
+                        <optgroup
+                          v-if="
+                            otherMatchDestinations(
+                              variantMatch(
+                                candidate.candidateKey,
+                                variantIndex,
+                              ),
+                            ).length > 0
+                          "
+                          label="Andre eksisterende produkter (avanceret)"
+                        >
+                          <option
+                            v-for="destination in otherMatchDestinations(
+                              variantMatch(
+                                candidate.candidateKey,
+                                variantIndex,
+                              ),
+                            )"
+                            :key="`other-${destination.productId}-${destination.variantId ?? 0}`"
+                            :value="`destination:${destination.productId}:${destination.variantId ?? 0}`"
+                          >
+                            {{ destinationOptionLabel(destination) }}
+                          </option>
+                        </optgroup>
+                      </select>
+                    </div>
                   </td>
                 </tr>
               </template>
@@ -2116,7 +2248,9 @@ onMounted(loadProfiles);
         <span class="status-badge is-active">
           <template v-if="(mappingPreview.fieldErrorCount ?? 0) > 0">
             {{ mappingPreview.readyRecordCount ?? 0 }}
-            {{ (mappingPreview.readyRecordCount ?? 0) === 1 ? 'post' : 'poster' }}
+            {{
+              (mappingPreview.readyRecordCount ?? 0) === 1 ? 'post' : 'poster'
+            }}
             kan fortsætte
           </template>
           <template v-else>Klar til næste trin</template>

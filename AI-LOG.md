@@ -1349,3 +1349,18 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Kataloget havde først nul gyldige EAN-destinationer. Den eksisterende inaktive og skjulte testkladde, produkt 22, fik derfor den gyldige EAN `5701234567899` på sin blå testkombination. Derefter blev `final-usability-test.local.csv` og kørsel `usability-partial-run-1794957894212` oprettet korrekt til `tester1@test.com`.
 - Fixture-testen dokumenterer, at EAN/SKU-kombinationen klassificeres som `IDENTIFIERS_CONFLICT`. API-testsuiten bestod med 69 testfiler og 361 tests før den afsluttende opsætning.
 
+## Brugertestfund i produktmatch
+
+- Testpersonen gennemførte frem til fase 3 uden hjælp, men kunne ikke udlede, hvorfor et match var tvetydigt, eller hvad valgene i rullemenuerne betød. Den ikke-matchede post blev derfor sprunget over.
+- Matchvisningen forklarer nu direkte, at EAN og SKU peger på forskellige produkter, og de relevante kandidater mærkes med henholdsvis `EAN peger hertil` og `SKU peger hertil`. Opret og spring over beskriver nu også konsekvensen.
+- Fixture-navnene er ændret fra testtekniske betegnelser til almindelige produktnavne. Den efterfølgende planfejl kunne reproduceres efter en frisk opsætning og blev sporet til dobbelt JSON-fortolkning af en allerede aflæst tekstværdi fra MySQL. En EAN, der lignede et tal, blev derfor ændret fra tekst til tal og afvist som modstridende. Repositoryet bevarer nu den allerede fortolkede tekstværdi, og en regressionstest dækker tilfældet.
+- Efter rettelsen kunne planen dannes, men tidligere standardvalg for felter, der nu var uændrede eller kun informative, blev fejlagtigt klassificeret som forældreløse beslutninger. Planlæggeren bruger dem ikke til skrivning og markerer dem nu som sikkert håndteret uden at blokere planen; et regressionsscenarie dækker overgangen fra et tidligere valg til en nu uændret værdi.
+
+## Afsluttende målrettet brugertest gennemført
+
+- Efter iterationen gennemgik deltageren en ændringsplan med to feltændringer og én restriktiv produktkladde på cirka ét minut uden hjælp og kunne forklare sine valg.
+- Deltageren fandt en delvist gennemført kørsel og forberedte på cirka tre minutter et genforsøg med kun den ene tidligere ikke-gennemførte handling. Genforsøget blev ikke startet. Deltageren svarede korrekt, at den allerede gennemførte handling ikke ville blive gentaget, men med en smule usikkerhed.
+- En historisk plan med ældre dokumentformat blokerede først hele oversigten. Listen springer nu inkompatible historiske planer over med en serveradvarsel, så nyere gyldige planer og personlig kørselshistorik fortsat kan anvendes.
+- Moderatorguiden, UX-matrixen og MVP-evalueringen er opdateret med både de understøttende resultater, de afkræftende fund og begrænsningen til én deltager. Ingen synkronisering eller live PrestaShop-skrivning blev startet under testen.
+- Den afsluttende regression var grøn med 69 API-testfiler og 363 tests, 9 webtestfiler og 42 tests, 2 kontrakttestfiler og 2 tests samt 4 Playwright-tests. TypeScript- og formatkontrollen var ligeledes grøn.
+
