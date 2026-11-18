@@ -70,7 +70,7 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 - sikkert, tvetydigt og manglende match,
 - feltkonflikter og beskyttelsespolitik.
 
-**Grundlag:** `docs/research/centrano-catalog-analysis.md`, `docs/architecture/normalized-product-model.md`, `docs/architecture/variant-matching.md` og `docs/architecture/field-conflict-policy.md`.
+**Grundlag:** `docs/research/centrano-catalog-analysis.md`, `docs/architecture/normalized-product-model.md`, `docs/architecture/mvp-field-scope.md`, `docs/architecture/variant-matching.md` og `docs/architecture/field-conflict-policy.md`.
 
 ### 5. Design og arkitektur — ca. 18 %
 

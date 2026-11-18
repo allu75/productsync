@@ -160,6 +160,8 @@ Manglende kildeelement og værdien nul er ikke det samme.
 
 ## Første MVP-feltliste
 
+Den oprindelige modelbredde nedenfor beskriver kandidatmodellen. Den endelige afgrænsning af import, match, konfliktbehandling og faktisk skriveunderstøttelse findes i `mvp-field-scope.md`.
+
 ### Must
 
 - Leverandør og importkørsel

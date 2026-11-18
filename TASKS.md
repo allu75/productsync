@@ -24,9 +24,9 @@
 - [x] Vælg PrestaShop 9.2 som primært testmål og 1.7.8.11 som reference/valgfri kompatibilitetstest.
 - [x] Afgræns MVP'en til ét valgt aktivt målsprog pr. PrestaShop-forbindelse.
 - [x] Indsaml eller konstruér 1–2 realistiske og anonymiserede leverandørfiler i CSV/XML.
-- [ ] Validér og færdigafgræns MVP'ens produktfelter ud fra `docs/architecture/normalized-product-model.md`.
-- [ ] Prioritér varianter, billeder, priser, lagerdata og fleksible tekniske attributter særskilt i MVP'en.
-- [ ] Afklar regler for beskyttede felter ved oprettelse af helt nye produkter.
+- [x] Validér og færdigafgræns MVP'ens produktfelter ud fra `docs/architecture/normalized-product-model.md`.
+- [x] Prioritér varianter, billeder, priser, lagerdata og fleksible tekniske attributter særskilt i MVP'en.
+- [x] Afklar regler for beskyttede felter ved oprettelse af helt nye produkter.
 - [x] Fastlæg faglige minimumsfelter for nye inaktive produkter.
 - [x] Verificér PrestaShops tekniske minimumsfelter for inaktiv oprettelse i testmiljøet.
 - [ ] Definér sikkerhed og begrænsninger for HTTPS-filimport.
@@ -45,7 +45,7 @@
 - [x] Design idempotent, kontrolleret genforsøg af fejlede og ikke-udførte elementer.
 - [x] Fastlæg resultatstatus, fremdriftsvisning, filtre og sammenkædning af genforsøg.
 - [ ] Afklar valuta, moms og rabatgrundlag for leverandørens indkøbspris.
-- [ ] Afgræns hvilke tekniske specifikationer MVP'en modellerer struktureret.
+- [x] Afgræns hvilke tekniske specifikationer MVP'en modellerer struktureret.
 - [x] Fastlæg variantniveau som matchniveau.
 - [x] Beslut manuelt MVP-flow for intern hovedreference, når leverandøren ikke leverer en.
 - [x] Definér sikker normalisering og validering af EAN og SKU.

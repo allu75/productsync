@@ -1400,3 +1400,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Analysen skelner mellem dokumenterede MVP-kontroller og produktionskrav. Den fremhæver blandt andet sessions- og credentialbeskyttelse, filinput, fremtidig SSRF-risiko, forkert match, forældede værdier, delvise fejl, auditintegritet, privacy/retention og prissemantik.
 - Datakvalitet behandles som en sikkerhedsrisiko, fordi en teknisk korrekt handling stadig kan være fagligt forkert ved ukendt enhed, valuta, moms eller nulværdi. Åbne forhold må derfor ikke automatiseres lydløst.
 
+## MVP'ens produktfelter endeligt afgrænset
+
+- En samlet feltmatrix skelner mellem import og normalisering, match, konfliktsammenligning, skrivning til eksisterende produkter og restriktiv oprettelse af nye produkter.
+- Dokumentet gør det eksplicit, at bred model- og planunderstøttelse ikke betyder generel skriveadgang. Beskrivelse er den eneste almindelige feltopdatering med fuld executor; nye kladder bruger navn, reference og variantdata under restriktive standarder.
+- Varianter, billeder, pris, lager og specifikationer er prioriteret særskilt. Tekniske specifikationer forbliver fleksible navn/værdi/enhed-par, mens ukendt valuta/moms, billedupload og automatisk lager-, kategori- eller salgsprisændring er uden for MVP'ens skriveflow.
+
