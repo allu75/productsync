@@ -100,7 +100,7 @@
 - [x] Formulér første udkast til opgavebaserede UX-scenarier i test- og evalueringsmatrixen.
 - [x] Undersøg PrestaShop Webservice/API og relevante begrænsninger.
 - [ ] Dokumentér sikkerheds-, privatlivs- og datakvalitetsrisici.
-- [ ] Udarbejd rapportdisposition og kobling mellem produkt og undersøgelse.
+- [x] Udarbejd rapportdisposition og kobling mellem produkt og undersøgelse.
 
 ### Domæne og arkitektur
 

@@ -1382,3 +1382,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Kun punkter med entydig eksisterende evidens blev markeret afsluttet, herunder audit og historik, fejlklassifikation, krav og acceptkriterier, PrestaShop-undersøgelse, arkitekturgrænser, risikoprototype, integrationstests, rollbackbeslutning, credential-beskyttelse, fixtures og samlet MVP-evaluering.
 - Reelle rester som kalenderdatoer, ekstern validering af problemkonteksten, valuta/moms, HTTPS-import, rapportdisposition og systemkontekstdiagram forbliver åbne. Oprydningen ændrer ikke kode eller testresultater.
 
+## Rapportdisposition koblet til problemformuleringen
+
+- En foreslået rapportstruktur organiserer argumentet efter problemformuleringens tre dele frem for efter udviklingens kronologi.
+- Hvert kapitel har formål, centralt indhold, dokumentgrundlag og relevante forbehold. En sporbarhedstabel forbinder pålidelig synkronisering, databeskyttelse og konflikthåndtering med kapitler og konkret evidens.
+- Dispositionen fastholder væsentlige begrænsninger: én testdeltager, lokalt testmiljø, testet PrestaShop-version, separate kørselstyper og forskellen mellem en demonstreret MVP og produktionsmodenhed.
+
