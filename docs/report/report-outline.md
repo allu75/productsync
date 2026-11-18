@@ -54,7 +54,7 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 - AI som dokumenteret sparringspartner under brugerens faglige ansvar,
 - validitet, reproducerbarhed og etiske hensyn.
 
-**Grundlag:** `docs/testing/test-strategy.md`, `docs/testing/final-usability-test.md`, relevante uddrag fra `AI-LOG.md` og `DECISIONS.md`.
+**Grundlag:** `docs/testing/test-strategy.md`, `docs/testing/final-usability-test.md`, `docs/architecture/risk-assessment.md`, relevante uddrag fra `AI-LOG.md` og `DECISIONS.md`.
 
 **Forsigtighed:** Én testdeltager giver konkrete kvalitative fund, men ikke statistisk generaliserbar evidens.
 
@@ -157,7 +157,7 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 - manglende bred brugerevaluering,
 - åbne forhold: valuta/moms, HTTPS-import, flere feltexecutorer og eventuel rollback.
 
-**Grundlag:** `docs/testing/mvp-evaluation.md`, `DECISIONS.md` og Bilag E.
+**Grundlag:** `docs/testing/mvp-evaluation.md`, `docs/architecture/risk-assessment.md`, `DECISIONS.md` og Bilag E.
 
 ### 10. Konklusion og perspektivering — ca. 5 %
 

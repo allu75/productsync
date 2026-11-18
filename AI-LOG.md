@@ -1394,3 +1394,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Dokumentet tydeliggør tillidsgrænserne: browseren er ikke autoritativ, actor-identitet kommer fra sessionen, credentials forbliver på serveren, og PrestaShop tilgås gennem Webservice-adapteren frem for direkte databaseadgang.
 - ProductSyncs lokale MySQL 8.4 og PrestaShops interne Docker-MySQL er vist som to databaser med forskellige ejere og formål. Diagrammet beskriver MVP'ens lokale kontekst og hævder ikke produktionsmodenhed.
 
+## Tværgående risikoanalyse samlet
+
+- En samlet risikoanalyse beskriver 16 sikkerheds-, privatlivs-, integrations- og datakvalitetsrisici med sandsynlighed, konsekvens, nuværende beskyttelse og resterende kontrolbehov.
+- Analysen skelner mellem dokumenterede MVP-kontroller og produktionskrav. Den fremhæver blandt andet sessions- og credentialbeskyttelse, filinput, fremtidig SSRF-risiko, forkert match, forældede værdier, delvise fejl, auditintegritet, privacy/retention og prissemantik.
+- Datakvalitet behandles som en sikkerhedsrisiko, fordi en teknisk korrekt handling stadig kan være fagligt forkert ved ukendt enhed, valuta, moms eller nulværdi. Åbne forhold må derfor ikke automatiseres lydløst.
+

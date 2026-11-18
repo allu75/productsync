@@ -99,7 +99,7 @@
 - [x] Udarbejd realistiske brugertestopgaver for match, konflikter, ændringsplan og fejlresultat.
 - [x] Formulér første udkast til opgavebaserede UX-scenarier i test- og evalueringsmatrixen.
 - [x] Undersøg PrestaShop Webservice/API og relevante begrænsninger.
-- [ ] Dokumentér sikkerheds-, privatlivs- og datakvalitetsrisici.
+- [x] Dokumentér sikkerheds-, privatlivs- og datakvalitetsrisici.
 - [x] Udarbejd rapportdisposition og kobling mellem produkt og undersøgelse.
 
 ### Domæne og arkitektur
