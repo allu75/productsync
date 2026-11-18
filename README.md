@@ -28,6 +28,8 @@ infra/
 
 ## Installation
 
+Den samlede trin-for-trin-vejledning til en ny lokal installation, korrekt Docker-opstart og en sikker demo findes i [`docs/setup/installation-and-demo.md`](docs/setup/installation-and-demo.md).
+
 ```powershell
 npm.cmd install
 ```

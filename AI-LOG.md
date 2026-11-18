@@ -1364,3 +1364,15 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Moderatorguiden, UX-matrixen og MVP-evalueringen er opdateret med både de understøttende resultater, de afkræftende fund og begrænsningen til én deltager. Ingen synkronisering eller live PrestaShop-skrivning blev startet under testen.
 - Den afsluttende regression var grøn med 69 API-testfiler og 363 tests, 9 webtestfiler og 42 tests, 2 kontrakttestfiler og 2 tests samt 4 Playwright-tests. TypeScript- og formatkontrollen var ligeledes grøn.
 
+## Reproducerbar installation og demo samlet
+
+- En samlet lokal vejledning beskriver forudsætninger, installation, de to adskilte MySQL-miljøer, API-konfiguration, migrationer, administrator-bootstrap og opstart af API og web.
+- Docker-kommandoerne angiver altid både miljøfilen og `infra/prestashop/compose.yaml`, så opstarten ikke afhænger af den aktuelle mappe eller en Compose-fil i repositoryets rod.
+- Vejledningen indeholder stopkontroller for PrestaShop, database, API og frontend samt et kort skrivefrit demoforløb. Credentials og lokale `.env`-filer forbliver uden for Git.
+
+## Rapportbilag udvalgt
+
+- Bilagsoversigten afgrænser otte bilag, som direkte dokumenterer krav, arkitektur, teststrategi, brugertest, MVP-evaluering, reproducerbar installation, eksempeldata og AI-/beslutningssporbarhed.
+- Teknisk testkode henvises til via repository og en entydig commit i stedet for at blive indsat som lange kodeudskrifter. Oversigten forbinder de vigtigste risici med konkrete integrationstests og databasekontroller.
+- Oversigten indeholder en afsluttende kontrol for interne henvisninger, reproducerbarhed, credentials, personoplysninger og lokale filstier. Milestone for demo, bilag og installationsvejledning er dermed klargjort; selve rapporteksporten følger uddannelsens afleveringsformat.
+

@@ -283,7 +283,10 @@
   - [x] Find og ret den reproducerbare fejl ved dannelse af ændringsplanen i den afsluttende brugertest.
   - [x] Gennemfør den afsluttende målrettede brugertest uden live-skrivning og registrér resultaterne kvalitativt.
   - [x] Luk de prioriterede evidenshuller og skriv den endelige MVP-vurdering.
-- [ ] Klargør demo, rapportbilag og reproducerbar installationsvejledning.
+- [x] Klargør demo, rapportbilag og reproducerbar installationsvejledning.
+  - [x] Skriv én reproducerbar lokal installations- og opstartsvejledning med fejlkontroller.
+  - [x] Beskriv et kort, skrivefrit demonstrationsforløb.
+  - [x] Udvælg og klargør de endelige rapportbilag.
 
 ## Færdig
 

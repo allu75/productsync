@@ -67,9 +67,8 @@ Den seneste samlede lokale kørsel bestod med:
 
 CI/Actions var efterfølgende grøn. Testmængden er ikke i sig selv et kvalitetsbevis; dens værdi ligger i sporbarheden til konkrete risici og succeskriterier.
 
-## Prioriterede rester før endelig evaluering
+## Rester før aflevering
 
-1. Kør den samlede regressionssuite og CI efter de fejlrettelser, som den afsluttende brugertest udløste.
-2. Fasthold de afkræftende fund og begrænsningen til én deltager i rapportens endelige evaluering.
+Den samlede regressionssuite og CI er kørt efter fejlrettelserne fra den afsluttende brugertest. Rapporten skal fortsat fastholde de afkræftende fund, MVP-afgrænsningerne og begrænsningen til én deltager. Bilagsudvælgelsen og den resterende afleveringskontrol er samlet i `docs/report/appendix-index.md`.
 
 Should-funktioner som HTTPS-import, CSV-eksport og kontrolleret rollback kan fortsat afgrænses væk uden at blokere MVP-konklusionen, hvis fravalget beskrives tydeligt.
