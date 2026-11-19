@@ -226,6 +226,19 @@ Kontrollen foretog ingen skriveoperationer. Den bekræftede samtidig, at PrestaS
 - HTTP accepteres kun i det lokale, isolerede testmiljø. En ekstern eller produktionslignende installation skal bruge HTTPS.
 - Rettigheder udvides kun, når en konkret adapteroperation skal afprøves.
 
+## Fælles timeout- og fejlgrænse
+
+Alle nuværende HTTP-operationer i PrestaShop-adapteren går gennem `requestPrestaShop`. Det gælder produkt-, variant-, billede-, sprog-, katalog-, versions- og friskhedslæsning samt de understøttede `PATCH`- og `POST`-operationer. Grænsen:
+
+- afbryder som standard efter 10 sekunder,
+- klassificerer timeout og netværksfejl som midlertidige og mulige at genforsøge,
+- skelner autentifikation, validering, manglende ressource, rate limiting, serverfejl og uventet status,
+- viser ikke rå svar eller API-nøglen i den klassificerede fejl.
+
+Ved udførelse omsætter både beskrivelses- og produktoprettelsesorkestratoren adapterfejlen til en stabil `PRESTASHOP_*`-kode og gemmer handlingen som fejlet, før den samlede kørselsstatus beregnes. Uventede interne fejl gemmes med en generisk besked uden den oprindelige fejldetalje. En handling, der fejler, overskriver ikke registrerede succeser, og det eksisterende genforsøg kopierer kun tidligere `failed` eller `blocked` handlinger.
+
+Afslutningen gælder de operationer, som findes i MVP'en. En fremtidig adapteroperation skal fortsat bruge den fælles requestgrænse og have en særskilt semantisk test af uklar ekstern sluttilstand, friskhed og idempotens, før den kan aktiveres.
+
 ## Observeret Docker-særtilfælde
 
 PrestaShops statusside rapporterer, at `http://localhost:8080/api` ikke kan nås fra selve containeren. Det skyldes, at `localhost:8080` inde i containeren ikke er den publicerede Windows-port. Ekstern adgang fra Windows-browseren er verificeret og returnerer det forventede XML-svar.

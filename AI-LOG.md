@@ -1450,3 +1450,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Brugeren får antal og feltnavne i en synlig advarsel, og den detaljerede feltkontrol åbnes automatisk. De forbindelser, der stadig passer, kan fortsat genbruges efter kontrol.
 - Browsertesten dækker en gemt profil med det manglende felt `old_price`, og T-07 er opdateret med den konkrete evidens.
 
+# 2026-11-19 — Adapterens fejlgrænse afsluttet for MVP-operationerne
+
+- En kodegennemgang bekræftede, at alle nuværende PrestaShop-læsninger og -skrivninger bruger den fælles requestfunktion med timeout og klassificerede HTTP-/netværksfejl.
+- Produktoprettelsens orkestrator har fået samme testbevis som beskrivelsesforløbet: en timeout gemmes som `PRESTASHOP_TIMEOUT`, kørslen afsluttes kontrolleret, og en uventet intern fejl mister sine følsomme detaljer.
+- Dokumentationen afgrænser afslutningen til MVP'ens eksisterende operationer. Fremtidige operationer kræver fortsat den fælles grænse samt egne friskheds-, idempotens- og fejlsluttilstandstests.
+

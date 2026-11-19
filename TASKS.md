@@ -166,7 +166,7 @@
 - [x] Opret et dedikeret, inaktivt produkt til reversible skrivetests.
 - [x] Afprøv en minimal `PATCH` af et beskrivelsesfelt med før-kontrol, efterkontrol og gendannelse.
 - [x] Implementér opdatering af udvalgte felter i testmiljøet.
-- [ ] Håndtér timeouts, API-fejl og delvise fejl kontrolleret på tværs af alle adapteroperationer.
+- [x] Håndtér timeouts, API-fejl og delvise fejl kontrolleret på tværs af alle nuværende adapteroperationer.
 - [x] Afprøv pagination, eksakt referencefilter og klassificering af timeout/HTTP-fejl på produktlisten.
 - [x] Anvend fælles timeout og fejlklassificering på alle nuværende read-only PrestaShop-kald.
 - [x] Skriv integrationstests eller en reproducerbar testprocedure.

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Kysely } from 'kysely';
+import { PrestaShopRequestError } from '../adapters/prestashop/request.js';
 import type { DB } from '../db/generated.js';
 
 const mocks = vi.hoisted(() => ({
@@ -169,5 +170,76 @@ describe('stored product creation orchestration', () => {
     ).rejects.toBeInstanceOf(ProductCreateRunOrchestrationError);
     expect(mocks.startStoredSyncRun).not.toHaveBeenCalled();
     expect(mocks.executeApprovedProductCreation).not.toHaveBeenCalled();
+  });
+
+  it('records a classified retryable PrestaShop failure and completes the run', async () => {
+    mocks.executeApprovedProductCreation.mockRejectedValue(
+      new PrestaShopRequestError(
+        'Forbindelsen til PrestaShop fik timeout.',
+        'timeout',
+        true,
+      ),
+    );
+
+    await executeStoredProductCreateRun({
+      database: databaseWith(),
+      connection: {
+        baseUrl: 'http://prestashop.test',
+        apiKey: 'a'.repeat(32),
+        languageId: 1,
+      },
+      weightUnit: 'kg',
+      runId: 'run-1',
+      actorUserId: 'admin-1',
+      operations: {} as never,
+    });
+
+    expect(mocks.recordStoredSyncActionResult).toHaveBeenCalledWith(
+      expect.anything(),
+      'run-1',
+      {
+        actionId: 'run-1:action:0',
+        status: 'failed',
+        error: {
+          code: 'PRESTASHOP_TIMEOUT',
+          message: 'Forbindelsen til PrestaShop fik timeout.',
+        },
+      },
+      expect.anything(),
+    );
+    expect(mocks.completeStoredSyncRun).toHaveBeenCalledOnce();
+  });
+
+  it('hides unexpected product creation details in the stored result', async () => {
+    mocks.executeApprovedProductCreation.mockRejectedValue(
+      new Error('secret internal detail'),
+    );
+
+    await executeStoredProductCreateRun({
+      database: databaseWith(),
+      connection: {
+        baseUrl: 'http://prestashop.test',
+        apiKey: 'a'.repeat(32),
+        languageId: 1,
+      },
+      weightUnit: 'kg',
+      runId: 'run-1',
+      actorUserId: 'admin-1',
+      operations: {} as never,
+    });
+
+    expect(mocks.recordStoredSyncActionResult).toHaveBeenCalledWith(
+      expect.anything(),
+      'run-1',
+      {
+        actionId: 'run-1:action:0',
+        status: 'failed',
+        error: {
+          code: 'UNEXPECTED_EXECUTION_ERROR',
+          message: 'Produktoprettelsen kunne ikke gennemføres.',
+        },
+      },
+      expect.anything(),
+    );
   });
 });
