@@ -47,6 +47,8 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 
 ### 3. Metode — ca. 10 %
 
+**Udkast:** `docs/report/03-metode.md`.
+
 **Formål:** Forklar hvordan produktudvikling, tekniske forsøg og evaluering tilsammen bruges til at besvare problemformuleringen.
 
 **Indhold:**

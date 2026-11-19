@@ -1487,3 +1487,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Pålidelighed, databeskyttelse og brugerunderstøttelse er operationaliseret til konkrete test- og evalueringskriterier.
 - Ikke-implementerede Should-funktioner og åbne leverandørregler er bevaret som eksplicitte afgrænsninger frem for at blive fremstillet som leverede funktioner.
 
+# 2026-11-19 — Metodekapitel udarbejdet
+
+- Rapportens metodekapitel samler den iterative og risikobaserede udvikling, de tekniske PrestaShop-forsøg, den lagdelte teststrategi og den opgavebaserede brugertest i én argumenteret fremgangsmåde.
+- AI-anvendelse, reproducerbarhed, datasikkerhed og brugerens faglige ansvar er beskrevet eksplicit.
+- Begrænsningerne ved én testdeltager, et lokalt PrestaShop 9.2.1-miljø og uafklarede eksterne forretningsregler er bevaret, så evidensen ikke generaliseres ud over projektets grundlag.
+
