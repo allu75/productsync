@@ -863,10 +863,19 @@ Opret en ny nummereret post, når hvert punkt er afklaret:
 - **Alternativer:** En fælles blandet kørsel blev fravalgt i MVP'en, fordi den kræver yderligere orkestrering af delvise fejl på tværs af opdateringer og oprettelser. At fjerne en af handlingstyperne blev fravalgt, fordi begge allerede er relevante og dokumenteret hver for sig.
 - **Konsekvens:** Forberedelse og start skal afvise en blandet kørsel eller opdele den eksplicit. UI og rapport skal beskrive, at separate kørsler er en bevidst sikkerhedsafgrænsning, ikke en manglende understøttelse af de enkelte handlinger. En senere version kan genoverveje blanding med særskilte acceptkriterier for status, genforsøg og auditspor.
 
+## D-096 — HTTPS-filimport udsættes bag en eksplicit SSRF-grænse
+
+- **Dato:** 2026-11-19
+- **Status:** Accepteret
+- **Beslutning:** Automatisk filhentning forbliver en ikke-implementeret Should-funktion i MVP'en. En senere implementation må kun hente fra en administratorgodkendt HTTPS-kilde og skal håndhæve domæne- og IP-kontrol, eksplicit redirectvalidering, timeout, streamingbaseret størrelsesgrænse, sikker credentialopbevaring og samme parserpipeline som manuel upload.
+- **Begrundelse:** Manuel upload besvarer det centrale integrationsspørgsmål, mens vilkårlig serverbaseret URL-hentning åbner for SSRF, interne netværkskald, credentiallæk og ressourceangreb. En halv implementering ville derfor øge risikoen mere end den øger MVP'ens evidens.
+- **Alternativer:** Fri HTTPS-URL indtastet af medarbejderen blev fravalgt på grund af SSRF. En leverandør-URL med credentials i query eller URL blev fravalgt på grund af lækagerisiko. Kun at kontrollere protokollen blev fravalgt, fordi DNS og redirects fortsat kan føre til interne adresser.
+- **Konsekvens:** Arkitekturgrænsen og acceptkriterierne er dokumenteret, men UI og API eksponerer ikke URL-import. Funktionen må ikke aktiveres, før sikkerhedstestene i `docs/architecture/https-import-boundary.md` er gennemført.
+
 ## Skabelon til næste beslutning
 
 ```markdown
-## D-091 — Kort titel
+## D-097 — Kort titel
 
 - **Dato:** ÅÅÅÅ-MM-DD
 - **Status:** Foreslået | Accepteret | Erstattet | Afvist

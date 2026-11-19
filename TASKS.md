@@ -29,7 +29,7 @@
 - [x] Afklar regler for beskyttede felter ved oprettelse af helt nye produkter.
 - [x] Fastlæg faglige minimumsfelter for nye inaktive produkter.
 - [x] Verificér PrestaShops tekniske minimumsfelter for inaktiv oprettelse i testmiljøet.
-- [ ] Definér sikkerhed og begrænsninger for HTTPS-filimport.
+- [x] Definér sikkerhed og begrænsninger for HTTPS-filimport.
 - [x] Definér obligatoriske normaliserede felter for match, opdatering og oprettelse.
 - [x] Fastlæg MVP'ens konkrete CSV- og XML-afgrænsning.
 - [x] Vælg MVP'ens konkrete transformationstyper.

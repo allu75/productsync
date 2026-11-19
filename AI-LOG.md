@@ -1412,3 +1412,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Importens fire faser, indlæsning, tomme tilstande, delvise resultater, midlertidige fejl og blokeringer er samlet med de sikkerhedsforklaringer, som adskiller preview, auditlagring, godkendelse, forberedelse og ekstern udførelse.
 - Valideringskategorier og skriveprincipper gør fejl handlingsorienterede uden at eksponere tekniske eller følsomme detaljer. CSV-række eller XML-forekomst, kildefelt, rå værdi og feltfejl vises kun, når det er relevant.
 
+## HTTPS-filimport sikkerhedsafgrænset og udsat
+
+- HTTPS-import forbliver en ikke-implementeret Should-funktion. Manuel upload er tilstrækkelig til MVP'ens centrale flow, mens serverbaseret URL-hentning ville introducere en væsentlig ny angrebsflade.
+- En fremtidig grænse er dokumenteret med allowlist, offentlige DNS/IP-adresser, validering af hvert redirect, timeout, streamingbaseret størrelsesgrænse, formatkontrol, secret-håndtering, audit og konkrete fejlkategorier.
+- Beslutning D-096 afviser fri brugerleveret URL, credentials i URL og kontrol af protokol alene. Funktionen må først aktiveres efter særskilte SSRF-, redirect-, ressource- og credentialtests.
+

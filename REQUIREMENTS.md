@@ -255,7 +255,7 @@ Nummereres `DR-001`, `DR-002` osv. og beskriver nødvendige data, formater, rela
   - når medarbejderen starter hentningen,
   - så skal ProductSync validere svar, filtype og størrelse og sende filen gennem samme pipeline som en manuel upload.
   - Netværks-, autentifikations- og formatfejl skal vises uden at starte en synkronisering.
-- **Status:** Valideret som Should; detaljer om autentifikation og sikker URL-politik er åbne.
+- **Status:** Valideret som Should og sikkerhedsafgrænset i `docs/architecture/https-import-boundary.md`; ikke implementeret i MVP'en.
 
 ### FR-004 — Udvidelige importkilder
 
@@ -863,7 +863,7 @@ Navn og øvrige produktdata kan vises som støtte ved manuel vurdering, men må 
 - Det skal defineres, hvordan EAN og SKU normaliseres uden at ændre identifikatorernes betydning.
 - Det skal afklares, hvordan leverandørens indkøbspris angiver valuta, moms og eventuelle rabatbetingelser.
 - Det skal afklares, hvilke tekniske specifikationer der modelleres struktureret i MVP'en, og hvilke der håndteres som fleksible attributter.
-- Det skal defineres, hvilke URL'er ProductSync må hente fra, maksimal filstørrelse, timeout og eventuel autentifikation.
+- HTTPS-filimportens URL-politik, filstørrelse, timeout og autentifikationsgrænse er defineret i `docs/architecture/https-import-boundary.md`; funktionen er ikke implementeret i MVP'en.
 - Det skal defineres, hvilke ProductSync-felter der er obligatoriske for henholdsvis matching, opdatering og oprettelse.
 - Det skal vælges, hvilke enkle transformationstyper MVP'en konkret understøtter.
 
