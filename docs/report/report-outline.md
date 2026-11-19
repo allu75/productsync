@@ -31,6 +31,8 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 
 ### 2. Krav og afgrænsning — ca. 10 %
 
+**Udkast:** `docs/report/02-krav-og-afgraensning.md`.
+
 **Formål:** Omsæt problemformuleringen til testbare krav og tydeliggør, hvad prototypen ikke forsøger at bevise.
 
 **Indhold:**

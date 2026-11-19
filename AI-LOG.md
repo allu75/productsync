@@ -1481,3 +1481,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Teksten adskiller praktikerfaring fra målte effekter og fremstiller ikke tidsforbrug, fejlfrekvens eller ukendt leverandørsemantik som dokumenterede forhold.
 - Kapitlet introducerer problemets tre dele, gengiver problemformuleringen og afgrænser ProductSync som en lokal bachelor-MVP frem for en produktionsmoden integrationsplatform.
 
+# 2026-11-19 — Krav- og afgrænsningskapitel udarbejdet
+
+- Rapportens andet kapitel forklarer kravtyper, Must/Should-prioritering, aktører, hovedflow, feltpolitik og forskellen mellem bred datamodel og smal skriveadgang.
+- Pålidelighed, databeskyttelse og brugerunderstøttelse er operationaliseret til konkrete test- og evalueringskriterier.
+- Ikke-implementerede Should-funktioner og åbne leverandørregler er bevaret som eksplicitte afgrænsninger frem for at blive fremstillet som leverede funktioner.
+
