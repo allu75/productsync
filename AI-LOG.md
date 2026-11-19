@@ -1438,3 +1438,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Oversigten gør det eksplicit, at ukendte leverandørfelter må analyseres, men ikke må drive automatiske eksterne ændringer på baggrund af gæt.
 - Ingen åbne opgaver er markeret afsluttet; dokumentet gør blot det resterende eksterne arbejde reproducerbart og rapportegnet.
 
+# 2026-11-19 — XML-normalisering dækket som integration
+
+- Det anonymiserede XML-udsnit føres nu gennem parser, mapping-preview og kandidatbygger i én integrationstest.
+- Testen verificerer to gentagne XML-poster som ét normaliseret produkt med to varianter og kontrollerer topfelter, underfelt, manglende EAN samt bevarede nulværdier.
+- T-02 er opdateret med konkret fixture- og resultatevidens. Den bredere opgave om fixtures og procedurer for hele matrixen forbliver åben.
+

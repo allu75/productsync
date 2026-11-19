@@ -114,6 +114,8 @@ Stabile fixtures for ugyldig CSV/XML og klassificerede PrestaShop-fejl er nu imp
 
 Postisolering er nu implementeret og testet med et versionsstyret CSV-fixture, der indeholder én ugyldig pris og én gyldig, uafhængig post. Begge poster vises i valideringsresultatet, mens kun den fejlfri kandidat fortsætter til produktmatch og konfliktbehandling.
 
+Den gyldige XML-vej er desuden dækket af en integrationstest med `samples/xml/centrano-sanitized.xml`. Testen læser gentagne `data.product`-elementer, anvender en XML-profil på både topfelter og et underfelt og danner samme normaliserede produktmodel som CSV-vejen. To poster samles til én produktgruppe med to varianter, mens manglende EAN og numeriske nulværdier bevares eksplicit.
+
 Den foreløbige MVP-evaluering er nu samlet i `mvp-evaluation.md`. Den vurderer alle tre dele af problemformuleringen som delvist opfyldt og adskiller dokumenterede resultater fra åbne evidenshuller.
 
 Flerhandlingskontrollen er nu implementeret for godkendte beskrivelsesændringer. Serveren validerer antal, rækkefølge og snapshot før start, udfører hvert godkendt snapshot én gang og afviser ændret indhold uden adapterkald. Blandede planer med både feltændringer og produktoprettelser er fortsat en dokumenteret afgrænsning.
