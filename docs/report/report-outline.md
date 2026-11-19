@@ -66,6 +66,8 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 
 ### 4. Analyse af data og integration — ca. 10 %
 
+**Udkast:** `docs/report/04-analyse-af-data-og-integration.md`.
+
 **Formål:** Begrund den fælles datamodel og de regler, der ligger før en ændring kan planlægges.
 
 **Indhold:**

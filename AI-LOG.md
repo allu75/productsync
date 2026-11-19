@@ -1493,3 +1493,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - AI-anvendelse, reproducerbarhed, datasikkerhed og brugerens faglige ansvar er beskrevet eksplicit.
 - Begrænsningerne ved én testdeltager, et lokalt PrestaShop 9.2.1-miljø og uafklarede eksterne forretningsregler er bevaret, så evidensen ikke generaliseres ud over projektets grundlag.
 
+# 2026-11-19 — Data- og integrationsanalyse udarbejdet
+
+- Rapportens fjerde kapitel forklarer kæden fra rå CSV/XML over mapping og normalisering til variantmatch, feltkonflikt og afgrænset skriveadgang.
+- Centrano-katalogets målte struktur og de uafklarede betydninger af lager, priser, enheder og gruppeidentitet er adskilt tydeligt fra systemets generelle model.
+- Kapitlet fremhæver forskellen mellem en bred import- og beslutningsmodel og en smal ekstern skriveflade som et centralt databeskyttelsesvalg.
+
