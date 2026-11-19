@@ -36,7 +36,7 @@ Rapporten kan henvise til repository og commit for den fulde implementering. Fø
 
 De senest dokumenterede samlede resultater er:
 
-- API: 69 testfiler og 363 tests,
+- API: 71 testfiler og 367 tests,
 - web: 9 testfiler og 42 tests,
 - contracts: 2 testfiler og 2 tests,
 - browser: 4 Playwright-tests,

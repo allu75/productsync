@@ -1468,3 +1468,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Database- og live-kontroller er adskilt fra almindelig regression, og live-skrivning kræver fortsat eksplicit bekræftelse og efterverifikation.
 - T-22 har bevidst ingen falsk testprocedure, fordi CSV-eksport er en ikke-implementeret Should-funktion. Fixture- og procedureopgaven kan dermed afsluttes uden at fremstille funktionen som leveret.
 
+# 2026-11-19 — Samlet regression efter afsluttende fixturearbejde
+
+- Brugeren kørte hele workspace-suiten: API 71 testfiler/367 tests, web 9/42 og contracts 2/2; alle bestod.
+- Kapacitetstesten behandlede 7.500 poster på 781 ms med 209,9 MiB maksimal RSS i denne parallelle kørsel.
+- Den efterfølgende Playwright-kørsel bestod med 4 af 4 browsertests på 8,1 sekunder.
+- Rapportens MVP-evaluering og bilagsoversigt er opdateret til den nye samlede baseline.
+

@@ -60,7 +60,7 @@ Evidensen er fortsat kvalitativ og begrænset til én deltager. Hele feltpolitik
 
 Den seneste samlede lokale kørsel bestod med:
 
-- API: 69 testfiler og 363 tests,
+- API: 71 testfiler og 367 tests,
 - web: 9 testfiler og 42 tests,
 - contracts: 2 testfiler og 2 tests,
 - browser: 4 Playwright-tests.
