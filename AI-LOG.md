@@ -1444,3 +1444,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Testen verificerer to gentagne XML-poster som ét normaliseret produkt med to varianter og kontrollerer topfelter, underfelt, manglende EAN samt bevarede nulværdier.
 - T-02 er opdateret med konkret fixture- og resultatevidens. Den bredere opgave om fixtures og procedurer for hele matrixen forbliver åben.
 
+# 2026-11-19 — Ændret leverandørstruktur gøres synlig
+
+- Ved genbrug af en leverandørprofil registrerer importflowet nu de forventede kildefelter, som ikke findes i den aktuelle fil.
+- Brugeren får antal og feltnavne i en synlig advarsel, og den detaljerede feltkontrol åbnes automatisk. De forbindelser, der stadig passer, kan fortsat genbruges efter kontrol.
+- Browsertesten dækker en gemt profil med det manglende felt `old_price`, og T-07 er opdateret med den konkrete evidens.
+

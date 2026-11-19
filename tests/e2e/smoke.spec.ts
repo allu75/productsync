@@ -795,6 +795,21 @@ test('previews a CSV file without importing it', async ({ page }) => {
                       },
                     ],
                   },
+                  {
+                    sourceField: 'old_price',
+                    target: {
+                      kind: 'money',
+                      field: 'variant.purchasePrice',
+                      currency: 'DKK',
+                      taxBasis: 'unknown',
+                    },
+                    transformations: [
+                      {
+                        kind: 'parse-decimal',
+                        decimalSeparator: 'comma',
+                      },
+                    ],
+                  },
                 ],
               },
               version: 1,
@@ -864,7 +879,9 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await expect(
     page.getByText('ProductSync har foreslået kolonnernes betydning'),
   ).toBeVisible();
-  await page.getByText('Vis og ret alle 5 kolonner', { exact: true }).click();
+  await expect(
+    page.getByText('Vis og ret alle 5 kolonner', { exact: true }),
+  ).toBeVisible();
   await expect(page.getByLabel('colour')).toHaveValue(
     'variant.attributeColour',
   );
@@ -876,7 +893,7 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await expect(page.getByLabel('limited betyder')).toHaveValue('limited');
   await expect(
     page.getByText(
-      'Eksisterende leverandør version 1 udfyldte 4 feltforbindelser. Kontrollér dem før næste trin.',
+      'Eksisterende leverandør version 1 udfyldte 4 feltforbindelser. 1 forventet kolonne mangler i filen: old_price. Kontrollér forbindelserne før næste trin.',
     ),
   ).toBeVisible();
   await expect(

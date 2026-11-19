@@ -969,8 +969,12 @@ function applySelectedProfile() {
     preview.value.discoveredFields.map((field) => [field, {}]),
   );
   let appliedMappings = 0;
+  const missingSourceFields: string[] = [];
   for (const mapping of stored.profile.mappings) {
-    if (!preview.value.discoveredFields.includes(mapping.sourceField)) continue;
+    if (!preview.value.discoveredFields.includes(mapping.sourceField)) {
+      missingSourceFields.push(mapping.sourceField);
+      continue;
+    }
     const choice = mappingChoiceForTarget(mapping.target);
     if (!choice) continue;
     mappingSelections.value[mapping.sourceField] = choice;
@@ -990,7 +994,12 @@ function applySelectedProfile() {
     }
   }
   invalidateConnectionPreview();
-  profileApplicationMessage.value = `${stored.profile.name} version ${stored.version} udfyldte ${appliedMappings} feltforbindelser. Kontrollér dem før næste trin.`;
+  if (missingSourceFields.length > 0) {
+    mappingDetailsOpen.value = true;
+    profileApplicationMessage.value = `${stored.profile.name} version ${stored.version} udfyldte ${appliedMappings} feltforbindelser. ${missingSourceFields.length} forventet ${missingSourceFields.length === 1 ? 'kolonne mangler' : 'kolonner mangler'} i filen: ${missingSourceFields.join(', ')}. Kontrollér forbindelserne før næste trin.`;
+  } else {
+    profileApplicationMessage.value = `${stored.profile.name} version ${stored.version} udfyldte ${appliedMappings} feltforbindelser. Kontrollér dem før næste trin.`;
+  }
 }
 
 function selectExistingProfile() {
