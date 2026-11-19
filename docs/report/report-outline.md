@@ -39,7 +39,7 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 - operationalisering af `pålidelig`, `beskyttet` og `understøttet`,
 - MVP-afgrænsninger: lokalt miljø, ét målsprog, separate kørselstyper, ingen produktionsmodenhed.
 
-**Grundlag:** `REQUIREMENTS.md`, `docs/ux/user-stories.md` og Bilag A.
+**Grundlag:** `REQUIREMENTS.md`, `docs/ux/user-stories.md`, `docs/ux/terminology-and-states.md` og Bilag A.
 
 ### 3. Metode — ca. 10 %
 

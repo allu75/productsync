@@ -1406,3 +1406,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Dokumentet gør det eksplicit, at bred model- og planunderstøttelse ikke betyder generel skriveadgang. Beskrivelse er den eneste almindelige feltopdatering med fuld executor; nye kladder bruger navn, reference og variantdata under restriktive standarder.
 - Varianter, billeder, pris, lager og specifikationer er prioriteret særskilt. Tekniske specifikationer forbliver fleksible navn/værdi/enhed-par, mens ukendt valuta/moms, billedupload og automatisk lager-, kategori- eller salgsprisændring er uden for MVP'ens skriveflow.
 
+## Brugerrettet sprog og tilstande samlet
+
+- Et UX-dokument forbinder interne begreber som mapping, candidate, destination, conflict, prepare og execute med de opgaveorienterede formuleringer, der anvendes i brugerfladen.
+- Importens fire faser, indlæsning, tomme tilstande, delvise resultater, midlertidige fejl og blokeringer er samlet med de sikkerhedsforklaringer, som adskiller preview, auditlagring, godkendelse, forberedelse og ekstern udførelse.
+- Valideringskategorier og skriveprincipper gør fejl handlingsorienterede uden at eksponere tekniske eller følsomme detaljer. CSV-række eller XML-forekomst, kildefelt, rå værdi og feltfejl vises kun, når det er relevant.
+

@@ -150,7 +150,7 @@
 - [x] Design feltmapping og nødvendige transformationer.
 - [x] Afgræns understøttede CSV- og XML-strukturer for MVP'en.
 - [x] Design leverandørprofil, mappingvalidering og forhåndsvisning.
-- [ ] Vis forståelige valideringsfejl med række/element og felt.
+- [x] Vis forståelige valideringsfejl med række/element og felt.
 - [ ] Fastlæg datakvalitetsregler for mistænkelige nulværdier som vægt `0`.
 
 ### PrestaShop-adapter
@@ -188,10 +188,10 @@
 - [x] Lav low-fidelity-wireframes for upload/kildevalg, mapping, importresultat, match, konfliktbehandling, ændringsplan og kørselsresultat.
 - [ ] Gennemgå og validér brugerhistorierne i `docs/ux/user-stories.md`.
 - [x] Erstat den testede tekniske betegnelse "Forbind felter" med en opgaveorienteret forklaring af kolonnernes betydning.
-- [ ] Gennemgå de resterende brugerrettede betegnelser og erstat unødigt tekniske ord som "feltmapping".
-- [ ] Design importstatus, valideringsfejl og tomme tilstande.
+- [x] Gennemgå de resterende brugerrettede betegnelser og erstat unødigt tekniske ord som "feltmapping".
+- [x] Design importstatus, valideringsfejl og tomme tilstande.
 - [x] Afgræns hovedflowets resultatvisning og prioriter CSV-eksport som Should.
-- [ ] Definér konkrete valideringskoder og brugerrettede fejltekster for MVP-felterne.
+- [x] Definér konkrete valideringskoder og brugerrettede fejltekster for MVP-felterne.
 - [x] Fastlæg informationsindholdet i datakvalitetsvisningen og prioriter CSV-fejlrapport som Should.
 - [x] Design en sammenligningsvisning for gammel og ny værdi.
 - [x] Tilføj skrivefri filtrering og midlertidige medarbejdervalg til matchforhåndsvisningen.
