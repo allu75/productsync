@@ -1475,3 +1475,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den efterfølgende Playwright-kørsel bestod med 4 af 4 browsertests på 8,1 sekunder.
 - Rapportens MVP-evaluering og bilagsoversigt er opdateret til den nye samlede baseline.
 
+# 2026-11-19 — Første rapportkapitel udarbejdet
+
+- Et sammenhængende udkast til indledning og problemfelt er skrevet ud fra projektgrundlag, krav, Centrano-analysen, systemkonteksten og listen over eksterne afklaringer.
+- Teksten adskiller praktikerfaring fra målte effekter og fremstiller ikke tidsforbrug, fejlfrekvens eller ukendt leverandørsemantik som dokumenterede forhold.
+- Kapitlet introducerer problemets tre dele, gengiver problemformuleringen og afgrænser ProductSync som en lokal bachelor-MVP frem for en produktionsmoden integrationsplatform.
+

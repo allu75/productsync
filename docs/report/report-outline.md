@@ -14,6 +14,8 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 
 ### 1. Indledning og problemfelt — ca. 8 %
 
+**Udkast:** `docs/report/01-indledning-og-problemfelt.md`.
+
 **Formål:** Introducér den manuelle referencearbejdsgang, risikoen ved leverandørdata og hvorfor en kontrolleret integrationsløsning er relevant.
 
 **Indhold:**
