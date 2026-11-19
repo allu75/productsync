@@ -227,6 +227,28 @@ Efter parsing behandles begge formater gennem samme normaliserede importforløb.
 
 ## Valideringsstatus
 
-- Det overordnede forløb fra kildevalg til synkroniseringsresultat er godkendt på low-fidelity-niveau 2026-10-30.
-- Brugerhistorierne er udledt af validerede krav, men skal gennemgås enkeltvis, før de betragtes som endeligt prioriterede.
-- Ordvalg, hjælpetekster og navigation skal valideres særskilt under UI/UX-arbejdet.
+- Det overordnede forløb fra kildevalg til synkroniseringsresultat blev godkendt på low-fidelity-niveau 2026-10-30.
+- Historierne er gennemgået enkeltvis 2026-11-19 mod den implementerede prototype, automatiserede tests, PrestaShop-kontroller og den afsluttende kvalitative brugertest.
+- **Opfyldt** betyder dokumenteret inden for MVP-afgrænsningen, ikke produktionsmodent eller dækket af mange brugere.
+- **Delvist opfyldt** betyder, at kernen er demonstreret, men at et eller flere acceptkriterier eller en bredere UI-dækning mangler.
+- **Afgrænset** betyder, at historien eller en navngiven del bevidst ligger uden for MVP'en.
+
+| Historie | Status | Valideringsgrundlag og rester |
+|---|---|---|
+| US-01 | Opfyldt | Personligt login, session, rollebeskyttelse og serverfastsat brugeridentitet er dækket af HTTP-, repository- og browsertests. |
+| US-02 | Delvist opfyldt | Manuel CSV/XML-upload og filkontrol findes. HTTPS-URL er en ikke-implementeret Should-funktion, og XML-scenariets samlede fixture-dækning er fortsat begrænset. |
+| US-03 | Opfyldt i MVP'en | Profil, forbindelser, transformationer, preview, versionskontrol og audit er implementeret. Brugertesten viste først problemer, men det forenklede faseforløb blev senere gennemført uden hjælp. |
+| US-04 | Delvist opfyldt | Fil- og postfejl, isolering og skrivefri preview er dokumenteret. Den fulde filtrerbare datakvalitetsvisning og CSV-fejlrapport er ikke komplet implementeret. |
+| US-05 | Opfyldt i MVP'en | EAN-/SKU-prioritet, tvetydighed, selvstændig variantstatus og filtre er dækket af domænetests og den kvalitative brugertest. |
+| US-06 | Opfyldt i det testede flow | Manuelle matchvalg, ny/ignorer, personlig audit og aktuelle kandidater er implementeret. Testpersonen gennemførte efter UI-iteration uden hjælp; manuel hovedreference ved manglende gruppering er ikke særskilt demonstreret. |
+| US-07 | Delvist opfyldt | Sikker standard, feltpolitik, aktuelle værdier og konfliktvalg er implementeret. Brugertesten dækkede EAN, indkøbspris, vægt og informativ lagerstatus, men ikke hele felt- og massehandlingsbredden. |
+| US-08 | Opfyldt i testmiljøet | Restriktiv produktoprettelse med unik reference og varianter er dækket af tests og en live-kontrol mod PrestaShop 9.2.1. Aktivering sker fortsat uden for ProductSync. |
+| US-09 | Opfyldt i MVP'en | Autoritativ plan, blokeringer, eksplicit godkendelse, bruger og tidspunkt er implementeret. Testpersonen gennemgik planen uden hjælp; feltændringer og produktoprettelser udføres som separate kørsler. |
+| US-10 | Delvist opfyldt | Fejlisolering, friskhedskontrol og bevarede resultater er dokumenteret. En løbende statusvisning med alle behandlede, resterende og fejlede elementer er ikke særskilt demonstreret. |
+| US-11 | Opfyldt i MVP'en | Resultat, delvis fejl, historik og selektivt sammenkædet genforsøg er implementeret og testet. CSV-eksport er en ikke-implementeret Should-funktion. |
+| US-12 | Delvist opfyldt | Personlig kørselsoversigt, status, resultat og relation til genforsøg findes, og auditkæden er verificeret. En fuld detaljevisning af alle historiske før-/efter-værdier er ikke dokumenteret som komplet UI. |
+| US-13 | Opfyldt | Administratoren kan oprette og deaktivere personlige konti og tildele roller; backendens rollegrænser er testet. |
+| US-14 | Delvist opfyldt | Credentials holdes på serversiden og valideres som miljøkonfiguration. En egentlig administratorgrænseflade til forbindelser og følsom konfiguration er ikke implementeret. |
+| US-15 | Afgrænset | Rollback-plan og automatisk rollback er Should og ligger uden for MVP'en. Auditspor og gemte førværdier er ikke i sig selv en implementeret rollback-funktion. |
+
+Den samlede status stemmer med `docs/testing/mvp-evaluation.md`: kerneflowet er dokumenteret inden for MVP'en, mens enkelte brede acceptkriterier, Should-funktioner og produktionsmodenhed ikke må fremstilles som leveret. Ordvalg og navigation er kun kvalitativt valideret med én deltager og kan derfor ikke generaliseres.

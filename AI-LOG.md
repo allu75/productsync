@@ -1424,3 +1424,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Vægt, mål, priser, lagerantal, identifikatorer, nye produktkladder og PrestaShops variantvægt har særskilte fortolkningsregler. Et mistænkeligt nul kan vises og sammenlignes, men **Behold eksisterende** er fortsat standard, og leverandørværdien kræver et eksplicit valg.
 - MVP'en bevarer og sammenligner nul korrekt, men har ikke en særskilt visuel advarselskode for alle nulværdier. Denne forskel mellem fastlagt politik og fuldt implementeret advarselsfunktion er dokumenteret eksplicit.
 
+# 2026-11-19 — Brugerhistorier valideret mod MVP-evidens
+
+- De 15 brugerhistorier er gennemgået enkeltvis mod den implementerede prototype, testmatrixen, MVP-evalueringen, PrestaShop-kontrollerne og den kvalitative brugertest.
+- Hver historie har nu en eksplicit status som opfyldt, delvist opfyldt eller afgrænset med konkrete rester, så dokumentationen ikke sidestiller gennemgang med fuld implementering.
+- HTTPS-import, CSV-eksport, fuld forbindelsesadministration og rollback fremgår fortsat som ikke implementerede eller afgrænsede funktioner.
+- Gennemgangen ændrer ingen applikationskode og kræver derfor kun dokumentkontrol.
+

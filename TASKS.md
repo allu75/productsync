@@ -186,7 +186,7 @@
 
 - [x] Beskriv det primære brugerflow.
 - [x] Lav low-fidelity-wireframes for upload/kildevalg, mapping, importresultat, match, konfliktbehandling, ændringsplan og kørselsresultat.
-- [ ] Gennemgå og validér brugerhistorierne i `docs/ux/user-stories.md`.
+- [x] Gennemgå og validér brugerhistorierne i `docs/ux/user-stories.md`.
 - [x] Erstat den testede tekniske betegnelse "Forbind felter" med en opgaveorienteret forklaring af kolonnernes betydning.
 - [x] Gennemgå de resterende brugerrettede betegnelser og erstat unødigt tekniske ord som "feltmapping".
 - [x] Design importstatus, valideringsfejl og tomme tilstande.
