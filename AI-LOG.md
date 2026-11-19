@@ -1456,3 +1456,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Produktoprettelsens orkestrator har fået samme testbevis som beskrivelsesforløbet: en timeout gemmes som `PRESTASHOP_TIMEOUT`, kørslen afsluttes kontrolleret, og en uventet intern fejl mister sine følsomme detaljer.
 - Dokumentationen afgrænser afslutningen til MVP'ens eksisterende operationer. Fremtidige operationer kræver fortsat den fælles grænse samt egne friskheds-, idempotens- og fejlsluttilstandstests.
 
+# 2026-11-19 — CSV-fixture dækker normalisering og proveniens
+
+- Det versionsstyrede alternative leverandørudsnit føres nu samlet gennem CSV-parser, mapping-preview og kandidatbygger.
+- Testen dækker citeret tekst, variantgruppering, tom EAN, decimalkomma, attributter, lagerstatus og nulvægt samt bevarer den rå pris og transformationen i proveniensen.
+- T-01 og T-05 er opdateret med konkret fixtureevidens; parserens eksisterende tests supplerer med kommaafgrænsning, BOM og enhedskonverteringer.
+
