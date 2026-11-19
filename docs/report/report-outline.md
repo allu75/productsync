@@ -23,7 +23,7 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 - problemformulering,
 - afgrænsning til ProductSync som bachelorprototype.
 
-**Grundlag:** `PROJECT.md`, `REQUIREMENTS.md` afsnit 1 og `docs/research/centrano-catalog-analysis.md`.
+**Grundlag:** `PROJECT.md`, `REQUIREMENTS.md` afsnit 1, `docs/research/centrano-catalog-analysis.md` og `docs/report/open-clarifications.md`.
 
 **Forsigtighed:** Praktikerfaringen kan bruges som referencecase, men antagelser om tidsforbrug og fejlfrekvens må ikke fremstilles som målte forhold uden selvstændig empiri.
 
@@ -157,7 +157,7 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 - manglende bred brugerevaluering,
 - åbne forhold: valuta/moms, HTTPS-import, flere feltexecutorer og eventuel rollback.
 
-**Grundlag:** `docs/testing/mvp-evaluation.md`, `docs/architecture/risk-assessment.md`, `DECISIONS.md` og Bilag E.
+**Grundlag:** `docs/testing/mvp-evaluation.md`, `docs/architecture/risk-assessment.md`, `docs/report/open-clarifications.md`, `DECISIONS.md` og Bilag E.
 
 ### 10. Konklusion og perspektivering — ca. 5 %
 

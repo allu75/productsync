@@ -1431,3 +1431,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - HTTPS-import, CSV-eksport, fuld forbindelsesadministration og rollback fremgår fortsat som ikke implementerede eller afgrænsede funktioner.
 - Gennemgangen ændrer ingen applikationskode og kræver derfor kun dokumentkontrol.
 
+# 2026-11-19 — Åbne eksterne afklaringer samlet
+
+- Administrative datoer, problem- og aktørvalidering samt leverandørens pris-, lager-, enheds- og grupperingssemantik er samlet i én handlingsorienteret oversigt.
+- Hvert punkt angiver ansvarlig kilde, ønsket evidens og en konservativ behandling, hvis svaret ikke kan indhentes før aflevering.
+- Oversigten gør det eksplicit, at ukendte leverandørfelter må analyseres, men ikke må drive automatiske eksterne ændringer på baggrund af gæt.
+- Ingen åbne opgaver er markeret afsluttet; dokumentet gør blot det resterende eksterne arbejde reproducerbart og rapportegnet.
+
