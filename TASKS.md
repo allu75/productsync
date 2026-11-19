@@ -151,7 +151,7 @@
 - [x] Afgræns understøttede CSV- og XML-strukturer for MVP'en.
 - [x] Design leverandørprofil, mappingvalidering og forhåndsvisning.
 - [x] Vis forståelige valideringsfejl med række/element og felt.
-- [ ] Fastlæg datakvalitetsregler for mistænkelige nulværdier som vægt `0`.
+- [x] Fastlæg datakvalitetsregler for mistænkelige nulværdier som vægt `0`.
 
 ### PrestaShop-adapter
 

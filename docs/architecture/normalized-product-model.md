@@ -158,6 +158,8 @@ Efter normalisering kan valideringslaget klassificere et felt som:
 
 Manglende kildeelement og værdien nul er ikke det samme.
 
+Den samlede regel for manglende, ugyldige og mistænkelige nulværdier findes i `data-quality-policy.md`.
+
 ## Første MVP-feltliste
 
 Den oprindelige modelbredde nedenfor beskriver kandidatmodellen. Den endelige afgrænsning af import, match, konfliktbehandling og faktisk skriveunderstøttelse findes i `mvp-field-scope.md`.

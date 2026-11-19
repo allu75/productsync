@@ -1418,3 +1418,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - En fremtidig grænse er dokumenteret med allowlist, offentlige DNS/IP-adresser, validering af hvert redirect, timeout, streamingbaseret størrelsesgrænse, formatkontrol, secret-håndtering, audit og konkrete fejlkategorier.
 - Beslutning D-096 afviser fri brugerleveret URL, credentials i URL og kontrol af protokol alene. Funktionen må først aktiveres efter særskilte SSRF-, redirect-, ressource- og credentialtests.
 
+## Datakvalitetspolitik for nulværdier fastlagt
+
+- Politikken skelner mellem manglende værdi, ugyldig værdi, mistænkelig nulværdi og en dokumenteret fagligt gyldig nulværdi. Nul bevares sammen med rå værdi og proveniens og må ikke lydløst ændres til `null`.
+- Vægt, mål, priser, lagerantal, identifikatorer, nye produktkladder og PrestaShops variantvægt har særskilte fortolkningsregler. Et mistænkeligt nul kan vises og sammenlignes, men **Behold eksisterende** er fortsat standard, og leverandørværdien kræver et eksplicit valg.
+- MVP'en bevarer og sammenligner nul korrekt, men har ikke en særskilt visuel advarselskode for alle nulværdier. Denne forskel mellem fastlagt politik og fuldt implementeret advarselsfunktion er dokumenteret eksplicit.
+
