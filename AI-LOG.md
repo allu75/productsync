@@ -1462,3 +1462,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Testen dækker citeret tekst, variantgruppering, tom EAN, decimalkomma, attributter, lagerstatus og nulvægt samt bevarer den rå pris og transformationen i proveniensen.
 - T-01 og T-05 er opdateret med konkret fixtureevidens; parserens eksisterende tests supplerer med kommaafgrænsning, BOM og enhedskonverteringer.
 
+# 2026-11-19 — Teknisk testmatrix gjort reproducerbar
+
+- T-01–T-22 er samlet i et kørselsindeks med autoritative fixtures/testfiler, målrettede kommandoer og konkrete beståelseskriterier.
+- Database- og live-kontroller er adskilt fra almindelig regression, og live-skrivning kræver fortsat eksplicit bekræftelse og efterverifikation.
+- T-22 har bevidst ingen falsk testprocedure, fordi CSV-eksport er en ikke-implementeret Should-funktion. Fixture- og procedureopgaven kan dermed afsluttes uden at fremstille funktionen som leveret.
+

@@ -92,7 +92,7 @@
 - [x] Omsæt succeskriterierne til en første test- og evalueringsmatrix.
 - [x] Prioritér scenarierne i `docs/testing/test-evaluation-matrix.md` som P0/P1/P2.
 - [x] Gennemgå og godkend koblingen mellem testscenarier og udviklingsrækkefølge.
-- [ ] Opret fixtures og konkrete testprocedurer til matrixens tekniske scenarier.
+- [x] Opret fixtures og konkrete testprocedurer til matrixens tekniske scenarier.
 - [ ] Bekræft Centrano-feedets lagerbetydning, enheder, prisgrundlag og stabilitet for `group_id`.
 - [x] Identificér relevante interessenter og primære brugere.
 - [x] Planlæg dataindsamling og UX-evaluering.

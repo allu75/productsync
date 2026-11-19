@@ -98,6 +98,8 @@ For hvert manuelt database- eller live-check registreres dato, commit, kommando,
 
 Automatiserede tests skal navngives efter den regel, de beviser. Matrixens scenarie-id anvendes i dokumentation og kan tilføjes i testnavnet, når det forbedrer sporbarheden.
 
+De konkrete fixtures, målrettede kommandoer og beståelseskriterier for T-01–T-22 er samlet i `technical-scenario-procedures.md`. T-22 har bevidst ingen kørselsprocedure, fordi CSV-eksport er en ikke-implementeret Should-funktion og derfor ikke må fremstilles som testet.
+
 ## Næste prioriterede huller
 
 Det samlede automatiserede happy path fra leverandør-CSV til afsluttet simuleret kørsel er nu implementeret.
