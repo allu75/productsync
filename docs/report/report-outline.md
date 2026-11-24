@@ -82,6 +82,8 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 
 ### 5. Design og arkitektur — ca. 18 %
 
+**Udkast:** `docs/report/05-design-og-arkitektur.md`.
+
 **Formål:** Forklar de designvalg, der konkret understøtter pålidelighed, databeskyttelse og brugerens beslutninger.
 
 **Indhold:**

@@ -1499,3 +1499,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Centrano-katalogets målte struktur og de uafklarede betydninger af lager, priser, enheder og gruppeidentitet er adskilt tydeligt fra systemets generelle model.
 - Kapitlet fremhæver forskellen mellem en bred import- og beslutningsmodel og en smal ekstern skriveflade som et centralt databeskyttelsesvalg.
 
+# 2026-11-19 — Design- og arkitekturkapitel udarbejdet
+
+- Rapportens femte kapitel beskriver ProductSync som en modulær monolit med browser, autoritativ API-grænse, separat auditdatabase og versionsbevidst PrestaShop-adapter.
+- Identitet, append-only beslutninger, uforanderlig plan, indholdsbundet godkendelse, friskhedskontrol, efterverifikation og selektivt genforsøg forklares som en samlet sikkerhedskæde.
+- Kapitlet gør det tydeligt, at delvise fejl og afbrud ikke kan fjernes, men skal give klassificerede og genoptagelige tilstande uden at gentage registrerede succeser.
+
