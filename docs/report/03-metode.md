@@ -1,4 +1,4 @@
-# 3. Metode
+# Kapitel 3 — Metode
 
 ## 3.1 Metodisk tilgang
 

@@ -72,7 +72,7 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 ### Sproglig og argumentativ slutkontrol
 
 - [ ] Fjern gentagelser, som opstår ved samling i én rapportskabelon.
-- [ ] Kontrollér konsekvent brug af kursiv, kodeord, danske citationstegn og statusnavne.
+- [x] Kontrollér konsekvent brug af kursiv, kodeord, danske citationstegn og statusnavne i kapiteludkastene.
 - [x] Kontrollér, at observation, fortolkning og konklusion er adskilt i bruger- og testafsnit.
 - [x] Kontrollér, at ingen afgrænset Should-funktion fremstilles som implementeret.
 - [x] Kontrollér, at konklusionen ikke introducerer ny evidens.

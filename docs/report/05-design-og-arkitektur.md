@@ -4,7 +4,7 @@
 
 ProductSync er designet som en lokal modulær monolit med en Vue-klient, et Express-API, en separat ProductSync-database og en adapter til PrestaShop Webservice. Arkitekturen skal ikke alene transportere data. Den skal bevare sammenhængen mellem kilde, brugerens beslutning, den godkendte ændring, den eksterne handling og det observerede resultat.
 
-Den centrale arkitekturregel er, at browseren ikke er en autoritativ sikkerhedsgrænse. Klienten viser data og indsamler valg, men API'et validerer session, ejerskab, request og domæneregler. Serveren genopbygger match, konflikter og planer fra det aktuelle grundlag frem for at stole på en færdig plan eller brugeridentitet fra browseren. Dermed kan en ændret request ikke gøre en beskyttet handling gyldig.
+Den centrale arkitekturregel er, at browseren ikke er en autoritativ sikkerhedsgrænse. Klienten viser data og indsamler valg, men API'et validerer session, ejerskab, anmodning og domæneregler. Serveren genopbygger match, konflikter og planer fra det aktuelle grundlag frem for at stole på en færdig plan eller brugeridentitet fra browseren. Dermed kan en manipuleret anmodning ikke gøre en beskyttet handling gyldig.
 
 Sikkerheden opstår gennem flere lag. Personlige sessioner fastlægger aktøren, feltpolitikken begrænser valgmuligheder, append-only beslutninger bevarer historik, ændringsplanen konkretiserer skriveomfanget, godkendelsen bindes til planens indhold, destinationsværdier genlæses før skrivning, og resultatet registreres pr. handling. Ingen enkelt mekanisme kan stå alene.
 
@@ -20,7 +20,7 @@ PrestaShop-nøgler opbevares på serversiden og opdeles efter læse- og skrivebe
 
 ## 5.3 Modulær monolit og adaptergrænse
 
-Den modulære monolit samler deployment og transaktionel persistens i én backend, men opdeler koden efter ansvar: importing, matching, conflicts, planning, synchronization, auth, repositories og PrestaShop-adaptere. Domænelogikken modtager neutrale kontrakter og er ikke afhængig af PrestaShops rå XML- eller JSON-format. Adapterne oversætter eksterne data til disse kontrakter og udfører de få tilladte operationer.
+Den modulære monolit samler idriftsættelse og transaktionel persistens i én serverapplikation, men opdeler koden i moduler for import, match, konflikter, planlægning, synkronisering, adgang, persistens og PrestaShop-adaptere. Domænelogikken modtager neutrale kontrakter og er ikke afhængig af PrestaShops rå XML- eller JSON-format. Adapterne oversætter eksterne data til disse kontrakter og udfører de få tilladte operationer.
 
 Denne opdeling gør det muligt at teste regler uden en live-webshop. Matchmotoren kan eksempelvis arbejde på et neutralt destinationsindeks, mens synkroniseringsorkestratoren kan afprøves med simulerede adapterresultater og rigtig databasepersistens. En live-kontrol bruges derefter til at verificere den konkrete adapterkontrakt, ikke hele domænelogikken på ny.
 

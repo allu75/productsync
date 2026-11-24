@@ -1594,3 +1594,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den senest dokumenterede baseline er bevaret som arbejdsgrundlag, men er tydeligt adskilt fra den endnu ikke kørte afleveringsregression.
 - Versionsposten indeholder kontrol for rent arbejdstræ, migrationssammenhæng, reproducerbar installation samt fravær af credentials og personoplysninger.
 
+# 2026-11-25 — Kapiteloverskrifter og fagtermer ensrettet
+
+- Metodekapitlets hovedoverskrift følger nu samme format som de øvrige ni kapitler.
+- Enkelte engelske arbejdsord er erstattet med rapportens eksisterende danske betegnelser: anmodning, skrivefri og API.
+- Præcise statusnavne, kodebegreber og brugerfladens tekster er bevaret, hvor deres ordlyd er en del af den tekniske evidens.
+

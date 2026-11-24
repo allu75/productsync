@@ -4,7 +4,7 @@
 
 Implementeringen er organiseret som et vertikalt flow fra den valgte leverandørfil til et registreret synkroniseringsresultat. Brugerfladen opdeler importen i fire faser: filkontrol, dataforståelse, sammenligning med PrestaShop og skrivefri ændringsplan. Godkendte planer flyttes derefter til den separate side **Synkroniseringer**, hvor forberedelse, start, resultat og eventuelt genforsøg håndteres.
 
-Opdelingen afspejler systemets tilstande og ikke kun en visuel trinindikator. I de første faser læses og fortolkes data. Senere gemmes personlige beslutninger og en plan, men PrestaShop ændres stadig ikke. Først en særskilt start af en forberedt kørsel kan udføre en ekstern skrivning. Brugeren får dermed flere tydelige kontrolpunkter, mens backend kan håndhæve forskellige regler ved hver grænse.
+Opdelingen afspejler systemets tilstande og ikke kun en visuel trinindikator. I de første faser læses og fortolkes data. Senere gemmes personlige beslutninger og en plan, men PrestaShop ændres stadig ikke. Først en særskilt start af en forberedt kørsel kan udføre en ekstern skrivning. Brugeren får dermed flere tydelige kontrolpunkter, mens API'et kan håndhæve forskellige regler ved hver grænse.
 
 Kapitlet gennemgår de vigtigste forbindelser mellem brugerflade, API, domænelogik, database og PrestaShop-adapter. Formålet er ikke at beskrive alle kildefiler, men at vise hvordan arkitekturens sikkerhedsregler realiseres i ét anvendeligt forløb.
 
@@ -16,7 +16,7 @@ De formatspecifikke parsere producerer samme interne `ParsedSourceDocument`. Dok
 
 Denne grænse gør parserfejl konkrete. Dublerede CSV-kolonner, uens antal felter eller en XML-struktur uden den valgte poststi afvises, før data kan få forretningsmæssig betydning. Mere kompleks XML som `DOCTYPE`, mixed content, gentagne underfelter eller dybere vilkårlig struktur ligger uden for MVP'en. Afgrænsningen reducerer kompleksitet og gør det muligt at forklare præcist, hvilke filer prototypen understøtter.
 
-Brugerfladen viser filens poster og opdagede felter som en forhåndsvisning. Handlingen er read-only: der gemmes ingen produktdata, og PrestaShop kontaktes ikke med en skriveoperation. Brugeren kan derfor opdage et forkert format eller en forkert XML-sti uden konsekvens for webshoppen.
+Brugerfladen viser filens poster og opdagede felter som en forhåndsvisning. Handlingen er skrivefri: der gemmes ingen produktdata, og PrestaShop kontaktes ikke med en skriveoperation. Brugeren kan derfor opdage et forkert format eller en forkert XML-sti uden konsekvens for webshoppen.
 
 ## 6.3 Fase 2: forståelse og mapping af data
 
@@ -32,7 +32,7 @@ Mappingforhåndsvisningen fødes derefter til kandidatbyggeren. Poster med samme
 
 ## 6.4 Fase 3: sammenligning og produktmatch
 
-Når leverandørdata er forstået, indlæser API'et et read-only indeks over de relevante PrestaShop-produkter og kombinationer. Hver leverandørvariant klassificeres som sikkert matchet via EAN, sikkert matchet via SKU, tvetydig eller uden match. Brugerfladen viser status, identifikatorer, kandidater og den destination, som et automatisk sikkert match peger på.
+Når leverandørdata er forstået, indlæser API'et et skrivefrit indeks over de relevante PrestaShop-produkter og kombinationer. Hver leverandørvariant klassificeres som sikkert matchet via EAN, sikkert matchet via SKU, tvetydig eller uden match. Brugerfladen viser status, identifikatorer, kandidater og den destination, som et automatisk sikkert match peger på.
 
 Tvetydige og ikke-matchede varianter kræver et aktivt valg. Brugeren kan vælge en eksisterende destination, markere varianten til oprettelse som ny eller ignorere den i denne import. Teksterne forklarer konsekvensen af valget frem for kun at vise tekniske statuskoder. Dette blev især vigtigt efter brugertesten, hvor betegnelsen »tvetydigt produkt« og de tidlige rullemenuer ikke i sig selv forklarede, hvorfor to identifikatorer kunne pege på forskellige produkter.
 
