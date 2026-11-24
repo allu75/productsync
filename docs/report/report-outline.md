@@ -8,13 +8,13 @@ Rapporten organiseres efter problemformuleringens argument, ikke efter den rækk
 2. Hvordan beskyttes eksisterende produktdata?
 3. Hvordan understøttes brugeren i at identificere og håndtere konflikter?
 
-Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nedenfor er en relativ prioritering af rapportens brødtekst, ikke faste krav.
+Rapporten må ved individuelt projekt højst fylde 30 normalsider. Forside, indholdsfortegnelse, litteraturliste og bilag tæller ikke med. Den officielle definition af en normalside skal fortsat afklares. Procenterne nedenfor er en relativ prioritering af rapportens brødtekst, ikke faste krav.
 
 ## Samlerækkefølge i den endelige skabelon
 
-Repositoryet indeholder ingen institutionsspecifik rapportskabelon. Følgende rækkefølge er derfor et neutralt samlegrundlag og skal tilpasses de officielle formkrav:
+Repositoryet indeholder ingen institutionsspecifik rapportskabelon. Følgende rækkefølge er derfor et neutralt samlegrundlag og skal tilpasses de øvrige officielle formkrav:
 
-1. titelblad med de krævede administrative oplysninger,
+1. titelblad med de krævede administrative oplysninger og en tydelig URL til den online tilgængelige prototype,
 2. dansk resumé og eventuelt engelsk abstract,
 3. indholdsfortegnelse og eventuelle figur- og tabelfortegnelser,
 4. kapitel 1–10 i den rækkefølge, der er angivet nedenfor,
@@ -23,7 +23,7 @@ Repositoryet indeholder ingen institutionsspecifik rapportskabelon. Følgende r�
 7. Bilag A–H,
 8. eventuel særskilt kodeleverance med versionsbinding.
 
-Forside, resumé, indholdsfortegnelse, litteraturliste og bilag skal kun tælles med i rapportens omfang, hvis uddannelsens regler siger det. Der indsættes ikke tomme administrative værdier eller opfundne formkrav i manuskriptet.
+Forside, indholdsfortegnelse, litteraturliste og bilag tæller ifølge projektbeskrivelsen ikke med i maksimumomfanget. Projektbeskrivelsen nævner ikke resumé og abstract i denne undtagelse, så deres placering i normalsideoptællingen skal afklares. Der indsættes ikke tomme administrative værdier eller opfundne formkrav i manuskriptet.
 
 ## Foreslået disposition
 

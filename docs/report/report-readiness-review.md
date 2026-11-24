@@ -36,14 +36,17 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 
 - [ ] Indsæt titelblad efter uddannelsens skabelon.
 - [ ] Indsæt navn, studienummer, uddannelse, vejleder og afleveringsdato.
-- [ ] Kontrollér det officielle tegn-, side- eller ordkrav.
+- [x] Maksimum er 30 normalsider ved individuelt projekt; forside, indholdsfortegnelse, litteraturliste og bilag tæller ikke med.
+- [ ] Afklar uddannelsens præcise definition af en normalside og kontrollér omfanget i den endelige skabelon.
+- [ ] Indsæt en tydelig URL til den online tilgængelige prototype på forsiden.
+- [ ] Kontrollér afleveringsdatoen 11. december 2026 og eksamensdatoen i WISEflow; projektbeskrivelsens eksamensår er kronologisk modstridende.
 - [ ] Tilpas det foreløbige [danske resumé og engelske abstract](00-resume-og-abstract.md) til uddannelsens formkrav.
 - [ ] Generér indholdsfortegnelse, figurfortegnelse og bilagsoversigt.
 
 ### Kilder og henvisninger
 
 - Arbejdsgrundlag: [plan for kilder og henvisninger](source-and-citation-plan.md) og [foreløbig litteraturliste](reference-list-draft.md).
-- [ ] Vælg og anvend én konsekvent referencestandard.
+- [x] Referencestandarden er fastlagt til Coventry University Harvard og indarbejdet i arbejdslisten.
 - [x] Erstat interne repositoryhenvisninger i kapitelafslutninger med endelige kilde- eller bilagshenvisninger.
 - [x] Tilføj primær dokumentation for metode, sikkerhed, HTTP-semantik og relevante PrestaShop-kontrakter.
 - [x] Skeln tydeligt mellem eksterne kilder, egen analyse, projektartefakter og testresultater.
@@ -82,7 +85,9 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 
 Følgende kan kun lukkes med ekstern evidens og må ellers forblive tydelige begrænsninger:
 
-- officielle datoer og afleveringsformalia,
+- den korrekte eksamensdato og eventuelle ændringer i WISEflow,
+- definitionen af en normalside samt titelblads- og typografikrav fra IBA's Canvas-vejledning,
+- den endelige offentlige URL til ProductSync,
 - validering af referencevirksomhedens konkrete arbejdsgang og rollefordeling,
 - leverandørens valuta-, moms- og rabatgrundlag,
 - betydningen af lagergrænsen 20,
@@ -94,7 +99,7 @@ Disse punkter må ikke udfyldes med antagelser for at gøre rapporten tilsynelad
 
 ## Anbefalet rækkefølge
 
-1. Afklar uddannelsens formkrav og den endelige afleveringsdato.
+1. Afklar normalsidebegrebet, eksamensdatoen, titelbladskravene og den endelige offentlige produkt-URL.
 2. Flyt kapitlerne ind i rapportskabelonen uden at ændre argumentets rækkefølge.
 3. Indsæt kildehenvisninger, figurer og bilag.
 4. Bind al teknisk evidens til én afleveringscommit eller release.

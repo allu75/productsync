@@ -1606,3 +1606,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - De ti hovedkapitler er genoptalt efter kilde-, bilags- og sprogrettelser til cirka 14.666 ord; resumé- og abstractfilen er opgjort separat.
 - Omfangstallene er arbejdsestimater baseret på Markdown-filer og skal sammenholdes med uddannelsens officielle optællingsregel i den endelige skabelon.
 
+# 2026-11-25 — Projektbeskrivelsens formkrav indarbejdet
+
+- Den udleverede projektbeskrivelse er gennemgået, og bekræftede krav til sprog, omfang, aflevering, online produktlink, bilag og eksamination er samlet i et særskilt kontrolgrundlag.
+- Coventry University Harvard er fastlagt som referencestandard; arbejdslisten og de eksisterende teksthenvisninger er tilpasset standardens forfatter-år-format.
+- Projektbeskrivelsens modstridende eksamensår samt manglende definition af en normalside er bevaret som åbne afklaringspunkter i stedet for at blive udfyldt med antagelser.
+
