@@ -143,6 +143,8 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 
 ### 8. Brugerevaluering og iteration — ca. 8 %
 
+**Udkast:** `docs/report/08-brugerevaluering-og-iteration.md`.
+
 **Formål:** Undersøg om brugerfladen hjælper en medarbejder med at forstå match, konflikter, ændringsplan og genforsøg.
 
 **Indhold:**

@@ -1517,3 +1517,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den samlede grønne regression sættes i relation til konkrete risici frem for at bruge testantallet som selvstændigt kvalitetsargument.
 - Resultaterne afgrænses til de definerede MVP-scenarier, det lokale miljø og den implementerede skriveflade; produktionsmodenhed eller generel PrestaShop-kompatibilitet påstås ikke.
 
+# 2026-11-24 — Brugerevalueringskapitel udarbejdet
+
+- Rapportens ottende kapitel beskriver den iterative brugertest fra det første afbrudte, informationstunge flow til tre afsluttende opgaver gennemført uden hjælp.
+- Observationer om tvetydigt match, feltvalg, ændringsplan og selektivt genforsøg kobles til de konkrete UI-ændringer uden at generalisere fra én deltager.
+- De tre tekniske fejl, som det realistiske gentagne forløb afdækkede, og den resterende usikkerhed om genforsøg bevares som centrale evalueringsfund.
+
