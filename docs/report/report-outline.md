@@ -161,6 +161,8 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 
 ### 9. Diskussion — ca. 10 %
 
+**Udkast:** `docs/report/09-diskussion.md`.
+
 **Formål:** Vurdér resultaternes styrke, alternativer og overførbarhed kritisk.
 
 **Indhold:**

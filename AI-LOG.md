@@ -1523,3 +1523,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Observationer om tvetydigt match, feltvalg, ændringsplan og selektivt genforsøg kobles til de konkrete UI-ændringer uden at generalisere fra én deltager.
 - De tre tekniske fejl, som det realistiske gentagne forløb afdækkede, og den resterende usikkerhed om genforsøg bevares som centrale evalueringsfund.
 
+# 2026-11-24 — Diskussionskapitel udarbejdet
+
+- Rapportens niende kapitel vurderer resultaternes styrke og begrænsninger på tværs af pålidelighed, databeskyttelse og brugerunderstøttelse.
+- Trade-offs mellem sikkerhed og arbejdsgang, generisk motor og konkret adapter, separate og blandede kørsler samt genoptagelse og rollback diskuteres eksplicit.
+- Lokal PrestaShop 9.2.1-evidens, én testdeltager og uafklaret leverandørsemantik afgrænser overførbarheden og fører til konkrete krav for videre validering.
+
