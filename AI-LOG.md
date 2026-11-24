@@ -1547,3 +1547,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Et fokuseret kildesæt dækker udviklingsmetode, think-aloud, SSRF og serverautorisation, HTTP-idempotens samt PrestaShops officielle Webservice-kontrakter.
 - En foreløbig litteraturliste og konkrete indsættelsespunkter er oprettet, men den endelige referenceform afventer uddannelsens officielle krav.
 
+# 2026-11-24 — Første kildehenvisninger indsat
+
+- Metodekapitlet er knyttet til design science og forskning om concurrent think-aloud med en eksplicit begrænsning af, hvad kilderne kan underbygge.
+- Arkitekturkapitlet henviser til OWASP ved SSRF og serverautorisation samt til PrestaShops officielle Webservice-kontrakt.
+- Diskussionen skelner nu mellem HTTP-idempotens i RFC 9110 og ProductSyncs egen applikationslogik for sikre genforsøg.
+
