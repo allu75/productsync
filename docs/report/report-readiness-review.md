@@ -42,6 +42,7 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 
 ### Kilder og henvisninger
 
+- Arbejdsgrundlag: [plan for kilder og henvisninger](source-and-citation-plan.md) og [foreløbig litteraturliste](reference-list-draft.md).
 - [ ] Vælg og anvend én konsekvent referencestandard.
 - [ ] Erstat interne repositoryhenvisninger i kapitelafslutninger med endelige kilde- eller bilagshenvisninger.
 - [ ] Tilføj primær dokumentation for anvendte teknologier og relevante PrestaShop-kontrakter, hvor rapportens formalia kræver eksterne kilder.

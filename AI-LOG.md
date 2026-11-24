@@ -1541,3 +1541,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - En ældre parallel kapacitetsmåling i MVP-evalueringen er rettet til den senest registrerede samlede baseline på 781 ms og 209,9 MiB; den isolerede måling på 408 ms og 229,8 MiB bevares separat.
 - En afleveringskontrol samler de resterende formelle opgaver om rapportskabelon, kilder, figurer, bilag, versionsbinding og ekstern afklaring uden at markere dem som fagligt afsluttede.
 
+# 2026-11-24 — Kildegrundlag kortlagt
+
+- Rapportens påstande er opdelt i ekstern teori, officiel teknisk dokumentation, egen empiri og projektartefakter, så egne resultater ikke fremstilles som litteraturfund.
+- Et fokuseret kildesæt dækker udviklingsmetode, think-aloud, SSRF og serverautorisation, HTTP-idempotens samt PrestaShops officielle Webservice-kontrakter.
+- En foreløbig litteraturliste og konkrete indsættelsespunkter er oprettet, men den endelige referenceform afventer uddannelsens officielle krav.
+
