@@ -1505,3 +1505,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Identitet, append-only beslutninger, uforanderlig plan, indholdsbundet godkendelse, friskhedskontrol, efterverifikation og selektivt genforsøg forklares som en samlet sikkerhedskæde.
 - Kapitlet gør det tydeligt, at delvise fejl og afbrud ikke kan fjernes, men skal give klassificerede og genoptagelige tilstande uden at gentage registrerede succeser.
 
+# 2026-11-24 — Implementeringskapitel udarbejdet
+
+- Rapportens sjette kapitel følger det vertikale brugerflow fra lokal CSV/XML over mapping, match, konflikter og skrivefri plan til særskilt synkronisering og resultat.
+- Hvert brugertrin kobles til den autoritative serverkontrol og den persistente tilstand, så forskellen mellem læsning, lagring, godkendelse og ekstern skrivning fremgår konkret.
+- Restriktiv produktoprettelse og selektivt genforsøg beskrives som separate, kontrollerede forløb frem for generiske klientstyrede skrivekommandoer.
+

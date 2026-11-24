@@ -102,6 +102,8 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 
 ### 6. Implementering af det vertikale flow — ca. 14 %
 
+**Udkast:** `docs/report/06-implementering-af-det-vertikale-flow.md`.
+
 **Formål:** Vis hvordan de vigtigste designvalg realiseres i et sammenhængende forløb uden at gennemgå alle filer.
 
 **Indhold:**
