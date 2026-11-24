@@ -52,6 +52,7 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 ### Figurer og tabeller
 
 - Arbejdsgrundlag: [figurgrundlag med diagrammer, billedtekster og placering](figure-plan.md).
+- Arbejdsgrundlag: [plan for tre argumentbærende og anonymiserede skærmbilleder](screenshot-plan.md).
 - [ ] Indsæt et forenklet systemkontekstdiagram i arkitekturkapitlet.
 - [ ] Indsæt ét dataflow fra rå fil til godkendt plan.
 - [ ] Indsæt én tilstandstegning for plan, kørsel og selektivt genforsøg, hvis pladsen tillader det.

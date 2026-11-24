@@ -1576,3 +1576,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Bilag G omfatter nu både den målte kataloganalyse og de anonymiserede CSV-/XML-eksempeldata.
 - Den fulde kodeevidens forbliver knyttet til et afleveringscommit eller release-tag, som først kan fastlægges ved den endelige version.
 
+# 2026-11-24 — Rapportens skærmbilleder afgrænset
+
+- Tre argumentbærende motiver er valgt: tvetydigt match, skrivefri ændringsplan samt delvist resultat med selektivt genforsøg.
+- Hvert motiv har anbefalet placering, tilstand, billedtekst og faglig pointe, så billederne ikke bliver en generel UI-rundvisning.
+- Eksisterende arbejdsbilleder skal ikke bruges direkte; planen kræver anonym testkonto, tæt beskæring og fjernelse af browser-, sti- og personoplysninger.
+
