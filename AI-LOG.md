@@ -1582,3 +1582,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Hvert motiv har anbefalet placering, tilstand, billedtekst og faglig pointe, så billederne ikke bliver en generel UI-rundvisning.
 - Eksisterende arbejdsbilleder skal ikke bruges direkte; planen kræver anonym testkonto, tæt beskæring og fjernelse af browser-, sti- og personoplysninger.
 
+# 2026-11-24 — Rapportens konsistens genkontrolleret
+
+- Rollemodel, PrestaShop-versioner, testbaseline, separate kørselstyper og afgrænsede Should-funktioner er gennemgået på tværs af rapportfilerne uden fund af modstridende påstande.
+- Omtalen af administratorstart og PrestaShop 1.7.8.11 er bevaret, fordi den tydeligt beskriver henholdsvis en tidligere model og en uprøvet referenceversion.
+- Kilde-, evidens- og sproglige kontrolpunkter er kun markeret afsluttet, hvor de kan verificeres før den endelige rapportskabelon og afleveringsversion findes.
+

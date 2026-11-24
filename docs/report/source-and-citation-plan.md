@@ -48,7 +48,7 @@ Disse forhold kan ikke løses med en generel litteraturkilde og må forblive beg
 
 1. Afklar uddannelsens krævede referencestandard.
 2. Indsæt henvisninger ved de konkrete påstande ovenfor, ikke samlet i kapitelafslutninger.
-3. Erstat interne filhenvisninger med endelige bilagsnumre, når rapportskabelonen er kendt.
+3. Bevar de nu indsatte bilagshenvisninger og kontrollér deres numre efter samling i rapportskabelonen.
 4. Kontrollér begge veje: alle henvisninger findes i litteraturlisten, og alle poster i litteraturlisten anvendes i teksten.
 5. Kontrollér sidetal for artikler og afsnit for lange standarder i den endelige version.
 

@@ -45,9 +45,9 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 - Arbejdsgrundlag: [plan for kilder og henvisninger](source-and-citation-plan.md) og [foreløbig litteraturliste](reference-list-draft.md).
 - [ ] Vælg og anvend én konsekvent referencestandard.
 - [x] Erstat interne repositoryhenvisninger i kapitelafslutninger med endelige kilde- eller bilagshenvisninger.
-- [ ] Tilføj primær dokumentation for anvendte teknologier og relevante PrestaShop-kontrakter, hvor rapportens formalia kræver eksterne kilder.
-- [ ] Skeln tydeligt mellem eksterne kilder, egen analyse, projektartefakter og testresultater.
-- [ ] Kontrollér, at alle kilder i teksten findes i litteraturlisten og omvendt.
+- [x] Tilføj primær dokumentation for metode, sikkerhed, HTTP-semantik og relevante PrestaShop-kontrakter.
+- [x] Skeln tydeligt mellem eksterne kilder, egen analyse, projektartefakter og testresultater.
+- [x] Kontrollér, at alle kilder i teksten findes i den foreløbige litteraturliste og omvendt.
 
 ### Figurer og tabeller
 
@@ -72,9 +72,9 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 
 - [ ] Fjern gentagelser, som opstår ved samling i én rapportskabelon.
 - [ ] Kontrollér konsekvent brug af kursiv, kodeord, danske citationstegn og statusnavne.
-- [ ] Kontrollér, at observation, fortolkning og konklusion er adskilt i bruger- og testafsnit.
-- [ ] Kontrollér, at ingen afgrænset Should-funktion fremstilles som implementeret.
-- [ ] Kontrollér, at konklusionen ikke introducerer ny evidens.
+- [x] Kontrollér, at observation, fortolkning og konklusion er adskilt i bruger- og testafsnit.
+- [x] Kontrollér, at ingen afgrænset Should-funktion fremstilles som implementeret.
+- [x] Kontrollér, at konklusionen ikke introducerer ny evidens.
 - [ ] Få om muligt en anden person til at læse den samlede PDF med fokus på forståelighed og manglende forudsætninger.
 
 ## Åbne eksterne forhold
