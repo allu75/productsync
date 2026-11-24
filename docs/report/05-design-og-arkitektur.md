@@ -50,7 +50,7 @@ Serveren genberegner det autoritative grundlag, før en beslutning gemmes. Et kl
 
 Planen dannes på serveren fra den aktuelle fil, de aktuelle destinationsdata og brugerens seneste gyldige beslutninger. Browseren indsender ikke en færdig plan. Previewet er skrivefrit og gemmer eller godkender intet. Brugeren kan dermed kontrollere konsekvensen, før en separat handling gemmer planen og godkendelsen.
 
-Godkendelsen bindes til planens indhold med et deterministisk SHA-256-fingeraftryk og et uafhængigt snapshot. Flygtige felter som plan-id og oprettelsestid udelades fra sammenligningsgrundlaget, mens handlinger, værdier, blokeringer og opsummering indgår. Hvis det autoritative grundlag ændres mellem preview og godkendelse, afvises godkendelsen, og brugeren skal gennemgå en ny plan.
+Godkendelsen bindes til planens indhold med et deterministisk SHA-256-fingeraftryk og et uafhængigt snapshot. Flygtige felter som plan-id og oprettelsestid udelades fra sammenligningsgrundlaget, mens handlinger, værdier, blokeringer og opsummering indgår. Hvis det autoritative grundlag ændres mellem preview og godkendelse, afvises godkendelsen, og brugeren skal gennemgå en ny plan. Denne binding følger det generelle sikkerhedsprincip om, at en autorisation skal knyttes til den konkrete handling og dens data og valideres på serversiden (OWASP Foundation, u.å.-c).
 
 En godkendelse starter ikke synkroniseringen. Denne adskillelse gør brugerens hensigt tydelig og forhindrer, at et dokumentations- eller kontroltrin samtidig bliver en ekstern skriveoperation.
 

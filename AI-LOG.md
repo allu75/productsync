@@ -1553,3 +1553,8 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Arkitekturkapitlet henviser til OWASP ved SSRF og serverautorisation samt til PrestaShops officielle Webservice-kontrakt.
 - Diskussionen skelner nu mellem HTTP-idempotens i RFC 9110 og ProductSyncs egen applikationslogik for sikre genforsøg.
 
+# 2026-11-24 — Litteraturlisten krydskontrolleret
+
+- De resterende kilder er knyttet til konkrete påstande om indholdsbundet autorisation og PrestaShops officielle produktoprettelsesflow.
+- Alle poster i den foreløbige litteraturliste har dermed et fagligt anvendelsessted i rapportudkastet; den endelige formatering afventer fortsat uddannelsens standard.
+
