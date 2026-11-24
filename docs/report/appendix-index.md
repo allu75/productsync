@@ -11,7 +11,7 @@ Den endelige rapport bør henvise til bilag med faste betegnelser, eksempelvis *
 | Bilag | Titel | Autoritativ kilde | Dokumenterer |
 |---|---|---|---|
 | A | Kravspecifikation og acceptkriterier | `REQUIREMENTS.md` | Problem, aktører, funktionelle krav, forretningsregler og succeskriterier bag evalueringen. |
-| B | Arkitektur og sikker synkronisering | `docs/architecture/change-plan.md`, `docs/architecture/synchronization-runs.md`, `docs/architecture/authentication.md` | Opdeling mellem plan, godkendelse og udførelse; kørselsstatus, genforsøg, roller og sessioner. |
+| B | Arkitektur og sikker synkronisering | `docs/architecture/change-plan.md`, `docs/architecture/synchronization-runs.md`, `docs/architecture/authentication.md`, `docs/report/figure-plan.md` | Opdeling mellem plan, godkendelse og udførelse; kørselsstatus, genforsøg, roller, sessioner og rapportens forenklede diagramgrundlag. |
 | C | Teststrategi og evalueringsmatrix | `docs/testing/test-strategy.md`, `docs/testing/test-evaluation-matrix.md` | Risikobaseret testtilgang, tekniske scenarier, UX-opgaver og sporbarhed til krav. |
 | D | Afsluttende brugertest | `docs/testing/final-usability-test.md` | Moderatorguide, procedure, observationer, iterationer, resultater og begrænsningen til én deltager. |
 | E | Samlet MVP-evaluering | `docs/testing/mvp-evaluation.md` | Samlet vurdering af pålidelighed, databeskyttelse og konflikthåndtering med både resultater og begrænsninger. |

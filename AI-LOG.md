@@ -1558,3 +1558,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - De resterende kilder er knyttet til konkrete påstande om indholdsbundet autorisation og PrestaShops officielle produktoprettelsesflow.
 - Alle poster i den foreløbige litteraturliste har dermed et fagligt anvendelsessted i rapportudkastet; den endelige formatering afventer fortsat uddannelsens standard.
 
+# 2026-11-24 — Rapportens figurgrundlag udarbejdet
+
+- Tre forenklede diagrammer er udarbejdet til systemkontekst, data- og beslutningsflow samt plan-, kørsels- og genforsøgstilstande.
+- Hver figur har anbefalet placering, billedtekst, kildeangivelse og forslag til henvisning i brødteksten.
+- Diagrammerne er egen tilvirkning på baggrund af projektets dokumenterede arkitektur og skal fortsat eksporteres og kontrolleres i den endelige rapportskabelon.
+
