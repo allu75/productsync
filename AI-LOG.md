@@ -1529,3 +1529,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Trade-offs mellem sikkerhed og arbejdsgang, generisk motor og konkret adapter, separate og blandede kørsler samt genoptagelse og rollback diskuteres eksplicit.
 - Lokal PrestaShop 9.2.1-evidens, én testdeltager og uafklaret leverandørsemantik afgrænser overførbarheden og fører til konkrete krav for videre validering.
 
+# 2026-11-24 — Konklusion og perspektivering udarbejdet
+
+- Rapportens tiende kapitel besvarer problemformuleringens tre dele særskilt og samler dem i et direkte svar inden for MVP-afgrænsningen.
+- Konklusionen skelner mellem den brede import- og planmodel og den smalle, dokumenterede skriveflade samt mellem ét kvalitativt brugerfund og generaliserbar evidens.
+- Perspektiveringen prioriterer bredere validering, afklaring af leverandørsemantik, gradvis udvidelse af executors og nødvendige produktionskontroller.
+

@@ -179,6 +179,8 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 
 ### 10. Konklusion og perspektivering — ca. 5 %
 
+**Udkast:** `docs/report/10-konklusion-og-perspektivering.md`.
+
 **Formål:** Besvar problemformuleringen direkte og kort.
 
 **Konklusionen bør:**
