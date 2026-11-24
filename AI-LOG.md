@@ -1564,3 +1564,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Hver figur har anbefalet placering, billedtekst, kildeangivelse og forslag til henvisning i brødteksten.
 - Diagrammerne er egen tilvirkning på baggrund af projektets dokumenterede arkitektur og skal fortsat eksporteres og kontrolleres i den endelige rapportskabelon.
 
+# 2026-11-24 — Resumé og abstract udarbejdet
+
+- Et dansk resumé og et tilsvarende engelsk abstract sammenfatter problem, metode, centrale resultater, begrænsninger og konklusion uden ny evidens.
+- Begge tekster fastholder MVP-afgrænsningen, den lokale PrestaShop-version og begrænsningen ved én brugertestdeltager.
+- Teksterne er arbejdsudkast og skal tilpasses uddannelsens officielle længde- og sprogkrav før aflevering.
+

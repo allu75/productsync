@@ -37,7 +37,7 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 - [ ] Indsæt titelblad efter uddannelsens skabelon.
 - [ ] Indsæt navn, studienummer, uddannelse, vejleder og afleveringsdato.
 - [ ] Kontrollér det officielle tegn-, side- eller ordkrav.
-- [ ] Udarbejd dansk resumé og eventuelt engelsk abstract, hvis formalia kræver det.
+- [ ] Tilpas det foreløbige [danske resumé og engelske abstract](00-resume-og-abstract.md) til uddannelsens formkrav.
 - [ ] Generér indholdsfortegnelse, figurfortegnelse og bilagsoversigt.
 
 ### Kilder og henvisninger

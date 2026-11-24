@@ -12,6 +12,12 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 
 ## Foreslået disposition
 
+### Resumé og abstract
+
+**Udkast:** `docs/report/00-resume-og-abstract.md`.
+
+**Formål:** Sammenfat problem, metode, centrale resultater, konklusion og begrænsninger uden at introducere ny evidens. Længde og sprog tilpasses uddannelsens formkrav.
+
 ### 1. Indledning og problemfelt — ca. 8 %
 
 **Udkast:** `docs/report/01-indledning-og-problemfelt.md`.
