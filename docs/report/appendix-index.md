@@ -15,7 +15,7 @@ Den endelige rapport bør henvise til bilag med faste betegnelser, eksempelvis *
 | C | Teststrategi og evalueringsmatrix | `docs/testing/test-strategy.md`, `docs/testing/test-evaluation-matrix.md` | Risikobaseret testtilgang, tekniske scenarier, UX-opgaver og sporbarhed til krav. |
 | D | Afsluttende brugertest | `docs/testing/final-usability-test.md`, `docs/report/screenshot-plan.md` | Moderatorguide, procedure, observationer, iterationer, resultater, begrænsningen til én deltager og planen for anonymiseret visuel dokumentation. |
 | E | Samlet MVP-evaluering | `docs/testing/mvp-evaluation.md` | Samlet vurdering af pålidelighed, databeskyttelse og konflikthåndtering med både resultater og begrænsninger. |
-| F | Reproducerbar installation og demo | `docs/setup/installation-and-demo.md` | Forudsætninger, to adskilte databaser, konfiguration, opstart, kontrolpunkter og skrivefrit demonstrationsforløb. |
+| F | Reproducerbar installation, demo og versionsbinding | `docs/setup/installation-and-demo.md`, `docs/report/submission-version-record.md` | Forudsætninger, to adskilte databaser, konfiguration, opstart, kontrolpunkter, skrivefrit demonstrationsforløb og binding til afleveringsversionen. |
 | G | Kataloganalyse og anonymiserede eksempeldata | `docs/research/centrano-catalog-analysis.md`, `samples/csv/alternate-supplier.csv`, `samples/xml/centrano-sanitized.xml` | Det målte kataloggrundlag og afprøvning af den fælles importmodel med strukturelt forskellige CSV- og XML-kilder. |
 | H | AI-anvendelse og væsentlige beslutninger | Udvalgte relevante poster fra `AI-LOG.md` og `DECISIONS.md` | Hvordan AI er anvendt som sparringspartner, samt hvilke beslutninger brugeren har vurderet og godkendt. |
 

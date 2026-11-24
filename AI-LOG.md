@@ -1588,3 +1588,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Omtalen af administratorstart og PrestaShop 1.7.8.11 er bevaret, fordi den tydeligt beskriver henholdsvis en tidligere model og en uprøvet referenceversion.
 - Kilde-, evidens- og sproglige kontrolpunkter er kun markeret afsluttet, hvor de kan verificeres før den endelige rapportskabelon og afleveringsversion findes.
 
+# 2026-11-24 — Afleveringsversionens evidenspost forberedt
+
+- En særskilt post samler de commit-, miljø- og testfelter, der først må udfyldes efter sidste rapportændring og afsluttende regression.
+- Den senest dokumenterede baseline er bevaret som arbejdsgrundlag, men er tydeligt adskilt fra den endnu ikke kørte afleveringsregression.
+- Versionsposten indeholder kontrol for rent arbejdstræ, migrationssammenhæng, reproducerbar installation samt fravær af credentials og personoplysninger.
+

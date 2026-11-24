@@ -62,6 +62,7 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 
 ### Evidens og versionsbinding
 
+- Arbejdsgrundlag: [versions- og evidenspost til den endelige aflevering](submission-version-record.md).
 - [ ] Angiv afleveringscommit eller release-tag i rapporten eller på bilagsforsiden.
 - [ ] Angiv dato og miljøversioner for den afsluttende regression.
 - [ ] Kontrollér, at Bilag A–H anvender samme betegnelser i tekst, indholdsfortegnelse og filnavne.
