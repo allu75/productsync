@@ -1535,3 +1535,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Konklusionen skelner mellem den brede import- og planmodel og den smalle, dokumenterede skriveflade samt mellem ét kvalitativt brugerfund og generaliserbar evidens.
 - Perspektiveringen prioriterer bredere validering, afklaring af leverandørsemantik, gradvis udvidelse af executors og nødvendige produktionskontroller.
 
+# 2026-11-24 — Samlet rapportkontrol gennemført
+
+- De ti kapiteludkast er optalt til cirka 14.385 ord og gennemgået for problemformulering, roller, kørselstyper, versionspåstande og evalueringsbegrænsninger.
+- En ældre parallel kapacitetsmåling i MVP-evalueringen er rettet til den senest registrerede samlede baseline på 781 ms og 209,9 MiB; den isolerede måling på 408 ms og 229,8 MiB bevares separat.
+- En afleveringskontrol samler de resterende formelle opgaver om rapportskabelon, kilder, figurer, bilag, versionsbinding og ekstern afklaring uden at markere dem som fagligt afsluttede.
+

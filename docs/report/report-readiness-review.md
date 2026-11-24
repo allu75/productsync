@@ -1,0 +1,98 @@
+# Samlet afleveringskontrol for rapporten
+
+## Status
+
+Rapportens ti planlagte hovedkapitler foreligger som sammenhængende udkast. De udgør tilsammen cirka 14.385 ord eksklusive disposition, bilag og øvrige projektfiler.
+
+| Kapitel | Omfang |
+|---|---:|
+| 1. Indledning og problemfelt | 979 ord |
+| 2. Krav og afgrænsning | 1.353 ord |
+| 3. Metode | 1.452 ord |
+| 4. Analyse af data og integration | 1.692 ord |
+| 5. Design og arkitektur | 1.776 ord |
+| 6. Implementering af det vertikale flow | 1.679 ord |
+| 7. Test og resultater | 1.587 ord |
+| 8. Brugerevaluering og iteration | 1.378 ord |
+| 9. Diskussion | 1.688 ord |
+| 10. Konklusion og perspektivering | 801 ord |
+
+Kapitlerne følger problemformuleringens argument og skelner gennemgående mellem dokumenteret MVP-resultat, begrænsning og fremtidigt arbejde. Terminologien om roller, separate kørselstyper, PrestaShop-version og brugerens genforsøg er konsistent på tværs af kapitlerne.
+
+## Kontrolleret sammenhæng
+
+- Problemformuleringen gengives ens i indledning og konklusion.
+- Den endelige rollemodel er konsekvent: planens ejer kan starte egne almindelige kørsler; administrator er ikke obligatorisk dobbeltgodkender for alle handlinger.
+- Feltændringer og produktoprettelser beskrives som separate MVP-kørsler.
+- Verificeret PrestaShop-version er 9.2.1; 1.7.8.11 er kun referencecase.
+- Brugerevalueringen omtales som kvalitativ evidens fra én deltager og ikke som statistisk generaliserbar.
+- Testantal anvendes som regressionskontekst og ikke som et selvstændigt kvalitetsbevis.
+- Den isolerede kapacitetsmåling er 408 ms/229,8 MiB, mens den senest registrerede samlede parallelle regression målte 781 ms/209,9 MiB.
+- Uafklaret valuta, moms, rabatgrundlag, lagerbetydning, enheder og `group_id`-stabilitet fremstilles ikke som bekræftede fakta.
+
+## Skal færdiggøres i rapportskabelonen
+
+### Formelle oplysninger
+
+- [ ] Indsæt titelblad efter uddannelsens skabelon.
+- [ ] Indsæt navn, studienummer, uddannelse, vejleder og afleveringsdato.
+- [ ] Kontrollér det officielle tegn-, side- eller ordkrav.
+- [ ] Udarbejd dansk resumé og eventuelt engelsk abstract, hvis formalia kræver det.
+- [ ] Generér indholdsfortegnelse, figurfortegnelse og bilagsoversigt.
+
+### Kilder og henvisninger
+
+- [ ] Vælg og anvend én konsekvent referencestandard.
+- [ ] Erstat interne repositoryhenvisninger i kapitelafslutninger med endelige kilde- eller bilagshenvisninger.
+- [ ] Tilføj primær dokumentation for anvendte teknologier og relevante PrestaShop-kontrakter, hvor rapportens formalia kræver eksterne kilder.
+- [ ] Skeln tydeligt mellem eksterne kilder, egen analyse, projektartefakter og testresultater.
+- [ ] Kontrollér, at alle kilder i teksten findes i litteraturlisten og omvendt.
+
+### Figurer og tabeller
+
+- [ ] Indsæt et forenklet systemkontekstdiagram i arkitekturkapitlet.
+- [ ] Indsæt ét dataflow fra rå fil til godkendt plan.
+- [ ] Indsæt én tilstandstegning for plan, kørsel og selektivt genforsøg, hvis pladsen tillader det.
+- [ ] Udvælg få læsbare skærmbilleder fra det endelige flow: tvetydigt match, feltkonflikt/plan og delvist resultat/genforsøg.
+- [ ] Giv alle figurer nummer, titel, kilde og henvisning i brødteksten.
+- [ ] Undgå skærmbilleder med e-mailadresse, lokale absolutte stier eller andre unødvendige personoplysninger.
+
+### Evidens og versionsbinding
+
+- [ ] Angiv afleveringscommit eller release-tag i rapporten eller på bilagsforsiden.
+- [ ] Angiv dato og miljøversioner for den afsluttende regression.
+- [ ] Kontrollér, at Bilag A–H anvender samme betegnelser i tekst, indholdsfortegnelse og filnavne.
+- [ ] Medtag kun relevante uddrag fra AI-log og beslutningslog efter uddannelsens regler.
+- [ ] Gennemfør en sidste credential- og persondatakontrol af rapport og bilag.
+
+### Sproglig og argumentativ slutkontrol
+
+- [ ] Fjern gentagelser, som opstår ved samling i én rapportskabelon.
+- [ ] Kontrollér konsekvent brug af kursiv, kodeord, danske citationstegn og statusnavne.
+- [ ] Kontrollér, at observation, fortolkning og konklusion er adskilt i bruger- og testafsnit.
+- [ ] Kontrollér, at ingen afgrænset Should-funktion fremstilles som implementeret.
+- [ ] Kontrollér, at konklusionen ikke introducerer ny evidens.
+- [ ] Få om muligt en anden person til at læse den samlede PDF med fokus på forståelighed og manglende forudsætninger.
+
+## Åbne eksterne forhold
+
+Følgende kan kun lukkes med ekstern evidens og må ellers forblive tydelige begrænsninger:
+
+- officielle datoer og afleveringsformalia,
+- validering af referencevirksomhedens konkrete arbejdsgang og rollefordeling,
+- leverandørens valuta-, moms- og rabatgrundlag,
+- betydningen af lagergrænsen 20,
+- enheder for mål og vægt,
+- stabiliteten af `group_id`,
+- eventuelle separate feeds for beskrivelser, billeder og specifikationer.
+
+Disse punkter må ikke udfyldes med antagelser for at gøre rapporten tilsyneladende komplet.
+
+## Anbefalet rækkefølge
+
+1. Afklar uddannelsens formkrav og den endelige afleveringsdato.
+2. Flyt kapitlerne ind i rapportskabelonen uden at ændre argumentets rækkefølge.
+3. Indsæt kildehenvisninger, figurer og bilag.
+4. Bind al teknisk evidens til én afleveringscommit eller release.
+5. Gennemfør samlet sproglig redigering og PDF-kontrol.
+6. Kør den afsluttende regression fra den afleverede version og opdatér kun resultatfelterne, hvis målingen faktisk ændres.
