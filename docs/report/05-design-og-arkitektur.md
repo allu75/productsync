@@ -100,4 +100,4 @@ Samlet understøtter arkitekturen problemformuleringen ved at gøre synkroniseri
 
 ## Kildegrundlag for kapitlet
 
-Kapitlet bygger på `docs/architecture/system-context.md`, `change-plan.md`, `synchronization-runs.md`, `synchronization-api.md`, beslutnings- og persistensdokumenterne samt `risk-assessment.md`. Interne fil- og endpointnavne skal omsættes til rapportens endelige figurer, kodehenvisninger og bilagsformat ved samling i uddannelsens skabelon.
+Systemkontekst, ændringsplan, synkroniseringskørsler, adgangsgrænser og de forenklede rapportdiagrammer dokumenteres samlet i Bilag B. Udvalgte arkitekturbeslutninger kan desuden spores i Bilag H. Den fulde implementering bindes ved aflevering til repositoryets angivne commit eller release-tag.

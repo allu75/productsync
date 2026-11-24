@@ -71,4 +71,4 @@ Der består fortsat en ekstern valideringsbegrænsning. Den primære aktør, den
 
 ## Kildegrundlag for kapitlet
 
-Kapitlet er udarbejdet på baggrund af `REQUIREMENTS.md`, `docs/ux/user-stories.md`, `docs/ux/terminology-and-states.md`, `docs/architecture/mvp-field-scope.md`, `DECISIONS.md` samt `docs/report/open-clarifications.md`. Interne henvisninger skal omsættes til rapportens endelige kilde- og bilagsformat ved samling i uddannelsens skabelon.
+De samlede krav, forretningsregler og acceptkriterier findes i Bilag A. Arkitekturens felt- og rollegrænser uddybes i Bilag B, mens relevante beslutninger kan dokumenteres gennem det udvalgte materiale i Bilag H. Uafklarede eksterne forhold er bevaret som begrænsninger og ikke behandlet som validerede krav.

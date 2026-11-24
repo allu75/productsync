@@ -80,4 +80,4 @@ Resultatet er en integrationsgrænse, hvor systemet kan forstå og vise flere da
 
 ## Kildegrundlag for kapitlet
 
-Kapitlet bygger på analysen i `docs/research/centrano-catalog-analysis.md` samt `docs/architecture/normalized-product-model.md`, `data-quality-policy.md`, `variant-matching.md`, `field-conflict-policy.md` og `mvp-field-scope.md`. De åbne leverandørspørgsmål er samlet i `docs/report/open-clarifications.md`. Interne filhenvisninger skal omsættes til rapportens endelige kilde- og bilagsformat ved samling i uddannelsens skabelon.
+Kataloganalysen og de anonymiserede eksempeldata dokumenteres i Bilag G. Den normaliserede model, datakvalitetspolitikken, matchstrategien, konfliktpolitikken og MVP'ens feltgrænse uddybes i Bilag B. Åbne leverandørspørgsmål er bevaret som eksplicitte begrænsninger i analysen.

@@ -48,4 +48,4 @@ Afgrænsningen gør det muligt at undersøge de centrale sikkerheds- og brugerbe
 
 ## Kildegrundlag for kapitlet
 
-Kapitlet er udarbejdet på baggrund af `PROJECT.md`, `REQUIREMENTS.md`, `docs/research/centrano-catalog-analysis.md`, `docs/architecture/system-context.md` og `docs/report/open-clarifications.md`. Interne filhenvisninger skal erstattes eller suppleres med rapportens endelige kilde- og bilagshenvisninger ved samling i uddannelsens skabelon.
+Kapitlets krav- og problemgrundlag dokumenteres i Bilag A. Katalogets struktur, eksempeldata og den tilhørende analyse dokumenteres i Bilag G, mens systemgrænsen uddybes i Bilag B. De endnu ubesvarede organisatoriske og leverandørspecifikke spørgsmål fremgår som begrænsninger i rapporten og må ikke udfyldes med antagelser.

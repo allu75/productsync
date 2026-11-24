@@ -1570,3 +1570,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Begge tekster fastholder MVP-afgrænsningen, den lokale PrestaShop-version og begrænsningen ved én brugertestdeltager.
 - Teksterne er arbejdsudkast og skal tilpasses uddannelsens officielle længde- og sprogkrav før aflevering.
 
+# 2026-11-24 — Kapitelhenvisninger omsat til bilag
+
+- Kapitelafslutningernes interne repository-stier er erstattet med læserrettede henvisninger til Bilag A–H.
+- Bilag G omfatter nu både den målte kataloganalyse og de anonymiserede CSV-/XML-eksempeldata.
+- Den fulde kodeevidens forbliver knyttet til et afleveringscommit eller release-tag, som først kan fastlægges ved den endelige version.
+

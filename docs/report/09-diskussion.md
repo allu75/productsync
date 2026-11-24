@@ -88,4 +88,4 @@ Inden for MVP'en er balancen fagligt forsvarlig: den demonstrerer kerneflowet ud
 
 ## Kildegrundlag for kapitlet
 
-Diskussionen bygger på resultaterne i kapitel 7 og 8, Bilag E, risikoanalysen, beslutningsloggen samt de åbne eksterne afklaringer. Den endelige rapport bør bevare skellet mellem dokumenteret resultat, projektets fortolkning og forslag til videre arbejde.
+Diskussionen bygger på resultaterne i kapitel 7 og 8 samt den samlede evaluering i Bilag E. Risiko- og arkitekturgrundlaget dokumenteres i Bilag B, mens udvalgte beslutninger kan spores i Bilag H. De åbne eksterne afklaringer behandles fortsat som begrænsninger. Skellet mellem dokumenteret resultat, projektets fortolkning og forslag til videre arbejde skal bevares.

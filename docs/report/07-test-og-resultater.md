@@ -95,4 +95,4 @@ Samlet viser resultaterne, at problemformuleringens tekniske tilgang er realiser
 
 ## Kildegrundlag for kapitlet
 
-Kapitlet bygger på Bilag C og E, `docs/testing/test-strategy.md`, `test-evaluation-matrix.md`, `mvp-evaluation.md`, de udpegede integrations- og databasekontroller i bilagsoversigten samt de registrerede samlede testresultater. Den endelige rapport skal angive afleveringscommit eller release-tag, dato og relevante miljøversioner, så resultaterne knyttes til én entydig version.
+Teststrategi, evalueringsmatrix og reproducerbare scenarier dokumenteres i Bilag C, mens den samlede vurdering findes i Bilag E. Bilagsoversigten udpeger desuden de centrale integrations- og databasekontroller. Den endelige rapport skal angive afleveringscommit eller release-tag, dato og relevante miljøversioner, så resultaterne knyttes til én entydig version.

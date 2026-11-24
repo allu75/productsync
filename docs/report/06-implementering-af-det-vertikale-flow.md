@@ -88,4 +88,4 @@ Denne opdeling giver flere trin end en direkte importknap, men hvert trin har en
 
 ## Kildegrundlag for kapitlet
 
-Kapitlet bygger på implementeringen i `apps/api/src` og `apps/web/src/ImportView.vue` samt arkitekturdokumenterne om kildekontrakt, leverandørprofiler, matchbeslutninger, konfliktpreview, ændringsplan og synkroniserings-API. Ved samling i rapportskabelonen bør udvalgte skærmbilleder og få centrale kodeuddrag anvendes som illustration; repositoryets versionsbestemte commit er den fulde kodeevidens.
+Flowets kontrakter, tilstande og sikkerhedsgrænser dokumenteres i Bilag B, mens installation og reproducerbar demonstration findes i Bilag F. Udvalgte skærmbilleder og få centrale kodeuddrag kan anvendes som illustration; repositoryets afleveringscommit eller release-tag er den fulde kodeevidens.

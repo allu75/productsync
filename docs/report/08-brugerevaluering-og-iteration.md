@@ -82,4 +82,4 @@ Inden for denne afgrænsning vurderes brugerunderstøttelsen som opfyldt for det
 
 ## Kildegrundlag for kapitlet
 
-Kapitlet bygger på Bilag D, `docs/testing/final-usability-test.md`, UX-delen af `docs/testing/test-evaluation-matrix.md` samt den samlede vurdering i `docs/testing/mvp-evaluation.md`. Skærmbilleder kan anvendes til at illustrere ændringerne ved tvetydigt match, ændringsplan og genforsøg, men observationer og deltagerudsagn skal fortsat adskilles fra projektets fortolkning.
+Testprocedure, opgaver og observationer dokumenteres i Bilag D. Evalueringskriterierne findes i Bilag C, og den samlede vurdering indgår i Bilag E. Skærmbilleder kan illustrere ændringerne ved tvetydigt match, ændringsplan og genforsøg, men observationer og deltagerudsagn skal fortsat adskilles fra projektets fortolkning.
