@@ -1511,3 +1511,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Hvert brugertrin kobles til den autoritative serverkontrol og den persistente tilstand, så forskellen mellem læsning, lagring, godkendelse og ekstern skrivning fremgår konkret.
 - Restriktiv produktoprettelse og selektivt genforsøg beskrives som separate, kontrollerede forløb frem for generiske klientstyrede skrivekommandoer.
 
+# 2026-11-24 — Test- og resultatkapitel udarbejdet
+
+- Rapportens syvende kapitel organiserer evidensen efter import, feltbeskyttelse, godkendt udførelse, friskhed, delvise fejl, genforsøg, produktoprettelse, credentials, audit og kapacitet.
+- Den samlede grønne regression sættes i relation til konkrete risici frem for at bruge testantallet som selvstændigt kvalitetsargument.
+- Resultaterne afgrænses til de definerede MVP-scenarier, det lokale miljø og den implementerede skriveflade; produktionsmodenhed eller generel PrestaShop-kompatibilitet påstås ikke.
+

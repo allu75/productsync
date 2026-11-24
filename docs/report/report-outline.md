@@ -122,6 +122,8 @@ Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nede
 
 ### 7. Test og resultater — ca. 15 %
 
+**Udkast:** `docs/report/07-test-og-resultater.md`.
+
 **Formål:** Fremlæg evidens efter risiko og succeskriterium frem for efter antal tests.
 
 **Indhold:**
