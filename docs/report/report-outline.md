@@ -10,6 +10,21 @@ Rapporten organiseres efter problemformuleringens argument, ikke efter den rækk
 
 Sidetal og formkrav tilpasses uddannelsens officielle skabelon. Procenterne nedenfor er en relativ prioritering af rapportens brødtekst, ikke faste krav.
 
+## Samlerækkefølge i den endelige skabelon
+
+Repositoryet indeholder ingen institutionsspecifik rapportskabelon. Følgende rækkefølge er derfor et neutralt samlegrundlag og skal tilpasses de officielle formkrav:
+
+1. titelblad med de krævede administrative oplysninger,
+2. dansk resumé og eventuelt engelsk abstract,
+3. indholdsfortegnelse og eventuelle figur- og tabelfortegnelser,
+4. kapitel 1–10 i den rækkefølge, der er angivet nedenfor,
+5. litteraturliste,
+6. bilagsoversigt,
+7. Bilag A–H,
+8. eventuel særskilt kodeleverance med versionsbinding.
+
+Forside, resumé, indholdsfortegnelse, litteraturliste og bilag skal kun tælles med i rapportens omfang, hvis uddannelsens regler siger det. Der indsættes ikke tomme administrative værdier eller opfundne formkrav i manuskriptet.
+
 ## Foreslået disposition
 
 ### Resumé og abstract

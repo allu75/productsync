@@ -2,19 +2,19 @@
 
 ## Status
 
-Rapportens ti planlagte hovedkapitler foreligger som sammenhængende udkast. De udgør tilsammen cirka 14.385 ord eksklusive disposition, bilag og øvrige projektfiler.
+Rapportens ti planlagte hovedkapitler foreligger som sammenhængende udkast. Efter kilde-, bilags- og sprogrettelser udgør de tilsammen cirka 14.666 ord eksklusive resumé, disposition, litteraturliste, bilag og øvrige projektfiler. Resumé- og abstractfilen indeholder yderligere cirka 545 ord inklusive overskrifter og nøgleord.
 
 | Kapitel | Omfang |
 |---|---:|
-| 1. Indledning og problemfelt | 979 ord |
-| 2. Krav og afgrænsning | 1.353 ord |
-| 3. Metode | 1.452 ord |
-| 4. Analyse af data og integration | 1.692 ord |
-| 5. Design og arkitektur | 1.776 ord |
-| 6. Implementering af det vertikale flow | 1.679 ord |
-| 7. Test og resultater | 1.587 ord |
-| 8. Brugerevaluering og iteration | 1.378 ord |
-| 9. Diskussion | 1.688 ord |
+| 1. Indledning og problemfelt | 993 ord |
+| 2. Krav og afgrænsning | 1.368 ord |
+| 3. Metode | 1.516 ord |
+| 4. Analyse af data og integration | 1.688 ord |
+| 5. Design og arkitektur | 1.879 ord |
+| 6. Implementering af det vertikale flow | 1.699 ord |
+| 7. Test og resultater | 1.590 ord |
+| 8. Brugerevaluering og iteration | 1.381 ord |
+| 9. Diskussion | 1.751 ord |
 | 10. Konklusion og perspektivering | 801 ord |
 
 Kapitlerne følger problemformuleringens argument og skelner gennemgående mellem dokumenteret MVP-resultat, begrænsning og fremtidigt arbejde. Terminologien om roller, separate kørselstyper, PrestaShop-version og brugerens genforsøg er konsistent på tværs af kapitlerne.

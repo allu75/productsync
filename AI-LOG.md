@@ -1600,3 +1600,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Enkelte engelske arbejdsord er erstattet med rapportens eksisterende danske betegnelser: anmodning, skrivefri og API.
 - Præcise statusnavne, kodebegreber og brugerfladens tekster er bevaret, hvor deres ordlyd er en del af den tekniske evidens.
 
+# 2026-11-25 — Rapportens samlerækkefølge og omfang opdateret
+
+- Da repositoryet ikke indeholder en institutionsspecifik skabelon, er en neutral rækkefølge for titelblad, resumé, kapitler, litteraturliste og bilag føjet til dispositionen uden at opfinde formkrav.
+- De ti hovedkapitler er genoptalt efter kilde-, bilags- og sprogrettelser til cirka 14.666 ord; resumé- og abstractfilen er opgjort separat.
+- Omfangstallene er arbejdsestimater baseret på Markdown-filer og skal sammenholdes med uddannelsens officielle optællingsregel i den endelige skabelon.
+
