@@ -1630,3 +1630,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Navn, studienummer, endelig projekttitel og offentlig produkt-URL er bevaret som åbne felter og er ikke udfyldt med antagelser.
 - En beskrivende arbejdstitel er foreslået, men er tydeligt markeret som et redaktionelt forslag, indtil forfatteren vælger den endelige titel.
 
+# 2026-11-25 — Resumé og abstract indholdskontrolleret
+
+- Det danske resumé og det engelske abstract er sammenholdt med problemformuleringen og konklusionen.
+- Begge tekster dækker problem, metode, centrale resultater, samlet konklusion og væsentlige begrænsninger uden at introducere ny evidens.
+- Længde og endelig placering forbliver åbne, indtil IBA's skabelon og definition af en normalside er afklaret.
+

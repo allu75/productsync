@@ -41,7 +41,8 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 - [x] Opret et konservativt [arbejdsbudget på 29 sider](page-budget.md), inklusive resumé, abstract, figurer og tabeller, indtil optællingsreglen er bekræftet.
 - [ ] Indsæt en tydelig URL til den online tilgængelige prototype på forsiden.
 - [ ] Kontrollér afleveringsdatoen 11. december 2026 og eksamensdatoen i WISEflow; projektbeskrivelsens eksamensår er kronologisk modstridende.
-- [ ] Tilpas det foreløbige [danske resumé og engelske abstract](00-resume-og-abstract.md) til uddannelsens formkrav.
+- [x] Kontrollér, at det [danske resumé og engelske abstract](00-resume-og-abstract.md) dækker problem, metode, resultater, konklusion og begrænsninger uden ny evidens.
+- [ ] Tilpas længde og placering af resumé og abstract, når IBA's skabelon- og normalsidekrav er afklaret.
 - [ ] Generér indholdsfortegnelse, figurfortegnelse og bilagsoversigt.
 
 Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstande og resultater. Bilag A–H anvendes til uddybning og sporbar dokumentation og bærer ikke rapportens argumentation alene.
