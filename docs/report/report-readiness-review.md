@@ -53,7 +53,7 @@ Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstand
 - [x] Erstat interne repositoryhenvisninger i kapitelafslutninger med endelige kilde- eller bilagshenvisninger.
 - [x] Tilføj primær dokumentation for metode, sikkerhed, HTTP-semantik og relevante PrestaShop-kontrakter.
 - [x] Skeln tydeligt mellem eksterne kilder, egen analyse, projektartefakter og testresultater.
-- [x] Kontrollér, at alle kilder i teksten findes i den foreløbige litteraturliste og omvendt.
+- [x] Kontrollér med en dokumenteret [tovejskontrol](citation-audit.md), at alle kilder i teksten findes i den foreløbige litteraturliste og omvendt.
 
 ### Figurer og tabeller
 

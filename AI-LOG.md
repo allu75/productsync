@@ -1618,3 +1618,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Budgettet er udtrykkeligt markeret som redaktionelt, fordi projektbeskrivelsen ikke definerer en normalside, og den endelige optælling derfor skal ske i uddannelsens skabelon.
 - Kapiteludkastenes bilagshenvisninger er gennemgået; centrale påstande, resultater og begrænsninger står i brødteksten, mens bilagene bruges til uddybning og sporbar dokumentation.
 
+# 2026-11-25 — Eksterne kilder kontrolleret i begge retninger
+
+- Alle ni poster i den foreløbige litteraturliste er knyttet til en konkret anvendelse i rapportens brødtekst.
+- Alle eksterne forfatter-år-henvisninger i kapitel 1–10 har en tilsvarende post i litteraturlisten.
+- Kontrollen skelner mellem eksterne kilder og projektets egen empiri, test og artefakter, som fortsat dokumenteres gennem bilag og versionsbinding.
+
