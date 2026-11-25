@@ -1636,3 +1636,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Begge tekster dækker problem, metode, centrale resultater, samlet konklusion og væsentlige begrænsninger uden at introducere ny evidens.
 - Længde og endelig placering forbliver åbne, indtil IBA's skabelon og definition af en normalside er afklaret.
 
+# 2026-11-25 — Resterende afleveringsblokeringer prioriteret
+
+- Formelle forhold, der faktisk blokerer en færdig aflevering, er adskilt fra leverandør- og virksomhedsafklaringer, som kan forblive tydelige faglige begrænsninger.
+- Skabelon og normalsidebegreb, personoplysninger, titel, offentlig produkt-URL, eksamensdato, afleveringsversion og samlet PDF er placeret i en konkret rækkefølge.
+- Den eksisterende afklaringsliste er opdateret med den dokumenterede afleveringsfrist, det modstridende eksamensår, normalsidebegrebet og den manglende produkt-URL.
+

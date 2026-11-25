@@ -10,7 +10,9 @@ Et uafklaret punkt er ikke nødvendigvis en blokering for MVP'en. Tabellen angiv
 
 | ID | Spørgsmål | Skal afklares med | Ønsket evidens | Behandling, hvis det forbliver uafklaret |
 |---|---|---|---|---|
-| A-01 | Hvilke datoer gælder for vejledning, intern demo, aflevering og eventuelt forsvar? | Vejleder eller uddannelsens officielle plan | Kalenderinvitation, studieportal eller skriftlig besked | Indsæt ingen estimerede datoer; behold dem som administrative åbne punkter uden for den faglige konklusion. |
+| A-01 | Er afleveringsfristen fortsat 11. december 2026, og hvilket år gælder for den mundtlige eksamen den 7. og 8. januar? | WISEflow, vejleder eller uddannelsens officielle plan | Studieportal eller skriftlig besked | Brug den dokumenterede afleveringsfrist med forbehold for WISEflow; indsæt ikke et eksamensår, før modstriden er afklaret. |
+| A-10 | Hvordan definerer IBA en normalside, og hvordan tælles resumé, abstract, figurer og tabeller? | IBA's Canvas-vejledning eller vejleder | Officiel skabelon, skrivevejledning eller skriftlig besked | Brug 29-siders arbejdsbudgettet, men påstå ikke endelig overholdelse før kontrol i skabelonen. |
+| A-11 | Hvilken offentlig URL skal stå på rapportens forside? | Projektets ejer og deployment | Fungerende URL kontrolleret uden lokal opsætning | Titelbladet kan ikke færdiggøres, før URL'en findes. |
 | A-02 | Hvilke konkrete fejl, tidsproblemer og risici forekom i den manuelle arbejdsgang, og hvor ofte? | Referencevirksomhed eller personer med praktisk erfaring | Interviewnoter, observationer eller konkrete anonymiserede eksempler | Beskriv forholdene som analytiske risici og praktikerfaring, ikke som målte effekter eller dokumenteret hyppighed. |
 | A-03 | Er den primære aktør og rollefordelingen mellem ejer, medarbejder og administrator realistisk? | Referencevirksomhed eller relevant fagperson | Kort valideringssamtale eller skriftlig bekræftelse | Bevar aktøren som en referencecase og fremhæv, at rollemodellen er et designvalg for prototypen. |
 | A-04 | Er Centrano-feltet `price` inklusive eller eksklusive moms, og hvilken valuta anvendes? | Centrano eller leverandørdokumentation | Officiel feedbeskrivelse, aftalegrundlag eller skriftligt svar | Tillad parsing og preview, men undlad automatisk prisoverførsel og beskriv prissemantikken som ukendt. |
@@ -32,4 +34,4 @@ For hvert modtaget svar:
 
 ## Rapportmæssig anvendelse
 
-De uafklarede punkter skal indgå som begrænsninger, ikke skjules. A-02 og A-03 hører primært til problemfelt og kravvalidering. A-04–A-09 hører til dataanalysen og diskussionen af overførbarhed. De tekniske sikkerhedsstandarder er allerede konservative: ukendt betydning må vises og analyseres, men må ikke føre til en automatisk ekstern ændring.
+De uafklarede punkter skal indgå som begrænsninger, ikke skjules. A-01, A-10 og A-11 er formelle afleveringsforhold og er prioriteret i den særskilte afleveringsblokering. A-02 og A-03 hører primært til problemfelt og kravvalidering. A-04–A-09 hører til dataanalysen og diskussionen af overførbarhed. De tekniske sikkerhedsstandarder er allerede konservative: ukendt betydning må vises og analyseres, men må ikke føre til en automatisk ekstern ændring.

@@ -103,6 +103,8 @@ Disse punkter må ikke udfyldes med antagelser for at gøre rapporten tilsynelad
 
 ## Anbefalet rækkefølge
 
+De resterende afhængigheder er samlet i den [prioriterede liste over afleveringsblokeringer](submission-blockers.md).
+
 1. Afklar normalsidebegrebet, eksamensdatoen, titelbladskravene og den endelige offentlige produkt-URL.
 2. Flyt kapitlerne ind i rapportskabelonen uden at ændre argumentets rækkefølge.
 3. Indsæt kildehenvisninger, figurer og bilag.
