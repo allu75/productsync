@@ -34,8 +34,8 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 
 ### Formelle oplysninger
 
-- [ ] Indsæt titelblad efter uddannelsens skabelon.
-- [ ] Indsæt navn, studienummer, uddannelse, vejleder og afleveringsdato.
+- [ ] Indsæt titelblad efter uddannelsens skabelon med udgangspunkt i den samlede [titelblads- og afleveringskontrol](title-page-and-submission-data.md).
+- [ ] Indsæt navn, studienummer, endelig projekttitel og offentlig produkt-URL; uddannelse, hold, vejleder og frist er registreret.
 - [x] Maksimum er 30 normalsider ved individuelt projekt; forside, indholdsfortegnelse, litteraturliste og bilag tæller ikke med.
 - [ ] Afklar uddannelsens præcise definition af en normalside og kontrollér omfanget i den endelige skabelon.
 - [x] Opret et konservativt [arbejdsbudget på 29 sider](page-budget.md), inklusive resumé, abstract, figurer og tabeller, indtil optællingsreglen er bekræftet.

@@ -1624,3 +1624,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Alle eksterne forfatter-år-henvisninger i kapitel 1–10 har en tilsvarende post i litteraturlisten.
 - Kontrollen skelner mellem eksterne kilder og projektets egen empiri, test og artefakter, som fortsat dokumenteres gennem bilag og versionsbinding.
 
+# 2026-11-25 — Titelblads- og afleveringsdata samlet
+
+- Bekræftede oplysninger om uddannelse, semester, hold, vejleder, projektperiode, afleveringsfrist, sprog og referencestandard er samlet fra projektbeskrivelsen.
+- Navn, studienummer, endelig projekttitel og offentlig produkt-URL er bevaret som åbne felter og er ikke udfyldt med antagelser.
+- En beskrivende arbejdstitel er foreslået, men er tydeligt markeret som et redaktionelt forslag, indtil forfatteren vælger den endelige titel.
+
