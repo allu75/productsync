@@ -9,7 +9,7 @@ Kildearbejdet skal gøre det synligt, hvad rapporten bygger på, uden at ekstern
 3. **egen empiri**, eksempelvis kataloganalyse, automatiske test og brugertest,
 4. **projektartefakter**, eksempelvis krav, beslutninger, arkitektur og kode.
 
-Den endelige referencestandard skal følge uddannelsens formkrav. Indtil den er afklaret, kan forfatter-år anvendes som arbejdsformat.
+Projektbeskrivelsen kræver Coventry University Harvard. Teksthenvisninger anvender derfor forfatter og år uden komma, mens litteraturlisten følger CU Harvards rækkefølge, tegnsætning, onlineangivelse og adgangsdato.
 
 ## Placering af eksterne kilder
 
@@ -46,7 +46,7 @@ Disse forhold kan ikke løses med en generel litteraturkilde og må forblive beg
 
 ## Arbejdsgang ved indsættelse
 
-1. Afklar uddannelsens krævede referencestandard.
+1. Anvend Coventry University Harvard konsekvent i tekst og litteraturliste.
 2. Indsæt henvisninger ved de konkrete påstande ovenfor, ikke samlet i kapitelafslutninger.
 3. Bevar de nu indsatte bilagshenvisninger og kontrollér deres numre efter samling i rapportskabelonen.
 4. Kontrollér begge veje: alle henvisninger findes i litteraturlisten, og alle poster i litteraturlisten anvendes i teksten.

@@ -74,7 +74,7 @@ Ved genoptagelse kontrollerer executoren den eksterne tilstand. Hvis den godkend
 
 ## 6.8 Restriktiv oprettelse af nye produkter
 
-Nye produkter behandles i en særskilt kørselstype. Planhandlingen indeholder det produkt- og variantsnapshot, som blev godkendt, så den oprindelige fil ikke behøver genindlæses under udførelse. Før skrivning kontrolleres version, standardkonfiguration og alle nødvendige eksisterende egenskabsværdier i PrestaShop. Den officielle Webservice-vejledning viser produktoprettelse som et forløb gennem platformens ressourceskemaer og relaterede ressourcer frem for som en vilkårlig databaseindsættelse (PrestaShop Project, u.å.-a).
+Nye produkter behandles i en særskilt kørselstype. Planhandlingen indeholder det produkt- og variantsnapshot, som blev godkendt, så den oprindelige fil ikke behøver genindlæses under udførelse. Før skrivning kontrolleres version, standardkonfiguration og alle nødvendige eksisterende egenskabsværdier i PrestaShop. Den officielle Webservice-vejledning viser produktoprettelse som et forløb gennem platformens ressourceskemaer og relaterede ressourcer frem for som en vilkårlig databaseindsættelse (PrestaShop Project n.d.a).
 
 Executoren opretter ét inaktivt, skjult og ikke-bestilbart produkt uden synlig pris. Produktet genlæses, før varianterne oprettes og verificeres enkeltvis. Stabile produkt- og variantreferencer bruges ved genoptagelse: et allerede korrekt objekt genbruges, mens samme reference med andet indhold blokerer forløbet. ProductSync opretter ikke automatisk egenskaber, kategorier eller en salgspris.
 

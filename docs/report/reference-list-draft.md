@@ -1,28 +1,28 @@
 # Foreløbig litteraturliste
 
-Listen er et arbejdsudkast i APA-lignende format. Den skal tilpasses uddannelsens officielle referencestandard, før rapporten afleveres.
+Listen følger projektbeskrivelsens krav om Coventry University Harvard. Poster og adgangsdatoer skal genkontrolleres i den samlede afleveringsversion.
 
-Fan, M., Lin, J., Chung, C., & Truong, K. N. (2019). Concurrent think-aloud verbalizations and usability problems. *ACM Transactions on Computer-Human Interaction, 26*(5), Article 28. https://doi.org/10.1145/3325281
+Fan, M., Lin, J., Chung, C. and Truong, K.N. (2019) 'Concurrent think-aloud verbalizations and usability problems'. *ACM Transactions on Computer-Human Interaction* [online] 26 (5), Article 28. available from <https://doi.org/10.1145/3325281> [24 November 2026]
 
-Fielding, R., Nottingham, M., & Reschke, J. (2022). *HTTP Semantics* (RFC 9110). RFC Editor. https://doi.org/10.17487/RFC9110
+Fielding, R., Nottingham, M. and Reschke, J. (2022) *HTTP Semantics*. RFC 9110 [online]. RFC Editor. available from <https://doi.org/10.17487/RFC9110> [24 November 2026]
 
-Hertzum, M. (2024). Concurrent or retrospective thinking aloud in usability tests? A meta-analytic review. *ACM Transactions on Computer-Human Interaction, 31*(3), Article 37. https://doi.org/10.1145/3665327
+Hertzum, M. (2024) 'Concurrent or retrospective thinking aloud in usability tests? A meta-analytic review'. *ACM Transactions on Computer-Human Interaction* [online] 31 (3), Article 37. available from <https://doi.org/10.1145/3665327> [24 November 2026]
 
-OWASP Foundation. (u.å.-a). *REST Security Cheat Sheet*. Hentet 24. november 2026 fra https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html
+OWASP Foundation (n.d.a) *REST Security Cheat Sheet* [online]. available from <https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html> [24 November 2026]
 
-OWASP Foundation. (u.å.-b). *Server Side Request Forgery Prevention Cheat Sheet*. Hentet 24. november 2026 fra https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+OWASP Foundation (n.d.b) *Server Side Request Forgery Prevention Cheat Sheet* [online]. available from <https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html> [24 November 2026]
 
-OWASP Foundation. (u.å.-c). *Transaction Authorization Cheat Sheet*. Hentet 24. november 2026 fra https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html
+OWASP Foundation (n.d.c) *Transaction Authorization Cheat Sheet* [online]. available from <https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html> [24 November 2026]
 
-Peffers, K., Tuunanen, T., Rothenberger, M. A., & Chatterjee, S. (2007). A design science research methodology for information systems research. *Journal of Management Information Systems, 24*(3), 45–77. https://doi.org/10.2753/MIS0742-1222240302
+Peffers, K., Tuunanen, T., Rothenberger, M.A. and Chatterjee, S. (2007) 'A design science research methodology for information systems research'. *Journal of Management Information Systems* [online] 24 (3), 45–77. available from <https://doi.org/10.2753/MIS0742-1222240302> [24 November 2026]
 
-PrestaShop Project. (u.å.-a). *Create a product from start to finish with Webservices*. Hentet 24. november 2026 fra https://devdocs.prestashop-project.org/9/webservice/tutorials/create-product-az/
+PrestaShop Project (n.d.a) *Create a Product from Start to Finish with Webservices* [online]. available from <https://devdocs.prestashop-project.org/9/webservice/tutorials/create-product-az/> [24 November 2026]
 
-PrestaShop Project. (u.å.-b). *Webservice reference*. Hentet 24. november 2026 fra https://devdocs.prestashop-project.org/9/webservice/reference/
+PrestaShop Project (n.d.b) *Webservice Reference* [online]. available from <https://devdocs.prestashop-project.org/9/webservice/reference/> [24 November 2026]
 
 ## Kontrol før aflevering
 
-- Bekræft uddannelsens krav til APA, Harvard eller en anden standard.
+- Kontrollér posterne mod Coventry Universitys officielle CU Harvard-eksempler.
 - Kontrollér metadata mod de endelige artikel- og dokumentsider.
 - Angiv versions- eller arkiveringsdato for webdokumentation, hvis formalia kræver det.
 - Medtag kun poster, der faktisk henvises til i rapportteksten.
