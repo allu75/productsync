@@ -1,0 +1,21 @@
+flowchart LR
+  user["Medarbejder eller administrator"]
+  file["Lokal CSV/XML<br/>utroværdigt input"]
+
+  subgraph psync["ProductSync"]
+    ui["Vue-grænseflade<br/>viser og indsamler valg"]
+    api["Express-API<br/>autorisation og domæneregler"]
+    db[("ProductSync-database<br/>beslutninger, planer og audit")]
+    ui -->|"sessionsbeskyttede kald"| api
+    api -->|"valideret persistens"| db
+  end
+
+  subgraph target["PrestaShop-testmiljø 9.2.1"]
+    webservice["Webservice API"]
+    shopdb[("PrestaShop-database")]
+    webservice -->|"platformens interne adgang"| shopdb
+  end
+
+  user -->|"bruger"| ui
+  file -->|"aktivt valgt upload"| ui
+  api -->|"afgrænsede GET/PATCH/POST<br/>med serveropbevaret nøgle"| webservice

@@ -1642,3 +1642,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Skabelon og normalsidebegreb, personoplysninger, titel, offentlig produkt-URL, eksamensdato, afleveringsversion og samlet PDF er placeret i en konkret rækkefølge.
 - Den eksisterende afklaringsliste er opdateret med den dokumenterede afleveringsfrist, det modstridende eksamensår, normalsidebegrebet og den manglende produkt-URL.
 
+# 2026-11-25 — Rapportdiagrammer gjort eksportklare
+
+- Systemkontekst, dataflow og kørselslivscyklus er udskilt som tre selvstændige Mermaid-kildefiler med de numre, der anvendes i figurplanen.
+- Billedtekster, placeringer, brødteksthenvisninger og kildeangivelse bevares i figurplanen, mens figurmappen er det direkte eksportgrundlag.
+- SVG-eksport og visuel kontrol er fortsat åbne, fordi repositoryet ikke har en registreret Mermaid-renderer, og en uregistreret lokal generator derfor ikke er gjort til en skjult afhængighed.
+

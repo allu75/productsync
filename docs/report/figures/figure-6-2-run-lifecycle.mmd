@@ -1,0 +1,21 @@
+stateDiagram-v2
+  state "Skrivefri plan" as Draft
+  state "Godkendt plan" as Approved
+  state "Forberedt kørsel" as Prepared
+  state "Kører" as Running
+  state "Gennemført" as Completed
+  state "Delvist gennemført" as Partial
+  state "Fejlet" as Failed
+  state "Genforsøg forberedt" as Retry
+
+  [*] --> Draft
+  Draft --> Approved: indhold kontrolleret og godkendt
+  Approved --> Prepared: ejer forbereder kørsel
+  Prepared --> Running: særskilt startbekræftelse
+  Running --> Completed: alle handlinger lykkes
+  Running --> Partial: mindst én succes og én fejl/blokering
+  Running --> Failed: ingen handlinger lykkes
+  Partial --> Retry: kun fejl og blokeringer kopieres
+  Failed --> Retry: kun fejl og blokeringer kopieres
+  Retry --> Running: særskilt startbekræftelse
+  Completed --> [*]

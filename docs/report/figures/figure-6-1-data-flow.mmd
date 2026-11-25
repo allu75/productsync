@@ -1,0 +1,13 @@
+flowchart LR
+  raw["CSV/XML"] --> validate["Parse og valider"]
+  validate --> map["Mapping og transformation"]
+  map --> normalized["Normaliserede produkter<br/>med proveniens"]
+  normalized --> match["Match mod aktuelt<br/>PrestaShop-snapshot"]
+  match --> matchchoice["Gem matchvalg<br/>append-only"]
+  matchchoice --> conflicts["Sammenlign felter<br/>og anvend feltpolitik"]
+  conflicts --> fieldchoice["Gem feltvalg<br/>append-only"]
+  fieldchoice --> preview["Genopbyg skrivefri<br/>ændringsplan"]
+  preview --> approval["Kontrollér fingeraftryk<br/>og gem godkendelse"]
+
+  classDef readonly fill:#e7f3ed,stroke:#1c5b46,color:#123b2e;
+  class validate,map,normalized,match,matchchoice,conflicts,fieldchoice,preview,approval readonly;

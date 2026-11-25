@@ -4,7 +4,7 @@
 
 Figurerne nedenfor er forenklede rapportfigurer baseret på projektets egen arkitektur og implementering. De er ikke eksterne kilder. Ved indsættelse i rapportskabelonen angives derfor **Kilde: Egen tilvirkning på baggrund af ProductSync-projektet**.
 
-Diagrammerne skal eksporteres som læsbar SVG eller højopløst PNG. Figurens endelige nummer afhænger af rapportskabelonen, men de foreløbige numre nedenfor viser den anbefalede rækkefølge.
+Diagrammerne skal eksporteres som læsbar SVG eller højopløst PNG. De selvstændige Mermaid-kilder ligger i [figurmappen](figures/README.md), så eksporten ikke kræver kopiering fra dette dokument. Figurens endelige nummer afhænger af rapportskabelonen, men de foreløbige numre nedenfor viser den anbefalede rækkefølge.
 
 ## Figur 5.1 — Systemkontekst og tillidsgrænser
 
