@@ -1612,3 +1612,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Coventry University Harvard er fastlagt som referencestandard; arbejdslisten og de eksisterende teksthenvisninger er tilpasset standardens forfatter-år-format.
 - Projektbeskrivelsens modstridende eksamensår samt manglende definition af en normalside er bevaret som åbne afklaringspunkter i stedet for at blive udfyldt med antagelser.
 
+# 2026-11-25 — Rapportens pladsbudget og bilagsrolle kontrolleret
+
+- Et konservativt arbejdsbudget fordeler 29 af de maksimalt 30 normalsider mellem resumé, abstract og de ti kapitler, så én side foreløbig bevares som margin.
+- Budgettet er udtrykkeligt markeret som redaktionelt, fordi projektbeskrivelsen ikke definerer en normalside, og den endelige optælling derfor skal ske i uddannelsens skabelon.
+- Kapiteludkastenes bilagshenvisninger er gennemgået; centrale påstande, resultater og begrænsninger står i brødteksten, mens bilagene bruges til uddybning og sporbar dokumentation.
+
