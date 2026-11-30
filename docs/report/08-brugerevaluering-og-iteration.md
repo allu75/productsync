@@ -40,6 +40,10 @@ Grænsefladen blev ændret, så de relevante kandidater blev vist ved selve valg
 
 Efter iterationen valgte deltageren den relevante eksisterende destination og sendte den ikke-matchede variant videre som nyt produkt uden yderligere hjælp. Opgaven blev dermed gennemført på hjælpeniveau 0 og uden kritisk fejl. Fundet viser ikke, at alle brugere vil vælge korrekt, men at årsagen til systemets tvivl blev forståelig for denne deltager, da identifikatorernes retning og handlingernes konsekvens blev gjort lokale og konkrete.
 
+Figur 8.1 viser det ændrede beslutningspunkt, hvor EAN- og SKU-kandidaterne forklares ved selve valget.
+
+*[Indsæt figur 8.1 her: ProductSync forklarer et tvetydigt EAN-/SKU-match og kræver et aktivt valg frem for at vælge destination automatisk. Kilde: Eget skærmbillede fra den lokale MVP.]*
+
 ## 8.5 Feltkonflikter og ændringsplan
 
 I den næste opgave skulle deltageren gennemgå forskelle mellem leverandørdata og PrestaShop, bevare værdier, der ikke burde ændres, og vælge leverandørværdien, hvor det gav mening. Derefter skulle deltageren forklare ændringsplanen før godkendelse.
@@ -50,6 +54,10 @@ I den afsluttende gentagelse gennemgik deltageren planen på cirka ét minut med
 
 Hele den planlagte feltpolitik blev ikke brugertestet. Resultatet dokumenterer derfor forståelsen af de viste EAN-, pris-, vægt- og lagerforhold samt planens opsummering, men ikke eksempelvis alle fremtidige beskrivelses-, kategori- eller billedscenarier.
 
+Figur 8.2 viser, hvordan de valgte forskelle samles i en skrivefri plan, før godkendelse og synkronisering bliver mulige som separate handlinger.
+
+*[Indsæt figur 8.2 her: Den skrivefri ændringsplan viser førværdi, foreslået værdi og ny restriktiv produktkladde før en særskilt godkendelse. Kilde: Eget skærmbillede fra den lokale MVP.]*
+
 ## 8.6 Delvist resultat og sikkert genforsøg
 
 Den tredje opgave tog udgangspunkt i en på forhånd oprettet kørsel, hvor én af to handlinger var gennemført, og én ikke var gennemført. Deltageren skulle forklare resultatet og forberede et sikkert genforsøg uden at starte det.
@@ -57,6 +65,10 @@ Den tredje opgave tog udgangspunkt i en på forhånd oprettet kørsel, hvor én 
 Deltageren fandt den delvist gennemførte status, identificerede én succes og én ikke-gennemført handling og valgte **Forbered sikkert genforsøg**. Efter forberedelsen viste grænsefladen, at den nye kørsel indeholdt én tidligere ikke-gennemført handling, og at intet var startet endnu. Opgaven tog cirka tre minutter og blev gennemført på hjælpeniveau 0.
 
 På kontrolspørgsmålet svarede deltageren, at den allerede gennemførte handling ikke ville blive gentaget, men formulerede svaret med en smule usikkerhed. Resultatet er derfor positivt for den konkrete handling, men viser også, at forklaringen om genforsøgets afgrænsning fortsat er vigtig. Grænsefladen bør ikke forudsætte, at ordet »genforsøg« alene kommunikerer, at succeser udelades.
+
+Figur 8.3 fastholder denne afgrænsning visuelt ved at vise den delvise status og den ene tidligere ikke-gennemførte handling i det forberedte genforsøg.
+
+*[Indsæt figur 8.3 her: Et selektivt genforsøg forberedes med den ene tidligere ikke-gennemførte handling; den registrerede succes medtages ikke. Kilde: Eget skærmbillede fra den lokale MVP.]*
 
 ## 8.7 Tekniske fejl fundet gennem brugertesten
 

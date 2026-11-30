@@ -43,7 +43,7 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 - [ ] Kontrollér afleveringsdatoen 11. december 2026 og eksamensdatoen i WISEflow; projektbeskrivelsens eksamensår er kronologisk modstridende.
 - [x] Kontrollér, at det [danske resumé og engelske abstract](00-resume-og-abstract.md) dækker problem, metode, resultater, konklusion og begrænsninger uden ny evidens.
 - [ ] Tilpas længde og placering af resumé og abstract, når IBA's skabelon- og normalsidekrav er afklaret.
-- [ ] Generér indholdsfortegnelse, figurfortegnelse og bilagsoversigt.
+- [ ] Generér indholdsfortegnelse, figurfortegnelse og bilagsoversigt i den endelige rapportskabelon.
 
 Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstande og resultater. Bilag A–H anvendes til uddybning og sporbar dokumentation og bærer ikke rapportens argumentation alene.
 
@@ -61,7 +61,9 @@ Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstand
 - Arbejdsgrundlag: [figurgrundlag med diagrammer, billedtekster og placering](figure-plan.md).
 - [x] Udskil de tre diagrammer som selvstændige [Mermaid-figurkildefiler](figures/README.md).
 - [x] Indsæt brødteksthenvisninger, placeringsmarkører og foreløbige billedtekster i kapitel 5 og 6.
+- [x] Indsæt brødteksthenvisninger, placeringsmarkører og foreløbige billedtekster til de tre skærmbilleder i kapitel 8.
 - Arbejdsgrundlag: [plan for tre argumentbærende og anonymiserede skærmbilleder](screenshot-plan.md).
+- Arbejdsgrundlag: [samlet register over figurer og tabeller](figure-and-table-register.md).
 - [ ] Indsæt et forenklet systemkontekstdiagram i arkitekturkapitlet.
 - [ ] Indsæt ét dataflow fra rå fil til godkendt plan.
 - [ ] Indsæt én tilstandstegning for plan, kørsel og selektivt genforsøg, hvis pladsen tillader det.

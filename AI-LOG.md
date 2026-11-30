@@ -1654,3 +1654,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Kapitel 6 henviser til dataflowet ved introduktionen til det vertikale flow og til kørselslivscyklussen efter forklaringen af selektivt genforsøg.
 - Placeringsmarkører og foreløbige billedtekster gør det tydeligt, hvor de senere SVG-figurer skal indsættes i rapportskabelonen.
 
+# 2026-11-30 — Figurregister og skærmbilledplaceringer samlet
+
+- De tre planlagte skærmbilleder er forankret ved de konkrete brugerfund om tvetydigt match, ændringsplan og selektivt genforsøg i kapitel 8.
+- Et samlet register angiver nummer, titel, placering, kilde og produktionsstatus for rapportens seks planlagte figurer.
+- Kapiteludkastene har endnu ingen selvstændige argumentbærende tabeller; planlægningsdokumenternes tabeller skal derfor ikke automatisk med i rapportens tabelfortegnelse.
+
