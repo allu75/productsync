@@ -78,7 +78,8 @@ Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstand
 - [ ] Angiv dato og miljøversioner for den afsluttende regression.
 - [ ] Kontrollér, at Bilag A–H anvender samme betegnelser i tekst, indholdsfortegnelse og filnavne.
 - [ ] Medtag kun relevante uddrag fra AI-log og beslutningslog efter uddannelsens regler.
-- [ ] Gennemfør en sidste credential- og persondatakontrol af rapport og bilag.
+- [x] Gennemfør en foreløbig [credential- og persondatakontrol](privacy-and-credential-audit.md) af rapportens Markdown-materiale.
+- [ ] Gentag credential- og persondatakontrollen på den endelige PDF, billeder, bilag og kodeleverance.
 
 ### Sproglig og argumentativ slutkontrol
 

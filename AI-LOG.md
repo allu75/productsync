@@ -1660,3 +1660,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Et samlet register angiver nummer, titel, placering, kilde og produktionsstatus for rapportens seks planlagte figurer.
 - Kapiteludkastene har endnu ingen selvstændige argumentbærende tabeller; planlægningsdokumenternes tabeller skal derfor ikke automatisk med i rapportens tabelfortegnelse.
 
+# 2026-11-30 — Rapportmaterialet kontrolleret for fortrolige oplysninger
+
+- Markdown-materialet i rapportmappen er søgt igennem for e-mailadresser, lokale stier, localhost-adresser, credentials, cookies, secrets og tokens.
+- Der blev ikke fundet konkrete credentials, personlige e-mailadresser eller lokale absolutte bruger-stier; de registrerede forekomster er generelle sikkerhedsforklaringer og kontrolinstruktioner.
+- Kontrollen er foreløbig og skal gentages på de endelige skærmbilleder, PDF-filer, bilag og kodeleverancen efter sidste eksport.
+
