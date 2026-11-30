@@ -1685,3 +1685,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Det foreløbige Markdown-estimat for resumé, abstract og kapitel 1–10 er cirka 119.271 anslag eller 49,7 normalsider; rapporten kræver derfor en væsentlig redaktionel forkortelse.
 - Titelbladets obligatoriske felter, rapportens minimumsafsnit og formulerings- og staveevnens omtrentlige vægt på 10 procent er føjet til afleveringskontrollen.
 
+# 2026-12-01 — Kapitel 1–3 forkortet til tegnbudgettet
+
+- Indledning, krav og metode er redigeret fra cirka 30.255 til 14.481 anslag inklusive mellemrum, mens problemformulering, kravgrænser, metodekilder og centrale begrænsninger er bevaret.
+- De tre kapitler ligger nu under deres samlede arbejdsbudget på 16.800 anslag og giver cirka 2.300 anslag i reserve til den endelige samling.
+- Det samlede manuskriptestimat er reduceret fra cirka 119.271 til 103.497 anslag; de resterende kapitler kræver fortsat cirka 33.900 anslags reduktion for at nå arbejdsbudgettet på 69.600.
+

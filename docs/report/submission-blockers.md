@@ -6,7 +6,7 @@ Listen skelner mellem oplysninger, der faktisk forhindrer en færdig aflevering,
 
 | Prioritet | Manglende forhold | Hvem eller hvor | Næste handling |
 |---:|---|---|---|
-| 1 | Rapporten overstiger det tilladte omfang | Projektets forfatter og rapportredigeringen | Forkort det foreløbige estimat fra cirka 119.271 til højst 72.000 anslag inklusive mellemrum. |
+| 1 | Rapporten overstiger det tilladte omfang | Projektets forfatter og rapportredigeringen | Fortsæt forkortelsen fra cirka 103.497 til højst 72.000 anslag inklusive mellemrum. |
 | 2 | Officiel rapportskabelon og øvrige optællingsregler | IBA's Canvas-vejledning eller vejleder | Hent skabelonen/vejledningen og kontrollér, hvordan resumé, abstract, figurer og tabeller behandles. |
 | 3 | Forfatterens fulde navn, studienummer og underskrift | Projektets forfatter | Indsæt oplysningerne på titelbladet og kontrollér dem mod WISEflow. |
 | 4 | Endelig projekttitel | Projektets forfatter | Godkend arbejdstitlen eller vælg en anden titel. |

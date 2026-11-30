@@ -9,9 +9,9 @@ Budgettet reserverer cirka én side som sikkerhedsmargin. Figurer, tabeller, res
 | Rapportdel | Nuværende estimat | Arbejdsbudget | Reduktion nødvendig | Redaktionelt fokus |
 |---|---:|---:|---:|---|
 | Dansk resumé og engelsk abstract | 4.318 | 3.600 | 718 | Problem, metode, resultat, konklusion og vigtigste begrænsning. |
-| 1. Indledning og problemfelt | 7.448 | 4.800 | 2.648 | Kontekst, problemformulering og relevans. |
-| 2. Krav og afgrænsning | 10.839 | 6.000 | 4.839 | Testbare krav, roller, Must/Should og MVP-grænse. |
-| 3. Metode | 11.968 | 6.000 | 5.968 | Udviklingsmetode, testtilgang, brugertest og validitet. |
+| 1. Indledning og problemfelt | 4.515 | 4.800 | 0 | Kontekst, problemformulering og relevans. |
+| 2. Krav og afgrænsning | 4.833 | 6.000 | 0 | Testbare krav, roller, Must/Should og MVP-grænse. |
+| 3. Metode | 5.133 | 6.000 | 0 | Udviklingsmetode, testtilgang, brugertest og validitet. |
 | 4. Analyse af data og integration | 12.499 | 6.000 | 6.499 | Datamodel, normalisering, match og konflikter. |
 | 5. Design og arkitektur | 15.067 | 9.600 | 5.467 | Centrale sikkerheds- og arkitekturvalg med få argumentbærende figurer. |
 | 6. Implementering | 13.720 | 8.400 | 5.320 | Det sammenhængende vertikale flow frem for filgennemgang. |
@@ -19,7 +19,7 @@ Budgettet reserverer cirka én side som sikkerhedsmargin. Figurer, tabeller, res
 | 8. Brugerevaluering og iteration | 11.048 | 6.000 | 5.048 | Opgaver, observationer, ændringer og begrænsninger. |
 | 9. Diskussion | 13.598 | 7.200 | 6.398 | Resultaternes styrke, alternativer og overførbarhed. |
 | 10. Konklusion og perspektivering | 6.280 | 3.600 | 2.680 | Direkte svar og få prioriterede næste trin. |
-| **Samlet** | **119.271** | **69.600** | **49.671** | **29 normalsider og én sides margin.** |
+| **Samlet efter første forkortelsesrunde** | **103.497** | **69.600** | **33.897** | **29 normalsider og én sides margin.** |
 
 Tallene er foreløbige estimater, hvor Markdown-markering er fjernet og mellemrum normaliseret. Den officielle optælling skal ske i det samlede dokument, men størrelsesordenen viser allerede, at en omfattende redaktionel forkortelse er nødvendig.
 
