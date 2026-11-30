@@ -1709,3 +1709,15 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - SVG-filerne har dansk tekst, fælles grøn farveskala, alternativ beskrivelse og ingen lokale porte eller persondata; Mermaid-kilderne bevares som redigerbart grundlag.
 - Browsermiljøets sikkerhedspolitik tillod ikke visning af lokale SVG-filer, så den visuelle kontrol ved rapportens faktiske sidebredde og i den endelige PDF forbliver åben og er ikke markeret som gennemført.
 
+# 2026-12-01 — Reproducerbar optagelse af rapportskærmbilleder forberedt
+
+- Browsertesten kan nu ved et eksplicit `REPORT_SCREENSHOTS=1` optage den skrivefri ændringsplan og det forberedte selektive genforsøg med konstruerede, anonyme API-data.
+- Almindelige testkørsler producerer fortsat ingen billedfiler, og optagelsen udfører ingen PrestaShop-skrivning.
+- Den lokale optagelse kunne ikke køres i Codex-miljøet, fordi browserprocessen blev afvist med `spawn EPERM`; figur 8.1 kræver desuden fortsat den særlige tvetydige brugertesttilstand.
+
+# 2026-12-01 — To rapportskærmbilleder optaget og kontrolleret
+
+- Den valgfrie Playwright-optagelse bestod med 2 af 2 scenarier og oprettede figur 8.2 og 8.3 med konstruerede, anonyme testdata.
+- Begge PNG-filer er visuelt kontrolleret for læsbarhed og beskæring; de indeholder ingen e-mailadresse, browseradresse, proceslinje eller lokale filstier.
+- Figur 8.2's billedtekst er præciseret til det faktisk viste feltforslag, mens figur 8.3 tydeligt viser delvis status og et genforsøg med kun den tidligere ikke-gennemførte handling. Figur 8.1 er fortsat åben.
+

@@ -10,8 +10,8 @@ Registeret er arbejdsgrundlag for den automatiske figur- og tabelfortegnelse i d
 | Figur 6.1 | Data- og beslutningsflow | Kapitel 6.1 | Egen tilvirkning på baggrund af ProductSync-projektet | Mermaid-kilde, SVG og placeringsmarkør klar; kontrol i rapportskabelonen mangler |
 | Figur 6.2 | Plan, kørsel og selektivt genforsøg | Kapitel 6.7 | Egen tilvirkning på baggrund af ProductSync-projektet | Mermaid-kilde, SVG og placeringsmarkør klar; kontrol i rapportskabelonen mangler |
 | Figur 8.1 | Tvetydigt EAN-/SKU-match | Kapitel 8.4 | Eget skærmbillede fra den lokale MVP | Placeringsmarkør klar; anonymiseret billede mangler |
-| Figur 8.2 | Skrivefri ændringsplan | Kapitel 8.5 | Eget skærmbillede fra den lokale MVP | Placeringsmarkør klar; anonymiseret billede mangler |
-| Figur 8.3 | Delvist resultat og selektivt genforsøg | Kapitel 8.6 | Eget skærmbillede fra den lokale MVP | Placeringsmarkør klar; anonymiseret billede mangler |
+| Figur 8.2 | Skrivefri ændringsplan | Kapitel 8.5 | Eget skærmbillede fra lokal MVP med konstruerede testdata | PNG optaget og visuelt kontrolleret; indsættelse og PDF-kontrol mangler |
+| Figur 8.3 | Delvist resultat og selektivt genforsøg | Kapitel 8.6 | Eget skærmbillede fra lokal MVP med konstruerede testdata | PNG optaget og visuelt kontrolleret; indsættelse og PDF-kontrol mangler |
 
 De fulde billedtekster og visuelle krav findes i `figure-plan.md` og `screenshot-plan.md`.
 

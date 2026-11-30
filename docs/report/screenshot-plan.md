@@ -37,7 +37,7 @@ De eksisterende arbejdsbilleder bør ikke indsættes direkte. Flere af dem indeh
 - teksten om, at planen ikke er gemt eller udført endnu,
 - godkendelsesområdet må gerne vises, men ingen personoplysning eller bemærkning fra en rigtig bruger.
 
-**Billedtekst:** *Figur 8.2. Den skrivefri ændringsplan viser førværdi, foreslået værdi og ny restriktiv produktkladde før en særskilt godkendelse. Kilde: Eget skærmbillede fra den lokale MVP.*
+**Billedtekst:** *Figur 8.2. Den skrivefri ændringsplan viser førværdi og foreslået værdi før en særskilt godkendelse. Kilde: Eget skærmbillede fra den lokale MVP med konstruerede testdata.*
 
 **Faglig pointe:** Figuren viser forskellen mellem et feltvalg, en samlet plan og en faktisk synkronisering.
 
@@ -53,7 +53,7 @@ De eksisterende arbejdsbilleder bør ikke indsættes direkte. Flere af dem indeh
 - den tydelige forklaring om, at kun tidligere blokerede eller fejlede handlinger medtages,
 - teksten om, at intet er startet endnu.
 
-**Billedtekst:** *Figur 8.3. Et selektivt genforsøg forberedes med den ene tidligere ikke-gennemførte handling; den registrerede succes medtages ikke. Kilde: Eget skærmbillede fra den lokale MVP.*
+**Billedtekst:** *Figur 8.3. Et selektivt genforsøg forberedes med den ene tidligere ikke-gennemførte handling; den registrerede succes medtages ikke. Kilde: Eget skærmbillede fra den lokale MVP med konstruerede testdata.*
 
 **Faglig pointe:** Figuren dokumenterer det centrale brugerfund om, at ordet »genforsøg« ikke alene forklarer, hvilke handlinger der gentages.
 
@@ -75,4 +75,16 @@ De eksisterende arbejdsbilleder bør ikke indsættes direkte. Flere af dem indeh
 - `figur-8-3-selektivt-genforsoeg.png`
 
 Numrene skal ændres, hvis rapportskabelonen placerer figurerne i kapitel 6 eller anvender fortløbende nummerering på tværs af kapitler.
+
+## Reproducerbar optagelse af figur 8.2 og 8.3
+
+Browsertesten kan valgfrit optage den skrivefri ændringsplan og det forberedte selektive genforsøg med konstruerede, anonyme data. Almindelige testkørsler skriver ingen billeder. Kør fra repositoryets rod i PowerShell:
+
+```powershell
+$env:REPORT_SCREENSHOTS='1'; npm.cmd run test:e2e -- --grep 'prepares and explicitly starts|previews a CSV'; Remove-Item Env:REPORT_SCREENSHOTS
+```
+
+Kommandoen opretter `figur-8-2-skrivefri-aendringsplan.png` og `figur-8-3-selektivt-genforsoeg.png` i figurmappen. Testen bruger simulerede API-svar og udfører ingen PrestaShop-skrivning.
+
+Figur 8.1 skal fortsat optages fra den særlige brugertesttilstand, fordi den almindelige browsertest ikke viser et ægte tvetydigt EAN-/SKU-match. Et sikkert match eller et manglende match må ikke anvendes som erstatning for denne evidens.
 

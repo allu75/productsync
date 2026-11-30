@@ -30,9 +30,9 @@ Deltageren gennemgik EAN, indkøbspris, vægt og informativ lagerstatus i en sid
 
 I den afsluttende gentagelse gennemgik deltageren planen på cirka ét minut uden hjælp, forklarede to feltændringer og én restriktiv produktkladde og forstod sine valg. Ingen synkronisering blev startet. Resultatet dækker de viste forhold, ikke hele den fremtidige feltpolitik.
 
-Figur 8.2 viser den skrivefri plan før godkendelse.
+Figur 8.2 viser en konkret førværdi og foreslået værdi i den skrivefri plan før godkendelse.
 
-*[Indsæt figur 8.2 her: Den skrivefri ændringsplan viser førværdi, foreslået værdi og ny restriktiv produktkladde før en særskilt godkendelse. Kilde: Eget skærmbillede fra den lokale MVP.]*
+*[Indsæt figur 8.2 her: Den skrivefri ændringsplan viser førværdi og foreslået værdi før en særskilt godkendelse. Kilde: Eget skærmbillede fra den lokale MVP med konstruerede testdata.]*
 
 ## 8.5 Delvist resultat og genforsøg
 
@@ -42,7 +42,7 @@ Deltageren mente, at succesen ikke ville blive gentaget, men svarede med en smul
 
 Figur 8.3 viser den delvise status og den ene handling i genforsøget.
 
-*[Indsæt figur 8.3 her: Et selektivt genforsøg forberedes med den ene tidligere ikke-gennemførte handling; den registrerede succes medtages ikke. Kilde: Eget skærmbillede fra den lokale MVP.]*
+*[Indsæt figur 8.3 her: Et selektivt genforsøg forberedes med den ene tidligere ikke-gennemførte handling; den registrerede succes medtages ikke. Kilde: Eget skærmbillede fra den lokale MVP med konstruerede testdata.]*
 
 ## 8.6 Tekniske fund
 

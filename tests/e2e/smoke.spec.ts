@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+const captureReportScreenshots = process.env.REPORT_SCREENSHOTS === '1';
+
 test('shows the ProductSync login', async ({ page }) => {
   await page.route('**/api/auth/session', async (route) => {
     await route.fulfill({ status: 401, body: '' });
@@ -314,6 +316,11 @@ test('prepares and explicitly starts an approved synchronization', async ({
       exact: false,
     }),
   ).toBeVisible();
+  if (captureReportScreenshots) {
+    await history.screenshot({
+      path: 'docs/report/figures/figur-8-3-selektivt-genforsoeg.png',
+    });
+  }
   await history.getByRole('button', { name: 'Start genforsøg' }).click();
   await expect(
     history.getByText(
@@ -1065,6 +1072,11 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await expect(
     changePlanRegion.getByRole('button', { name: 'Godkend planen' }),
   ).toBeDisabled();
+  if (captureReportScreenshots) {
+    await changePlanRegion.screenshot({
+      path: 'docs/report/figures/figur-8-2-skrivefri-aendringsplan.png',
+    });
+  }
   await changePlanRegion
     .getByLabel('Jeg har gennemgået planen og godkender de viste ændringer.')
     .check();
