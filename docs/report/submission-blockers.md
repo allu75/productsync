@@ -6,14 +6,13 @@ Listen skelner mellem oplysninger, der faktisk forhindrer en færdig aflevering,
 
 | Prioritet | Manglende forhold | Hvem eller hvor | Næste handling |
 |---:|---|---|---|
-| 1 | Rapporten overstiger det tilladte omfang | Projektets forfatter og rapportredigeringen | Fortsæt forkortelsen fra cirka 83.775 til højst 72.000 anslag inklusive mellemrum; arbejdsbudgettet er 69.600. |
-| 2 | Officiel rapportskabelon og øvrige optællingsregler | IBA's Canvas-vejledning eller vejleder | Hent skabelonen/vejledningen og kontrollér, hvordan resumé, abstract, figurer og tabeller behandles. |
-| 3 | Forfatterens fulde navn, studienummer og underskrift | Projektets forfatter | Indsæt oplysningerne på titelbladet og kontrollér dem mod WISEflow. |
-| 4 | Endelig projekttitel | Projektets forfatter | Godkend arbejdstitlen eller vælg en anden titel. |
-| 5 | Offentlig URL til ProductSync | Projektets deployment | Udgiv løsningen og kontrollér URL'en fra en anden computer uden lokal opsætning. |
-| 6 | Korrekt eksamensdato og år | WISEflow, studieadministrationen eller vejleder | Afklar modstriden mellem projektperioden i 2026 og den angivne eksamen i januar 2026. |
-| 7 | Endelig afleveringsversion | Repository og afleveringsmiljø | Vælg sidste commit, kør den afsluttende regression og udfyld versionsposten. |
-| 8 | Samlet PDF og bilag | Endelig rapportskabelon | Generér indholdsfortegnelse, indsæt figurer, kontrollér omfang og gennemfør visuel PDF-kontrol. |
+| 1 | Officiel rapportskabelon og øvrige optællingsregler | IBA's Canvas-vejledning eller vejleder | Hent skabelonen/vejledningen og kontrollér, hvordan resumé, abstract, figurer og tabeller behandles. |
+| 2 | Forfatterens fulde navn, studienummer og underskrift | Projektets forfatter | Indsæt oplysningerne på titelbladet og kontrollér dem mod WISEflow. |
+| 3 | Endelig projekttitel | Projektets forfatter | Godkend arbejdstitlen eller vælg en anden titel. |
+| 4 | Offentlig URL til ProductSync | Projektets deployment | Udgiv løsningen og kontrollér URL'en fra en anden computer uden lokal opsætning. |
+| 5 | Korrekt eksamensdato og år | WISEflow, studieadministrationen eller vejleder | Afklar modstriden mellem projektperioden i 2026 og den angivne eksamen i januar 2026. |
+| 6 | Endelig afleveringsversion | Repository og afleveringsmiljø | Vælg sidste commit, kør den afsluttende regression og udfyld versionsposten. |
+| 7 | Samlet PDF og bilag | Endelig rapportskabelon | Generér indholdsfortegnelse, indsæt figurer, kontrollér omfang og gennemfør visuel PDF-kontrol. |
 
 ## Bør løses, men kan beskrives som begrænsninger
 
@@ -35,3 +34,4 @@ Disse forhold begrænser overførbarhed og fremtidig skriveadgang, men prototype
 - Produktets offentlige URL skal stå på forsiden.
 - Referencestandarden er Coventry University Harvard.
 - Rapportens ti kapitler, resumé, abstract, kildeplan, bilagsplan og arbejdsbudget foreligger.
+- Markdown-estimatet er cirka 60.238 anslag og ligger dermed under maksimum på 72.000; endelig optælling af det samlede dokument udestår.

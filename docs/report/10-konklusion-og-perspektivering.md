@@ -2,44 +2,28 @@
 
 ## 10.1 Konklusion
 
-Projektet har undersøgt følgende problemformulering:
+Projektet har undersøgt:
 
 > Hvordan kan en webbaseret integrationsløsning designes og udvikles til at understøtte pålidelig synkronisering af leverandørdata med PrestaShop, samtidig med at eksisterende produktdata beskyttes, og brugeren understøttes i at identificere og håndtere datakonflikter?
 
-Undersøgelsen viser, at dette kan understøttes gennem et kontrolleret flow, hvor rå leverandørdata ikke omsættes direkte til PrestaShop-skrivninger. Data parses og forbindes først med en neutral produktmodel, hvorefter varianter matches, feltforskelle klassificeres, og brugerens valg samles i en skrivefri ændringsplan. Planen godkendes og udføres i separate trin, og den aktuelle destination kontrolleres igen umiddelbart før en understøttet skrivning.
+ProductSync viser, at dette kan understøttes gennem et kontrolleret flow, hvor data normaliseres, matches og sammenlignes, før brugerens valg samles i en skrivefri plan. Godkendelse og udførelse er separate, og destinationen kontrolleres igen før skrivning.
 
-### Pålidelig synkronisering
+Pålidelighed skabes ved at behandle synkronisering som en sporbar kørsel med status pr. handling. Indholdsbundet godkendelse, særskilt forberedelse og start, fejlisolering og selektivt genforsøg gør resultatet observerbart. Testene dokumenterede blandt andet bevaret succes ved delvis fejl, genforsøg uden succeshandlinger, 7.500 poster uden datatab og restriktiv produktoprettelse mod PrestaShop 9.2.1.
 
-ProductSync understøtter pålidelighed ved at behandle synkronisering som en sporbar kørsel med en status pr. handling frem for som ét uigennemsigtigt API-kald. Godkendelsen bindes til planens indhold, forberedelse og start er adskilte handlinger, og samlet slutstatus beregnes ud fra de gemte handlingsresultater. Produktspecifikke fejl kan isoleres, og et genforsøg oprettes som en ny sammenkædet kørsel med kun tidligere blokerede eller fejlede handlinger.
+Eksisterende data beskyttes gennem **Behold eksisterende**, serverdefineret feltpolitik, forventede førværdier og blokering, hvis destinationen har ændret sig. Testene viste nul utilsigtede handlinger for de undersøgte beskyttede felter og `DESTINATION_VALUE_CHANGED` uden `PATCH`. Sporbarheden forbinder bruger, valg, plan, kørsel og resultat. Evidensen er stærkest for beskrivelsesopdatering og restriktiv produktoprettelse; den brede model er ikke bred skriveadgang.
 
-Testene dokumenterede blandt andet en bevaret succes ved delvis fejl, selektivt genforsøg uden gentagelse af succeshandlinger og behandling af 7.500 repræsentative poster uden datatab. Den restriktive produktoprettelse blev desuden verificeret gennem simulation og en afgrænset live-test mod PrestaShop 9.2.1. Pålideligheden er dermed demonstreret for MVP'ens understøttede, separate kørselstyper, men ikke for en blandet kørsel med alle tænkelige felt- og produkthandlinger.
+Brugeren understøttes med EAN-prioriteret match, SKU-fallback, synlig tvetydighed og feltvis sammenligning. Den første informationstunge grænseflade var utilstrækkelig. Efter faseopdeling og lokale forklaringer gennemførte én deltager de tre risikoscenarier uden hjælp eller kritiske fejl. Resultatet gælder den testede person og kan ikke generaliseres statistisk.
 
-### Beskyttelse af eksisterende produktdata
-
-Eksisterende data beskyttes gennem flere lag. **Behold eksisterende** er standard, og en serverdefineret feltpolitik afgør, hvilke leverandørværdier der overhovedet kan vælges. Beskyttede og informative felter bliver ikke til skrivehandlinger. Planen indeholder forventede førværdier, og en nyere PrestaShop-værdi blokerer den gamle handling frem for at blive overskrevet.
-
-Integrationstestene viste, at beskyttede felter ikke kom med i planen, at udeladte eller bevidst bevarede værdier ikke skabte en opdatering, og at en ændret beskrivelse gav `DESTINATION_VALUE_CHANGED` uden et `PATCH`-kald. Auditkontrollen genlæste desuden sammenhængen mellem bruger, matchvalg, konfliktbeslutning, plan, kørsel og resultat. Beskyttelsen er stærkest dokumenteret for beskrivelsesexecutoren og den restriktive produktoprettelse. Den brede import- og planmodel må derfor ikke forveksles med bred, dokumenteret skriveadgang.
-
-### Identifikation og håndtering af datakonflikter
-
-Brugeren understøttes gennem EAN-prioriteret match med SKU som fallback, synlig klassifikation af sikre, tvetydige og manglende match samt en feltvis sammenligning mellem PrestaShop og leverandøren. Tvetydige identifikatorer vælges ikke automatisk, og brugerens beslutninger gemmes med servervalideret identitet, tidspunkt og det grundlag, som var synligt ved valget.
-
-Brugertesten viste, at den første informationstunge version ikke var tilstrækkelig. Efter opdeling i fire faser og tydeligere forklaring af EAN-/SKU-kandidater og valgkonsekvenser gennemførte deltageren de målrettede opgaver uden hjælp og uden kritiske fejl. Ændringsplanen blev gennemgået på cirka ét minut, og et sikkert genforsøg blev forberedt på cirka tre minutter. Resultatet dokumenterer forståelse for denne deltager og det testede flow, men kan ikke generaliseres statistisk.
-
-### Samlet svar
-
-Problemformuleringen er dermed besvaret inden for MVP-afgrænsningen. En webbaseret integrationsløsning kan understøtte de tre kvaliteter ved at kombinere en neutral datamodel med eksplicitte match- og feltbeslutninger, en uforanderlig og indholdsgodkendt plan, aktuelle destinationskontroller, status pr. handling og en brugerflade, der forklarer tvivl og konsekvens gradvist.
-
-Projektets vigtigste resultat er ikke fuld automatisk synkronisering af alle leverandørfelter. Det er en dokumenteret måde at begrænse og forklare ændringer på, når leverandørdata kan være ufuldstændige eller have ukendt betydning. Det lokale testmiljø, den smalle skriveflade og én testdeltager betyder samtidig, at ProductSync er en bachelor-MVP og ikke en produktionsmoden integrationsplatform.
+Problemformuleringen er dermed besvaret inden for MVP'en: de tre kvaliteter kan understøttes gennem en neutral model, eksplicitte beslutninger, indholdsbundet plan, aktuelle destinationskontroller, status pr. handling og gradvis konsekvensforklaring. Resultatet er ikke fuld automatisk synkronisering, men en dokumenteret måde at begrænse og forklare ændringer på. Det lokale miljø, den smalle skriveflade og én deltager betyder, at ProductSync ikke er produktionsmoden.
 
 ## 10.2 Perspektivering
 
-Det første næste trin bør være bredere validering. Flere deltagere med forskellige roller og erfaringer bør gennemføre de samme opgaver, og referencevirksomhedens manuelle arbejdsgang bør undersøges med observationer eller interview. Det vil gøre det muligt at vurdere både rollemodellen og den faktiske gevinst i tid, fejl og oplevet kontrol.
+Først bør flere deltagere med forskellige roller gennemføre de samme opgaver, og den manuelle referenceproces bør måles på tid, fejl, efterarbejde og oplevet kontrol.
 
-Det andet trin er at afklare leverandørsemantikken. Valuta, moms- og rabatgrundlag, lagerfeltets betydning, måleenheder og stabiliteten af `group_id` skal dokumenteres, før pris, lager eller flere tekniske felter kan få skriveadgang. Leverandørprofilerne kan derefter udvides med versionsstyrede forretningsregler og nye accepttests.
+Dernæst skal leverandørens valuta, moms, rabatgrundlag, lagerbetydning, enheder og `group_id`-stabilitet dokumenteres. Først derefter kan pris, lager eller flere felter få versionsstyrede regler og skriveadgang.
 
-Det tredje trin er at udvide PrestaShop-adapteren operation for operation. Hver ny executor skal have mindst mulige rettigheder, friskhedslæsning, idempotens, efterverifikation, klassificerede fejl og test af genoptagelse. Kompatibilitet med PrestaShop 1.7.8.11 eller andre versioner bør dokumenteres i en eksplicit versionsmatrix frem for antages ud fra 9.2.1.
+PrestaShop-adapteren bør udvides én operation ad gangen med mindst mulige rettigheder, friskhed, idempotens, efterverifikation og genoptagelsestest. Version 1.7.8.11 og andre versioner kræver en eksplicit kompatibilitetsmatrix.
 
-Før egentlig drift kræves desuden HTTPS, sikker hemmelighedshåndtering, backup og gendannelse, overvågning, retention og håndtering af sikkerhedshændelser. HTTPS-import bør kun implementeres bag den beskrevne SSRF-grænse. En eventuel rollback-funktion bør udformes som kontrollerede kompensationshandlinger med ny friskhedskontrol og audit, ikke som automatisk sletning efter enhver fejl.
+Produktion kræver HTTPS, hemmelighedshåndtering, backup og gendannelse, overvågning, retention og hændelseshåndtering. URL-import kræver den beskrevne SSRF-grænse, og rollback bør være kontrollerede kompensationshandlinger med nyt auditspor.
 
-Endelig kan feltændringer og produktoprettelser på længere sigt samles i én brugerarbejdsgang, men kun hvis status, rækkefølge og genforsøg på tværs af handlingstyper bliver entydige. Den videre udvikling bør således bevare projektets centrale princip: automatiseringen må udvides i takt med dokumenteret semantik og sikkerhedsevidens, ikke hurtigere end de handlinger, systemet kan forklare og kontrollere.
+Feltændringer og oprettelser kan senere samles i én brugerarbejdsgang, hvis status, rækkefølge og genforsøg forbliver entydige. Automatiseringen bør fortsat kun udvides i takt med dokumenteret semantik og sikkerhedsevidens.

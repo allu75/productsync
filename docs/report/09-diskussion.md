@@ -1,91 +1,57 @@
 # Kapitel 9 — Diskussion
 
-## 9.1 Problemformuleringens tre dele
+## 9.1 Resultaternes betydning
 
-ProductSync undersøger, hvordan synkronisering kan gøres pålidelig, hvordan eksisterende produktdata kan beskyttes, og hvordan brugeren kan understøttes i at håndtere konflikter. Resultaterne viser, at de tre mål hænger sammen, men ikke kan reduceres til én mekanisme.
+ProductSyncs tre mål hænger sammen, men kan ikke opfyldes af én mekanisme. Pålidelighed betyder her, at godkendelsesgrundlag, forsøgte handlinger og sluttilstand kan fastslås. Delvise fejl kan fortsat opstå, fordi systemerne ikke deler transaktion; styrken er isolering, klassifikation og selektivt genforsøg.
 
-Pålidelighed opstår ikke alene ved, at et API-kald lykkes. I prototypen betyder pålidelighed, at det kan fastslås, hvilket grundlag der blev godkendt, hvilke handlinger der blev forsøgt, og hvilken sluttilstand hver handling fik. Delvise fejl og afbrud kan stadig forekomme, fordi ProductSync og PrestaShop ikke deler en transaktion. Systemets styrke er derfor især, at fejl isoleres, klassificeres og kan danne et selektivt genforsøg uden at skjule tidligere succes.
+Databeskyttelsen består af sikker standard, feltpolitik, servergenopbygget plan, indholdsbundet godkendelse, friskhed og efterverifikation. Påstanden er stærkest for beskrivelsesopdatering og restriktiv produktoprettelse, ikke for alle felter i den brede model.
 
-Databeskyttelsen består tilsvarende af flere lag: sikker standard, feltpolitik, servergenopbygget plan, indholdsbundet godkendelse, friskhedskontrol og efterverifikation. Denne kæde er stærkere end en enkelt godkendelsesknap. Samtidig er skriveevidensen smal. Den generelle planmodel kan repræsentere flere feltforskelle, men beskrivelse er den eneste generelle opdatering af eksisterende produkter med et fuldt dokumenteret executorflow. Påstanden om beskyttelse er derfor stærkest for de faktisk understøttede operationer.
+Én deltager gennemførte de tre afsluttende risikoscenarier uden hjælp. Det sandsynliggør, at konflikter kan forklares gennem lokal visning af årsag og konsekvens, men dokumenterer ikke alle medarbejderes første brug.
 
-Brugerunderstøttelsen blev forbedret markant gennem iteration, og én deltager gennemførte de tre afsluttende risikoscenarier uden hjælp. Det sandsynliggør, at konflikter kan gøres forståelige, når årsag, kandidater og konsekvens vises ved beslutningspunktet. Evidensen er dog kvalitativ og snæver. Den viser, at løsningen fungerede for denne deltager efter iteration, ikke at alle medarbejdere vil forstå den ved første brug.
+## 9.2 Sikkerhed og arbejdsgang
 
-## 9.2 Sikkerhed kontra arbejdsgang
+En tidlig model krævede administratorstart af alle kørsler. Funktionsadskillelsen er tydelig, men kan gøre ejeren til flaskehals i en lille virksomhed og blive rutinegodkendelse uden ekstra produktkendskab. Den endelige model lader derfor planens ejer godkende og starte almindelige understøttede handlinger, mens serveren håndhæver ejerskab og audit.
 
-En tidlig løsning krævede administratorstart af alle synkroniseringer. Det giver en tydelig adskillelse mellem den person, der forbereder ændringen, og den person, der udfører den. I en lille virksomhed kan modellen imidlertid gøre ejeren til flaskehals for almindeligt produktarbejde. En obligatorisk ekstra godkendelse har også begrænset værdi, hvis administratoren rutinemæssigt accepterer ændringer uden samme produktkendskab som medarbejderen.
+Modellen er proportional med referencecasen, men ikke bredt valideret. Større virksomheder kan kræve dobbeltgodkendelse. En produktionspolitik bør derfor afhænge af handlingstype, beløb, omfang og rolle. Almindelig aktivering behøver ikke altid administrator, mens massepublicering eller manglende pris kan være højrisiko.
 
-Den endelige model lader planens ejer godkende, forberede og starte en understøttet almindelig kørsel efter særskilte bekræftelser. Serveren håndhæver fortsat ejerskab, og alle trin registreres med personlig identitet. Ekstra administratorgodkendelse reserveres til handlinger, der senere klassificeres som højrisiko.
+De mange trin gør sideeffekter tydelige, men øger den kognitive belastning. Første brugertest viste, at mere synlig teknik ikke nødvendigvis giver mere forståelse. En videre løsning bør bruge risikobaseret progressiv visning: opsummér sikre match, men giv tvetydige og omfattende handlinger mere plads.
 
-Dette valg er proportionalt med referencecasen, men rollemodellen er ikke valideret med en bred gruppe virksomheder. I en større organisation med funktionsadskillelse, compliancekrav eller høj økonomisk eksponering kan samme-person-godkendelse være utilstrækkelig. En produktionsversion bør derfor gøre godkendelsespolitikken konfigurerbar efter handlingstype, beløbsgrænse, antal berørte produkter og organisatorisk rolle frem for at bruge én global regel.
+## 9.3 Generisk fundament og platformsgrænse
 
-Aktivering og offentliggørelse illustrerer nuancen. At alle nye kladder kræver administratorgodkendelse ville være unødigt tungt i mange små virksomheder. Omvendt kan masseaktivering eller publicering med manglende pris og kategori være højrisiko. Det relevante designspørgsmål er derfor ikke blot, om en medarbejder »må aktivere«, men hvilken konkret konsekvens handlingen har, og hvilke kontroller der allerede er gennemført.
+Den neutrale model, profilerne, normaliseringen og matchmotoren er ikke bundet til PrestaShops transportformat. Det giver et genanvendeligt beslutnings- og planlægningsfundament, men ikke dokumenteret platformuafhængighed. PrestaShop har konkrete regler for kombinationer, sprog, egenskaber og formater, og live-testen viste, at et lovligt svarformat kunne stoppe den første fortolkning.
 
-## 9.3 Kontroltrin og kognitiv belastning
+CSV- og XML-testene dokumenterer to kildestrukturer, ikke vilkårlige filer. Eksplicit separator, enkel XML-sti og begrænset dybde er en del af kontrakten. Hver ny destination kræver egne snapshots, executors, friskhedskontroller og efterverifikation.
 
-ProductSync adskiller filkontrol, mapping, match, feltvalg, plan, godkendelse, forberedelse og start. Opdelingen gør sideeffekter tydelige og giver serveren mulighed for at validere grundlaget ved hver overgang. Den medfører samtidig flere skærmbilleder og bekræftelser end en direkte importfunktion.
+MVP'en holder feltændringer og produktoprettelse i separate kørsler. Det gør status og genforsøg entydige, men opdeler brugerens samlede intention. En blandet kørsel kræver regler for rækkefølge, parallelitet, kompensation og genforsøg og er derfor mere end en fjernet validering.
 
-Den første brugertest viste, at synlig teknisk information ikke automatisk giver forståelse. Da for mange detaljer blev vist samtidigt, måtte testen afbrydes. Den efterfølgende faseopdeling forbedrede forløbet for deltageren, men den grundlæggende trade-off består: for få oplysninger kan skjule risiko, mens for mange oplysninger kan få brugeren til at vælge mekanisk for at komme videre.
+## 9.4 Friskhed, idempotens og rollback
 
-En hensigtsmæssig videreudvikling er ikke nødvendigvis færre kontroller, men mere risikobaseret progressiv visning. Sikre automatiske match kan opsummeres, mens tvetydige eller højrisikobetonede forhold får mere plads. Gentagne lavrisikovalg kan eventuelt understøttes med dokumenterede regler, men standarden bør fortsat være forklarlig, og massehandlinger bør vise omfang og afvigelser før godkendelse.
+Friskhed forhindrer en gammel plan i at overskrive nyere data. Idempotens gør samme lokale request sikker, mens genoptagelse undgår ny skrivning, når målet allerede findes. RFC 9110 advarer mod automatisk genforsøg af ikke-idempotente requests, medmindre klienten ved, at gentagelsen er sikker (Fielding, Nottingham and Reschke 2022). ProductSync bruger derfor stabile id'er, persistens, genlæsning og efterverifikation frem for HTTP-metoden alene.
 
-## 9.4 Generisk motor og konkret PrestaShop-understøttelse
+Mekanismerne er ikke rollback. Et eksternt kald kan lykkes, før det lokale resultat gemmes. Live-forløbet viste, at genoptagelse kan være sikrere end automatisk sletning, som kunne fjerne viderebehandlede data. Fremtidig rollback bør være en eksplicit kompensationsplan med ny friskhedskontrol og audit.
 
-Den neutrale kildemodel, leverandørprofilerne, normaliseringen, matchmotoren og konfliktpolitikken er ikke bygget omkring PrestaShops rå transportformat. Denne opdeling gør det muligt at diskutere en generisk integrationsmotor og at genbruge centrale regler på tværs af leverandører eller destinationsadaptere.
+## 9.5 Ukendt semantik
 
-Generisk arkitektur er dog ikke det samme som dokumenteret platformuafhængighed. PrestaShop har konkrete regler for kombinationer, vægttillæg, sprog, egenskabsværdier og Webservice-formater. Produktoprettelsens live-test viste netop, at et lovligt svarformat kunne afvige fra den første fortolkning og stoppe et delvist oprettet forløb. Hver ny destinationsplatform ville kræve egne snapshots, write-executors, friskhedskontroller og efterverifikationer.
+Korrekt parsing er ikke nødvendigvis korrekt forretningsbetydning. Valuta, moms, prisfelter, `in_stock`, enheder og `group_id` er ikke fuldt afklaret. ProductSync bevarer derfor rå værdier og proveniens, gør lager informativt, beskytter salgspris og undlader en generel prisexecutor. Det begrænser automatiseringen, men styrker databeskyttelsen.
 
-Den generiske del bør derfor beskrives som et genanvendeligt beslutnings- og planlægningsfundament, ikke som en færdig universel integrationsmotor. Fordelen er, at platformspecifik kompleksitet isoleres bag adapteren. Omkostningen er flere interne kontrakter og oversættelser, som kun er berettigede, hvis systemet faktisk skal understøtte flere leverandørstrukturer eller destinationer.
+Før skriveadgangen udvides, bør leverandørprofilen have dokumenterede og versionsstyrede regler for disse forhold. Globale standardantagelser vil blot skjule usikkerheden.
 
-CSV- og XML-testene giver konkret evidens for to strukturelt forskellige kilder til samme model. De beviser ikke støtte til vilkårlige CSV- eller XML-former. Begrænsninger som eksplicit separator, enkel XML-poststi og højst to underfeltsniveauer er en del af den verificerede kontrakt og bør ikke skjules bag betegnelsen »generisk«.
+## 9.6 Overførbarhed og validitet
 
-## 9.5 Separate kørselstyper kontra blandede planer
+Det lokale PrestaShop 9.2.1-miljø giver reproducerbare live-kontroller, men repræsenterer ikke produktionsnetværk, plugins, rettigheder eller samtidige brugere. Praktikstedets 1.7.8.11 er reference, men skrivekompatibilitet er ikke testet. Hver understøttet version kræver derfor en adaptermatrix og regression.
 
-MVP'en udfører feltændringer og restriktive produktoprettelser i separate kørsler. En samlet kørsel kunne ligne brugerens samlede intention bedre: »synkronisér denne leverandørfil«. Til gengæld har handlingstyperne forskellige risici og genoptagelsesregler. En beskrivelsesændring har en forventet førværdi, mens produktoprettelse kan efterlade et nyt produkt og nogle kombinationer før et afbrud.
+Produktion kræver HTTPS, sikre cookies, secret store, backup og gendannelse, overvågning, rate limiting, retention og hændelseshåndtering. Det påvirker både adgang og auditintegritet og er ikke blot efterfølgende driftspolering.
 
-Separate kørsler gør resultat, fejlhåndtering og genforsøg entydige. De reducerer også risikoen for, at en succesfuld opdatering skjules i et komplekst oprettelsesforløb. Ulempen er, at brugeren kan opleve én arbejdsgang som flere tekniske operationer og skal forstå, hvorfor planens nye produkter ikke udføres sammen med feltændringerne.
+Den tekniske evidens er stærkest, hvor samme regel testes på flere niveauer, men test og implementation kan dele antagelser. Fixtures er konstruerede, og udvikleren har defineret acceptkriterierne. Uafhængige datasæt, review eller mutationstest kunne styrke validiteten.
 
-Valget er rimeligt i en bachelor-MVP, fordi begge handlingstyper kan demonstreres med klare sikkerhedsgrænser. En senere blandet orkestrering er ikke blot et spørgsmål om at fjerne en validering. Den kræver acceptkriterier for rækkefølge, parallelitet, samlet status, kompensation og genforsøg på tværs af handlingstyper. Først når disse regler og den brugerrettede præsentation er afprøvet, vil en blandet kørsel være en reel forbedring.
+Brugerevalueringen begrænses af én deltager, læring og testlederens udviklerrolle. Referencevirksomhedens fejlhyppighed, tidsforbrug og rollefordeling er heller ikke målt. Projektet dokumenterer derfor en begrundet løsning, ikke en dokumenteret forretningsgevinst.
 
-## 9.6 Friskhed, idempotens og rollback
+## 9.7 Samlet diskussion
 
-Friskhedskontrol og idempotens beskytter forskellige fejlscenarier. Friskhedskontrollen forhindrer en gammel plan i at overskrive en nyere destinationsværdi. Idempotens gør gentagelse af samme lokale request sikker, og observerbar genoptagelse undgår en ny ekstern skrivning, når målet allerede er opnået. RFC 9110 skelner mellem idempotente og ikke-idempotente HTTP-metoder og advarer mod automatisk genforsøg af ikke-idempotente requests, medmindre klienten ved, at gentagelsen er sikker (Fielding, Nottingham and Reschke 2022). ProductSyncs sikkerhed bygger derfor ikke på HTTP-metoden alene, men på stabile id'er, gemte handlinger, genlæsning og efterverifikation.
+Projektets bidrag er en kontrolleret vej fra usikre leverandørdata til forklarlige handlinger, ikke maksimal automatisk skrivning. Kontrollerne reducerer risiko, men flytter arbejde til mapping, vurdering og godkendelse. Om balancen er økonomisk fordelagtig afhænger af datakvalitet, katalogstørrelse, roller og fejlkostnad.
 
-Ingen af mekanismerne er en fuld rollback. En ekstern handling kan være gennemført, selv om ProductSync mister svaret før lokal registrering. Produktoprettelsens live-forløb demonstrerede, at kontrolleret genoptagelse ofte er sikrere end automatisk sletning. En rollback kunne i værste fald fjerne data, som en anden bruger har nået at viderebehandle.
-
-En fremtidig rollback-funktion bør derfor være en eksplicit, risikovurderet kompensationsplan med friskhedskontrol og nyt auditspor. For nogle operationer kan den inverse ændring være sikker; for andre bør systemet i stedet tilbyde diagnose og manuel afhjælpning. Fraværet af automatisk rollback er en funktionel begrænsning, men også et forsigtigt valg i en løsning uden distribuerede transaktioner.
-
-## 9.7 Datakvalitet og ukendt forretningssemantik
-
-Systemet kan teknisk parse priser, lager og mål, men korrekt syntaks er ikke det samme som korrekt faglig betydning. Centrano-katalogets `price`, `srp`, `suggested_offer`, `in_stock` og enheder er ikke fuldt afklaret med leverandøren. En automatisk opdatering kunne derfor være teknisk korrekt og stadig forretningsmæssigt forkert.
-
-ProductSync håndterer dette konservativt: rå værdier og proveniens bevares, lager er informativt, salgspris er beskyttet, og indkøbspris har ingen generel executor. Det begrænser prototypens automatiseringsgrad, men styrker dens påstand om databeskyttelse.
-
-En fremtidig løsning bør ikke løse usikkerheden med globale standardværdier. Leverandørprofilen bør udvides med dokumenteret valuta, momsgrundlag, enheder og betydningen af lagergrænser. Reglerne skal versionsstyres, fordi en leverandør kan ændre feedets kontrakt over tid. Ekstern dokumentation og daterede eksempeldata er nødvendige, før disse felter kan flyttes fra preview til skriveadgang.
-
-## 9.8 Lokal evidens og overførbarhed
-
-Det isolerede PrestaShop 9.2.1-miljø giver reproducerbarhed og mulighed for kontrollerede live-skrivninger. Det er en styrke sammenlignet med kun at simulere adapteren. Samtidig er miljøet ikke repræsentativt for produktionens netværk, datamængde, plugins, temaer, rettighedsopsætning eller samtidige brugere.
-
-Praktikstedets PrestaShop 1.7.8.11 er reference for arbejdsgangen, men skrivekompatibilitet med denne version er ikke dokumenteret. Arkitekturen er versionsbevidst, men rapporten kan derfor kun hævde konkret test mod 9.2.1. Kompatibilitet med 1.7 eller andre versioner kræver en adaptermatrix med læse- og skrivekontrakter samt regression på hver understøttet version.
-
-Produktionsdrift kræver desuden HTTPS, `Secure` cookies, secret store, backup og restore, overvågning, rate limiting, retention og håndtering af sikkerhedshændelser. Disse forhold er ikke blot efterfølgende driftspolering. De påvirker adgang, auditintegritet og muligheden for at gendanne beslutningsgrundlaget og skal indgå som acceptkrav før rigtig anvendelse.
-
-## 9.9 Evalueringens validitet
-
-Den tekniske evidens er stærkest, hvor samme regel er undersøgt på flere niveauer. Feltbeskyttelsen testes eksempelvis i domænelogik og samlet plan, mens friskhed føres gennem adapterlæsning til auditeret kørselsresultat. Databasekontroller og live-kontroller supplerer tests med simulerede afhængigheder.
-
-Der er dog risiko for, at test og implementation deler samme antagelse. Fixtures er små og konstruerede, og udvikleren har selv defineret en stor del af acceptkriterierne. Den afgrænsede live-test reducerer denne risiko for konkrete PrestaShop-formater, men ikke for alle data eller versioner. Ekstern review, mutationstest eller uafhængige realistiske datasæt kunne styrke evidensen.
-
-Brugerevalueringens validitet er især begrænset af én deltager, læring gennem gentagelse og testlederens tætte relation til udviklingen. Den kan bruges til at dokumentere fund og iteration, men ikke til statistiske påstande om effektivitet eller tilfredshed. Flere deltagere med forskellige roller og erfaringer samt en moderator uden udviklerrolle ville øge overførbarheden.
-
-Referencevirksomhedens konkrete fejlhyppighed, tidsforbrug og rollefordeling er heller ikke eksternt valideret. ProductSync demonstrerer derfor en løsning på et begrundet referenceproblem, men dokumenterer ikke en målt forretningsgevinst. En senere evaluering bør sammenligne den manuelle proces og ProductSync på de samme opgaver og registrere tid, fejl, efterarbejde og oplevet kontrol.
-
-## 9.10 Samlet diskussion
-
-Projektets vigtigste bidrag er ikke maksimal automatisk skrivning, men en kontrolleret vej fra usikre leverandørdata til forklarlige handlinger. De defensive valg reducerer risikoen og gør fejl observerbare, men flytter også arbejde til mapping, vurdering og godkendelse. Om balancen er økonomisk fordelagtig afhænger af virksomhedens datakvalitet, katalogstørrelse, roller og fejlkostnad.
-
-Inden for MVP'en er balancen fagligt forsvarlig: den demonstrerer kerneflowet uden at lade uafklaret pris-, lager- eller feltsemantik blive til brede skriverettigheder. Samtidig viser brugertesten, at sikkerhed kun virker i praksis, hvis grænsefladen forklarer tvivl og konsekvens. En videreudvikling bør derfor udvide evidensen og skrivefladen gradvist pr. operation, ikke blot øge antallet af importerede felter.
+Inden for MVP'en er balancen fagligt forsvarlig: uafklaret semantik får ikke brede skriverettigheder, og brugertesten viser, at sikkerhed også kræver en forståelig grænseflade. Evidens og skriveflade bør derfor udvides gradvist pr. operation.
 
 ## Kildegrundlag for kapitlet
 
-Diskussionen bygger på resultaterne i kapitel 7 og 8 samt den samlede evaluering i Bilag E. Risiko- og arkitekturgrundlaget dokumenteres i Bilag B, mens udvalgte beslutninger kan spores i Bilag H. De åbne eksterne afklaringer behandles fortsat som begrænsninger. Skellet mellem dokumenteret resultat, projektets fortolkning og forslag til videre arbejde skal bevares.
+Diskussionen bygger på kapitel 7–8 og Bilag E. Risiko- og arkitekturgrundlaget findes i Bilag B og udvalgte beslutninger i Bilag H. Dokumenterede resultater, fortolkning og fremtidige forslag holdes adskilt.

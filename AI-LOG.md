@@ -1697,3 +1697,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Referencekatalogets nøgletal, match- og feltregler, sikkerhedsargumenter, eksterne kildehenvisninger samt figurplaceringer er bevaret.
 - Det samlede manuskriptestimat er reduceret til cirka 83.775 anslag; kapitel 7–10 og resumé/abstract skal fortsat reduceres med cirka 14.175 anslag for at nå arbejdsbudgettet på 69.600.
 
+# 2026-12-01 — Rapportudkastet bragt under tegnloftet
+
+- Resumé, abstract og kapitel 7–10 er kondenseret med bevarelse af nøgletal, testbegrænsninger, brugerfund, eksterne kildehenvisninger, figurplaceringer og problemformuleringens direkte besvarelse.
+- Det samlede Markdown-estimat er reduceret fra cirka 119.271 til 60.238 anslag inklusive mellemrum, svarende til cirka 25,1 normalsider.
+- Estimatet ligger 11.762 anslag under det officielle maksimum og 9.362 under arbejdsbudgettet; den endelige optælling skal fortsat foretages efter samling og figurplacering i rapportskabelonen.
+

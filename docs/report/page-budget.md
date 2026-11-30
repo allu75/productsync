@@ -8,20 +8,20 @@ Budgettet reserverer cirka én side som sikkerhedsmargin. Figurer, tabeller, res
 
 | Rapportdel | Nuværende estimat | Arbejdsbudget | Reduktion nødvendig | Redaktionelt fokus |
 |---|---:|---:|---:|---|
-| Dansk resumé og engelsk abstract | 4.318 | 3.600 | 718 | Problem, metode, resultat, konklusion og vigtigste begrænsning. |
+| Dansk resumé og engelsk abstract | 3.288 | 3.600 | 0 | Problem, metode, resultat, konklusion og vigtigste begrænsning. |
 | 1. Indledning og problemfelt | 4.515 | 4.800 | 0 | Kontekst, problemformulering og relevans. |
 | 2. Krav og afgrænsning | 4.833 | 6.000 | 0 | Testbare krav, roller, Must/Should og MVP-grænse. |
 | 3. Metode | 5.133 | 6.000 | 0 | Udviklingsmetode, testtilgang, brugertest og validitet. |
-| 4. Analyse af data og integration | 6.770 | 6.000 | 770 | Datamodel, normalisering, match og konflikter. |
+| 4. Analyse af data og integration | 6.770 | 6.000 | 0 | Datamodel, normalisering, match og konflikter; mindre delbudgetoverskridelse dækkes af samlet reserve. |
 | 5. Design og arkitektur | 7.569 | 9.600 | 0 | Centrale sikkerheds- og arkitekturvalg med få argumentbærende figurer. |
 | 6. Implementering | 7.225 | 8.400 | 0 | Det sammenhængende vertikale flow frem for filgennemgang. |
-| 7. Test og resultater | 12.486 | 8.400 | 4.086 | Evidens organiseret efter risiko og succeskriterium. |
-| 8. Brugerevaluering og iteration | 11.048 | 6.000 | 5.048 | Opgaver, observationer, ændringer og begrænsninger. |
-| 9. Diskussion | 13.598 | 7.200 | 6.398 | Resultaternes styrke, alternativer og overførbarhed. |
-| 10. Konklusion og perspektivering | 6.280 | 3.600 | 2.680 | Direkte svar og få prioriterede næste trin. |
-| **Samlet efter anden forkortelsesrunde** | **83.775** | **69.600** | **14.175** | **29 normalsider og én sides margin.** |
+| 7. Test og resultater | 6.129 | 8.400 | 0 | Evidens organiseret efter risiko og succeskriterium. |
+| 8. Brugerevaluering og iteration | 5.308 | 6.000 | 0 | Opgaver, observationer, ændringer og begrænsninger. |
+| 9. Diskussion | 6.065 | 7.200 | 0 | Resultaternes styrke, alternativer og overførbarhed. |
+| 10. Konklusion og perspektivering | 3.403 | 3.600 | 0 | Direkte svar og få prioriterede næste trin. |
+| **Samlet efter tredje forkortelsesrunde** | **60.238** | **69.600** | **0** | **Cirka 25,1 normalsider og 9.362 anslags reserve til arbejdsbudgettet.** |
 
-Tallene er foreløbige estimater, hvor Markdown-markering er fjernet og mellemrum normaliseret. Den officielle optælling skal ske i det samlede dokument, men størrelsesordenen viser allerede, at en omfattende redaktionel forkortelse er nødvendig.
+Tallene er foreløbige estimater, hvor Markdown-markering er fjernet og mellemrum normaliseret. Den officielle optælling skal ske i det samlede dokument. Estimatet ligger 11.762 anslag under maksimum på 72.000 og giver plads til mindre forskelle ved samling, men indsatte figurer og tabeller skal fortsat kontrolleres.
 
 ## Bilagskontrol
 

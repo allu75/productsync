@@ -2,20 +2,20 @@
 
 ## Status
 
-Rapportens ti planlagte hovedkapitler foreligger som sammenhængende udkast. Efter anden forkortelsesrunde udgør de cirka 9.949 ord eksklusive resumé, disposition, litteraturliste, bilag og øvrige projektfiler. Resumé- og abstractfilen indeholder yderligere cirka 542 ord inklusive overskrifter og nøgleord. Tegnestimatet for resumé, abstract og kapitel 1–10 er reduceret fra cirka 119.271 til 83.775 anslag inklusive mellemrum.
+Rapportens ti planlagte hovedkapitler foreligger som sammenhængende udkast. Efter tredje forkortelsesrunde udgør de cirka 7.201 ord eksklusive resumé, disposition, litteraturliste, bilag og øvrige projektfiler. Resumé- og abstractfilen indeholder yderligere cirka 404 ord. Tegnestimatet for resumé, abstract og kapitel 1–10 er reduceret fra cirka 119.271 til 60.238 anslag inklusive mellemrum, svarende til cirka 25,1 normalsider.
 
 | Kapitel | Omfang |
 |---|---:|
-| 1. Indledning og problemfelt | 567 ord |
-| 2. Krav og afgrænsning | 606 ord |
+| 1. Indledning og problemfelt | 572 ord |
+| 2. Krav og afgrænsning | 607 ord |
 | 3. Metode | 616 ord |
 | 4. Analyse af data og integration | 902 ord |
 | 5. Design og arkitektur | 935 ord |
 | 6. Implementering af det vertikale flow | 916 ord |
-| 7. Test og resultater | 1.575 ord |
-| 8. Brugerevaluering og iteration | 1.504 ord |
-| 9. Diskussion | 1.736 ord |
-| 10. Konklusion og perspektivering | 792 ord |
+| 7. Test og resultater | 760 ord |
+| 8. Brugerevaluering og iteration | 723 ord |
+| 9. Diskussion | 759 ord |
+| 10. Konklusion og perspektivering | 411 ord |
 
 Kapitlerne følger problemformuleringens argument og skelner gennemgående mellem dokumenteret MVP-resultat, begrænsning og fremtidigt arbejde. Terminologien om roller, separate kørselstyper, PrestaShop-version og brugerens genforsøg er konsistent på tværs af kapitlerne.
 
@@ -38,7 +38,8 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 - [ ] Indsæt navn, studienummer, endelig projekttitel og offentlig produkt-URL; uddannelse, hold, vejleder og frist er registreret.
 - [x] Maksimum er 30 normalsider ved individuelt projekt; forside, indholdsfortegnelse, litteraturliste og bilag tæller ikke med.
 - [x] Bekræft definitionen af en normalside som 2.400 anslag inklusive mellemrum og maksimum som 72.000 anslag for ét individuelt projekt.
-- [ ] Fortsæt forkortelsen fra det aktuelle estimat på cirka 83.775 anslag til højst 72.000 anslag og kontrollér det endelige antal i rapportskabelonen.
+- [x] Markdown-estimatet er reduceret til cirka 60.238 anslag og ligger dermed under maksimum på 72.000 og arbejdsbudgettet på 69.600.
+- [ ] Kontrollér det officielle tegnantal efter samling, figurer og tabeller i rapportskabelonen.
 - [x] Opret et konservativt [arbejdsbudget på 29 sider](page-budget.md), inklusive resumé, abstract, figurer og tabeller, indtil optællingsreglen er bekræftet.
 - [ ] Indsæt en tydelig URL til den online tilgængelige prototype på forsiden.
 - [ ] Kontrollér afleveringsdatoen 11. december 2026 og eksamensdatoen i WISEflow; projektbeskrivelsens eksamensår er kronologisk modstridende.
