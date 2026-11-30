@@ -1672,3 +1672,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Optællingen anvender samme Unicode-baserede ordgenkendelse for alle Markdown-filer, så kapiteltallene kan sammenlignes internt.
 - Ordtallene er fortsat arbejdsestimater og kan ikke erstatte IBA's endnu uafklarede definition af en normalside i den endelige skabelon.
 
+# 2026-11-30 — Kapiteludkastene kontrolleret for gentagelser
+
+- Alle ti kapitler er kontrolleret for identiske sætninger og stærkt overlappende formuleringer på tværs af filer.
+- Den eneste markante overlapning var den tilsigtede ordrette problemformulering i indledningen og konklusionen; den er bevaret for at gøre det direkte svar efterprøvbart.
+- Kontrollen skal gentages efter samling i rapportskabelonen, fordi overgange, figurer og eventuelle flytninger kan skabe nye gentagelser.
+

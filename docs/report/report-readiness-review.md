@@ -83,7 +83,8 @@ Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstand
 
 ### Sproglig og argumentativ slutkontrol
 
-- [ ] Fjern gentagelser, som opstår ved samling i én rapportskabelon.
+- [x] Kontrollér kapiteludkastene for identiske og stærkt overlappende sætninger; kun den tilsigtede gentagelse af problemformuleringen i kapitel 1 og 10 blev fundet.
+- [ ] Gentag kontrollen efter samling i rapportskabelonen, hvor overgange og placerede figurer kan skabe nye gentagelser.
 - [x] Kontrollér konsekvent brug af kursiv, kodeord, danske citationstegn og statusnavne i kapiteludkastene.
 - [x] Kontrollér, at observation, fortolkning og konklusion er adskilt i bruger- og testafsnit.
 - [x] Kontrollér, at ingen afgrænset Should-funktion fremstilles som implementeret.
