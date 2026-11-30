@@ -19,7 +19,7 @@ Dette dokument samler de krav, der fremgår af den udleverede projektbeskrivelse
 
 ## Konsekvenser for ProductSync-rapporten
 
-- Den nuværende optælling på cirka 14.666 ord kan ikke alene dokumentere, at kravet om 30 normalsider er overholdt. Den officielle definition af en normalside fremgår ikke af projektbeskrivelsen og skal afklares i IBA's skrivevejledning eller med vejleder.
+- Den nuværende optælling på cirka 14.809 ord kan ikke alene dokumentere, at kravet om 30 normalsider er overholdt. Den officielle definition af en normalside fremgår ikke af projektbeskrivelsen og skal afklares i IBA's skrivevejledning eller med vejleder.
 - Kapitel 1–10 skal indeholde den nødvendige analyse og evidens. Bilag A–H skal understøtte teksten, ikke erstatte den.
 - Den endelige forside skal have projektets offentligt tilgængelige URL samt de krævede person- og uddannelsesoplysninger.
 - Alle teksthenvisninger og litteraturlisten skal ensrettes efter Coventry University Harvard før aflevering.

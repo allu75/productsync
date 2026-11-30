@@ -1666,3 +1666,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Der blev ikke fundet konkrete credentials, personlige e-mailadresser eller lokale absolutte bruger-stier; de registrerede forekomster er generelle sikkerhedsforklaringer og kontrolinstruktioner.
 - Kontrollen er foreløbig og skal gentages på de endelige skærmbilleder, PDF-filer, bilag og kodeleverancen efter sidste eksport.
 
+# 2026-11-30 — Rapportens arbejdsomfang genoptalt
+
+- De ti hovedkapitler er genoptalt efter de seneste figurhenvisninger til cirka 14.809 ord; resumé og abstract udgør yderligere cirka 542 ord inklusive overskrifter og nøgleord.
+- Optællingen anvender samme Unicode-baserede ordgenkendelse for alle Markdown-filer, så kapiteltallene kan sammenlignes internt.
+- Ordtallene er fortsat arbejdsestimater og kan ikke erstatte IBA's endnu uafklarede definition af en normalside i den endelige skabelon.
+
