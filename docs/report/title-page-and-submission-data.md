@@ -28,6 +28,10 @@ Dokumentet samler de oplysninger, der skal indsættes i den endelige rapportskab
 | Endelig afleveringsdato, hvis den ændres i WISEflow | _Kontrollér_ |
 | Korrekt dato og år for mundtlig eksamen | _Kontrollér_ |
 | Eventuelt samlet tegn-/normalsideantal på titelbladet | _Afhænger af IBA's skabelon_ |
+| Forfatterens underskrift | _Mangler_ |
+| Emnefag | _Mangler eller skal bekræftes_ |
+| Skolens navn | IBA Erhvervsakademi Kolding – _kontrollér officiel skrivemåde_ |
+| Eventuel virksomhed | _Afklar om referencevirksomheden skal angives_ |
 
 ## Arbejdstitel
 
@@ -44,5 +48,6 @@ Titlen er et redaktionelt forslag og må først betragtes som endelig, når forf
 - Skriv ikke `localhost` som produktlink.
 - Medtag ikke passwords, API-nøgler, testkonti eller private repositoryadresser.
 - Kontrollér, at projekttitel, forfatternavn og studienummer er ens i filnavn, titelblad og WISEflow.
+- Angiv rapportens endelige antal tegn på titelbladet som krævet i projektbeskrivelsen.
 - Kontrollér afleveringsfristen i WISEflow umiddelbart før aflevering.
 - Bevar eksamensdatoen som uafklaret, indtil den kronologiske modstrid i projektbeskrivelsen er afklaret.

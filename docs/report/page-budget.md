@@ -2,24 +2,26 @@
 
 ## Formål
 
-Projektbeskrivelsen fastsætter et maksimum på 30 normalsider ved individuelt projekt, men definerer ikke en normalside. Tabellen er derfor et redaktionelt arbejdsbudget og ikke en officiel omregning fra ord til sider. Den endelige kontrol skal udføres i uddannelsens rapportskabelon efter IBA's definition.
+Projektbeskrivelsen fastsætter et maksimum på 30 normalsider ved individuelt projekt og definerer én normalside som 2.400 anslag inklusive mellemrum. Det giver højst 72.000 anslag. Tabellen er et redaktionelt arbejdsbudget på 69.600 anslag, så 2.400 anslag bevares som sikkerhedsmargin. Den endelige kontrol skal udføres i uddannelsens rapportskabelon.
 
 Budgettet reserverer cirka én side som sikkerhedsmargin. Figurer, tabeller, resumé og abstract skal rummes inden for budgettet, medmindre uddannelsen skriftligt bekræfter, at nogle af disse elementer er undtaget.
 
-| Rapportdel | Maksimalt arbejdsbudget | Redaktionelt fokus |
-|---|---:|---|
-| Dansk resumé og engelsk abstract | 1,5 side | Problem, metode, resultat, konklusion og vigtigste begrænsning. |
-| 1. Indledning og problemfelt | 2 sider | Kontekst, problemformulering og relevans. |
-| 2. Krav og afgrænsning | 2,5 sider | Testbare krav, roller, Must/Should og MVP-grænse. |
-| 3. Metode | 2,5 sider | Udviklingsmetode, testtilgang, brugertest og validitet. |
-| 4. Analyse af data og integration | 2,5 sider | Datamodel, normalisering, match og konflikter. |
-| 5. Design og arkitektur | 4 sider | Centrale sikkerheds- og arkitekturvalg med få argumentbærende figurer. |
-| 6. Implementering | 3,5 sider | Det sammenhængende vertikale flow frem for filgennemgang. |
-| 7. Test og resultater | 3,5 sider | Evidens organiseret efter risiko og succeskriterium. |
-| 8. Brugerevaluering og iteration | 2,5 sider | Opgaver, observationer, ændringer og begrænsninger. |
-| 9. Diskussion | 3 sider | Resultaternes styrke, alternativer og overførbarhed. |
-| 10. Konklusion og perspektivering | 1,5 side | Direkte svar og få prioriterede næste trin. |
-| **Samlet arbejdsbudget** | **29 sider** | Én side beholdes som margin op til maksimum. |
+| Rapportdel | Nuværende estimat | Arbejdsbudget | Reduktion nødvendig | Redaktionelt fokus |
+|---|---:|---:|---:|---|
+| Dansk resumé og engelsk abstract | 4.318 | 3.600 | 718 | Problem, metode, resultat, konklusion og vigtigste begrænsning. |
+| 1. Indledning og problemfelt | 7.448 | 4.800 | 2.648 | Kontekst, problemformulering og relevans. |
+| 2. Krav og afgrænsning | 10.839 | 6.000 | 4.839 | Testbare krav, roller, Must/Should og MVP-grænse. |
+| 3. Metode | 11.968 | 6.000 | 5.968 | Udviklingsmetode, testtilgang, brugertest og validitet. |
+| 4. Analyse af data og integration | 12.499 | 6.000 | 6.499 | Datamodel, normalisering, match og konflikter. |
+| 5. Design og arkitektur | 15.067 | 9.600 | 5.467 | Centrale sikkerheds- og arkitekturvalg med få argumentbærende figurer. |
+| 6. Implementering | 13.720 | 8.400 | 5.320 | Det sammenhængende vertikale flow frem for filgennemgang. |
+| 7. Test og resultater | 12.486 | 8.400 | 4.086 | Evidens organiseret efter risiko og succeskriterium. |
+| 8. Brugerevaluering og iteration | 11.048 | 6.000 | 5.048 | Opgaver, observationer, ændringer og begrænsninger. |
+| 9. Diskussion | 13.598 | 7.200 | 6.398 | Resultaternes styrke, alternativer og overførbarhed. |
+| 10. Konklusion og perspektivering | 6.280 | 3.600 | 2.680 | Direkte svar og få prioriterede næste trin. |
+| **Samlet** | **119.271** | **69.600** | **49.671** | **29 normalsider og én sides margin.** |
+
+Tallene er foreløbige estimater, hvor Markdown-markering er fjernet og mellemrum normaliseret. Den officielle optælling skal ske i det samlede dokument, men størrelsesordenen viser allerede, at en omfattende redaktionel forkortelse er nødvendig.
 
 ## Bilagskontrol
 

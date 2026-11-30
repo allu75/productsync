@@ -8,7 +8,7 @@ Rapporten organiseres efter problemformuleringens argument, ikke efter den rækk
 2. Hvordan beskyttes eksisterende produktdata?
 3. Hvordan understøttes brugeren i at identificere og håndtere konflikter?
 
-Rapporten må ved individuelt projekt højst fylde 30 normalsider. Forside, indholdsfortegnelse, litteraturliste og bilag tæller ikke med. Den officielle definition af en normalside skal fortsat afklares. Procenterne nedenfor er en relativ prioritering af rapportens brødtekst, ikke faste krav.
+Rapporten må ved individuelt projekt højst fylde 30 normalsider à 2.400 anslag inklusive mellemrum, i alt 72.000 anslag. Forside, indholdsfortegnelse, litteraturliste og bilag tæller ikke med. Procenterne nedenfor er en relativ prioritering af rapportens brødtekst, ikke faste krav.
 
 ## Samlerækkefølge i den endelige skabelon
 

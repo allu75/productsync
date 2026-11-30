@@ -1678,3 +1678,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Den eneste markante overlapning var den tilsigtede ordrette problemformulering i indledningen og konklusionen; den er bevaret for at gøre det direkte svar efterprøvbart.
 - Kontrollen skal gentages efter samling i rapportskabelonen, fordi overgange, figurer og eventuelle flytninger kan skabe nye gentagelser.
 
+# 2026-12-01 — PDF'ens fulde formkrav og tegnloft indarbejdet
+
+- Alle seks sider i PDF-versionen af projektbeskrivelsen er visuelt kontrolleret; den indeholder krav, som ikke fremgik af det tidligere Word-udtræk.
+- En normalside er fastlagt til 2.400 anslag inklusive mellemrum, hvilket giver et maksimum på 72.000 anslag for et individuelt projekt.
+- Det foreløbige Markdown-estimat for resumé, abstract og kapitel 1–10 er cirka 119.271 anslag eller 49,7 normalsider; rapporten kræver derfor en væsentlig redaktionel forkortelse.
+- Titelbladets obligatoriske felter, rapportens minimumsafsnit og formulerings- og staveevnens omtrentlige vægt på 10 procent er føjet til afleveringskontrollen.
+

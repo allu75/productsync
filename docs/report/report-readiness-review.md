@@ -37,12 +37,13 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 - [ ] Indsæt titelblad efter uddannelsens skabelon med udgangspunkt i den samlede [titelblads- og afleveringskontrol](title-page-and-submission-data.md).
 - [ ] Indsæt navn, studienummer, endelig projekttitel og offentlig produkt-URL; uddannelse, hold, vejleder og frist er registreret.
 - [x] Maksimum er 30 normalsider ved individuelt projekt; forside, indholdsfortegnelse, litteraturliste og bilag tæller ikke med.
-- [ ] Afklar uddannelsens præcise definition af en normalside og kontrollér omfanget i den endelige skabelon.
+- [x] Bekræft definitionen af en normalside som 2.400 anslag inklusive mellemrum og maksimum som 72.000 anslag for ét individuelt projekt.
+- [ ] Forkort rapporten fra det foreløbige estimat på cirka 119.271 anslag til højst 72.000 anslag og kontrollér det endelige antal i rapportskabelonen.
 - [x] Opret et konservativt [arbejdsbudget på 29 sider](page-budget.md), inklusive resumé, abstract, figurer og tabeller, indtil optællingsreglen er bekræftet.
 - [ ] Indsæt en tydelig URL til den online tilgængelige prototype på forsiden.
 - [ ] Kontrollér afleveringsdatoen 11. december 2026 og eksamensdatoen i WISEflow; projektbeskrivelsens eksamensår er kronologisk modstridende.
 - [x] Kontrollér, at det [danske resumé og engelske abstract](00-resume-og-abstract.md) dækker problem, metode, resultater, konklusion og begrænsninger uden ny evidens.
-- [ ] Tilpas længde og placering af resumé og abstract, når IBA's skabelon- og normalsidekrav er afklaret.
+- [ ] Tilpas længde og placering af resumé og abstract efter IBA's skabelonkrav og rapportens samlede tegnbudget.
 - [ ] Generér indholdsfortegnelse, figurfortegnelse og bilagsoversigt i den endelige rapportskabelon.
 
 Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstande og resultater. Bilag A–H anvendes til uddybning og sporbar dokumentation og bærer ikke rapportens argumentation alene.
@@ -96,7 +97,7 @@ Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstand
 Følgende kan kun lukkes med ekstern evidens og må ellers forblive tydelige begrænsninger:
 
 - den korrekte eksamensdato og eventuelle ændringer i WISEflow,
-- definitionen af en normalside samt titelblads- og typografikrav fra IBA's Canvas-vejledning,
+- titelblads-, resumé-, abstract- og typografikrav fra IBA's Canvas-vejledning,
 - den endelige offentlige URL til ProductSync,
 - validering af referencevirksomhedens konkrete arbejdsgang og rollefordeling,
 - leverandørens valuta-, moms- og rabatgrundlag,
