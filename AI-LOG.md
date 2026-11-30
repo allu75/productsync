@@ -1721,3 +1721,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Begge PNG-filer er visuelt kontrolleret for læsbarhed og beskæring; de indeholder ingen e-mailadresse, browseradresse, proceslinje eller lokale filstier.
 - Figur 8.2's billedtekst er præciseret til det faktisk viste feltforslag, mens figur 8.3 tydeligt viser delvis status og et genforsøg med kun den tidligere ikke-gennemførte handling. Figur 8.1 er fortsat åben.
 
+# 2026-12-01 — Tvetydigt match optaget til rapporten
+
+- Rapporttilstanden i browsertesten viser nu et konstrueret modstridende EAN-/SKU-resultat med to mulige destinationer uden at ændre den almindelige testadfærd.
+- Optagelsen bestod sammen med de øvrige to rapportscenarier og blev gentaget ved 1.800 pixels browserbredde, så hele medarbejderens valgkolonne kom med.
+- Figur 8.1 er visuelt kontrolleret: matchstatus, begge cases, konsekvenstekster og sikkerhedsnote er læsbare, og billedet indeholder ingen konto, URL, proceslinje eller lokal filsti.
+

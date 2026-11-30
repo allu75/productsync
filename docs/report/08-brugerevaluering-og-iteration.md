@@ -22,7 +22,7 @@ Kandidaterne blev derfor vist lokalt ved valget med markeringerne **EAN peger he
 
 Figur 8.1 viser det ændrede beslutningspunkt.
 
-*[Indsæt figur 8.1 her: ProductSync forklarer et tvetydigt EAN-/SKU-match og kræver et aktivt valg frem for at vælge destination automatisk. Kilde: Eget skærmbillede fra den lokale MVP.]*
+*[Indsæt figur 8.1 her: ProductSync viser et tvetydigt EAN-/SKU-match med to mulige destinationer og kræver et aktivt valg frem for at vælge automatisk. Kilde: Eget skærmbillede fra den lokale MVP med konstruerede testdata.]*
 
 ## 8.4 Feltvalg og ændringsplan
 

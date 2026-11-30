@@ -21,7 +21,7 @@ De eksisterende arbejdsbilleder bør ikke indsættes direkte. Flere af dem indeh
 - rullemenuens relevante handlinger og deres konsekvens,
 - gerne det ikke-matchede produkt i samme udsnit, hvis teksten fortsat er læsbar.
 
-**Billedtekst:** *Figur 8.1. ProductSync forklarer et tvetydigt EAN-/SKU-match og kræver et aktivt valg frem for at vælge destination automatisk. Kilde: Eget skærmbillede fra den lokale MVP.*
+**Billedtekst:** *Figur 8.1. ProductSync viser et tvetydigt EAN-/SKU-match med to mulige destinationer og kræver et aktivt valg frem for at vælge automatisk. Kilde: Eget skærmbillede fra den lokale MVP med konstruerede testdata.*
 
 **Faglig pointe:** Figuren understøtter fundet om, at ordet »tvetydigt« ikke var tilstrækkeligt, før kandidater og konsekvenser blev forklaret ved beslutningspunktet.
 
@@ -84,7 +84,5 @@ Browsertesten kan valgfrit optage den skrivefri ændringsplan og det forberedte 
 $env:REPORT_SCREENSHOTS='1'; npm.cmd run test:e2e -- --grep 'prepares and explicitly starts|previews a CSV'; Remove-Item Env:REPORT_SCREENSHOTS
 ```
 
-Kommandoen opretter `figur-8-2-skrivefri-aendringsplan.png` og `figur-8-3-selektivt-genforsoeg.png` i figurmappen. Testen bruger simulerede API-svar og udfører ingen PrestaShop-skrivning.
-
-Figur 8.1 skal fortsat optages fra den særlige brugertesttilstand, fordi den almindelige browsertest ikke viser et ægte tvetydigt EAN-/SKU-match. Et sikkert match eller et manglende match må ikke anvendes som erstatning for denne evidens.
+Kommandoen opretter `figur-8-1-tvetydigt-match.png`, `figur-8-2-skrivefri-aendringsplan.png` og `figur-8-3-selektivt-genforsoeg.png` i figurmappen. Ved rapportoptagelse udvider testen den anonyme importcase med et ægte modstridende EAN-/SKU-resultat. Testen bruger simulerede API-svar og udfører ingen PrestaShop-skrivning.
 

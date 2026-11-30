@@ -333,6 +333,9 @@ test('prepares and explicitly starts an approved synchronization', async ({
 });
 
 test('previews a CSV file without importing it', async ({ page }) => {
+  if (captureReportScreenshots) {
+    await page.setViewportSize({ width: 1800, height: 1200 });
+  }
   await page.route('**/api/auth/session', async (route) => {
     await route.fulfill({
       status: 200,
@@ -428,7 +431,9 @@ test('previews a CSV file without importing it', async ({ page }) => {
                   variants: [
                     {
                       sourceRecordIndex: 0,
-                      supplierSku: 'ITEM-10-BLUE',
+                      supplierSku: captureReportScreenshots
+                        ? 'DEMO-19'
+                        : 'ITEM-10-BLUE',
                       ean: '5701234567898',
                       name: 'Protective gear, blue',
                       attributes: [
@@ -494,28 +499,47 @@ test('previews a CSV file without importing it', async ({ page }) => {
                 candidateKey: 'group:FAMILY-10',
                 sourceVariantIndex: 0,
                 sourceRecordIndex: 0,
-                status: 'safe-ean',
-                reason: 'EAN_UNIQUE',
-                destination: {
-                  productId: 20,
-                  variantId: 31,
-                  ean: '5701234567898',
-                  sku: 'ITEM-10-BLUE',
-                  productName: 'Protective gear',
-                  variantLabel: 'Farve: Blue, Størrelse: M',
-                  active: false,
-                },
-                candidates: [
-                  {
-                    productId: 20,
-                    variantId: 31,
-                    ean: '5701234567898',
-                    sku: 'ITEM-10-BLUE',
-                  },
-                ],
+                status: captureReportScreenshots ? 'ambiguous' : 'safe-ean',
+                reason: captureReportScreenshots
+                  ? 'IDENTIFIERS_DISAGREE'
+                  : 'EAN_UNIQUE',
+                destination: captureReportScreenshots
+                  ? null
+                  : {
+                      productId: 20,
+                      variantId: 31,
+                      ean: '5701234567898',
+                      sku: 'ITEM-10-BLUE',
+                      productName: 'Protective gear',
+                      variantLabel: 'Farve: Blue, Størrelse: M',
+                      active: false,
+                    },
+                candidates: captureReportScreenshots
+                  ? [
+                      {
+                        productId: 20,
+                        variantId: 31,
+                        ean: '5701234567898',
+                        sku: 'ITEM-10-BLUE',
+                      },
+                      {
+                        productId: 19,
+                        variantId: null,
+                        ean: null,
+                        sku: 'DEMO-19',
+                      },
+                    ]
+                  : [
+                      {
+                        productId: 20,
+                        variantId: 31,
+                        ean: '5701234567898',
+                        sku: 'ITEM-10-BLUE',
+                      },
+                    ],
                 normalizedIdentifiers: {
                   ean: '5701234567898',
-                  sku: 'ITEM-10-BLUE',
+                  sku: captureReportScreenshots ? 'DEMO-19' : 'ITEM-10-BLUE',
                   eanValidation: 'valid',
                 },
               },
@@ -958,7 +982,13 @@ test('previews a CSV file without importing it', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Sammenligning med PrestaShop' }),
   ).toBeVisible();
-  await expect(page.getByText('Sikkert match via EAN')).toBeVisible();
+  await expect(
+    page.getByText(
+      captureReportScreenshots
+        ? 'Kræver manuel vurdering'
+        : 'Sikkert match via EAN',
+    ),
+  ).toBeVisible();
   await expect(page.getByText('Intet match')).toBeVisible();
   await expect(page.getByText('Ingen automatisk destination')).toBeVisible();
   await expect(
@@ -967,15 +997,31 @@ test('previews a CSV file without importing it', async ({ page }) => {
     ),
   ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Alle 2' })).toBeVisible();
+  if (captureReportScreenshots) {
+    await page.locator('section.matching-preview-card').screenshot({
+      path: 'docs/report/figures/figur-8-1-tvetydigt-match.png',
+    });
+    await page
+      .getByLabel('Handling for Protective gear, blue')
+      .selectOption('destination:20:31');
+  }
   await page
     .getByLabel('Handling for Protective gear, red')
     .selectOption('destination:20:31');
   await expect(
-    page.getByText('0 gemte og 1 ikke-gemt matchvalg i denne forhåndsvisning.'),
+    page.getByText(
+      captureReportScreenshots
+        ? '0 gemte og 2 ikke-gemte matchvalg i denne forhåndsvisning.'
+        : '0 gemte og 1 ikke-gemt matchvalg i denne forhåndsvisning.',
+    ),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Gem matchvalg' }).click();
   await expect(
-    page.getByText('1 gemt og 0 ikke-gemte matchvalg i denne forhåndsvisning.'),
+    page.getByText(
+      captureReportScreenshots
+        ? '2 gemte og 0 ikke-gemte matchvalg i denne forhåndsvisning.'
+        : '1 gemt og 0 ikke-gemte matchvalg i denne forhåndsvisning.',
+    ),
   ).toBeVisible();
   expect(savedMatchDecisionRequest).toMatchObject({
     command: {
