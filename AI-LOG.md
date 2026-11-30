@@ -1691,3 +1691,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - De tre kapitler ligger nu under deres samlede arbejdsbudget på 16.800 anslag og giver cirka 2.300 anslag i reserve til den endelige samling.
 - Det samlede manuskriptestimat er reduceret fra cirka 119.271 til 103.497 anslag; de resterende kapitler kræver fortsat cirka 33.900 anslags reduktion for at nå arbejdsbudgettet på 69.600.
 
+# 2026-12-01 — Kapitel 4–6 forkortet til tegnbudgettet
+
+- Dataanalyse, arkitektur og implementeringsflow er redigeret fra cirka 41.286 til 21.564 anslag inklusive mellemrum.
+- Referencekatalogets nøgletal, match- og feltregler, sikkerhedsargumenter, eksterne kildehenvisninger samt figurplaceringer er bevaret.
+- Det samlede manuskriptestimat er reduceret til cirka 83.775 anslag; kapitel 7–10 og resumé/abstract skal fortsat reduceres med cirka 14.175 anslag for at nå arbejdsbudgettet på 69.600.
+
