@@ -1703,3 +1703,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Det samlede Markdown-estimat er reduceret fra cirka 119.271 til 60.238 anslag inklusive mellemrum, svarende til cirka 25,1 normalsider.
 - Estimatet ligger 11.762 anslag under det officielle maksimum og 9.362 under arbejdsbudgettet; den endelige optælling skal fortsat foretages efter samling og figurplacering i rapportskabelonen.
 
+# 2026-12-01 — Rapportdiagrammer leveret som SVG
+
+- De tre argumentbærende diagrammer om systemkontekst, dataflow og kørselslivscyklus er oprettet som selvstændige SVG-filer uden nye projektafhængigheder.
+- SVG-filerne har dansk tekst, fælles grøn farveskala, alternativ beskrivelse og ingen lokale porte eller persondata; Mermaid-kilderne bevares som redigerbart grundlag.
+- Browsermiljøets sikkerhedspolitik tillod ikke visning af lokale SVG-filer, så den visuelle kontrol ved rapportens faktiske sidebredde og i den endelige PDF forbliver åben og er ikke markeret som gennemført.
+

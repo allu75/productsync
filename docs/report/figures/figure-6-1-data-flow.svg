@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Data- og beslutningsflow fra fil til godkendt plan</title>
+  <desc id="desc">Ni skrivefri trin fører CSV eller XML gennem parsing, mapping, normalisering, match, konflikter og brugerbeslutninger til en godkendt ændringsplan.</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#174b3a"/></marker><style>.box{fill:#e7f3ed;stroke:#174b3a;stroke-width:2}.source{fill:#fbf4df;stroke:#9b7720;stroke-width:2}.t{font:700 18px Arial,sans-serif;fill:#123b2e}.s{font:15px Arial,sans-serif;fill:#294d42}.line{stroke:#174b3a;stroke-width:2.5;fill:none;marker-end:url(#a)}</style></defs>
+  <rect width="1200" height="720" fill="#fff"/><text class="t" x="600" y="42" text-anchor="middle">Skrivefrit data- og beslutningsflow</text>
+  <rect class="source" x="55" y="85" width="230" height="85" rx="12"/><text class="t" x="170" y="137" text-anchor="middle">1 · Lokal CSV/XML</text>
+  <rect class="box" x="365" y="85" width="230" height="85" rx="12"/><text class="t" x="480" y="125" text-anchor="middle">2 · Parse og valider</text><text class="s" x="480" y="150" text-anchor="middle">struktur før betydning</text>
+  <rect class="box" x="675" y="85" width="230" height="85" rx="12"/><text class="t" x="790" y="125" text-anchor="middle">3 · Mapping</text><text class="s" x="790" y="150" text-anchor="middle">og transformation</text>
+  <rect class="box" x="915" y="250" width="230" height="95" rx="12"/><text class="t" x="1030" y="287" text-anchor="middle">4 · Normaliser</text><text class="s" x="1030" y="313" text-anchor="middle">produktmodel med proveniens</text>
+  <rect class="box" x="675" y="425" width="230" height="95" rx="12"/><text class="t" x="790" y="462" text-anchor="middle">5 · Match</text><text class="s" x="790" y="488" text-anchor="middle">aktuelt PrestaShop-snapshot</text>
+  <rect class="box" x="365" y="425" width="230" height="95" rx="12"/><text class="t" x="480" y="462" text-anchor="middle">6 · Gem matchvalg</text><text class="s" x="480" y="488" text-anchor="middle">append-only</text>
+  <rect class="box" x="55" y="425" width="230" height="95" rx="12"/><text class="t" x="170" y="462" text-anchor="middle">7 · Sammenlign felter</text><text class="s" x="170" y="488" text-anchor="middle">anvend feltpolitik</text>
+  <rect class="box" x="210" y="585" width="230" height="85" rx="12"/><text class="t" x="325" y="622" text-anchor="middle">8 · Gem feltvalg</text><text class="s" x="325" y="647" text-anchor="middle">append-only</text>
+  <rect class="box" x="520" y="585" width="275" height="85" rx="12"/><text class="t" x="657" y="622" text-anchor="middle">9 · Genopbyg ændringsplan</text><text class="s" x="657" y="647" text-anchor="middle">kontrollér indholdsfingeraftryk</text>
+  <rect class="box" x="875" y="585" width="270" height="85" rx="12"/><text class="t" x="1010" y="622" text-anchor="middle">Godkendt plan</text><text class="s" x="1010" y="647" text-anchor="middle">stadig ingen PrestaShop-skrivning</text>
+  <path class="line" d="M285 127 H365"/><path class="line" d="M595 127 H675"/><path class="line" d="M905 127 C1020 127 1030 180 1030 250"/><path class="line" d="M1030 345 C1030 400 950 472 905 472"/><path class="line" d="M675 472 H595"/><path class="line" d="M365 472 H285"/><path class="line" d="M170 520 C170 565 250 627 210 627"/><path class="line" d="M440 627 H520"/><path class="line" d="M795 627 H875"/>
+</svg>

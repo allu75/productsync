@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Livscyklus for plan, kørsel og selektivt genforsøg</title>
+  <desc id="desc">En skrivefri plan godkendes, forberedes og startes i separate trin. En kørsel kan gennemføres, fejle delvist eller fejle. Kun fejl og blokeringer kopieres til et nyt genforsøg.</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#174b3a"/></marker><style>.box{fill:#e7f3ed;stroke:#174b3a;stroke-width:2}.result{fill:#fff;stroke:#174b3a;stroke-width:2}.warn{fill:#fbf4df;stroke:#9b7720;stroke-width:2}.bad{fill:#fbe9e7;stroke:#aa3c32;stroke-width:2}.t{font:700 18px Arial,sans-serif;fill:#123b2e}.s{font:14px Arial,sans-serif;fill:#294d42}.line{stroke:#174b3a;stroke-width:2.5;fill:none;marker-end:url(#a)}</style></defs>
+  <rect width="1200" height="700" fill="#fff"/><text class="t" x="600" y="42" text-anchor="middle">Plan, kørsel og selektivt genforsøg</text>
+  <rect class="box" x="45" y="105" width="205" height="85" rx="12"/><text class="t" x="147" y="157" text-anchor="middle">Skrivefri plan</text>
+  <rect class="box" x="330" y="105" width="205" height="85" rx="12"/><text class="t" x="432" y="157" text-anchor="middle">Godkendt plan</text>
+  <rect class="box" x="615" y="105" width="205" height="85" rx="12"/><text class="t" x="717" y="145" text-anchor="middle">Forberedt kørsel</text><text class="s" x="717" y="169" text-anchor="middle">ingen skrivning endnu</text>
+  <rect class="box" x="900" y="105" width="205" height="85" rx="12"/><text class="t" x="1002" y="157" text-anchor="middle">Kører</text>
+  <path class="line" d="M250 147 H330"/><text class="s" x="290" y="130" text-anchor="middle">godkend</text><path class="line" d="M535 147 H615"/><text class="s" x="575" y="130" text-anchor="middle">forbered</text><path class="line" d="M820 147 H900"/><text class="s" x="860" y="130" text-anchor="middle">start særskilt</text>
+  <rect class="result" x="840" y="310" width="250" height="85" rx="12"/><text class="t" x="965" y="362" text-anchor="middle">Gennemført</text>
+  <rect class="warn" x="475" y="310" width="250" height="85" rx="12"/><text class="t" x="600" y="350" text-anchor="middle">Delvist gennemført</text><text class="s" x="600" y="374" text-anchor="middle">mindst én succes og én fejl</text>
+  <rect class="bad" x="110" y="310" width="250" height="85" rx="12"/><text class="t" x="235" y="362" text-anchor="middle">Fejlet</text>
+  <path class="line" d="M1002 190 C1002 245 965 260 965 310"/><path class="line" d="M970 190 C900 255 680 255 640 310"/><path class="line" d="M935 190 C800 250 270 245 235 310"/>
+  <rect class="box" x="350" y="535" width="500" height="100" rx="12"/><text class="t" x="600" y="575" text-anchor="middle">Nyt genforsøg forberedt</text><text class="s" x="600" y="602" text-anchor="middle">kun tidligere fejlede eller blokerede handlinger · succeser kopieres ikke</text>
+  <path class="line" d="M235 395 C235 485 410 500 485 535"/><path class="line" d="M600 395 V535"/><path class="line" d="M850 585 C1115 585 1150 250 1060 190"/><text class="s" x="1050" y="560" text-anchor="middle">ny særskilt startbekræftelse</text>
+</svg>
