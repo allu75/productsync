@@ -60,6 +60,7 @@ Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstand
 
 - Arbejdsgrundlag: [figurgrundlag med diagrammer, billedtekster og placering](figure-plan.md).
 - [x] Udskil de tre diagrammer som selvstændige [Mermaid-figurkildefiler](figures/README.md).
+- [x] Indsæt brødteksthenvisninger, placeringsmarkører og foreløbige billedtekster i kapitel 5 og 6.
 - Arbejdsgrundlag: [plan for tre argumentbærende og anonymiserede skærmbilleder](screenshot-plan.md).
 - [ ] Indsæt et forenklet systemkontekstdiagram i arkitekturkapitlet.
 - [ ] Indsæt ét dataflow fra rå fil til godkendt plan.

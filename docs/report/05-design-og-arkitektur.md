@@ -18,6 +18,10 @@ ProductSync har sin egen MySQL-database til brugere, sessionshashes, leverandør
 
 PrestaShop-nøgler opbevares på serversiden og opdeles efter læse- og skrivebehov. Adapteroperationerne anvender mindst mulige rettigheder og en fælles requestgrænse med timeout og klassificerede HTTP- og netværksfejl. Ukendte interne fejl oversættes til en generisk offentlig fejl, så credentials, URL'er eller tekniske detaljer ikke kopieres til klienten eller auditsporet.
 
+Figur 5.1 viser, at browseren og leverandørfilen befinder sig uden for den autoritative servergrænse, mens ProductSync kun tilgår kataloget gennem PrestaShops Webservice.
+
+*[Indsæt figur 5.1 her: ProductSyncs systemkontekst og centrale tillidsgrænser i det lokale MVP-miljø. Kilde: Egen tilvirkning.]*
+
 ## 5.3 Modulær monolit og adaptergrænse
 
 Den modulære monolit samler idriftsættelse og transaktionel persistens i én serverapplikation, men opdeler koden i moduler for import, match, konflikter, planlægning, synkronisering, adgang, persistens og PrestaShop-adaptere. Domænelogikken modtager neutrale kontrakter og er ikke afhængig af PrestaShops rå XML- eller JSON-format. Adapterne oversætter eksterne data til disse kontrakter og udfører de få tilladte operationer.

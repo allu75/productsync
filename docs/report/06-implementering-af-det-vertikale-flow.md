@@ -8,6 +8,10 @@ Opdelingen afspejler systemets tilstande og ikke kun en visuel trinindikator. I 
 
 Kapitlet gennemgår de vigtigste forbindelser mellem brugerflade, API, domænelogik, database og PrestaShop-adapter. Formålet er ikke at beskrive alle kildefiler, men at vise hvordan arkitekturens sikkerhedsregler realiseres i ét anvendeligt forløb.
 
+Som vist i figur 6.1 bliver rå felter ikke direkte til skrivekommandoer; de passerer validering, normalisering, match, feltpolitik og to personlige beslutningslag, før en plan kan godkendes.
+
+*[Indsæt figur 6.1 her: Data- og beslutningsflow fra rå leverandørfil til indholdsbundet, godkendt ændringsplan. De grønne trin er skrivefri i forhold til PrestaShop. Kilde: Egen tilvirkning.]*
+
 ## 6.2 Fase 1: valg og kontrol af fil
 
 Brugeren starter med aktivt at vælge en lokal CSV- eller XML-fil. Klienten sender filens indhold og de nødvendige formatindstillinger til importforhåndsvisningen. CSV kræver et eksplicit valg mellem komma og semikolon. XML kræver en sti til det gentagne postelement, eksempelvis `data.product`. Fortolkningen er dermed synlig og reproducerbar frem for baseret på skjult automatisk gæt.
@@ -71,6 +75,10 @@ Brugerfladen viser resultatet som handlingstal og forståelig status frem for ku
 En delvist gennemført eller fejlet kørsel kan tilbyde **Forbered sikkert genforsøg**. Første trin opretter en ny, sammenkædet kørsel med kun tidligere blokerede eller fejlede handlinger. Allerede registrerede succeser medtages ikke. Brugerfladen viser antallet og forklarer, at intet er startet endnu. Selve genforsøget kræver derefter den samme særskilte startbekræftelse som andre kørsler.
 
 Ved genoptagelse kontrollerer executoren den eksterne tilstand. Hvis den godkendte målværdi allerede findes i PrestaShop efter et tidligere afbrud, kan handlingen registreres som succes uden en ny skrivning. Hvis tilstanden er modstridende eller uklar, blokeres handlingen frem for at antage, at en gentagelse er sikker.
+
+Figur 6.2 tydeliggør, at godkendelse, forberedelse og start er separate overgange, og at et genforsøg oprettes som en ny kørsel uden allerede registrerede succeser.
+
+*[Indsæt figur 6.2 her: Forenklet livscyklus for godkendt plan, synkroniseringskørsel og selektivt genforsøg. Kilde: Egen tilvirkning.]*
 
 ## 6.8 Restriktiv oprettelse af nye produkter
 

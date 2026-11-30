@@ -1648,3 +1648,9 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Billedtekster, placeringer, brødteksthenvisninger og kildeangivelse bevares i figurplanen, mens figurmappen er det direkte eksportgrundlag.
 - SVG-eksport og visuel kontrol er fortsat åbne, fordi repositoryet ikke har en registreret Mermaid-renderer, og en uregistreret lokal generator derfor ikke er gjort til en skjult afhængighed.
 
+# 2026-11-26 — Rapportdiagrammer forankret i brødteksten
+
+- Kapitel 5 henviser nu direkte til systemkonteksten dér, hvor tillidsgrænserne forklares.
+- Kapitel 6 henviser til dataflowet ved introduktionen til det vertikale flow og til kørselslivscyklussen efter forklaringen af selektivt genforsøg.
+- Placeringsmarkører og foreløbige billedtekster gør det tydeligt, hvor de senere SVG-figurer skal indsættes i rapportskabelonen.
+
