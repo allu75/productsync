@@ -193,6 +193,9 @@ def patch_svg_images(docx_path: Path) -> None:
                 else:
                     target.writestr(item, source.read(item.filename))
     temp_path.replace(docx_path)
+    for placeholder, _ in SVG_PLACEHOLDERS.values():
+        placeholder.unlink(missing_ok=True)
+    SVG_PLACEHOLDERS.clear()
 
 
 def parse_figure_placeholder(line: str):
@@ -307,10 +310,12 @@ def configure_document(doc: Document) -> None:
     section = doc.sections[0]
     section.page_width = Cm(21)
     section.page_height = Cm(29.7)
-    section.top_margin = Cm(2.5)
-    section.bottom_margin = Cm(2.5)
-    section.left_margin = Cm(2.7)
-    section.right_margin = Cm(2.4)
+    # IBA's general writing guidelines (revised January 2020). The eventual
+    # institutional template takes precedence if it specifies other values.
+    section.top_margin = Cm(3.5)
+    section.bottom_margin = Cm(2.0)
+    section.left_margin = Cm(2.5)
+    section.right_margin = Cm(2.0)
 
     normal = doc.styles["Normal"]
     normal.font.name = "Times New Roman"

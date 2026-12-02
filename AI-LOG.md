@@ -1745,4 +1745,5 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - *IBA Retningslinjer projektskrivning DK*, revideret januar 2020, er gennemgået som et generelt supplement til eksamensbeskrivelsen og studieordningen; den konkrete eksamensbeskrivelse har fortsat forrang ved modstrid.
 - Vejledningen bekræfter Coventry University Harvard og tilføjer kontrolpunkter for layout, titelblad, indholdsfortegnelse, figurkilder, bilagsnummerering og etiske overvejelser.
 - Research Ethics Approval Form og dokumentation af samtykke til brugertesten er registreret som et åbent forhold, der skal afklares med vejleder. En eventuel manglende forhåndsgodkendelse må ikke efterkonstrueres.
+- Rapportbyggeren og det genererede Word-arbejdsudkast er tilpasset vejledningens A4-format, 1,5 linjeafstand og marginer på 3,5 cm top, 2,5 cm venstre og 2,0 cm højre/bund. Den institutionelle skabelon har fortsat forrang.
 
