@@ -1727,3 +1727,10 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Optagelsen bestod sammen med de øvrige to rapportscenarier og blev gentaget ved 1.800 pixels browserbredde, så hele medarbejderens valgkolonne kom med.
 - Figur 8.1 er visuelt kontrolleret: matchstatus, begge cases, konsekvenstekster og sikkerhedsnote er læsbare, og billedet indeholder ingen konto, URL, proceslinje eller lokal filsti.
 
+# 2026-12-02 — National og institutionel studieordning indarbejdet
+
+- Bachelorprojektets formål, 15 ECTS, eksterne censur og samlede individuelle bedømmelse er kontrolleret mod studieordningens nationale del.
+- Institutionsdelen bekræfter 30 normalsider ved individuelt projekt og præciserer, at én normalside er 2.400 tegn inklusive mellemrum og fodnoter; forside, indholdsfortegnelse, litteraturliste, kodeeksempler og bilag er undtaget.
+- Krav om institutionel forside, WISEFLOW-aflevering, fungerende prototype-URL og formulerings- og staveevnens vægt på 10 procent er føjet til afleveringskontrollen.
+- Institutionsdelen kræver tydelig markering af AI-genererede dele samt bilag med prompts og fulde AI-svar. Modsætningen mellem Coventry Harvard i projektbeskrivelsen og APA for AI i institutionsdelen er registreret som en ekstern afklaring frem for løst ved antagelse.
+

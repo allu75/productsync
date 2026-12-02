@@ -2,7 +2,7 @@
 
 ## Formål
 
-Projektbeskrivelsen fastsætter et maksimum på 30 normalsider ved individuelt projekt og definerer én normalside som 2.400 anslag inklusive mellemrum. Det giver højst 72.000 anslag. Tabellen er et redaktionelt arbejdsbudget på 69.600 anslag, så 2.400 anslag bevares som sikkerhedsmargin. Den endelige kontrol skal udføres i uddannelsens rapportskabelon.
+Studieordningen fastsætter et maksimum på 30 normalsider ved individuelt projekt og definerer én normalside som 2.400 tegn inklusive mellemrum og fodnoter. Det giver højst 72.000 tegn. Forside, indholdsfortegnelse, litteraturliste, kodeeksempler og bilag tæller ikke med. Tabellen er et redaktionelt arbejdsbudget på 69.600 tegn, så 2.400 tegn bevares som sikkerhedsmargin. Den endelige kontrol skal udføres i uddannelsens rapportskabelon.
 
 Budgettet reserverer cirka én side som sikkerhedsmargin. Figurer, tabeller, resumé og abstract skal rummes inden for budgettet, medmindre uddannelsen skriftligt bekræfter, at nogle af disse elementer er undtaget.
 

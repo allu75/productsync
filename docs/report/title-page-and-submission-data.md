@@ -15,6 +15,8 @@ Dokumentet samler de oplysninger, der skal indsættes i den endelige rapportskab
 | Afleveringsfrist | 11. december 2026 via WISEflow | Bekræft eventuelle ændringer i WISEflow |
 | Produktlink | Skal stå tydeligt på forsiden | Krav bekræftet; URL mangler |
 | Referencestandard | Coventry University Harvard | Bekræftet |
+| Institutionel forside | Skal anvendes ved aflevering i WISEFLOW | Bekræftet i institutionsdelen; selve forsiden mangler |
+| Normalside | 2.400 tegn inklusive mellemrum og fodnoter | Bekræftet i institutionsdelen |
 
 ## Skal oplyses før titelbladet kan færdiggøres
 
@@ -44,6 +46,7 @@ Titlen er et redaktionelt forslag og må først betragtes som endelig, når forf
 ## Kontrol ved samling
 
 - Brug uddannelsens officielle titelblad eller skabelon, hvis den findes i Canvas.
+- Anvend den institutionelle forside ved aflevering i WISEFLOW.
 - Placér den offentlige produkt-URL direkte på forsiden og kontrollér den fra en anden computer uden lokal udviklingsopsætning.
 - Skriv ikke `localhost` som produktlink.
 - Medtag ikke passwords, API-nøgler, testkonti eller private repositoryadresser.

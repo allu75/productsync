@@ -36,8 +36,8 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 
 - [ ] Indsæt titelblad efter uddannelsens skabelon med udgangspunkt i den samlede [titelblads- og afleveringskontrol](title-page-and-submission-data.md).
 - [ ] Indsæt navn, studienummer, endelig projekttitel og offentlig produkt-URL; uddannelse, hold, vejleder og frist er registreret.
-- [x] Maksimum er 30 normalsider ved individuelt projekt; forside, indholdsfortegnelse, litteraturliste og bilag tæller ikke med.
-- [x] Bekræft definitionen af en normalside som 2.400 anslag inklusive mellemrum og maksimum som 72.000 anslag for ét individuelt projekt.
+- [x] Maksimum er 30 normalsider ved individuelt projekt; forside, indholdsfortegnelse, litteraturliste, kodeeksempler og bilag tæller ikke med.
+- [x] Bekræft definitionen af en normalside som 2.400 tegn inklusive mellemrum og fodnoter og maksimum som 72.000 tegn for ét individuelt projekt.
 - [x] Markdown-estimatet er reduceret til cirka 60.238 anslag og ligger dermed under maksimum på 72.000 og arbejdsbudgettet på 69.600.
 - [ ] Kontrollér det officielle tegnantal efter samling, figurer og tabeller i rapportskabelonen.
 - [x] Opret et konservativt [arbejdsbudget på 29 sider](page-budget.md), inklusive resumé, abstract, figurer og tabeller, indtil optællingsreglen er bekræftet.
@@ -46,6 +46,7 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 - [x] Kontrollér, at det [danske resumé og engelske abstract](00-resume-og-abstract.md) dækker problem, metode, resultater, konklusion og begrænsninger uden ny evidens.
 - [ ] Tilpas længde og placering af resumé og abstract efter IBA's skabelonkrav og rapportens samlede tegnbudget.
 - [ ] Generér indholdsfortegnelse, figurfortegnelse og bilagsoversigt i den endelige rapportskabelon.
+- [ ] Anvend IBA's institutionelle forside ved den endelige WISEFLOW-aflevering.
 
 Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstande og resultater. Bilag A–H anvendes til uddybning og sporbar dokumentation og bærer ikke rapportens argumentation alene.
 
@@ -53,6 +54,7 @@ Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstand
 
 - Arbejdsgrundlag: [plan for kilder og henvisninger](source-and-citation-plan.md) og [foreløbig litteraturliste](reference-list-draft.md).
 - [x] Referencestandarden er fastlagt til Coventry University Harvard og indarbejdet i arbejdslisten.
+- [ ] Afklar, hvordan Coventry University Harvard kombineres med institutionsdelens særskilte krav om APA-standard for markering af AI-genereret materiale.
 - [x] Erstat interne repositoryhenvisninger i kapitelafslutninger med endelige kilde- eller bilagshenvisninger.
 - [x] Tilføj primær dokumentation for metode, sikkerhed, HTTP-semantik og relevante PrestaShop-kontrakter.
 - [x] Skeln tydeligt mellem eksterne kilder, egen analyse, projektartefakter og testresultater.
@@ -79,7 +81,7 @@ Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstand
 - [ ] Angiv afleveringscommit eller release-tag i rapporten eller på bilagsforsiden.
 - [ ] Angiv dato og miljøversioner for den afsluttende regression.
 - [ ] Kontrollér, at Bilag A–H anvender samme betegnelser i tekst, indholdsfortegnelse og filnavne.
-- [ ] Medtag kun relevante uddrag fra AI-log og beslutningslog efter uddannelsens regler.
+- [ ] Dokumentér AI-genererede dele tydeligt, og vedlæg prompts samt fulde AI-svar i det format, IBA accepterer. AI-log og beslutningslog kan supplere, men ikke erstatte, dette krav.
 - [x] Gennemfør en foreløbig [credential- og persondatakontrol](privacy-and-credential-audit.md) af rapportens Markdown-materiale.
 - [ ] Gentag credential- og persondatakontrollen på den endelige PDF, billeder, bilag og kodeleverance.
 
@@ -99,6 +101,7 @@ Følgende kan kun lukkes med ekstern evidens og må ellers forblive tydelige beg
 
 - den korrekte eksamensdato og eventuelle ændringer i WISEflow,
 - titelblads-, resumé-, abstract- og typografikrav fra IBA's Canvas-vejledning,
+- formatet for AI-markering, AI-henvisninger og bilaget med prompts og fulde svar,
 - den endelige offentlige URL til ProductSync,
 - validering af referencevirksomhedens konkrete arbejdsgang og rollefordeling,
 - leverandørens valuta-, moms- og rabatgrundlag,
@@ -113,7 +116,7 @@ Disse punkter må ikke udfyldes med antagelser for at gøre rapporten tilsynelad
 
 De resterende afhængigheder er samlet i den [prioriterede liste over afleveringsblokeringer](submission-blockers.md).
 
-1. Afklar normalsidebegrebet, eksamensdatoen, titelbladskravene og den endelige offentlige produkt-URL.
+1. Afklar eksamensdatoen, titelbladskravene, AI-dokumentationen og den endelige offentlige produkt-URL. Normalsidebegrebet er nu bekræftet i institutionsdelen.
 2. Flyt kapitlerne ind i rapportskabelonen uden at ændre argumentets rækkefølge.
 3. Indsæt kildehenvisninger, figurer og bilag.
 4. Bind al teknisk evidens til én afleveringscommit eller release.
