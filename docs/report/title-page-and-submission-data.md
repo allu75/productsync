@@ -17,6 +17,7 @@ Dokumentet samler de oplysninger, der skal indsættes i den endelige rapportskab
 | Referencestandard | Coventry University Harvard | Bekræftet |
 | Institutionel forside | Skal anvendes ved aflevering i WISEFLOW | Bekræftet i institutionsdelen; selve forsiden mangler |
 | Normalside | 2.400 tegn inklusive mellemrum og fodnoter | Bekræftet i institutionsdelen |
+| Generelt layout | A4; 1,5 linjeafstand; marginer 3,5 cm top, 2,5 cm venstre og 2,0 cm højre/bund | Gælder, medmindre institutionel skabelon eller eksamensbeskrivelse siger andet |
 
 ## Skal oplyses før titelbladet kan færdiggøres
 
@@ -52,5 +53,6 @@ Titlen er et redaktionelt forslag og må først betragtes som endelig, når forf
 - Medtag ikke passwords, API-nøgler, testkonti eller private repositoryadresser.
 - Kontrollér, at projekttitel, forfatternavn og studienummer er ens i filnavn, titelblad og WISEflow.
 - Angiv rapportens endelige antal tegn på titelbladet som krævet i projektbeskrivelsen.
+- Nummerér alle sider, og kontrollér at titelbladets oplysninger følger den institutionelle skabelon, hvis den afviger fra den generelle skrivevejledning.
 - Kontrollér afleveringsfristen i WISEflow umiddelbart før aflevering.
 - Bevar eksamensdatoen som uafklaret, indtil den kronologiske modstrid i projektbeskrivelsen er afklaret.

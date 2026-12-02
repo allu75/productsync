@@ -12,8 +12,9 @@ Listen skelner mellem oplysninger, der faktisk forhindrer en færdig aflevering,
 | 4 | Offentlig URL til ProductSync | Projektets deployment | Udgiv løsningen og kontrollér URL'en fra en anden computer uden lokal opsætning. |
 | 5 | Korrekt eksamensdato og år | WISEflow, studieadministrationen eller vejleder | Afklar modstriden mellem projektperioden i 2026 og den angivne eksamen i januar 2026. |
 | 6 | Endelig afleveringsversion | Repository og afleveringsmiljø | Vælg sidste commit, kør den afsluttende regression og udfyld versionsposten. |
-| 7 | AI-dokumentation og referencestandard | Vejleder eller studieadministration | Afklar kombinationen af Coventry Harvard og APA for AI samt det accepterede format for alle prompts og fulde AI-svar. |
-| 8 | Samlet PDF og bilag | Endelig rapportskabelon | Generér indholdsfortegnelse, indsæt figurer, kontrollér omfang og gennemfør visuel PDF-kontrol. |
+| 7 | AI-dokumentation | Vejleder eller studieadministration | Afklar det accepterede afleveringsformat for alle prompts og fulde AI-svar. Coventry University Harvard gælder som referencestandard for prøven. |
+| 8 | Forskningsetik for brugertesten | Projektets forfatter og vejleder | Find den eventuelle godkendte Research Ethics Approval Form og samtykkedokumentation. Hvis forhåndsgodkendelse mangler, skal håndteringen afklares med vejleder og beskrives åbent. |
+| 9 | Samlet PDF og bilag | Endelig rapportskabelon | Anvend de generelle layoutregler, medmindre den institutionelle skabelon siger andet; generér indholdsfortegnelse, indsæt figurer, kontrollér omfang og gennemfør visuel PDF-kontrol. |
 
 ## Bør løses, men kan beskrives som begrænsninger
 
@@ -34,6 +35,8 @@ Disse forhold begrænser overførbarhed og fremtidig skriveadgang, men prototype
 - Forside, indholdsfortegnelse, litteraturliste, kodeeksempler og bilag tæller ikke med.
 - Produktets offentlige URL skal stå på forsiden.
 - Referencestandarden er Coventry University Harvard.
+- Den konkrete eksamensbeskrivelses krav om Coventry University Harvard anvendes også ved dokumentation af AI-anvendelsen; APA anvendes ikke som en parallel referencestandard i rapporten.
+- IBA's generelle skrivevejledning fra januar 2020 er gennemgået. Den supplerer med layout-, struktur-, figur-, bilags- og etikregler, men tilsidesætter ikke eksamensbeskrivelsen.
 - Bachelorprojektet er 15 ECTS, har ekstern censur og bedømmes samlet på produkt, rapport, præsentation og individuel eksamination.
 - Rapport og produkt afleveres i WISEFLOW med institutionel forside.
 - Rapportens ti kapitler, resumé, abstract, kildeplan, bilagsplan og arbejdsbudget foreligger.

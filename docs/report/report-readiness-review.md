@@ -46,6 +46,8 @@ Kapitlerne følger problemformuleringens argument og skelner gennemgående melle
 - [x] Kontrollér, at det [danske resumé og engelske abstract](00-resume-og-abstract.md) dækker problem, metode, resultater, konklusion og begrænsninger uden ny evidens.
 - [ ] Tilpas længde og placering af resumé og abstract efter IBA's skabelonkrav og rapportens samlede tegnbudget.
 - [ ] Generér indholdsfortegnelse, figurfortegnelse og bilagsoversigt i den endelige rapportskabelon.
+- [ ] Kontrollér, at indholdsfortegnelsens overskrifter og sidetal er identiske med rapporten, og at alle sider er sidenummereret.
+- [ ] Anvend A4, 1,5 linjeafstand, 3,5 cm topmargin, 2,5 cm venstremargin og 2,0 cm højre- og bundmargin, medmindre den institutionelle skabelon angiver andet.
 - [ ] Anvend IBA's institutionelle forside ved den endelige WISEFLOW-aflevering.
 
 Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstande og resultater. Bilag A–H anvendes til uddybning og sporbar dokumentation og bærer ikke rapportens argumentation alene.
@@ -54,7 +56,7 @@ Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstand
 
 - Arbejdsgrundlag: [plan for kilder og henvisninger](source-and-citation-plan.md) og [foreløbig litteraturliste](reference-list-draft.md).
 - [x] Referencestandarden er fastlagt til Coventry University Harvard og indarbejdet i arbejdslisten.
-- [ ] Afklar, hvordan Coventry University Harvard kombineres med institutionsdelens særskilte krav om APA-standard for markering af AI-genereret materiale.
+- [x] Anvend Coventry University Harvard konsekvent som den konkrete eksamensbeskrivelses gældende referencestandard, også ved dokumentation af AI-anvendelsen.
 - [x] Erstat interne repositoryhenvisninger i kapitelafslutninger med endelige kilde- eller bilagshenvisninger.
 - [x] Tilføj primær dokumentation for metode, sikkerhed, HTTP-semantik og relevante PrestaShop-kontrakter.
 - [x] Skeln tydeligt mellem eksterne kilder, egen analyse, projektartefakter og testresultater.
@@ -84,6 +86,7 @@ Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstand
 - [ ] Dokumentér AI-genererede dele tydeligt, og vedlæg prompts samt fulde AI-svar i det format, IBA accepterer. AI-log og beslutningslog kan supplere, men ikke erstatte, dette krav.
 - [x] Gennemfør en foreløbig [credential- og persondatakontrol](privacy-and-credential-audit.md) af rapportens Markdown-materiale.
 - [ ] Gentag credential- og persondatakontrollen på den endelige PDF, billeder, bilag og kodeleverance.
+- [ ] Dokumentér brugertestens samtykke, anonymisering og databehandling, og afklar status for IBA's Research Ethics Approval Form med vejleder. Efterkonstruér ikke en forhåndsgodkendelse.
 
 ### Sproglig og argumentativ slutkontrol
 
@@ -100,8 +103,9 @@ Bilagskontrollen viser, at kapiteludkastene selv indeholder de centrale påstand
 Følgende kan kun lukkes med ekstern evidens og må ellers forblive tydelige begrænsninger:
 
 - den korrekte eksamensdato og eventuelle ændringer i WISEflow,
-- titelblads-, resumé-, abstract- og typografikrav fra IBA's Canvas-vejledning,
-- formatet for AI-markering, AI-henvisninger og bilaget med prompts og fulde svar,
+- titelblads-, resumé- og abstractkrav fra IBA's Canvas-vejledning; de generelle typografikrav er fundet, men den institutionelle skabelon har forrang,
+- status for etisk forhåndsgodkendelse og samtykkedokumentation til brugertesten,
+- formatet for AI-markering og bilaget med prompts og fulde svar,
 - den endelige offentlige URL til ProductSync,
 - validering af referencevirksomhedens konkrete arbejdsgang og rollefordeling,
 - leverandørens valuta-, moms- og rabatgrundlag,
@@ -116,7 +120,7 @@ Disse punkter må ikke udfyldes med antagelser for at gøre rapporten tilsynelad
 
 De resterende afhængigheder er samlet i den [prioriterede liste over afleveringsblokeringer](submission-blockers.md).
 
-1. Afklar eksamensdatoen, titelbladskravene, AI-dokumentationen og den endelige offentlige produkt-URL. Normalsidebegrebet er nu bekræftet i institutionsdelen.
+1. Afklar eksamensdatoen, titelbladskravene, forskningsetikken, AI-dokumentationen og den endelige offentlige produkt-URL. Normalsidebegrebet er nu bekræftet i institutionsdelen.
 2. Flyt kapitlerne ind i rapportskabelonen uden at ændre argumentets rækkefølge.
 3. Indsæt kildehenvisninger, figurer og bilag.
 4. Bind al teknisk evidens til én afleveringscommit eller release.

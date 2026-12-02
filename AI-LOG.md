@@ -1734,3 +1734,15 @@ Små sproglige rettelser og almindelig autocomplete kan samles i en kort periode
 - Krav om institutionel forside, WISEFLOW-aflevering, fungerende prototype-URL og formulerings- og staveevnens vægt på 10 procent er føjet til afleveringskontrollen.
 - Institutionsdelen kræver tydelig markering af AI-genererede dele samt bilag med prompts og fulde AI-svar. Modsætningen mellem Coventry Harvard i projektbeskrivelsen og APA for AI i institutionsdelen er registreret som en ekstern afklaring frem for løst ved antagelse.
 
+# 2026-12-02 — Coventry University Harvard bekræftet for eksamen
+
+- Brugeren har bekræftet, at den konkrete eksamensbeskrivelses krav om Coventry University Harvard er den gældende referencestandard for prøven.
+- Rapporten skal derfor ikke blande Coventry Harvard og APA; Coventry Harvard anvendes konsekvent, også ved dokumentation af AI-anvendelsen.
+- Kravet om tydelig markering af AI-genererede dele samt bilag med prompts og fulde svar består og behandles særskilt fra valget af referencestandard.
+
+# 2026-12-02 — IBA's generelle skrivevejledning indarbejdet
+
+- *IBA Retningslinjer projektskrivning DK*, revideret januar 2020, er gennemgået som et generelt supplement til eksamensbeskrivelsen og studieordningen; den konkrete eksamensbeskrivelse har fortsat forrang ved modstrid.
+- Vejledningen bekræfter Coventry University Harvard og tilføjer kontrolpunkter for layout, titelblad, indholdsfortegnelse, figurkilder, bilagsnummerering og etiske overvejelser.
+- Research Ethics Approval Form og dokumentation af samtykke til brugertesten er registreret som et åbent forhold, der skal afklares med vejleder. En eventuel manglende forhåndsgodkendelse må ikke efterkonstrueres.
+

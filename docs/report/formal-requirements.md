@@ -1,6 +1,6 @@
 # Formelle krav til bachelorprojektet
 
-Dette dokument samler de krav, der fremgår af den udleverede projektbeskrivelse samt studieordningens nationale og institutionelle del. Kravene bruges som kontrolgrundlag ved samling og aflevering af rapporten. Den nationale del fastlægger bachelorprojektets formål og prøveform, mens institutionsdelen fastlægger de konkrete formkrav.
+Dette dokument samler krav fra den konkrete eksamensbeskrivelse, studieordningens nationale og institutionelle del samt IBA's generelle retningslinjer for projektskrivning. Ved modstrid gælder den konkrete eksamensbeskrivelse. Studieordningen supplerer med uddannelsens prøve- og formkrav, mens skrivevejledningen fra januar 2020 kun bruges, hvor de mere specifikke dokumenter ikke fastlægger noget andet.
 
 ## Bekræftede krav
 
@@ -24,7 +24,12 @@ Dette dokument samler de krav, der fremgår af den udleverede projektbeskrivelse
 - Prøven har ekstern censur og afsluttes med én samlet individuel karakter efter 7-trinsskalaen.
 - Praktikprøven og uddannelsens øvrige prøver skal være bestået, før bachelorprøven kan finde sted.
 - Rapport og produkt afleveres digitalt i WISEFLOW, og den institutionelle forside skal anvendes.
-- Studieordningen tillader AI, men kræver tydelig markering af AI-genererede dele. Den kræver desuden, at prompts og fulde AI-svar dokumenteres i bilag, også når kun dele af svaret anvendes.
+- Studieordningen tillader AI, men kræver tydelig markering af AI-genererede dele. Den kræver desuden, at prompts og fulde AI-svar dokumenteres i bilag, også når kun dele af svaret anvendes. Den konkrete eksamensbeskrivelses krav om Coventry University Harvard anvendes som referencestandard for denne prøve.
+- IBA's generelle skrivevejledning angiver A4, 1,5 linjeafstand, 3,5 cm topmargin, 2,5 cm venstremargin og 2,0 cm højre- og bundmargin samt en enkel, ensartet skrifttype. Disse layoutregler anvendes, medmindre eksamensbeskrivelsen eller den institutionelle skabelon angiver andet.
+- Alle sider skal sidenummereres. Afsnit skal have sigende, nummererede overskrifter, og indholdsfortegnelsens tekst og sidetal skal svare til rapporten.
+- Alle modeller og illustrationer skal nummereres, have kilde og omtales i brødteksten. Egne figurer mærkes som egen tilvirkning.
+- Bilag skal nummereres, have fortløbende sidenumre og kun medtages, når rapporten henviser til dem.
+- IBA's generelle vejledning kræver et metodeafsnit om etiske aspekter ved dataindsamling og databehandling og indeholder en Research Ethics Approval Form, der som udgangspunkt skal godkendes før dataindsamling.
 
 ## Konsekvenser for ProductSync-rapporten
 
@@ -35,13 +40,14 @@ Dette dokument samler de krav, der fremgår af den udleverede projektbeskrivelse
 - Den samlede rapport skal kontrolleres i den endelige skabelon, fordi Markdown-optællingen ikke svarer direkte til normalsider.
 - Kodeeksempler kan holdes uden for sideberegningen, men de skal fortsat være relevante, læsbare og hensigtsmæssigt indrykket.
 - Den nuværende udvalgte AI-log er ikke i sig selv dokumentation for samtlige prompts og fulde svar. Der skal etableres en afleverbar og persondatakontrolleret AI-dokumentation eller indhentes en skriftlig afklaring fra uddannelsen.
+- Brugertestens samtykke, anonymisering, databehandling og status for IBA's etiske godkendelsesblanket skal kunne dokumenteres. Hvis blanketten ikke blev godkendt før testen, skal forholdet afklares med vejleder og beskrives åbent; en godkendelse må ikke efterkonstrueres.
 
 ## Skal afklares før aflevering
 
 - Projektbeskrivelsen angiver mundtlig eksamen den 7. og 8. januar **2026**, selv om projektperioden slutter i december 2026. Årstallet skal bekræftes i WISEflow eller hos uddannelsen og må ikke rettes ud fra en antagelse.
 - Dokumentets titel angiver “Bachelorprojekt 2025/2027”. Betydningen skal bekræftes, hvis teksten skal gengives på forsiden.
-- Krav til resumé, abstract, typografi og den konkrete titelbladsskabelon skal fortsat findes i IBA's projektvejledning på Canvas eller afklares med vejleder.
-- Projektbeskrivelsen kræver Coventry University Harvard generelt, mens institutionsdelen specifikt kræver APA-standard ved markering af AI-genereret materiale. Det skal afklares, hvordan de to krav kombineres i samme aflevering.
+- Krav til resumé, abstract og den konkrete institutionelle titelbladsskabelon skal fortsat afklares med eksamensbeskrivelsen, Canvas eller vejleder. Den generelle skrivevejlednings regler må ikke bruges til at udvide undtagelserne fra sideomfanget ud over det, den konkrete eksamensbeskrivelse tillader.
+- Det skal afklares, om en Research Ethics Approval Form blev indsendt og godkendt før brugertesten, og hvordan testens samtykke og databehandling skal dokumenteres i den endelige aflevering.
 - Det skal afklares, hvilket format IBA accepterer for bilag med samtlige AI-prompts og fulde svar, herunder om en eksporteret samtalelog eller et separat digitalt bilag er tilstrækkeligt.
 - Den endelige online-URL til ProductSync er endnu ikke registreret.
 - Navn, studienummer, vejleder og øvrige administrative titelbladsoplysninger skal indsættes i den endelige skabelon.
@@ -51,5 +57,5 @@ Dette dokument samler de krav, der fremgår af den udleverede projektbeskrivelse
 - Udleveret projektbeskrivelse: *WEBhovedopgave-projektbeskrivelse (2).docx*.
 - Studieordning for professionsbachelor i webudvikling, del I: national del, revideret 1. august 2019.
 - Studieordning for professionsbachelor i webudvikling, del II: institutionsdel, med ændringshistorik til 5. februar 2026.
-- IBA's projektvejledning på Canvas, som projektbeskrivelsen henviser til, men hvis indhold endnu ikke er indarbejdet.
+- *IBA Retningslinjer projektskrivning DK*, revideret januar 2020. Dokumentet er generelt og vejledende; eksamensbeskrivelsen har forrang.
 - Coventry Universitys officielle vejledning til CU Harvard, som anvendes til den konkrete tegnsætning og rækkefølge i henvisninger og litteraturliste.

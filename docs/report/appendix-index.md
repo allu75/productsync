@@ -13,7 +13,7 @@ Den endelige rapport bør henvise til bilag med faste betegnelser, eksempelvis *
 | A | Kravspecifikation og acceptkriterier | `REQUIREMENTS.md` | Problem, aktører, funktionelle krav, forretningsregler og succeskriterier bag evalueringen. |
 | B | Arkitektur og sikker synkronisering | `docs/architecture/change-plan.md`, `docs/architecture/synchronization-runs.md`, `docs/architecture/authentication.md`, `docs/report/figure-plan.md` | Opdeling mellem plan, godkendelse og udførelse; kørselsstatus, genforsøg, roller, sessioner og rapportens forenklede diagramgrundlag. |
 | C | Teststrategi og evalueringsmatrix | `docs/testing/test-strategy.md`, `docs/testing/test-evaluation-matrix.md` | Risikobaseret testtilgang, tekniske scenarier, UX-opgaver og sporbarhed til krav. |
-| D | Afsluttende brugertest | `docs/testing/final-usability-test.md`, `docs/report/screenshot-plan.md` | Moderatorguide, procedure, observationer, iterationer, resultater, begrænsningen til én deltager og planen for anonymiseret visuel dokumentation. |
+| D | Afsluttende brugertest | `docs/testing/final-usability-test.md`, `docs/report/screenshot-plan.md` samt eventuel godkendt etikblanket og samtykkedokumentation | Moderatorguide, procedure, observationer, iterationer, resultater, begrænsningen til én deltager, anonymiseret visuel dokumentation og forskningsetisk grundlag. En manglende forhåndsgodkendelse må ikke efterkonstrueres, men skal afklares med vejleder. |
 | E | Samlet MVP-evaluering | `docs/testing/mvp-evaluation.md` | Samlet vurdering af pålidelighed, databeskyttelse og konflikthåndtering med både resultater og begrænsninger. |
 | F | Reproducerbar installation, demo og versionsbinding | `docs/setup/installation-and-demo.md`, `docs/report/submission-version-record.md` | Forudsætninger, to adskilte databaser, konfiguration, opstart, kontrolpunkter, skrivefrit demonstrationsforløb og binding til afleveringsversionen. |
 | G | Kataloganalyse og anonymiserede eksempeldata | `docs/research/centrano-catalog-analysis.md`, `samples/csv/alternate-supplier.csv`, `samples/xml/centrano-sanitized.xml` | Det målte kataloggrundlag og afprøvning af den fælles importmodel med strukturelt forskellige CSV- og XML-kilder. |
@@ -60,4 +60,5 @@ Ved aflevering skal rapporten eller bilagsforsiden angive den afleverede Git-com
 4. Kontrollér alle interne henvisninger efter PDF-eksport.
 5. Gennemgå de endelige filer for credentials, personoplysninger og lokale absolutte filstier.
 6. Åbn den samlede aflevering på en anden computer eller i et rent miljø, og følg bilag F frem til en fungerende lokal opstart.
+7. Kontrollér, at alle bilag er nummererede, har fortløbende sidenumre og faktisk omtales i rapportteksten.
 
