@@ -2,6 +2,8 @@
 
 Listen skelner mellem oplysninger, der faktisk forhindrer en færdig aflevering, og faglige afklaringer, som kan forblive dokumenterede begrænsninger. Den skal forhindre, at projektet forsinkes af spørgsmål, som ikke behøver være løst for bachelor-MVP'en.
 
+De fire uddannelsesafhængige spørgsmål om eksamensår, omfang, AI-bilag og forskningsetik er samlet i [forespørgslen til vejleder](supervisor-clarification-request.md).
+
 ## Skal løses før rapporten kan færdiggøres
 
 | Prioritet | Manglende forhold | Hvem eller hvor | Næste handling |
