@@ -69,9 +69,11 @@ services:
     volumes:
       - prestashop_files:/var/www/html
     networks:
+      - prestashop_web
       - prestashop_internal
 
 networks:
+  prestashop_web:
   prestashop_internal:
     internal: true
 
